@@ -1,6 +1,6 @@
 # Guarded Passage
 
-A chess puzzle adventure for the browser. You are a chess piece in a garden full of red ones: free caged pieces, become them, and use their moves to get out without being captured. There are 56 levels: six worlds of eight and a demo. The Little Garden is for children who have never played chess. Then come The Green Meadow (bait), The Purple Market (blockers), The Lantern Forest, The Nervous Court (runaways, forks, a second hero, pins) and The Red Palace (checkmate). The demo, The Hedge Garden, holds the first and hardest levels. Every new idea is explained inside the first level that uses it. The game is in English, Dutch and French.
+A chess puzzle adventure for the browser. You are a chess piece in a garden full of red ones: free caged pieces, become them, and use their moves to get out without being captured. There are 56 levels: six worlds of eight and a demo. The Little Garden is for children who have never played chess. In every world but the demo the levels get harder up to level 7, and level 8 is a king to catch. After the garden come The Green Meadow (bait), The Purple Market (blockers), The Lantern Forest, The Nervous Court (runaways, forks, a second hero, pins) and The Red Palace (checkmate). The demo, The Hedge Garden, holds the first and hardest levels. Every new idea is explained inside the first level that uses it. The game is in English, Dutch and French.
 
 ## Play
 
@@ -22,7 +22,7 @@ Each player makes a profile with a name and a piece, and has their own stars and
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
 | `tools/find-levels.js` | Searches for level layouts like those in world 1 |
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |
-| `tools/difficulty.js` | Scores how hard each level is; worlds 2 to 6 are sorted by it, with a king finale last where there is one |
+| `tools/difficulty.js` | Scores how hard each level is; in worlds 1 to 6, levels 1 to 7 get steadily harder and level 8 is a running king |
 | `tools/find-worlds.js` | Searches for layouts with friends, lanterns, pins or checkmate |
 
 ## Test

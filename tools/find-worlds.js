@@ -36,6 +36,8 @@ const T = {
   team2: { h: 7, w: 7, me: 'B', pals: ['bR'], en: ['Q', 'N', 'B'], len: 8, split: 1 },
   fork2: { h: 6, w: 7, me: 'R', pals: ['pB1'], en: ['Ns', 'Bs', 'R'], len: 7, goal: 'hunt' },
   mix: { h: 7, w: 7, me: 'R', pals: ['bN'], en: ['K', 'Bs', 'R'], len: 8, goal: 'king', route: 10 },
+  king4: { h: 7, w: 7, me: 'R', pals: ['gN'], lamps: ['B'], st: ['P'], en: ['K', 'R', 'N'], len: 8, goal: 'king', route: 10 },
+  king6: { h: 7, w: 7, me: 'N', pals: ['bR', 'gB'], en: ['K', 'Q', 'R'], len: 8, goal: 'king', route: 10 },
   mate1: { h: 5, w: 6, me: 'Q', en: ['K', 'N'], len: 3, goal: 'mate' },
   mate2: { h: 6, w: 6, me: 'R', pals: ['bB'], en: ['K', 'R', 'P'], len: 6, goal: 'mate' },
   mate3: { h: 7, w: 6, me: 'N', pals: ['bR', 'gB'], en: ['K', 'R', 'P'], len: 7, goal: 'mate' },

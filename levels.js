@@ -11,48 +11,16 @@ const WORLDS = [
   name: "Hello, Rook!",
   idea: "The rook",
   map: [
-    "##...",
-    "##.##",
-    "....#",
-    ".####",
-    ".####"],
-  start: {"type":"R","at":[4,0]},
+    "#####",
+    "#...#",
+    "#.###",
+    "#.###",
+    "#####"],
+  start: {"type":"R","at":[3,1]},
   available: ["R"],
   enemies: [
 ],
-  exit: [0,4],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"exit","text":"Reach the gate"},
-    {"id":"fast","text":"Finish in 5 moves or fewer","maxMoves":5},
-    {"id":"solo","text":"Win without undo or hints","solo":true}],
-  clue: "Go up, right, up and right again.",
-  tips: [
-    {"when":{},"text":"Slide in straight lines to the golden gate."}],
-  intro: [
-    {"t":"This is you","x":"You are a rook. It looks like a little tower.","lit":["me"]},
-    {"t":"Go to the gate","x":"You win when you reach the golden gate.","lit":["goal","me"]},
-    {"t":"Slide","x":"A rook slides in a straight line: up, down, left or right. Tap the gold tile.","goal":{"next":1}},
-    {"t":"Well done!","x":"The blue tiles show where you can go. Hedges stop you.","lit":["me","moves"]},
-    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
-},
-{
-  id: "hello-bishop",
-  name: "Hello, Bishop!",
-  idea: "The bishop",
-  map: [
-    ".....",
-    "..#..",
-    ".....",
-    "#.#..",
-    "....."],
-  start: {"type":"B","at":[4,0]},
-  available: ["B"],
-  enemies: [
-],
-  exit: [0,2],
+  exit: [1,3],
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
@@ -60,12 +28,14 @@ const WORLDS = [
     {"id":"exit","text":"Reach the gate"},
     {"id":"fast","text":"Finish in 3 moves or fewer","maxMoves":3},
     {"id":"solo","text":"Win without undo or hints","solo":true}],
-  clue: "Slide up to the right first. Then one step up to the left.",
+  clue: "Go all the way up, then all the way to the right.",
   tips: [
-    {"when":{},"text":"The bishop slides diagonally, from corner to corner."}],
+    {"when":{},"text":"Slide in straight lines to the golden gate."}],
   intro: [
-    {"t":"You are a bishop","x":"A bishop slides diagonally, from corner to corner. Never straight.","lit":["me","moves"]},
-    {"t":"Try it","x":"Tap the gold tile.","goal":{"next":1}},
+    {"t":"This is you","x":"You are a rook. It looks like a little tower.","lit":["me"]},
+    {"t":"Go to the gate","x":"You win when you reach the golden gate.","lit":["goal","me"]},
+    {"t":"Slide","x":"A rook slides in a straight line: up, down, left or right. Tap the gold tile.","goal":{"next":1}},
+    {"t":"Well done!","x":"The blue tiles show where you can go. Hedges stop you.","lit":["me","moves"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -100,6 +70,36 @@ const WORLDS = [
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
+  id: "hello-bishop",
+  name: "Hello, Bishop!",
+  idea: "The bishop",
+  map: [
+    ".....",
+    "..#..",
+    ".....",
+    "#.#..",
+    "....."],
+  start: {"type":"B","at":[4,0]},
+  available: ["B"],
+  enemies: [
+],
+  exit: [0,2],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"exit","text":"Reach the gate"},
+    {"id":"fast","text":"Finish in 3 moves or fewer","maxMoves":3},
+    {"id":"solo","text":"Win without undo or hints","solo":true}],
+  clue: "Slide up to the right first. Then one step up to the left.",
+  tips: [
+    {"when":{},"text":"The bishop slides diagonally, from corner to corner."}],
+  intro: [
+    {"t":"You are a bishop","x":"A bishop slides diagonally, from corner to corner. Never straight.","lit":["me","moves"]},
+    {"t":"Try it","x":"Tap the gold tile.","goal":{"next":1}},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+},
+{
   id: "watch-out",
   name: "Watch Out!",
   idea: "Watched tiles",
@@ -129,38 +129,6 @@ const WORLDS = [
     {"t":"Striped tiles","x":"If you stop on a striped tile, it captures you. Sliding past is fine!","lit":["foes","watched"]},
     {"t":"Go up","x":"Tap the gold tile.","goal":{"next":1}},
     {"t":"Slide past","x":"Now slide all the way to the other side in one go.","goal":{"next":1}},
-    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
-},
-{
-  id: "got-you",
-  name: "Got You!",
-  idea: "Capturing",
-  map: [
-    "##..#",
-    "##.##",
-    ".#.#.",
-    ".....",
-    "....."],
-  start: {"type":"R","at":[4,0]},
-  available: ["R"],
-  enemies: [
-    {"t":"B","at":[1,2]}],
-  exit: [0,3],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"exit","text":"Reach the gate"},
-    {"id":"fast","text":"Finish in 5 moves or fewer","maxMoves":5},
-    {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
-  clue: "Stand below the red bishop and slide up.",
-  tips: [
-    {"when":{},"text":"Move onto a red piece to capture it."}],
-  intro: [
-    {"t":"It is in the way","x":"This red bishop stands in front of the gate. You can capture it too!","lit":["foes","goal"]},
-    {"t":"Get in line","x":"Go to the tile below the red bishop.","goal":{"next":1}},
-    {"t":"Capture it","x":"Move onto the red piece to capture it.","goal":{"captures":1}},
-    {"t":"It turned to stone","x":"A captured piece turns to stone on the tile you came from. A rook can push it, one tile at a time.","lit":["statue","me"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -197,29 +165,61 @@ const WORLDS = [
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
+  id: "got-you",
+  name: "Got You!",
+  idea: "Capturing",
+  map: [
+    "##..#",
+    "##.##",
+    ".#.#.",
+    ".....",
+    "....."],
+  start: {"type":"R","at":[4,0]},
+  available: ["R"],
+  enemies: [
+    {"t":"B","at":[1,2]}],
+  exit: [0,3],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"exit","text":"Reach the gate"},
+    {"id":"fast","text":"Finish in 5 moves or fewer","maxMoves":5},
+    {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
+  clue: "Stand below the red bishop and slide up.",
+  tips: [
+    {"when":{},"text":"Move onto a red piece to capture it."}],
+  intro: [
+    {"t":"It is in the way","x":"This red bishop stands in front of the gate. You can capture it too!","lit":["foes","goal"]},
+    {"t":"Get in line","x":"Go to the tile below the red bishop.","goal":{"next":1}},
+    {"t":"Capture it","x":"Move onto the red piece to capture it.","goal":{"captures":1}},
+    {"t":"It turned to stone","x":"A captured piece turns to stone on the tile you came from. A rook can push it, one tile at a time.","lit":["statue","me"]},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+},
+{
   id: "brave-pawn",
   name: "The Brave Pawn",
   idea: "The pawn becomes a queen",
   map: [
+    "##...",
+    ".#.#.",
     ".....",
-    "##..#",
-    "#.#..",
     "#.###",
-    "#.###"],
+    "....."],
   start: {"type":"P","at":[4,1]},
   available: ["P"],
   enemies: [
     {"t":"N","at":[1,2]}],
-  exit: [2,4],
+  exit: [4,4],
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
   promotion: true,
   stars: [
     {"id":"exit","text":"Reach the gate"},
-    {"id":"fast","text":"Finish in 5 moves or fewer","maxMoves":5},
+    {"id":"fast","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
-  clue: "Take two steps, capture the red knight, and walk to the top row.",
+  clue: "Take two steps, capture the red knight and walk to the top row. Then slide the queen down to the gate.",
   tips: [
     {"when":{},"text":"The pawn walks up. At the top it becomes a queen."}],
   intro: [
@@ -531,7 +531,7 @@ const WORLDS = [
     "#.#...",
     "..##..",
     "#...#.",
-    "..#.#.",
+    "#.#.#.",
     ".#...."],
   start: {"type":"N","at":[5,5]},
   available: ["N"],
@@ -756,9 +756,9 @@ const WORLDS = [
     ".......",
     "#.##...",
     "..#..#.",
-    "#.##.#.",
+    "#.#..#.",
     "..##.#.",
-    "......."],
+    "..#...."],
   start: {"type":"N","at":[3,0]},
   available: ["N"],
   pals: [
@@ -919,40 +919,7 @@ const WORLDS = [
     {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
   clue: "Start with the bait. The statue you push is there for the light, the one you make is for you.",
   tips: [
-    {"when":{},"text":"The last night in the forest. Bait, purple, a lantern and a statue."}]
-},
-{
-  id: "three-friends",
-  name: "Three Friends",
-  idea: "Green, purple and lantern",
-  map: [
-    ".......",
-    ".#...##",
-    "...#..#",
-    "....##.",
-    ".#...##",
-    ".#.###.",
-    ".###..."],
-  start: {"type":"R","at":[0,0]},
-  available: ["R"],
-  pals: [
-    {"k":"green","t":"N","at":[4,3]},
-    {"k":"purple","t":"B","at":[0,3],"left":1}],
-  lamps: [{"t":"R","at":[0,2]}],
-  enemies: [
-    {"t":"Q","at":[0,4]},
-    {"t":"R","at":[1,4]}],
-  exit: [2,5],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"exit","text":"Reach the gate"},
-    {"id":"fast","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
-  clue: "Purple only has one move. Use it early to open the lantern’s light.",
-  tips: [
-    {"when":{},"text":"Bait, a blocker and a lantern. Everybody is needed."}]
+    {"when":{},"text":"Bait, purple, a lantern and a statue, all in one night."}]
 },
 {
   id: "long-beam",
@@ -1052,6 +1019,40 @@ const WORLDS = [
   clue: "Capture the knight. The statue that leaves behind is the one to push.",
   tips: [
     {"when":{},"text":"Purple blocks the light and a red line at the same time. Moving it changes both."}]
+},
+{
+  id: "the-king-in-the-light",
+  name: "The King in the Light",
+  idea: "Finale: stop the king",
+  map: [
+    "#..#...",
+    ".......",
+    "#......",
+    "#...#.#",
+    "..####.",
+    "....#.#",
+    "#......"],
+  start: {"type":"R","at":[0,5]},
+  available: ["R"],
+  pals: [{"k":"green","t":"N","at":[5,5]}],
+  lamps: [{"t":"B","at":[3,5]}],
+  statues: [{"t":"P","at":[2,4]}],
+  enemies: [
+    {"t":"K","at":[5,2],"route":[[5,2],[6,2],[6,1],[5,1],[4,1],[3,1],[2,1],[1,1],[0,1],[0,2]]},
+    {"t":"R","at":[1,6]},
+    {"t":"N","at":[1,2]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  goal: "king",
+  stars: [
+    {"id":"exit","text":"Stop the king"},
+    {"id":"fast","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
+  clue: "Lure the red knight out of the way with your green one. Then push the statue left, and step aside before the king reaches his tower.",
+  tips: [
+    {"when":{},"text":"A running king is not safe from a lantern. If its light touches him, you win."}]
 }]},
 { name: "The Nervous Court", look: 4, levels: [
 {
@@ -1098,7 +1099,7 @@ const WORLDS = [
     ".#..#.",
     "..#...",
     "..##..",
-    "..####"],
+    "...###"],
   start: {"type":"N","at":[4,4]},
   available: ["N"],
   enemies: [
@@ -1394,40 +1395,7 @@ const WORLDS = [
     {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
   clue: "Purple’s only move comes first. Take the knight, and give the check along the top row.",
   tips: [
-    {"when":{},"text":"A lantern can’t remove a king, but he can’t step into its light either."}]
-},
-{
-  id: "the-side-door",
-  name: "The Side Door",
-  idea: "Lantern and purple",
-  map: [
-    "#.#..#",
-    "#...#.",
-    "..#...",
-    "..#.##",
-    "...#..",
-    "....#."],
-  start: {"type":"R","at":[4,0]},
-  available: ["R"],
-  pals: [
-    {"k":"purple","t":"R","at":[4,1],"left":1}],
-  lamps: [{"t":"B","at":[0,4]}],
-  enemies: [
-    {"t":"K","at":[2,5]},
-    {"t":"R","at":[4,2]},
-    {"t":"N","at":[1,2]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"exit","text":"Checkmate the red king"},
-    {"id":"fast","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
-  clue: "Purple goes all the way up. Follow it, and take the knight.",
-  tips: [
-    {"when":{},"text":"Purple has one move and it stands right next to you. Where should it go?"}]
+    {"when":{},"text":"When you play for checkmate, a lantern can’t remove the king. But he can’t step into its light either."}]
 },
 {
   id: "the-queens-gift",
@@ -1567,7 +1535,7 @@ const WORLDS = [
 {
   id: "the-last-check",
   name: "The Last Check",
-  idea: "Grand finale",
+  idea: "Everything you have learned",
   map: [
     "#.##..",
     "......",
@@ -1596,7 +1564,39 @@ const WORLDS = [
     {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
   clue: "Lure the pawn away with the bishop, take the rook, and leave the last check to your blue rook.",
   tips: [
-    {"when":{},"text":"The last king. Bait, a partner, and everything you have learned."}]
+    {"when":{},"text":"Bait, a partner and everything you have learned. The hardest check of all."}]
+},
+{
+  id: "the-last-king",
+  name: "The Last King",
+  idea: "Finale: stop the king",
+  map: [
+    ".......",
+    "...###.",
+    "....#..",
+    ".##.##.",
+    "#.###.#",
+    ".######",
+    "...#..."],
+  start: {"type":"N","at":[5,0]},
+  available: ["N"],
+  pals: [{"k":"blue","t":"R","at":[6,4]},{"k":"green","t":"B","at":[4,1]}],
+  enemies: [
+    {"t":"K","at":[1,0],"route":[[1,0],[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,6],[2,6]]},
+    {"t":"Q","at":[2,2]},
+    {"t":"R","at":[1,2]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  goal: "king",
+  stars: [
+    {"id":"exit","text":"Stop the king"},
+    {"id":"fast","text":"Finish in 8 moves or fewer","maxMoves":8},
+    {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
+  clue: "Lure the queen away with the bishop. Then jump up through the middle and meet the king in the top right corner.",
+  tips: [
+    {"when":{},"text":"The last king of the palace is running. Bait, a partner and a knight: stop him!"}]
 }]},
 { name: "The Hedge Garden", look: 0, demo: true, levels: [
 {

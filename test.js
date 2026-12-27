@@ -51,6 +51,10 @@ for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+
  // The second star has to be missable, or it means nothing
  const x=L.stars[1],k=Object.keys(x).find(k=>/^(max|min)/.test(k));
  if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
+// Every world except the demo gets harder level by level. Level 7 is the hardest and level 8 is the running king
+const hard=require('./tools/difficulty.js');
+for(const w of require('./levels.js').filter(w=>!w.demo)){const d=w.levels.map(l=>hard(l).score);A.equal(w.levels.length,8);A.equal(w.levels[7].goal,'king',w.name);
+ for(let i=1;i<7;i++)A(d[i]>d[i-1],w.name+': level '+(i+1)+' is not harder than level '+i);A(d[7]<d[6],w.name+': the king is harder than level 7');console.log('  '+w.name,d.map(x=>x.toFixed(1)).join(' '))}
 const routes=[];
 for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,s);console.log('  '+L.name,r.end.moves+' moves',G.earned(L,r.end,{blind:true,solo:true}).length+' stars',Date.now()-t0+'ms');
  A.equal(G.earned(L,r.end,{blind:true,solo:true}).length,3,L.name);
