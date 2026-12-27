@@ -850,7 +850,7 @@ const WORLDS = [
   pins: true,
   stars: [
     {"id":"exit","text":"Reach the gate"},
-    {"id":"fast","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"fast","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
   clue: "Give check first. The king may step right behind his own bishop, and then the bishop is stuck.",
   tips: [
