@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Chess Adventure demo</title>
+<meta name="claude:search" content="A playable eight-level puzzle adventure where the player is a chess piece in a walled hedge garden. Slide, jump and capture by chess rules, rescue caged pieces and transform into them, dodge patrols, promote a pawn, and catch the running king in the finale. Opens on an illustrated home screen with a level list and a rules page with diagrams of every piece, transforming and promotion. Top-down board with game over, undo, hints and three stars per level. Also: chess puzzle game, Sokoban-like, stealth puzzle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#12463a;--deep:#0b3229;--ink:#fdf6e3;--soft:#bfdccb;--blue:#2f6bdc;--red:#d8352a;--gold:#ffc93c;--sand:#edd3a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--deep);border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover:enabled{background:#08271f}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hz" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="20" fill="#d8352a"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#2456b8"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#7a1a10"/></marker></defs></svg>
+<style>
+main{max-width:1080px;margin:auto;padding:16px;display:grid;gap:14px 24px;grid-template-columns:minmax(0,1fr) 250px;align-items:start}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
+h1{font:400 clamp(30px,5vw,42px)/1.1 "Berkshire Swash",Georgia,serif;margin:0}
+header p{margin:0;color:var(--soft)}
+#wrap{position:relative;width:100%;max-width:calc(100vh - 110px);min-width:min(100%,430px);justify-self:center}
+#board{display:block;width:100%;border-radius:20px;background:#0f3b30;touch-action:manipulation;user-select:none}
+.pc{transition:transform .32s cubic-bezier(.3,.8,.4,1)}
+.dest{cursor:pointer;outline:none}.dest:not(.no):hover .pad{fill-opacity:.95}.dest:focus-visible .pad{stroke:#0b3229;stroke-width:7}
+.no{cursor:not-allowed}
+.bob{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.beam{animation:beam .9s ease-out forwards}@keyframes beam{70%{opacity:1}to{opacity:0}}
+.tip{animation:tip 1s ease-in-out infinite}@keyframes tip{50%{opacity:.25}}
+aside{display:grid;gap:14px}
+#say{margin:0;background:var(--ink);color:#173b31;border-radius:14px;padding:12px 14px;min-height:122px}
+#say.bad{background:#ffd9d2;color:#6b130c}
+#forms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#forms button{padding:6px 6px 10px;line-height:1.25;border:3px solid transparent}
+#forms button.on{background:var(--blue);border-color:var(--ink);opacity:1}
+#forms svg{display:block;height:74px;margin:auto}#forms small{display:block;font-weight:400;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{display:grid;grid-template-columns:24px 1fr;gap:8px;line-height:1.35;font-size:15px}
+.star{width:24px;fill:none;stroke:var(--soft);stroke-width:2}.got .star{fill:var(--gold);stroke:var(--gold)}
+#win,#over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:20px;background:#0b3229e8;border-radius:20px}#over{background:#5e130ce8}
+#win[hidden],#over[hidden]{display:none}#win h2,#over h2{font:400 clamp(30px,6vw,46px)/1.1 "Berkshire Swash",Georgia,serif;margin:0}
+#win .star{width:52px}#win p,#over p{margin:0;max-width:34ch}#win button,#over button{background:var(--gold);color:#2b2000}
+label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:var(--gold)}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding:12px}#wrap{max-width:none}#say{min-height:98px}}
+[hidden]{display:none!important}
+#home,#rules{max-width:1080px;margin:auto;padding:0 16px 40px}
+#art{position:relative;margin:0 calc(50% - 50vw);background:#ffe0a0;overflow:hidden}#art svg{display:block;width:100%;height:clamp(330px,54vh,500px)}
+#art h1{position:absolute;top:clamp(20px,4vw,40px);left:0;right:0;text-align:center;font-size:clamp(44px,8vw,76px);color:#12463a}
+#home>p{font-size:18px;max-width:56ch;margin:22px auto 16px;text-align:center}
+.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:32px}.go button{min-height:54px;padding:10px 28px;font-size:18px}.gold{background:var(--gold);color:#2b2000}.gold:hover:enabled{background:#ffd970}
+h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#list button{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;text-align:left;padding:12px 14px;align-items:center}
+#list big{grid-row:span 2;font:400 34px/1 "Berkshire Swash",Georgia,serif;color:var(--gold);text-align:center}#list small{font-weight:400;font-size:14px;color:var(--soft)}
+#list .star{width:16px;vertical-align:-3px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin-bottom:12px}.toc button{flex:none}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 32px;align-items:center;padding:28px 0;border-top:2px solid #2a6151}
+.rule h2{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 8px}.rule p{margin:0 0 10px;max-width:60ch}
+.fr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.fr figure{margin:0}.fr svg{display:block;width:100%;border-radius:12px;background:#0f3b30}figcaption{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.35}
+#pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}#pick button{padding:4px 0 6px;font-size:14px}#pick svg{display:block;height:48px;margin:auto}#pick .on{background:var(--blue)}
+.head{display:flex;gap:8px;margin-left:auto}.miss{color:var(--soft)}.miss small{display:block;font-size:13px;color:#ffb3a6}
+@media(max-width:640px){.rule{grid-template-columns:minmax(0,1fr)}.head{margin:6px 0 0;width:100%}.head button{flex:1}}
+nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,64px));gap:6px}
+nav button{padding:4px 0;line-height:1.15}nav button.on{background:var(--ink);color:#173b31}
+nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px;height:8px;border-radius:50%;background:#4b7d6c}nav b.y{background:var(--gold)}
+#over{animation:rise .3s .5s both}@keyframes rise{from{opacity:0}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#win .acts button+button,#over .acts button+button{background:var(--bg);color:var(--ink)}
+</style>
+<div id="home">
+<div id="art"><h1>Chess Adventure</h1></div>
+<p>You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out without being captured.</p>
+<div class="go"><button id="start" class="gold">Start</button><button id="learn">How to play</button></div>
+<h2 class="t" id="wname"></h2><div id="list"></div>
+</div>
+<div id="rules" hidden></div>
+<main id="play" hidden>
+<header><h1>Chess Adventure</h1><p id="where"></p><div class="head"><button id="tohome">Home</button><button id="torules">How to play</button></div></header>
+<nav id="levels" aria-label="Levels"></nav>
+<div id="wrap"><svg id="board" viewBox="-14 -30 828 846" role="group" aria-label="Game board"></svg>
+<div id="win" hidden><h2 id="winhead">You made it through</h2><div id="winstars"></div><p id="wintext"></p><div class="acts"><button id="next">Next level</button><button id="again">Play again</button></div></div>
+<div id="over" role="alert" hidden><h2>Captured</h2><p id="overtext"></p><div class="acts"><button id="retry">Try again</button><button id="back">Take back that move</button><button id="help">Show me a move</button></div></div></div>
+<aside>
+<p id="say" aria-live="polite"></p>
+<div id="forms"></div>
+<div class="row"><button id="undo">Undo</button><button id="restart">Restart</button></div>
+<button id="hint">Show me a move</button>
+<ul id="stars"></ul>
+<label for="zones"><input type="checkbox" id="zones" checked>Show watched tiles</label>
+</aside>
+</main>
+<script src="levels.js"></script><script src="engine.js"></script>
+<script>
+{
+let lv=0,L=WORLD.levels[0];const $=i=>document.getElementById(i),NAME={R:'rook',P:'pawn',Q:'queen',B:'bishop',N:'knight',K:'king'};
+const SKIN={me:['#3f7df0','#2456b8','#8db6ff','#fff'],foe:['#d8352a','#97190f','#ff8a78','#fff'],caged:['#8db6ff','#4f7fd6','#cfe0ff','#fff'],stone:['#a3a7a3','#737a76','#cdd1cc','#737a76']};
+let hist=[newGame(L)],peeked=false,caught=false,busy=false,fails={},best={},tip=null,note='',bad=false,beams=[],wasKey=false;
+for(const l of WORLD.levels)try{best[l.id]=(JSON.parse(localStorage.getItem('ca-stars-'+l.id))||[]).filter(i=>l.stars.some(x=>x.id==i))}catch{best[l.id]=[]}
+const S=()=>hist[hist.length-1];
+
+// A piece in a 100x100 cell, feet at y=84, lit from the left.
+const BODY={
+R:'M26 80 L31 34 H24 V8 H37 V17 H44 V8 H56 V17 H63 V8 H76 V34 H69 L74 80Z',
+P:'M28 80 Q30 58 41 52 A21 21 0 1 1 59 52 Q70 58 72 80Z',
+Q:'M27 80 Q38 60 34 38 L22 6 L37 19 L50 0 L63 19 L78 6 L66 38 Q62 60 73 80Z',
+B:'M28 80 Q42 62 36 46 Q30 24 50 4 Q70 24 64 46 Q58 62 72 80Z',
+K:'M27 80 Q38 60 30 40 L26 20 H45 V13 H38 V5 H45 V-3 H55 V5 H62 V13 H55 V20 H74 L70 40 Q62 60 73 80Z',
+N:'M28 80 Q40 60 34 50 L18 46 L22 34 L40 10 L46 18 Q74 24 70 80Z'};
+let uid=0;
+function piece(t,skin,look=0){
+ const [a,b,c,w]=SKIN[skin],i='c'+uid++,y=t=='P'?35:t=='R'?46:t=='B'?36:42,stone=skin=='stone';
+ const eye=stone?`<path d="M40 ${y}h7M53 ${y}h7" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`
+  :`<circle cx="43" cy="${y}" r="5.5" fill="${w}"/><circle cx="57" cy="${y}" r="5.5" fill="${w}"/><circle cx="${43+look}" cy="${y+1}" r="2.8" fill="#1c1030"/><circle cx="${57+look}" cy="${y+1}" r="2.8" fill="#1c1030"/>`
+  +(skin=='foe'?`<path d="M36 ${y-9}l11 4M64 ${y-9}l-11 4" stroke="${b}" stroke-width="4" stroke-linecap="round"/>`:'')
+  +`<path d="M45 ${y+11}q5 ${skin=='foe'?-4:4} 10 0" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`;
+ return `<clipPath id="${i}"><path d="${BODY[t]}"/></clipPath><ellipse cx="56" cy="84" rx="32" ry="8" fill="#5b3b1a" opacity=".3"/>
+ <path d="${BODY[t]}" fill="${a}"/><g clip-path="url(#${i})"><path d="M60 -5H90V90H62Q70 50 60 -5Z" fill="${b}"/><path d="M20 -5H36L38 90H20Z" fill="${c}" opacity=".6"/></g>
+ <rect x="21" y="74" width="58" height="13" rx="6" fill="${b}"/><rect x="21" y="74" width="58" height="6" rx="3" fill="${a}"/>${eye}
+ ${t=='Q'&&!stone?'<circle cx="50" cy="0" r="5" fill="#ffc93c"/><circle cx="22" cy="6" r="4" fill="#ffc93c"/><circle cx="78" cy="6" r="4" fill="#ffc93c"/>':''}
+ ${stone?`<path d="M66 28l-7 9 6 8-5 9" fill="none" stroke="${b}" stroke-width="2.5"/><path d="M22 80q8-9 15 0 6-6 11 0z" fill="#4c9a5e"/>`:''}`;
+}
+const X=q=>q[1]*100,Y=q=>q[0]*100,at=q=>`transform="translate(${X(q)} ${Y(q)})"`;
+
+// Scenery is drawn once. The engine never reads it.
+function scenery(L){
+ let f='',w='';
+ L.map.forEach((row,r)=>[...row].forEach((ch,c)=>{
+  if(ch=='.'){f+=`<g ${at([r,c])}><rect width="100" height="100" fill="${(r+c)%2?'#e3c389':'#f0d9aa'}"/><path d="M${12+r*7%40} ${20+c*11%50}h9M${60-c*5%30} ${70+r*3%18}h13" stroke="#c9a568" stroke-width="3" stroke-linecap="round"/></g>`;
+   if(L.map[r-1]?.[c]!='.')f+=`<rect x="${c*100}" y="${r*100}" width="100" height="14" fill="#7a5426" opacity=".28"/>`;return}
+  const below=L.map[r+1]?.[c]=='.',k=r*13+c*7,x=c*100,y=r*100;
+  w+=`<g transform="translate(${x} ${y})"><rect y="-16" width="100.5" height="117" fill="#2c7d52"/>`
+   +[[22,14],[66,4],[44,46],[84,56],[14,68]].map(([a,b],i)=>`<circle cx="${a}" cy="${b+(k+i*5)%9}" r="${15+(k+i)%6}" fill="${i%2?'#359162':'#256c47'}"/>`).join('')
+   +((k%4==1)?`<circle cx="60" cy="30" r="7" fill="#ffb3c4"/><circle cx="60" cy="30" r="2.6" fill="#ffc93c"/><circle cx="31" cy="55" r="6" fill="#ffb3c4"/><circle cx="31" cy="55" r="2.4" fill="#ffc93c"/>`:'')
+   +(below?'<rect y="76" width="100.5" height="25" fill="#174f36"/><path d="M0 76q12 12 25 0t25 0 25 0 25.500 0v-4H0z" fill="#256c47"/>':'')+'</g>'}));
+ if(L.goal=='king'){const q=L.enemies.find(e=>e.route).route.at(-1);return f+w+`<g transform="translate(${q[1]*100} ${q[0]*100})"><path d="M10 96V20H26V32H40V20H60V32H74V20H90V96Z" fill="#6d5a86"/><path d="M64 32H74V20H90V96H64Z" fill="#4c3d63"/><path d="M34 96V68Q50 44 66 68V96Z" fill="#1c1030"/></g>`}
+ const [r,c]=L.exit;
+ const gate=`<g transform="translate(${c*100} ${r*100})"><rect width="100" height="100" fill="#ffe9a8"/><path d="M8 100V34Q50 -34 92 34V100H78V42Q50 -2 22 42V100Z" fill="#b98a3a"/><path d="M8 100V34Q50 -34 92 34L86 38Q50 -20 15 36V100Z" fill="#ffc93c"/></g>`;
+ return f+gate+w;
+}
+const live=new Map;
+function load(i){
+ lv=i;L=WORLD.levels[i];const h=L.map.length,w=L.map[0].length;live.clear();
+ $('board').setAttribute('viewBox',`-14 -30 ${w*100+28} ${h*100+46}`);
+ $('board').innerHTML=`${scenery(L)}<g id="zone"></g><g id="way" fill="none" stroke="#7a1a10" stroke-width="7" stroke-linecap="round"></g><g id="pads"></g><g id="pcs" pointer-events="none"></g><g id="fx" pointer-events="none"></g>`;
+ $('where').textContent=`World 1, ${WORLD.name}: ${L.name}`;
+}
+function pieces(s){
+ const list=[...s.cages.map(x=>['cage'+x.t+x.at,x,'caged']),...s.enemies.map((x)=>['e'+x.id,x,'foe']),...s.statues.map(x=>['e'+x.id,x,'stone']),...(s.lost&&!s.lost.escaped?[]:[['me',{t:s.form,at:s.at},'me']])];
+ const ids=new Set(list.map(x=>x[0]));
+ for(const [k,g] of live)if(!ids.has(k)){g.remove();live.delete(k)}
+ for(const [k,x,skin] of list){
+  let g=live.get(k);if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pc');live.set(k,g)}
+  const look=skin=='foe'?Math.sign(s.at[1]-x.at[1])*2:0,sig=x.t+skin+look;
+  if(g.dataset.s!=sig){g.dataset.s=sig;g.innerHTML=skin=='me'?`<g class="bob">${piece(x.t,skin)}</g>`
+   :skin=='caged'?`<g transform="translate(9 14) scale(.82)">${piece(x.t,skin)}</g><g stroke="#5a3a18" stroke-width="6" stroke-linecap="round" fill="none"><path d="M14 88V22Q50 -14 86 22V88M32 88V10M50 88V4M68 88V10"/><path d="M10 88H90" stroke-width="10"/></g>`:piece(x.t,skin,look)}
+  g.style.transform=`translate(${X(x.at)}px,${Y(x.at)}px)`;
+  if(!g.parentNode)$('pcs').append(g);
+ }
+ list.sort((a,b)=>a[1].at[0]-b[1].at[0]);
+ const want=list.map(x=>live.get(x[0])),now=[...$('pcs').children];
+ if(want.some((g,i)=>g!=now[i])){ // keep nearer pieces in front, without restarting the moving one
+  const me=live.get(s.lost?'e'+s.lost.id:'me'),i=want.indexOf(me);want.forEach((g,j)=>{if(g!=me)j<i?$('pcs').insertBefore(g,me):$('pcs').append(g)})}
+}
+
+const count=x=>{const s=S(),v=x.maxPushes?s.pushes:x.maxSwaps?s.swaps:x.maxMoves?s.moves:x.maxCaptures||x.minCaptures?s.captures:null;return v===null?'':` (${v} so far)`};
+function stars(got){const gone=S().won?[]:missed(L,S(),run());return L.stars.map(x=>`<li class="${got.includes(x.id)?'got':''} ${gone.includes(x.id)?'miss':''}"><svg class="star" viewBox="0 0 24 24" role="img" aria-label="${got.includes(x.id)?'Earned':'Not earned'}"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg><span>${x.text}${count(x)}${gone.includes(x.id)?`<small>${got.includes(x.id)?'Already earned, but m':'M'}issed in this attempt. Restart to try for it.</small>`:''}</span></li>`).join('')}
+
+const left=s=>{const k=s.enemies.find(e=>e.route);return k.route.length-1-(k.step||0)};
+function draw(){
+ const s=S(),ms=moves(L,s),see=$('zones').checked;if(see&&s.moves&&!s.won)peeked=true;
+ pieces(s);
+ const hot=new Map;s.enemies.forEach(e=>attacksOf(L,s,e).forEach(q=>hot.set(q+'',q)));
+ $('zone').innerHTML=see?[...hot.values()].map(q=>`<g ${at(q)}><rect x="3" y="3" width="94" height="94" rx="10" fill="#d8352a" opacity=".22"/><rect x="3" y="3" width="94" height="94" rx="10" fill="url(#hz)" opacity=".3"/></g>`).join(''):'';
+ $('way').innerHTML=s.enemies.filter(e=>e.route||e.patrol).map(e=>{const p=e.route?e.route.slice(e.step||0):e.patrol,to=e.route?e.route[(e.step||0)+1]:nextBeat(e).at,mid=q=>`${X(q)+50} ${Y(q)+60}`;
+  return`<path d="M${p.map(mid).join('L')}" stroke-dasharray="1 16" opacity=".75"/>`+(to&&!s.lost?`<path d="M${X(e.at)+50+(to[1]-e.at[1])*38} ${Y(e.at)+60+(to[0]-e.at[0])*38}l${(to[1]-e.at[1])*24} ${(to[0]-e.at[0])*24}" marker-end="url(#ar2)"/>`:'')}).join('');
+ const what={move:'Move to',push:'Push the statue from',capture:'Capture on',rescue:'Rescue the piece on'};
+ $('pads').innerHTML=ms.map((m,i)=>{
+  const no=see&&m.watchers.length,name=`row ${m.to[0]+1}, column ${m.to[1]+1}${no?', watched':''}`,t=tip&&tip.to&&same(tip.to,m.to);
+  const dx=m.pushTo?m.pushTo[1]-m.to[1]:0,dy=m.pushTo?m.pushTo[0]-m.to[0]:0;
+  return`<g class="dest" data-i="${i}" tabindex="0" role="button" aria-label="${what[m.kind]} ${name}" ${at(m.to)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><rect class="pad${t?' tip':''}" ${m.kind=='move'?'x="9" y="9" width="82" height="82"':'x="2" y="2" width="96" height="96"'} rx="16" fill="${t?'#ffc93c':no?'#ff9a86':m.kind=='move'?'#5b95ff':'#ffc93c'}" fill-opacity="${m.kind=='move'?.62:.85}" stroke="#fff" stroke-width="4"/>${m.pushTo?`<path d="M${50+dx*42} ${50+dy*42}l${dx*34} ${dy*34}" stroke="#2456b8" stroke-width="9" marker-end="url(#ar)"/>`:''}${no?'<path d="M40 40l20 20M60 40l-20 20" stroke="#97190f" stroke-width="8" stroke-linecap="round"/>':''}</g>`}).join('');
+ $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('');beams=[];
+ $('say').textContent=note||(s.lost?'Game over.':s.won?'Level complete.':tipFor(L,s)+(s.enemies.some(e=>e.route)?` ${left(s)} ${left(s)==1?'move':'moves'} until he escapes.`:''));$('say').className=bad?'bad':'';
+ const all=[...new Set([...L.available,...L.cages.map(x=>x.t),...(L.promotion?['Q']:[])])];
+ $('forms').innerHTML=all.map(t=>{const own=s.have.includes(t),on=s.form==t;
+  return`<button data-t="${t}" class="${on?'on':''}" aria-pressed="${on}" ${canTransform(L,s,t)?'':'disabled'} ${tip?.form==t?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(t,own?'me':'stone')}</svg>${NAME[t][0].toUpperCase()+NAME[t].slice(1)}<small>${on?'Active':own?'Become this':t=='Q'&&L.promotion?'Promote a pawn':s.cages.some(x=>x.t==t)?'Still caged':'Promoted'}</small></button>`}).join('');
+ $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2;$('hint').disabled=s.won||!!s.lost;
+ $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
+ $('levels').innerHTML=WORLD.levels.map((l,i)=>`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="Level ${i+1}, ${l.name}, ${best[l.id].length} of 3 stars" ${i==lv?'aria-current="true"':''}>${i+1}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
+ $('win').hidden=!s.won;$('next').hidden=lv==WORLD.levels.length-1;$('over').hidden=!s.lost;
+ if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
+  $('over').querySelector('h2').textContent=esc?'The king got away':'Captured';
+  $('overtext').textContent=(esc?'He reached the tower before you could catch him. ':`The red ${NAME[s.lost.t]} could see that tile. `)+(f>1?L.clue:'')+(f>2&&!see?' You can also switch the watched tiles back on.':'');
+  $('help').hidden=f<3}
+ if(s.won){$('winhead').textContent=L.goal=='king'?'The king is captured':'You made it through';const g=earned(L,s,run());
+  $('winstars').innerHTML=L.stars.map(x=>`<svg class="star" viewBox="0 0 24 24" style="${g.includes(x.id)?'fill:var(--gold);stroke:var(--gold)':''}"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg>`).join('');
+  const miss=L.stars.filter(x=>!g.includes(x.id)).map(x=>x.text.toLowerCase());
+  $('wintext').textContent=[[s.moves,'move'],[s.swaps,'transformation'],[s.captures,'capture']].map(([n,w])=>`${n} ${w}${n==1?'':'s'}`).join(', ')+'. '+(miss.length?`Still to try: ${miss.join('; ')}.`:'All three stars in one run.')}
+}
+const run=()=>({blind:!peeked&&!caught});
+function go(n){hist.push(n);tip=null;note='';bad=false;
+ if(n.lost){caught=true;fails[L.id]=(fails[L.id]||0)+1}
+ if(n.won){best[L.id]=[...new Set([...best[L.id],...earned(L,n,run())])];try{localStorage.setItem('ca-stars-'+L.id,JSON.stringify(best[L.id]))}catch{}}
+ draw();if(n.won)$($('next').hidden?'again':'next').focus();else if(n.lost)$('retry').focus();else if(wasKey)$('pads').querySelector('[tabindex]')?.focus()}
+function pick(el){
+ const s=S(),m=moves(L,s)[el.dataset.i];if(!m||busy)return;
+ const n=play(L,s,m);
+ if(!n.lost||n.lost.escaped)return go(n);
+ // Show the player arriving first, then the red piece coming to take it.
+ busy=true;$('pads').innerHTML='';pieces(apply(L,s,m));beams=[[n.lost.from,m.to]];
+ setTimeout(()=>{busy=false;go(n)},420);
+}
+function restart(i=lv){if(busy)return;load(i);hist=[newGame(L)];peeked=caught=false;tip=null;note='';bad=false;draw()}
+function become(t){if(!busy&&canTransform(L,S(),t)){go(transform(S(),t))}}
+function undo(){if(!busy&&hist.length>1){hist.pop();tip=null;note='';bad=false;draw()}}
+$('board').addEventListener('click',e=>{const g=e.target.closest('.dest');if(g){wasKey=false;pick(g)}});
+$('board').addEventListener('keydown',e=>{const g=e.target.closest('.dest');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();wasKey=true;pick(g)}});
+$('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)become(b.dataset.t)});
+$('undo').onclick=undo;
+$('restart').onclick=$('again').onclick=$('retry').onclick=()=>restart();$('next').onclick=()=>restart(lv+1);
+$('back').onclick=undo;$('help').onclick=()=>{undo();$('hint').onclick()};
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)restart(+b.dataset.i)});
+$('zones').onchange=draw;
+$('hint').onclick=()=>{if(busy)return;const r=bestWay(L,S());bad=!r;
+ if(!r){tip=null;note='I can’t find a way to win from here. Undo a few moves and try another way.'}
+ else{tip=r.path[0];note=tip.form?`Become the ${NAME[tip.form]}.`:{move:'Move to the gold tile.',push:'Push the statue.',capture:`Capture the red ${NAME[S().enemies.find(e=>same(e.at,tip.to))?.t]}.`,rescue:'Open the cage.'}[tip.kind]}
+ draw()};
+addEventListener('keydown',e=>{if($('play').hidden)return;if(e.ctrlKey&&e.key!='z'||e.metaKey&&e.key!='z'||e.altKey)return;const k=e.key.toLowerCase();if(k=='z'||k=='u')undo();else if('rpnbqk'.includes(k)&&k.length==1&&!e.ctrlKey&&!e.metaKey)become(k.toUpperCase())});
+// Home screen
+const IDEA=['Block a line','The knight’s jump','Bishops and colour','A moving guard','Pawn promotion','Protected pieces','Everything together','Finale: catch the king'];
+const starSvg=on=>`<svg class="star" viewBox="0 0 24 24" aria-hidden="true" ${on?'style="fill:var(--gold);stroke:var(--gold)"':''}><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg>`;
+function hedgeRow(y,h,fill,hi,n,k){let o=`<rect x="-400" y="${y}" width="2000" height="${h}" fill="${fill}"/>`;for(let i=0;i<n;i++){const x=-400+i*2000/n;o+=`<circle cx="${x+(i*k)%17}" cy="${y+(i*k)%13}" r="${2000/n*.72}" fill="${i%3?fill:hi}"/>`}return o}
+function art(){
+ const put=(t,k,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${piece(t,k)}</g>`;
+ let path='';const Y0=300,Y1=560,f=i=>Y0+(Y1-Y0)*(i/7)**1.7,X0=(c,y)=>600+(c-3)*(26+(y-Y0)*.62);
+ for(let i=0;i<7;i++)for(let c=0;c<6;c++){const a=f(i),b=f(i+1);path+=`<path d="M${X0(c,a)} ${a}H${X0(c+1,a)}L${X0(c+1,b)} ${b}H${X0(c,b)}Z" fill="${(i+c)%2?'#dcb577':'#f3dcab'}"/>`}
+ return`<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A blue rook, pawn and knight on a chequered garden path, watched by a red queen and rook"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffb98a"/></linearGradient></defs>
+ <rect x="-400" width="2000" height="560" fill="url(#sky)"/><circle cx="820" cy="190" r="62" fill="#fff4cf"/>
+ <path d="M520 310V170H538V186H560V170H584V186H616V170H640V186H662V170H680V310Z" fill="#a78bb0"/><path d="M640 170V186H662V170H680V310H632Z" fill="#8a6d97"/><path d="M572 310V250Q600 206 628 250V310Z" fill="#fff0b8"/>
+ ${hedgeRow(262,60,'#6fae7c','#83bf8c',34,7)}<rect x="560" y="236" width="80" height="80" fill="#ffe9a8"/><path d="M552 318V262Q600 178 648 262V318H634V266Q600 208 566 266V318Z" fill="#b98a3a"/>
+ <rect x="-400" y="300" width="2000" height="270" fill="#3f9264"/>${path}
+${''}`+
+ `<path d="M-400 330Q100 300 330 390T400 560H-400Z" fill="#2c7d52"/><path d="M1600 330Q1100 300 880 390T800 560H1600Z" fill="#256c47"/>
+ ${[[60,345,46],[150,350,40],[235,372,38],[-60,340,60],[-190,340,70],[300,415,36]].map(([x,y,q],i)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${i%2?'#359162':'#2c7d52'}"/><circle cx="${1200-x}" cy="${y}" r="${q}" fill="${i%2?'#2c7d52':'#256c47'}"/>`).join('')}
+ ${[[70,350],[180,372],[-40,352],[1090,360],[1010,385],[1240,350]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffb3c4"/><circle cx="${x}" cy="${y}" r="3.500" fill="#ffc93c"/>`).join('')}
+ ${put('Q','foe',790,262,1.35)}${put('R','foe',700,268,.62)}${put('N','me',455,300,1.25)}${put('P','me',650,372,1.2)}${put('R','me',520,318,1.95)}</svg>`}
+function home(){
+ const any=WORLD.levels.some(l=>best[l.id].length),n=WORLD.levels.findIndex(l=>!best[l.id].includes('exit'));
+ $('start').textContent=hist.length>1&&!S().won?`Continue level ${lv+1}`:any?(n<0?'Play again':`Play level ${n+1}`):'Start';
+ $('start').onclick=()=>{if(!(hist.length>1&&!S().won))restart(any&&n>0?n:0);view('play')};
+ $('wname').textContent=`World 1: ${WORLD.name}`;
+ $('list').innerHTML=WORLD.levels.map((l,i)=>`<button data-i="${i}" aria-label="Level ${i+1}, ${l.name}, ${best[l.id].length} of 3 stars"><big>${i+1}</big><span>${l.name}</span><small>${IDEA[i]}<br>${l.stars.map((x,k)=>starSvg(best[l.id].length>k)).join(' ')}</small></button>`).join('');
+}
+$('art').insertAdjacentHTML('afterbegin',art());
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i!=lv||S().won||S().lost)restart(i);view('play')};
+
+// Rules page: each picture is a small position drawn from the same engine as the levels.
+const OPEN=(w,h)=>Array(h).fill('.'.repeat(w));
+function frame(o,cap=''){
+ const D={map:o.map,exit:o.exit||[-9,-9],pushers:['R','Q'],captured:'statue',promotion:!!o.promo,stars:[],cages:o.cages||[],enemies:o.foes||[],available:[],goal:o.goal,start:{type:o.me?.[0]||'R',at:o.me?.[1]||[-9,-9]}};
+ const g={...newGame(D),statues:o.stone||[],pawnMoved:!!o.moved},h=o.map.length,w=o.map[0].length,z=new Map;
+ if(o.zone)g.enemies.forEach(e=>attacksOf(D,g,e).forEach(q=>z.set(q+'',q)));
+ const all=[...g.cages.map(x=>[x,'caged']),...g.enemies.map(x=>[x,'foe']),...g.statues.map(x=>[x,'stone']),...(o.me?[[{t:o.me[0],at:o.me[1]},'me']]:[])].sort((a,b)=>a[0].at[0]-b[0].at[0]);
+ const pad=(q,c)=>`<rect ${at(q)} x="9" y="9" width="82" height="82" rx="16" fill="${c}" fill-opacity=".7" stroke="#fff" stroke-width="4"/>`;
+ return`<figure><svg viewBox="-8 -24 ${w*100+16} ${h*100+34}" aria-hidden="true">${scenery(D)}
+ ${[...z.values()].map(q=>`<g ${at(q)}><rect x="3" y="3" width="94" height="94" rx="10" fill="#d8352a" opacity=".22"/><rect x="3" y="3" width="94" height="94" rx="10" fill="url(#hz)" opacity=".3"/></g>`).join('')}
+ ${o.dots?`<path d="M${o.dots.map(q=>`${X(q)+50} ${Y(q)+60}`).join('L')}" fill="none" stroke="#7a1a10" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 17"/>`:''}
+ ${o.show&&o.me?moves(D,g).map(m=>pad(m.to,m.watchers.length?'#ff9a86':m.kind=='move'?'#5b95ff':'#ffc93c')).join(''):''}
+ ${all.map(([x,k])=>`<g ${at(x.at)}>${k=='caged'?`<g transform="translate(9 14) scale(.82)">${piece(x.t,k)}</g><g stroke="#5a3a18" stroke-width="6" stroke-linecap="round" fill="none"><path d="M14 88V22Q50 -14 86 22V88M32 88V10M50 88V4M68 88V10M10 88H90"/></g>`:piece(x.t,k)}</g>`).join('')}
+ ${o.arrow?`<path d="M${X(o.arrow[0])+50} ${Y(o.arrow[0])+50}L${X(o.arrow[1])+50} ${Y(o.arrow[1])+50}" stroke="#2456b8" stroke-width="10" stroke-linecap="round" marker-end="url(#ar)"/>`:''}</svg>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`}
+const MOVE={
+ P:['Pawn','Steps one tile up, or two on its first move. It captures only diagonally upwards, never straight ahead.'],
+ R:['Rook','Slides any distance along rows and columns. Hedges and pieces stop it.'],
+ N:['Knight','Jumps two tiles and one to the side. It is the only piece that goes over hedges and other pieces.'],
+ B:['Bishop','Slides any distance diagonally, so it always stays on the same tile colour.'],
+ Q:['Queen','Slides like a rook and a bishop together. You get one by promoting a pawn.'],
+ K:['King','Steps one tile in any direction.']};
+let shown='P';
+function pickPiece(t){shown=t;const pawn=t=='P';
+ $('pick').innerHTML=Object.keys(MOVE).map(k=>`<button data-t="${k}" class="${k==t?'on':''}" aria-pressed="${k==t}"><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(k,'me')}</svg>${MOVE[k][0]}</button>`).join('');
+ $('ptext').textContent=MOVE[t][1];
+ $('pboard').innerHTML=frame({map:t=='N'?['.....','.###.','.#.#.','.###.','.....']:OPEN(5,5),me:[t,pawn?[3,2]:[2,2]],foes:pawn?[{t:'N',at:[2,3]}]:[],show:1})}
+const RULES=[
+['moving','Pieces and moves','<p>Every piece moves as in chess. Blue tiles are where you can go, and gold tiles are captures, rescues or pushes. Pick a piece to see its moves.</p><div id="pick"></div><p id="ptext" aria-live="polite"></p>','<div class="fr" id="pboard"></div>'],
+['changing','Changing piece','<p>You begin most levels as one piece. Others sit in cages. Move onto a cage to free the piece inside.</p><p>From then on you can become it: press its button next to the board. You stay on the same tile, and changing doesn’t use up a move, so patrols and the king stand still. Change back whenever you like.</p>',
+ ()=>frame({map:OPEN(3,2),me:['R',[1,2]],cages:[{t:'N',at:[1,0]}],arrow:[[1,1.6],[1,1]]},'Move onto the cage.')+frame({map:OPEN(3,2),me:['R',[1,0]]},'The knight is free.')+frame({map:OPEN(3,2),me:['N',[1,0]]},'Press Knight and you are one.')],
+['watched','Watched tiles','<p>Striped tiles are the ones a red piece could capture on. Stop on one and it takes you: game over.</p><p>You may slide across them, as long as you don’t stop. Hedges, statues and other pieces block the view. Knights see over everything.</p><p>You can hide the stripes with “Show watched tiles”. There is a star for winning without them.</p>',
+ ()=>frame({map:['.....','..#..','.....'],foes:[{t:'R',at:[0,2]},{t:'B',at:[2,0]}],zone:1},'The rook sees along the top row, but not past the hedge below it.')],
+['capturing','Capturing and statues','<p>Move onto a red piece to capture it. If another red piece watches that tile, you are captured right back, so check first.</p><p>A captured piece turns to stone on the tile you attacked from. Statues block paths and lines of sight. As a rook or queen, slide into one to push it one tile.</p>',
+ ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],arrow:[[1.7,.3],[1.4,.6]]},'The pawn captures diagonally.')+frame({map:OPEN(3,3),me:['P',[1,1]],stone:[{t:'R',at:[2,0]}]},'The rook is stone where the pawn stood.')+frame({map:OPEN(3,3),foes:[{t:'Q',at:[0,0]}],stone:[{t:'R',at:[1,0]}],me:['R',[2,0]],zone:1},'Pushed up, it blocks the queen’s column.')],
+['promotion','Promotion','<p>A pawn only moves upwards. When it reaches the top row it can’t go any further, and it becomes a queen, the strongest piece.</p><p>The queen takes the pawn’s place for the rest of the level. You can still change to your other pieces. Promotion is possible in levels 5 and 7, and there the queen’s button says “Promote a pawn”.</p>',
+ ()=>frame({map:OPEN(3,3),me:['P',[1,1]],moved:1,arrow:[[.75,1],[.35,1]]},'One step from the top row.')+frame({map:OPEN(3,3),me:['Q',[0,1]],show:1},'The pawn is now a queen.')],
+['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>In the last level the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
+ ()=>frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,0]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'Before your move.')+frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,1]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'After it, another column is watched.')],
+['stars','Stars and hints','<p>Each level has three stars. One is for finishing. One asks for a different solution, such as fewer captures. One is for winning with watched tiles hidden and without being captured.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move.</p>',
+ ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`]];
+$('rules').innerHTML=`<div class="bar"><h1>How to play</h1><div class="go" style="margin:0"><button id="rback">Back</button></div></div><div class="toc">${RULES.map(x=>`<button data-to="r-${x[0]}">${x[1]}</button>`).join('')}</div>`
+ +RULES.map(([id,t,txt,f])=>`<section class="rule" id="r-${id}"><div><h2>${t}</h2>${txt}</div>${typeof f=='string'?f:`<div class="fr">${f()}</div>`}</section>`).join('')+'<div class="go" style="margin:12px 0 0"><button id="rplay" class="gold">Play</button></div>';
+pickPiece('P');
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)pickPiece(b.dataset.t)};
+document.querySelector('.toc').onclick=e=>{const b=e.target.closest('button');if(b)$(b.dataset.to).scrollIntoView({block:'start'})};
+
+let now='home',from='home';
+function view(v){if(busy)return;if(v=='rules'&&now!='rules')from=now;now=v;for(const x of['home','rules','play'])$(x).hidden=x!=v;if(v=='home')home();scrollTo(0,0)}
+$('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
+$('rback').onclick=()=>view(from);$('rplay').onclick=()=>from=='play'?view('play'):$('start').onclick();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({hist,lv,peeked,caught,fails,now,from}));
+const start=d=>{const ok=d?.hist?.[0]?.enemies?.[0]?.id!==undefined&&WORLD.levels[d.lv];load(ok?d.lv:0);if(ok)({hist,peeked,caught,fails}=d);draw();home();view(ok&&d.now||'home');if(ok&&d.from)from=d.from};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
