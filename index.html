@@ -53,11 +53,25 @@ li{display:grid;grid-template-columns:24px 1fr;gap:8px;line-height:1.35;font-siz
 label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:var(--gold)}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding:12px}#wrap{max-width:none}#say{min-height:0}#forms{order:-1;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}#forms button{padding:4px 4px 8px;font-size:15px}#forms svg{height:46px}header p{font-size:15px}}
 [hidden]{display:none!important}
-#home,#worlds,#rules{max-width:1080px;margin:auto;padding:0 16px 40px}
-#art{position:relative;margin:0 calc(50% - 50vw);background:#ffe0a0;overflow:hidden}#art svg{display:block;width:100%;height:clamp(330px,64vh,680px)}
+#home,#worlds,#players,#scores,#rules{max-width:1080px;margin:auto;padding:0 16px 40px}
+#art{position:relative;margin:0 calc(50% - 50vw);background:#ffe0a0;overflow:hidden}#art svg{display:block;width:100%;height:clamp(300px,50vh,560px)}
 #art h1{position:absolute;top:clamp(20px,4vw,40px);left:0;right:0;text-align:center;font-size:clamp(44px,8vw,76px);color:#12463a}
 #home>p{font-size:18px;max-width:56ch;margin:22px auto 16px;text-align:center}
 .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:32px}.go button{min-height:54px;padding:10px 28px;font-size:18px}.gold{background:var(--gold);color:#2b2000}.gold:hover:enabled{background:#ffd970}
+#who{display:grid;grid-template-columns:52px auto;column-gap:12px;align-items:center;text-align:left;margin:0 auto 16px;padding:6px 18px 6px 10px;border-radius:16px;font-size:19px;line-height:1.2}#who small{color:var(--soft);font-weight:400;font-size:14px}#who svg{grid-row:span 2}
+.face{display:block;width:52px;height:56px}.soft{color:var(--soft);font-size:15px}
+#plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}#plist div{display:grid;gap:6px;align-content:start}
+.pl{display:grid;justify-items:center;align-content:center;gap:2px;min-height:178px;border-radius:18px;font-size:19px;border:3px solid transparent}.pl .face{width:84px;height:92px}.pl b{overflow-wrap:anywhere}.pl small{color:var(--soft);font-weight:400}.pl.on{border-color:var(--gold)}.pl i{font:400 64px/1 "Berkshire Swash",Georgia,serif;color:var(--gold)}
+.ed{background:none;color:var(--soft);font-weight:400;text-decoration:underline}
+#pform{max-width:460px;margin:auto;display:grid;gap:12px}#pform>label,#pick1{display:block;min-height:0;font-weight:700;font-size:18px;margin:0;cursor:default}
+#pname{width:100%;height:56px;font:700 22px "Nunito Sans",system-ui,sans-serif;padding:0 16px;border:3px solid transparent;border-radius:14px;background:var(--ink);color:#173b31}
+#perr{margin:0;color:#ffb3a6;font-weight:700}#perr:empty{display:none}
+#faces{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#faces button{padding:6px 0;border:3px solid transparent}#faces .face{margin:auto;width:100%;max-width:52px}#faces .on{background:var(--ink);border-color:var(--gold)}
+#psave{min-height:56px;font-size:19px}#pgone.sure{background:#a3271b}
+#table{list-style:none;margin:0;padding:0;display:grid;gap:10px}#table li{display:grid;grid-template-columns:44px 52px minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;background:var(--deep);border:3px solid transparent;border-radius:16px;padding:10px 18px 10px 10px}#table .on{border-color:var(--gold)}
+#table big{font:400 36px/1 "Berkshire Swash",Georgia,serif;color:var(--gold);text-align:center}#table div>b{font-size:20px;overflow-wrap:anywhere}#table p{margin:0;color:var(--soft);white-space:nowrap}#table p b{color:var(--ink);font-size:22px}#table .star{vertical-align:-5px}
+.line{display:block;height:8px;border-radius:4px;background:#2a6151;margin-top:6px;overflow:hidden}.line i{display:block;height:100%;background:var(--gold)}
+@media(max-width:640px){#table li{grid-template-columns:34px 46px minmax(0,1fr) auto;column-gap:10px}#table div{grid-column:3/-1}#table p{grid-column:3/-1}#table li{row-gap:2px}#faces{grid-template-columns:repeat(3,1fr)}#plist{grid-template-columns:1fr 1fr}}
 #langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#langs button{min-width:104px}#langs .on{background:var(--ink);color:#173b31}#list p{grid-column:1/-1;margin:0;color:var(--soft)}
 h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
@@ -90,10 +104,17 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="home">
 <div id="art"><h1 tabindex="-1">Chess Adventure</h1></div>
 <p>You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out without being captured.</p>
-<div class="go"><button id="start" class="gold">Start</button><button id="toworlds">Worlds</button><button id="learn">Rules</button></div>
+<button id="who" hidden></button>
+<div class="go"><button id="start" class="gold">Start</button><button id="toworlds">Worlds</button><button id="toscores">Scoreboard</button><button id="learn">Rules</button></div>
 <div id="langs" role="group" aria-label="Language"></div>
 </div>
 <div id="worlds" hidden><div class="bar"><h1 tabindex="-1">Worlds</h1><button id="wback">Back</button></div><div id="list"></div></div>
+<div id="players" hidden><div class="bar"><h1 tabindex="-1" id="ptitle">Who is playing?</h1><button id="pback">Back</button></div>
+<div id="plist"></div>
+<form id="pform" hidden><label for="pname">Your name</label><input id="pname" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="perr"><p id="perr" role="alert"></p>
+<p id="pick1">Choose your piece</p><div id="faces" role="group" aria-labelledby="pick1"></div>
+<button id="psave" class="gold">Start playing</button><button type="button" id="pgone" hidden>Remove player</button><p class="soft">Names and stars stay on this device.</p></form></div>
+<div id="scores" hidden><div class="bar"><h1 tabindex="-1">Scoreboard</h1><button id="sback">Back</button></div><ol id="table"></ol><p class="soft">Everyone who plays on this device is on this list.</p></div>
 <div id="rules" hidden></div>
 <main id="play" hidden>
 <header><h1 tabindex="-1">Chess Adventure</h1><p id="where"></p><div class="head"><button id="tohome">Home</button><button id="toworlds2">Worlds</button><button id="torules">Rules</button></div></header>

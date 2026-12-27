@@ -4,19 +4,21 @@ A chess puzzle adventure for the browser. You are a chess piece in a garden full
 
 ## Play
 
-Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites or sent anywhere: stars and the level in progress stay in the player's own browser.
+Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites or sent anywhere: players, stars and the level in progress stay in the browser on that device. For dependable saving, play it from a web address (such as GitHub Pages) rather than as a loose file.
+
+Each player makes a profile with a name and a piece, and has their own stars and progress. The scoreboard compares everyone who plays on the same device.
 
 ## Files
 
 | File | What it does |
 |---|---|
 | `index.html` | Page and styles |
-| `game.js` | Screens, board, artwork, explanations, hints and saving |
+| `game.js` | Screens, players, scoreboard, board, artwork, explanations, hints and saving |
 | `engine.js` | Rules: moves, watched tiles, captures, statues, transforming, promotion, patrols, stars, solver |
 | `levels.js` | The levels, as data only, with their texts in English |
 | `lang.js` | Every text in Dutch and French |
 | `test.js` | Checks the rules and the level data, and that all three stars can be earned in one run on every level |
-| `tools/play-all.py` | Plays the whole game in a real browser, and checks refresh, Back, keyboard, phones and damaged saves |
+| `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, refresh, Back, keyboard, phones, languages and damaged saves |
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
 | `tools/find-levels.js` | Searches for level layouts like those in world 1 |
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |

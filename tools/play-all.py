@@ -8,6 +8,10 @@ from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# Most checks start with a player who already exists; the player checks below make their own.
+PLAYER = '''try { if (!localStorage.getItem('ca-players')) {
+  localStorage.setItem('ca-players', '[{"id":"t1","name":"Tess","face":"R"}]'); localStorage.setItem('ca-player', 't1'); } } catch {}'''
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
@@ -44,10 +48,11 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         errors, outside = [], []
-        async def page(w=900, h=780, init=None, locale='en-GB'):
+        async def page(w=900, h=780, init=None, locale='en-GB', player=True):
             c = await browser.new_context(viewport={'width': w, 'height': h}, locale=locale); g = await c.new_page()
             g.on('pageerror', lambda e: errors.append(str(e)))
             g.on('request', lambda r: None if r.url.startswith((URL[:20], 'data:')) else outside.append(r.url))
+            if player: await g.add_init_script(PLAYER)
             if init: await g.add_init_script(init)
             await g.goto(URL); return g
 
@@ -91,7 +96,7 @@ async def main():
         alone = await g.evaluate("WORLDS.flatMap(w => w.levels).flatMap((l, i) => l.stars.some(s => s.solo) ? [i] : [])")
         bad = [(i + 1, t) for i in alone if 'All three' not in (t := await solo(g, i))]
         check(f'{len(alone)} stars without undo or hints', not bad, bad)
-        stars = await g.evaluate("Object.keys(localStorage).filter(k => k.startsWith('ca-stars-')).reduce((n, k) => n + JSON.parse(localStorage[k]).length, 0)")
+        stars = await g.evaluate("Object.keys(localStorage).filter(k => k.startsWith('ca-p-t1-stars-')).reduce((n, k) => n + JSON.parse(localStorage[k]).length, 0)")
         check('all stars saved', stars == n * 3, stars)
 
         # Refresh and the Back button
@@ -103,7 +108,7 @@ async def main():
         await g.go_back(); check('Back again goes Home', await g.is_visible('#start') and 'Continue' in await g.inner_text('#start'))
 
         # Captured, then try again; third failure offers a move
-        g = await page(); await g.evaluate("localStorage.setItem('ca-tutorial', '1')"); await g.click('#toworlds'); await g.click('#list [data-i="48"]')
+        g = await page(); await g.evaluate("localStorage.setItem('ca-p-t1-seen-guarded-passage', '1')"); await g.click('#toworlds'); await g.click('#list [data-i="48"]')
         for i in range(3):
             await g.locator('.dest[data-watched] .pad').first.click(force=True); await g.wait_for_selector('#over:not([hidden])')
             seen = await g.is_visible('#help')
@@ -116,19 +121,58 @@ async def main():
         await g.click('#torules'); check('focus follows the view', await g.evaluate("document.activeElement.innerText") == 'Rules', await g.evaluate("document.activeElement.outerHTML.slice(0, 80)"))
 
         # Damaged or blocked storage
-        for name, init in {'damaged saves': "localStorage.setItem('ca-game','{\"hist\":[1],\"lv\":2}');localStorage.setItem('ca-stars-guarded-passage','5')",
+        g = await page(init="localStorage.setItem('ca-p-t1-game','{\"hist\":[1],\"lv\":2}');localStorage.setItem('ca-p-t1-stars-hello-rook','5')")
+        await g.click('#start'); await settle(g); check('damaged saves', await g.is_visible('#coach'))
+
+        async def join(g, name, piece=0):
+            await g.fill('#pname', name); await g.locator('#faces button').nth(piece).click(); await g.click('#psave')
+        for name, init in {'damaged player list': "if(!window.name){window.name='x';localStorage.setItem('ca-players','{\"a\":[')}",
                            'blocked storage': "Object.defineProperty(window,'localStorage',{get(){throw new Error('no')}})"}.items():
-            g = await page(init=init); await g.click('#start'); await settle(g); check(name, await g.is_visible('#coach'))
+            g = await page(init=init, player=False); await g.click('#start'); await join(g, 'Mia'); await g.click('#start'); await settle(g)
+            check(name, await g.is_visible('#coach'))
+
+        # Players: the first one inherits what was played before there were players
+        g = await page(player=False)
+        await g.evaluate("localStorage.setItem('ca-stars-the-bait', '[\"exit\",\"fast\"]')"); await g.reload()
+        await g.click('#toworlds'); check('a name is needed first', await g.is_visible('#pname'))
+        await g.click('#psave'); check('empty name is refused', await g.inner_text('#perr') != '')
+        await join(g, 'Mia', 1); check('greeting', 'Mia' in await g.inner_text('#who'))
+        await g.click('#start'); await settle(g)
+        while await g.is_visible('#coach') and await g.evaluate(PLAYING):
+            if await g.is_visible('#cnext'): await g.click('#cnext')
+            else: await follow(g)
+        while await g.evaluate(PLAYING): await hint(g); await follow(g)
+        await g.click('#tohome'); await g.click('#who'); await g.click('#plist [data-p="new"]')
+        await join(g, 'mia'); check('same name is refused', await g.is_visible('#pname'))
+        await join(g, '<b>Noah</b> & "co'); check('odd names are shown as typed', '<b>Noah</b>' in await g.inner_text('#who'), await g.inner_text('#who'))
+        await g.click('#toworlds'); check('a new player starts empty', await g.evaluate("!document.querySelector('#list .star[style]')"))
+        await g.click('#list [data-i="1"]'); await settle(g); await g.click('#tohome')
+        await g.click('#toscores'); board = (await g.inner_text('#table')).split()
+        rows = await g.evaluate("[...document.querySelectorAll('#table li')].map(l => [l.querySelector('div b').textContent, ...[...l.querySelectorAll('p b')].map(b => +b.textContent)])")
+        check('scoreboard', rows[0][0] == 'Mia' and rows[0][1] == 2 and rows[0][2] >= 3 and rows[1][1:] == [0, 0], rows)
+        await g.reload(); check('scoreboard survives a refresh', await g.locator('#table li').count() == 2)
+        await g.click('#sback'); await g.click('#who'); await g.locator('#plist .pl', has_text='Mia').click()
+        await g.click('#toworlds'); check('back to the first player with her stars', await g.evaluate("document.querySelectorAll('#list .star[style]').length") == rows[0][2])
+        await g.click('#wback'); await g.click('#who'); await g.locator('#plist .ed').first.click(); await join(g, 'Mila', 3)
+        check('rename keeps the stars', 'Mila' in await g.inner_text('#plist') and f'{rows[0][2]} stars' in await g.inner_text('#plist'))
+        await g.locator('#plist .ed').first.click(); await g.click('#pgone'); still = await g.is_visible('#pname'); await g.click('#pgone')
+        check('remove asks first, then forgets everything', still and await g.locator('#plist .ed').count() == 1 and not await g.evaluate("Object.keys(localStorage).some(k => k.includes('the-bait'))"))
 
         # Phones: board and piece buttons on one screen, nothing wider than the screen
         for w, h, lang in ((360, 740, 'en'), (360, 740, 'nl'), (360, 740, 'fr'), (390, 844, 'nl')):
-            g = await page(w, h, locale=lang); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-seen-' + l.id, '1'))"); await g.reload()
+            g = await page(w, h, locale=lang); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-p-t1-seen-' + l.id, '1'))"); await g.reload()
             bad = []
             for i in (4, 6, 15, 27, 47, 54):
                 await g.click('#toworlds' if await g.is_visible('#toworlds') else '#toworlds2'); await g.click(f'#list [data-i="{i}"]'); await settle(g)
                 m = await g.evaluate("[document.querySelector('#forms').getBoundingClientRect().bottom, document.documentElement.scrollWidth, Math.min(...[...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => b.offsetHeight))]")
                 if m[0] > h or m[1] > w or m[2] < 44: bad.append((i + 1, m))
             check(f'phone {w}x{h} {lang}', not bad, bad)
+
+        for lang in ('nl', 'fr'):
+            g = await page(360, 740, locale=lang); wide = []
+            for b in ('#who', '#toscores'):
+                await g.click(b); wide.append(await g.evaluate('document.documentElement.scrollWidth')); await g.click('#pback' if b == '#who' else '#sback')
+            check(f'players and scoreboard fit a phone in {lang}', max(wide) == 360, wide)
 
         # Languages: follow the browser, switch by hand, remember it, and leave no English behind
         for lang, start, play in (('nl', 'Start', 'Werelden'), ('fr', 'Jouer', 'Mondes')):

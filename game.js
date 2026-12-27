@@ -1,8 +1,19 @@
 {
 // Every text is written in English and looked up in lang.js. Numbers are filled in, so one entry covers them all.
 const LANGS={en:'English',nl:'Nederlands',fr:'Français'};
-let lang='en';
-try{lang=localStorage.getItem('ca-lang')||''}catch{lang=''}
+// Storage that never throws: when the browser blocks it, things are kept until the page closes.
+const kept=new Map;
+const read=k=>{try{return localStorage.getItem(k)}catch{return kept.get(k)??null}};
+const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{kept.set(k,v)}};
+const wipe=k=>{try{localStorage.removeItem(k)}catch{}kept.delete(k)};
+const json=(k,or)=>{try{return JSON.parse(read(k))??or}catch{return or}};
+// Players live on this device only. Everything one of them does is stored under their own prefix.
+let players=json('ca-players',[]);
+players=(Array.isArray(players)?players:[]).filter(p=>p&&typeof p.id=='string'&&typeof p.name=='string'&&'PRNBQK'.includes(p.face));
+let player=players.find(p=>p.id==read('ca-player'))||null;
+const mine=(k,p=player)=>`ca-p-${p.id}-${k}`;
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+let lang=read('ca-lang')||'';
 if(!LANGS[lang])lang=(navigator.languages||[navigator.language||'en']).map(x=>x.slice(0,2)).find(x=>LANGS[x])||'en';
 const T=(s,v={})=>{
  let t=s;
@@ -25,7 +36,9 @@ const SKIN={me:['#3f7df0','#2456b8','#8db6ff','#fff'],foe:['#d8352a','#97190f','
 const STAR='<path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/>';
 const starSvg=on=>`<svg class="star" viewBox="0 0 24 24" aria-hidden="true" ${on?'style="fill:var(--gold);stroke:var(--gold)"':''}>${STAR}</svg>`;
 let hist=[newGame(L)],peeked=false,caught=false,helped=false,busy=false,fails={},best={},tip=null,note='',bad=false,beams=[],wasKey=false;
-for(const l of LEVELS)try{best[l.id]=(JSON.parse(localStorage.getItem('ca-stars-'+l.id))||[]).filter(i=>l.stars.some(x=>x.id==i))}catch{best[l.id]=[]}
+const starsOf=(l,p)=>{const got=p&&json(mine('stars-'+l.id,p),[]);return Array.isArray(got)?l.stars.map(x=>x.id).filter(i=>got.includes(i)):[]};
+const loadBest=()=>{for(const l of LEVELS)best[l.id]=starsOf(l,player)};
+loadBest();
 const S=()=>hist[hist.length-1];
 
 // A piece in a 100x100 cell, feet at y=84, lit from the left.
@@ -110,8 +123,8 @@ const left=s=>{const k=s.enemies.find(e=>e.route);return k.route.length-1-(k.ste
 // The marked tile is solved from wherever the player stands, so leaving the suggested route is fine.
 let guided=false,step=0,stepAt=[],ready=false;
 // Every level that brings something new has its own explanation, shown the first time it is played.
-const DEMO=LEVELS.findIndex(l=>l.id=='guarded-passage'),seenNow={},key=i=>i==DEMO?'ca-tutorial':'ca-seen-'+LEVELS[i].id,explained=i=>i==DEMO||!!LEVELS[i].intro;
-const tutDone=(v,i=lv)=>{if(v)seenNow[i]=1;try{if(v)localStorage.setItem(key(i),'1');return!!seenNow[i]||!!localStorage.getItem(key(i))}catch{return!!seenNow[i]}};
+const DEMO=LEVELS.findIndex(l=>l.id=='guarded-passage'),key=i=>mine('seen-'+LEVELS[i].id),explained=i=>i==DEMO||!!LEVELS[i].intro;
+const tutDone=(v,i=lv)=>{if(!player)return false;if(v)write(key(i),'1');return!!read(key(i))};
 const begin=i=>restart(i,explained(i)&&!tutDone(0,i)&&!best[LEVELS[i].id].includes('exit'));
 let began={};
 // Goals and highlights in level data are words; these turn them into checks and tiles.
@@ -212,7 +225,7 @@ const run=()=>({blind:!peeked&&!caught,solo:!helped});
 function go(n){hist.push(n);tip=null;note='';bad=false;
  if(n.lost){caught=true;fails[L.id]=(fails[L.id]||0)+1}
  flash=n.burnt||[];if(n.pals.length&&!guided)sel=n.pals.some(p=>p.id==sel)?sel:null;
- if(n.won){if(guided)tutDone(1);best[L.id]=[...new Set([...best[L.id],...earned(L,n,run())])];try{localStorage.setItem('ca-stars-'+L.id,JSON.stringify(best[L.id]))}catch{}}
+ if(n.won){if(guided)tutDone(1);best[L.id]=[...new Set([...best[L.id],...earned(L,n,run())])];write(mine('stars-'+L.id),JSON.stringify(best[L.id]));}
  draw();if(n.won)$($('next').hidden?'again':'next').focus();else if(n.lost)$('retry').focus();else if(wasKey)$('pads').querySelector('.dest')?.focus()}
 function pick(el){
  if(guided&&STEPS[step].info)return nudge();
@@ -267,12 +280,59 @@ function art(){
  ${put('Q','foe',790,262,1.35)}${put('R','foe',700,268,.62)}${put('N','me',455,300,1.25)}${put('P','me',650,372,1.2)}${put('R','me',520,318,1.95)}</svg>`}
 function home(){
  const any=LEVELS.some(l=>best[l.id].length),n=LEVELS.findIndex(l=>!best[l.id].includes('exit'));
+ $('who').innerHTML=player?`${face(player)}<span>${T('Hello, {name}!',{name:esc(player.name)})}</span><small>${T('Change player')}</small>`:'';$('who').hidden=!player;
  $('start').textContent=hist.length>1&&!S().won?T('Continue {name}',{name:T(L.name)}):any?(n<0?T('Play again'):T('Play {name}',{name:T(LEVELS[n].name)})):T('Start');
- $('start').onclick=()=>{if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
+ $('start').onclick=()=>{if(!player)return view('players');if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
  $('list').innerHTML=WORLDS.map((w,k)=>`<h2 class="t">${w.demo?T('Demo: {name}',{name:T(w.name)}):T('World {n}: {name}',{n:k+1,name:T(w.name)})} <small>${T('{a} of {b} stars',{a:LEVELS.reduce((n,l)=>n+(l.w==k?best[l.id].length:0),0),b:w.levels.length*3})}</small></h2>${w.demo?`<p>${T('The first levels we made. They are a real challenge, so save them for later.')}</p>`:''}`+LEVELS.map((l,i)=>l.w!=k?'':`<button data-i="${i}" aria-label="${T('Level {n}, {name}, {s} of 3 stars',{n:l.n,name:T(l.name),s:best[l.id].length})}"><big>${l.n}</big><span>${T(l.name)}</span><small>${T(l.idea)}<br>${l.stars.map((x,z)=>starSvg(best[l.id].length>z)).join(' ')}</small></button>`).join('')).join('');
 }
 $('art').insertAdjacentHTML('afterbegin',art());
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i!=lv||S().won||S().lost||hist.length<2)begin(i);view('play')};
+
+// Players: who is playing, new players, names and goodbyes
+const FACES=['R','N','B','Q','P','K'];
+const face=(p,skin='me')=>`<svg class="face" viewBox="8 -10 84 104" aria-hidden="true">${piece(p.face,skin)}</svg>`;
+const keep=()=>{write('ca-players',JSON.stringify(players));write('ca-player',player?.id||'')};
+let editing=null,chosen='R',sure=false; // editing: a player, 'new', or null for the list
+function lobby(){
+ if(!players.length&&!editing)editing='new';
+ const e=editing&&editing!='new'?editing:null;
+ $('plist').hidden=!!editing;$('pform').hidden=!editing;$('pback').hidden=!players.length;
+ $('ptitle').textContent=T(e?'Change your profile':editing?'New player':'Who is playing?');
+ $('plist').innerHTML=players.map(p=>`<div><button class="pl ${p==player?'on':''}" data-p="${p.id}">${face(p)}<b>${esc(p.name)}</b><small>${T('{n} stars',{n:LEVELS.reduce((n,l)=>n+starsOf(l,p).length,0)})}</small></button><button class="ed" data-e="${p.id}" aria-label="${T('Change {name}',{name:esc(p.name)})}">${T('Change')}</button></div>`).join('')+`<div><button class="pl" data-p="new"><i aria-hidden="true">+</i><b>${T('New player')}</b></button></div>`;
+ $('faces').innerHTML=FACES.map(f=>`<button type="button" data-f="${f}" class="${f==chosen?'on':''}" aria-pressed="${f==chosen}" aria-label="${cap(name(f))}">${face({face:f})}</button>`).join('');
+ $('pgone').hidden=!e;$('pgone').textContent=T(sure?'Yes, remove this player and all stars':'Remove player');$('pgone').classList.toggle('sure',sure);
+ $('psave').textContent=T(e?'Save':'Start playing');
+}
+function edit(p){editing=p;sure=false;chosen=p&&p!='new'?p.face:FACES[players.length%6];$('pname').value=p&&p!='new'?p.name:'';$('perr').textContent='';lobby();if(p)$('pname').focus()}
+// Load everything that belongs to a player. Runs on start and on every change of player.
+function enter(p,saved=json(mine('game',p),null)){
+ player=p;keep();loadBest();fails={};plan=null;guided=false;
+ if(!resume(saved))restart(0)}
+$('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e)return edit(players.find(p=>p.id==b.dataset.e));
+ if(b.dataset.p=='new')return edit('new');
+ enter(players.find(p=>p.id==b.dataset.p));view('home')};
+$('faces').onclick=e=>{const b=e.target.closest('button');if(!b)return;chosen=b.dataset.f;lobby();$('faces').querySelector('.on').focus()};
+$('pform').onsubmit=e=>{e.preventDefault();
+ const n=$('pname').value.trim().replace(/\s+/g,' '),old=editing!='new'&&editing,taken=players.some(p=>p!=old&&p.name.toLowerCase()==n.toLowerCase());
+ $('perr').textContent=!n||taken?T(!n?'Type your name first.':'Somebody already has this name. Choose another one.'):'';if(!n||taken)return $('pname').focus();
+ if(old){old.name=n;old.face=chosen;keep();edit(null);return $('ptitle').focus()}
+ const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,face:chosen};
+ // Stars from before there were players go to the first one.
+ if(!players.length)for(const l of LEVELS){for(const k of['stars-','seen-']){const v=read('ca-'+k+l.id);if(v){write(mine(k+l.id,p),v);wipe('ca-'+k+l.id)}}}
+ if(!players.length)for(const[a,b]of[['ca-tutorial','seen-guarded-passage'],['ca-game','game']]){const v=read(a);if(v){write(mine(b,p),v);wipe(a)}}
+ players.push(p);editing=null;enter(p);view('home')};
+$('pgone').onclick=()=>{if(!sure){sure=true;return lobby()}
+ const p=editing;for(const l of LEVELS){wipe(mine('stars-'+l.id,p));wipe(mine('seen-'+l.id,p))}wipe(mine('game',p));
+ players=players.filter(x=>x!=p);if(player==p){player=null;loadBest();restart(0)}keep();edit(null);$('ptitle').focus()};
+$('pback').onclick=()=>editing&&players.length?(edit(null),$('ptitle').focus()):view('home');
+$('who').onclick=()=>{edit(null);view('players')};
+
+// Scoreboard: most stars first, then most levels. Equal scores share a place.
+function scores(){
+ const all=LEVELS.length,rows=players.map(p=>{const s=LEVELS.map(l=>starsOf(l,p));return{p,done:s.filter(x=>x.includes('exit')).length,stars:s.flat().length}}).sort((a,b)=>b.stars-a.stars||b.done-a.done||a.p.name.localeCompare(b.p.name));
+ $('table').innerHTML=rows.map((x,i)=>{const place=rows.findIndex(y=>y.stars==x.stars&&y.done==x.done)+1;
+  return`<li class="${x.p==player?'on':''}"><big>${place}</big>${face(x.p)}<div><b>${esc(x.p.name)}</b><span class="line" aria-hidden="true"><i style="width:${x.stars/all/3*100}%"></i></span></div><p><b>${x.done}</b> ${T('of {n} levels',{n:all})}</p><p>${starSvg(1)} <b>${x.stars}</b> ${T('of {n} stars',{n:all*3})}</p></li>`}).join('')}
 
 // Rules page: each picture is a small position drawn from the same engine as the levels.
 const OPEN=(w,h)=>Array(h).fill('.'.repeat(w));
@@ -343,23 +403,24 @@ function speak(l){
  $('where').textContent=`${T(WORLDS[L.w].name)}: ${T(L.name)}`;
  rules();
 }
-$('langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('ca-lang',b.dataset.l)}catch{}note='';speak(b.dataset.l);draw();home();$('langs').querySelector('.on').focus()};
+$('langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;write('ca-lang',b.dataset.l);note='';speak(b.dataset.l);draw();home();$('langs').querySelector('.on').focus()};
 
 // Views follow the address (#worlds, #rules, #play), so the phone's Back button moves between them.
-const VIEWS=['home','worlds','rules','play'];
+const VIEWS=['home','worlds','rules','play','players','scores'];
 let now='home',from='home';
-function show(v){if(v=='rules'&&now!='rules')from=now;now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v=='home'||v=='worlds')home();scrollTo(0,0)}
+function show(v){if(v=='rules'&&now!='rules')from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v=='home'||v=='worlds')home();if(v=='players')lobby();if(v=='scores')scores();scrollTo(0,0)}
 const title=v=>$(v).querySelector('h1').focus({preventScroll:true});
-function view(v){if(busy)return;show(v);try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);scrollTo(0,0)}
+function view(v){if(busy)return;show(v);v=now;try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);scrollTo(0,0)}
 const asked=()=>{const v=location.hash.slice(1)||'home';return VIEWS.includes(v)?v:'home'};
-addEventListener('hashchange',()=>{if(asked()!=now){show(asked());title(now)}});
+addEventListener('hashchange',()=>{if(busy||asked()==now)return;show(asked());title(now)});
 $('explain').onclick=()=>restart(lv,true);
 $('toworlds').onclick=$('toworlds2').onclick=()=>view('worlds');$('wback').onclick=()=>view('home');
+$('toscores').onclick=()=>view('scores');$('sback').onclick=()=>view('home');
 $('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
 // The level in progress survives a refresh. A save only counts if that level hasn't changed since.
 const sign=i=>JSON.stringify([LEVELS[i].id,LEVELS[i].map,LEVELS[i].enemies,LEVELS[i].pals,LEVELS[i].exit]);
-const state=()=>({hist,lv,peeked,caught,helped,fails,guided,step,stepAt,sign:sign(lv)});
-const save=()=>{try{localStorage.setItem('ca-game',JSON.stringify(state()))}catch{}};
+const state=()=>({player:player?.id,hist,lv,peeked,caught,helped,fails,guided,step,stepAt,sign:sign(lv)});
+const save=()=>{if(player)write(mine('game'),JSON.stringify(state()))};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...state(),now,from}));
 function resume(d){
  if(!d?.hist?.length||!LEVELS[d.lv]||d.sign!=sign(d.lv))return false;
@@ -367,9 +428,10 @@ function resume(d){
  catch{fails={};guided=false;return false}}
 const start=d=>{
  speak(lang);
- let old=null;try{old=JSON.parse(localStorage.getItem('ca-game'))}catch{}
- const live=resume(d),ok=live||resume(old);
- if(!ok)restart(0);
- const v=live&&d.now||asked();show(v=='play'&&!ok?'home':v);if(live&&d.from)from=d.from;ready=true};
+ const live=!!player&&d?.player==player.id&&resume(d);
+ ready=true;
+ if(!live){if(player)enter(player);else restart(0)}
+ // A refresh in the middle of a level returns to it; otherwise start at the address, or at home.
+ const v=live&&d.now||asked();show(v=='play'&&hist.length<2&&!live?'home':v);if(live&&d.from)from=d.from;};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
