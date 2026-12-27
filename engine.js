@@ -73,7 +73,7 @@ function settle(L, n) {
     n.burnt = [...(n.burnt || []), ...n.enemies.filter(e => !left.includes(e)).map(e => e.at)];
     n.enemies = left;
   }
-  if (L.goal === 'king') n.won = !n.enemies.some(e => e.route);
+  if (L.goal === 'king') n.won = !n.enemies.some(e => e.t === 'K');
   if (L.goal === 'hunt') n.won = n.enemies.filter(e => e.shy).length < L.enemies.filter(e => e.shy).length;
   return n;
 }
@@ -227,7 +227,8 @@ function moves(L, s) {
       if (m.watchers.length) { m.victim = q; break; }
     }
     if (!m.watchers.length) for (const p of n.pals) if (p.k === 'green') {
-      const by = on(p.at).sort((a, b) => WORTH[a.t] - WORTH[b.t])[0];
+      // A running king never stops for bait.
+      const by = on(p.at).filter(e => !e.route).sort((a, b) => WORTH[a.t] - WORTH[b.t])[0];
       if (by) { m.bait = { by, at: p.at }; break; }
     }
   }

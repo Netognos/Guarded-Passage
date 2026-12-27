@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Chess Adventure worlds</title>
-<meta name="claude:search" content="A playable puzzle adventure with 30 levels in three worlds, where the player is a chess piece. Rescue and become other pieces, lure guards with green bait, block lines with purple pieces, wake lanterns, fork, pin and checkmate. Level 1 doubles as a guided tutorial that lights up each next step. Opens on an illustrated home screen with a level list and a rules page with diagrams of every piece, transforming and promotion. Top-down board with game over, undo, hints and three stars per level. Also: chess puzzle game, Sokoban-like, stealth puzzle.">
+<title>Chess Adventure</title>
+<meta name="claude:search" content="A playable puzzle adventure with 48 levels in six worlds, where the player is a chess piece. Rescue and become other pieces, lure guards with green bait, block lines with purple pieces, wake lanterns, fork, pin and checkmate. New pieces are explained inside the levels. Opens on an illustrated home screen with a worlds list and a rules page with diagrams of every piece, transforming and promotion. Top-down board with game over, undo, hints and three stars per level. Also: chess puzzle game, Sokoban-like, stealth puzzle.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito+Sans:wght@400;700;800&display=swap">
 <style>
@@ -45,14 +45,14 @@ li{display:grid;grid-template-columns:24px 1fr;gap:8px;line-height:1.35;font-siz
 label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:var(--gold)}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding:12px}#wrap{max-width:none}#say{min-height:98px}}
 [hidden]{display:none!important}
-#home,#rules{max-width:1080px;margin:auto;padding:0 16px 40px}
-#art{position:relative;margin:0 calc(50% - 50vw);background:#ffe0a0;overflow:hidden}#art svg{display:block;width:100%;height:clamp(330px,54vh,500px)}
+#home,#worlds,#rules{max-width:1080px;margin:auto;padding:0 16px 40px}
+#art{position:relative;margin:0 calc(50% - 50vw);background:#ffe0a0;overflow:hidden}#art svg{display:block;width:100%;height:clamp(330px,64vh,680px)}
 #art h1{position:absolute;top:clamp(20px,4vw,40px);left:0;right:0;text-align:center;font-size:clamp(44px,8vw,76px);color:#12463a}
 #home>p{font-size:18px;max-width:56ch;margin:22px auto 16px;text-align:center}
 .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:32px}.go button{min-height:54px;padding:10px 28px;font-size:18px}.gold{background:var(--gold);color:#2b2000}.gold:hover:enabled{background:#ffd970}
 h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-#list h2{grid-column:1/-1;margin:22px 0 2px}#list button{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;text-align:left;padding:12px 14px;align-items:center}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#list h2{grid-column:1/-1;margin:22px 0 2px}#list h2 small{font:400 15px/1 "Nunito Sans",system-ui,sans-serif!important;margin-left:8px;white-space:nowrap}#list button{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;text-align:left;padding:12px 14px;align-items:center}
 #list big{grid-row:span 2;font:400 34px/1 "Berkshire Swash",Georgia,serif;color:var(--gold);text-align:center}#list small{font-weight:400;font-size:14px;color:var(--soft)}
 #list .star{width:16px;vertical-align:-3px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
@@ -69,7 +69,7 @@ h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 #coach div{display:flex;gap:8px;flex-wrap:wrap}#coach button{background:#e6dfc8;color:#173b31}#coach #cnext{background:var(--gold);color:#2b2000;flex:1}#coach.stop{background:#ffd9d2;color:#6b130c}
 #coach.nudge{animation:nudge .35s}@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 main.tut{grid-template-rows:auto auto 1fr}.tut #wrap{grid-row:2/4}.tut aside{grid-column:2}
-.tut nav,.tut #say,.tut #hint,.tut #stars,.tut label{display:none}
+.tut nav,.tut #say,.tut #hint,.tut #explain,.tut #stars,.tut label{display:none}
 @media(max-width:640px){#coach{grid-column:1;min-height:196px}main.tut{grid-template-rows:none}.tut #wrap{grid-row:auto}.tut aside{grid-column:1}.tut #where{display:none}}
 .want{animation:want 1s ease-in-out infinite}@keyframes want{50%{box-shadow:0 0 0 7px #ffc93c88}}
 nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(14,minmax(0,64px));gap:6px}@media(max-width:640px){nav{grid-template-columns:repeat(var(--n,8),minmax(0,1fr))}}
@@ -81,12 +81,12 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="home">
 <div id="art"><h1>Chess Adventure</h1></div>
 <p>You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out without being captured.</p>
-<div class="go"><button id="start" class="gold">Start</button><button id="teach">Tutorial</button><button id="learn">How to play</button></div>
-<div id="list"></div>
+<div class="go"><button id="start" class="gold">Start</button><button id="toworlds">Worlds</button><button id="learn">Rules</button></div>
 </div>
+<div id="worlds" hidden><div class="bar"><h1>Worlds</h1><button id="wback">Back</button></div><div id="list"></div></div>
 <div id="rules" hidden></div>
 <main id="play" hidden>
-<header><h1>Chess Adventure</h1><p id="where"></p><div class="head"><button id="tohome">Home</button><button id="torules">How to play</button></div></header>
+<header><h1>Chess Adventure</h1><p id="where"></p><div class="head"><button id="tohome">Home</button><button id="toworlds2">Worlds</button><button id="torules">Rules</button></div></header>
 <nav id="levels" aria-label="Levels"></nav>
 <section id="coach" aria-live="polite" hidden></section>
 <div id="wrap"><svg id="board" viewBox="-14 -30 828 846" role="group" aria-label="Game board"></svg>
@@ -97,6 +97,7 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="forms"></div>
 <div class="row"><button id="undo">Undo</button><button id="restart">Restart</button></div>
 <button id="hint">Show me a move</button>
+<button id="explain">Explain this level</button>
 <ul id="stars"></ul>
 <label for="zones"><input type="checkbox" id="zones" checked>Show watched tiles</label>
 </aside>
@@ -122,7 +123,10 @@ N:'M28 80 Q40 60 34 50 L18 46 L22 34 L40 10 L46 18 Q74 24 70 80Z'};
 let uid=0;
 const PAL=[
  {f:['#f0d9aa','#e3c389'],k:'#c9a568',h:['#2c7d52','#359162','#256c47','#174f36'],b:'#ffb3c4',s:'#7a5426'},
+ {f:['#eef0d0','#dde3b4'],k:'#b9c084',h:['#a8743a','#bd8747','#8f5f2c','#6b451d'],b:'#fff0b0',s:'#6b5a26'},
+ {f:['#f4dfd3','#e8cabb'],k:'#cda48f',h:['#2c6b74','#3a828c','#22565e','#163e44'],b:'#ffd1a0',s:'#6b4636'},
  {f:['#cbd3cf','#b7c2bf'],k:'#97a5a3',h:['#27506b','#336684','#1e4059','#132c40'],b:'#ffe08a',s:'#2b3a4a'},
+ {f:['#dfe6ee','#c8d3df'],k:'#9fb0c2',h:['#3b4a6b','#4b5c82','#2f3b57','#20293f'],b:'#a9c8ff',s:'#33415c'},
  {f:['#f1e8da','#dfd0bc'],k:'#c2ac92',h:['#6f3049','#883e5b','#582438','#3c1627'],b:'#ffd1dc',s:'#4a2a2a'}];
 const SKINOF={green:'green',purple:'purple',blue:'me'},CNAME={green:'green',purple:'purple',blue:'blue'};
 const lampArt=t=>`<ellipse cx="50" cy="52" rx="48" ry="50" fill="#ffe066" opacity=".35"/><g transform="translate(17 22) scale(.66)">${piece(t,'lamp')}</g><g fill="none" stroke="#4a3a1c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 82V30L34 12H66L80 30V82"/><path d="M40 12Q50 -8 60 12"/></g><rect x="14" y="80" width="72" height="11" rx="5" fill="#4a3a1c"/>`;
@@ -159,10 +163,10 @@ function scenery(L){
 }
 const live=new Map;
 function load(i){
- lv=i;L=LEVELS[i];sel=null;plan=null;flash=[];const h=L.map.length,w=L.map[0].length;live.clear();
+ lv=i;L=LEVELS[i];sel=null;plan=null;flash=[];STEPS=stepsOf(i);const h=L.map.length,w=L.map[0].length;live.clear();
  $('board').setAttribute('viewBox',`-14 -30 ${w*100+28} ${h*100+46}`);
  $('board').innerHTML=`${scenery(L)}<g id="light"></g><g id="zone"></g><g id="way" fill="none" stroke="#7a1a10" stroke-width="7" stroke-linecap="round"></g><g id="pads"></g><g id="pcs" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="spot" pointer-events="none"></g>`;
- $('where').textContent=`World ${L.w+1}, ${WORLDS[L.w].name}: ${L.name}`;
+ $('where').textContent=`${WORLDS[L.w].name}: ${L.name}`;
 }
 function pieces(s){
  const list=[...s.cages.map(x=>['cage'+x.t+x.at,x,'caged']),...s.enemies.map((x)=>['e'+x.id,x,'foe']),...s.statues.map(x=>['e'+x.id,x,'stone']),...s.lamps.map(x=>['l'+x.at,x,'lamp']),...s.pals.map(p=>[p.id,p,SKINOF[p.k]]),...(s.lost&&!s.lost.escaped&&!s.lost.pal?[]:[['me',{t:s.form,at:s.at},'me']])];
@@ -189,10 +193,27 @@ const left=s=>{const k=s.enemies.find(e=>e.route);return k.route.length-1-(k.ste
 // Tutorial: level 1 with a coach. A step either explains (info) or waits until its goal is reached.
 // The marked tile is solved from wherever the player stands, so leaving the suggested route is fine.
 let guided=false,step=0,stepAt=[];
-const tutDone=v=>{try{if(v)localStorage.setItem('ca-tutorial','1');return!!localStorage.getItem('ca-tutorial')}catch{return false}};
-const begin=i=>restart(i,i==0&&!tutDone()&&!best[LEVELS[0].id].includes('exit'));
+// Every level that brings something new has its own explanation, shown the first time it is played.
+const seenNow={},key=i=>i?'ca-seen-'+LEVELS[i].id:'ca-tutorial',explained=i=>!i||!!LEVELS[i].intro;
+const tutDone=(v,i=lv)=>{if(v)seenNow[i]=1;try{if(v)localStorage.setItem(key(i),'1');return!!seenNow[i]||!!localStorage.getItem(key(i))}catch{return!!seenNow[i]}};
+const begin=i=>restart(i,explained(i)&&!tutDone(0,i)&&!best[LEVELS[i].id].includes('exit'));
+let began={};
+// Goals and highlights in level data are words; these turn them into checks and tiles.
+const met=(g,s)=>g.next?hist.length>began[step]:g.has?s.have.includes(g.has)||s.have.includes('Q'):g.form?s.form==g.form:g.foes!==undefined?s.enemies.length<=g.foes:Object.entries(g).every(([k,n])=>s[k]>=n);
+const spots=(w,s)=>({me:()=>[s.at],cage:()=>s.cages,lamp:()=>s.lamps,light:()=>s.lamps.flatMap(l=>lightOf(L,s,l)),statue:()=>s.statues,foes:()=>s.enemies.filter(e=>e.t!='K'),
+ K:()=>s.enemies.filter(e=>e.t=='K'),shy:()=>s.enemies.filter(e=>e.shy),route:()=>s.enemies.flatMap(e=>e.route||[]),patrol:()=>s.enemies.flatMap(e=>e.patrol?[e,...e.patrol]:[]),
+ row0:()=>[...L.map[0]].flatMap((c,i)=>c=='.'?[[0,i]]:[]),moves:()=>moves(L,s).filter(m=>!m.who).map(m=>m.to),round:()=>s.enemies.filter(e=>e.t=='K').flatMap(e=>[...ORTH,...DIAG].map(d=>[e.at[0]+d[0],e.at[1]+d[1]])).filter(q=>L.map[q[0]]?.[q[1]]!==undefined),
+ goal:()=>L.goal=='hunt'?s.enemies.filter(e=>e.shy):L.goal?s.enemies.filter(e=>e.t=='K'):[L.exit]}[w]||(()=>s.pals.filter(p=>p.k==w)))().map(x=>Array.isArray(x)?x:x.at);
+const stepsOf=i=>i?(LEVELS[i].intro||TUT).map(c=>c.goal?{...c,goal:s=>met(c.goal,s)}:{...c,info:1,lit:s=>c.lit.flatMap(w=>spots(w,s))}):TUT;
+// The next move on the way to every star still open; the last answer is reused while the player follows it.
+function nextWay(s){
+ const id=s=>JSON.stringify([s.at,s.form,s.pals,s.enemies,s.statues,s.moves,s.swaps]),k=id(s);
+ const path=plan?.key==k?plan.path:plan?.next==k?plan.path.slice(1):bestWay(L,s)?.path;
+ if(!path?.length)return null;
+ const m=path[0];plan={key:k,path,next:id(m.kind=='transform'?transform(s,m.form):play(L,s,m))};
+ return m}
 const stone=s=>s.statues[0]?.at||[-9,-9],took=s=>s.captures>0,safe=s=>!attackers(L,s,[2,4]).length;
-const STEPS=[
+const TUT=[
 {info:1,t:'This is you',x:'You are the blue rook. Get to the golden gate in the top right corner.',lit:s=>[s.at,L.exit]},
 {t:'Slide',x:'A rook slides in straight lines, as far as the way is clear. Tap the gold tile.',goal:s=>s.moves>0},
 {info:1,t:'Watch the stripes',x:'Red pieces can capture you on striped tiles. This rook sees along its row and its column. You may slide across stripes, but never stop on them.',lit:s=>[[4,4],...attacksOf(L,s,s.enemies.find(e=>e.t=='R'))]},
@@ -210,12 +231,14 @@ const STEPS=[
 {t:'Push it up',x:'Keep pushing until the statue is on the marked tile.',goal:safe,mark:()=>[2,2]},
 {info:1,t:'The way is clear',x:'The queen only sees the statue now. The stripes behind it are gone, so you can stop anywhere in that row.',lit:s=>[[2,0],stone(s),[2,3],[2,4],[2,5],[2,6],[2,7]]},
 {t:'To the gate',x:'Go back around, up through the passage, then right and up to the gate.',goal:s=>s.won,mark:()=>L.exit}];
+let STEPS=TUT;
 function coach(s){
- while(step<STEPS.length-1&&STEPS[step].goal?.(s))step++;
+ began[step]=Math.min(began[step]??1e9,hist.length);
+ while(step<STEPS.length-1&&STEPS[step].goal?.(s)){step++;began[step]=hist.length}
  stepAt[hist.length]??=step;
- const c=STEPS[step],way=c.info||s.won||s.lost?null:bestWay(L,s)&&(solve(L,s,undefined,c.goal,{cap:60000})||bestWay(L,s)),stuck=!c.info&&!s.won&&!s.lost&&!way;
+ const c=STEPS[step],way=c.info||s.won||s.lost?null:lv?(m=>m&&{path:[m]})(nextWay(s)):bestWay(L,s)&&(solve(L,s,undefined,c.goal,{cap:60000})||bestWay(L,s)),stuck=!c.info&&!s.won&&!s.lost&&!way;
  $('coach').hidden=s.won;$('coach').className=stuck?'stop':'';
- $('coach').innerHTML=`<progress max="${STEPS.length}" value="${step+1}" aria-label="Tutorial progress"></progress><h2>${stuck?'The statue is stuck':s.lost?'You were seen':c.t}</h2><p>${stuck?'It can’t get to the queen’s row from here. Take back your last move.':s.lost?'You stopped on a striped tile. Take back that move and try another way.':c.x}</p><div>${c.info&&!s.lost?'<button id="cnext">Next</button>':stuck?'<button id="cundo">Take back</button>':''}<button id="cskip">Skip tutorial</button></div>`;
+ $('coach').innerHTML=`<progress max="${STEPS.length}" value="${step+1}" aria-label="Tutorial progress"></progress><h2>${stuck?(lv?'No way through':'The statue is stuck'):s.lost?'You were seen':c.t}</h2><p>${stuck?(lv?'You can’t win from here any more. Take back your last move.':'It can’t get to the queen’s row from here. Take back your last move.'):s.lost?'You stopped on a striped tile. Take back that move and try another way.':c.x}</p><div>${c.info&&!s.lost?`<button id="cnext">${step==STEPS.length-1?'Play':'Next'}</button>`:stuck?'<button id="cundo">Take back</button>':''}<button id="cskip">${lv?'Skip':'Skip tutorial'}</button></div>`;
  return way?.path[0]||null}
 function spotlight(s){
  const c=STEPS[step];let o='';
@@ -224,11 +247,13 @@ function spotlight(s){
   if(c.info){$('pads').innerHTML='';const h=L.map.length*100,w=L.map[0].length*100;
    o=`<mask id="lit"><rect x="-14" y="-30" width="${w+28}" height="${h+46}" fill="#fff"/>${[...c.lit(s),...(m?[m]:[])].map(q=>`<rect x="${X(q)}" y="${Y(q)-(q[0]?14:28)}" width="100" height="${q[0]?114:128}"/>`).join('')}</mask><rect x="-14" y="-30" width="${w+28}" height="${h+46}" fill="#06231b" fill-opacity=".66" mask="url(#lit)"/>`}
   if(m)o+=`<rect ${at(m)} x="6" y="6" width="88" height="88" rx="16" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="16 12"/>`;
-  if(tip?.to){const on=!solid(s,tip.to);o+=`<g ${at(tip.to)}><g class="bob"><path d="M50 ${on?82:-4}l-24 -30h14v-28h20v28h14z" fill="#ffc93c" stroke="#5a3a18" stroke-width="5" stroke-linejoin="round"/></g></g>`}}
+  const away=tip&&(tip.who||null)!=sel&&tip.kind!='transform',aim=away?(tip.who?s.pals.find(p=>p.id==tip.who).at:s.at):tip?.to;
+  if(aim){const on=!aim[0]||!away&&!solid(s,aim);o+=`<g ${at(aim)}><g class="bob"><path d="M50 ${on?82:-4}l-24 -30h14v-28h20v28h14z" fill="#ffc93c" stroke="#5a3a18" stroke-width="5" stroke-linejoin="round"/></g></g>`}}
  $('spot').innerHTML=o}
 function nudge(){const c=$('coach');c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}
 $('coach').onclick=e=>{const id=e.target.id;
- if(id=='cnext'){step++;stepAt[hist.length]=step;draw();$('cnext')?.focus({preventScroll:true})}
+ if(id=='cnext'&&step==STEPS.length-1){tutDone(1);guided=false;tip=null;return draw()}
+ if(id=='cnext'){step++;began[step]=hist.length;stepAt[hist.length]=step;draw();$('cnext')?.focus({preventScroll:true})}
  if(id=='cundo')undo();
  if(id=='cskip'){tutDone(1);guided=false;tip=null;draw()}};
 function draw(){
@@ -251,8 +276,8 @@ function draw(){
  $('say').textContent=note||(s.lost?'Game over.':s.won?'Level complete.':tipFor(L,s)+(s.enemies.some(e=>e.route)&&left(s)<99?` ${left(s)} ${left(s)==1?'move':'moves'} until he escapes.`:''));$('say').className=bad?'bad':'';
  const kinds=[...new Set([...L.available,...(L.cages||[]).map(x=>x.t),...(L.promotion?['Q']:[])])];
  $('forms').innerHTML=kinds.map(t=>{const own=s.have.includes(t),mine=s.form==t,on=mine&&!sel;
-  return`<button data-t="${t}" class="${on?'on':''} ${guided&&tip?.form==t?'want':''}" aria-pressed="${on}" ${canTransform(L,s,t)||mine&&sel?'':'disabled'} ${tip?.form==t?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(t,own?'me':'stone')}</svg>${NAME[t][0].toUpperCase()+NAME[t].slice(1)}<small>${on?'Active':mine?'This is you':own?'Become this':t=='Q'&&L.promotion?'Promote a pawn':s.cages.some(x=>x.t==t)?'Still caged':'Promoted'}</small></button>`}).join('')+s.pals.map(p=>`<button data-own="${p.id}" class="${sel==p.id?'on':''}" aria-pressed="${sel==p.id}" ${p.left===0||s.won||s.lost?'disabled':''} ${tip?.who==p.id&&sel!=p.id?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(p.t,SKINOF[p.k])}</svg>${CNAME[p.k][0].toUpperCase()+CNAME[p.k].slice(1)} ${NAME[p.t]}<small>${p.k=='green'?'Bait':p.k=='blue'?'Second hero':p.left==1?'1 move left':p.left+' moves left'}</small></button>`).join('');
- $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2;$('hint').disabled=s.won||!!s.lost;
+  return`<button data-t="${t}" class="${on?'on':''} ${guided&&tip?.form==t?'want':''}" aria-pressed="${on}" ${canTransform(L,s,t)||mine&&sel?'':'disabled'} ${tip?.form==t||mine&&sel&&tip&&!tip.who&&!tip.form?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(t,own?'me':'stone')}</svg>${NAME[t][0].toUpperCase()+NAME[t].slice(1)}<small>${on?'Active':mine?'This is you':own?'Become this':t=='Q'&&L.promotion?'Promote a pawn':s.cages.some(x=>x.t==t)?'Still caged':'Promoted'}</small></button>`}).join('')+s.pals.map(p=>`<button data-own="${p.id}" class="${sel==p.id?'on':''}" aria-pressed="${sel==p.id}" ${p.left===0||s.won||s.lost?'disabled':''} ${tip?.who==p.id&&sel!=p.id?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(p.t,SKINOF[p.k])}</svg>${CNAME[p.k][0].toUpperCase()+CNAME[p.k].slice(1)} ${NAME[p.t]}<small>${p.k=='green'?'Bait':p.k=='blue'?'Second hero':p.left==1?'1 move left':p.left+' moves left'}</small></button>`).join('');
+ $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2;$('hint').disabled=s.won||!!s.lost;$('explain').hidden=!explained(lv);
  $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
  $('levels').style.setProperty('--n',WORLDS[L.w].levels.length>8?7:8);
  $('levels').innerHTML=LEVELS.map((l,i)=>l.w!=L.w?'':`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="Level ${l.n}, ${l.name}, ${best[l.id].length} of 3 stars" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
@@ -261,11 +286,11 @@ function draw(){
   $('over').querySelector('h2').textContent=esc?'The king got away':'Captured';
   $('overtext').textContent=(esc?'He reached the tower before you could catch him. ':`The red ${NAME[s.lost.t]} could see ${s.lost.pal?'your partner':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'you after that move':'that tile'}. `)+(f>1?L.clue:'')+(f>2&&!see?' You can also switch the watched tiles back on.':'');
   $('help').hidden=f<3}
- if(s.won){$('winhead').textContent=L.goal=='mate'?'Checkmate!':L.goal=='hunt'?'Got one!':L.goal=='king'?'The king is captured':guided?'Tutorial complete':'You made it through';const g=earned(L,s,run());
+ if(s.won){$('winhead').textContent=L.goal=='mate'?'Checkmate!':L.goal=='hunt'?'Got one!':L.goal=='king'?'The king is captured':guided&&!lv?'Tutorial complete':'You made it through';const g=earned(L,s,run());
   $('winstars').innerHTML=L.stars.map(x=>`<svg class="star" viewBox="0 0 24 24" style="${g.includes(x.id)?'fill:var(--gold);stroke:var(--gold)':''}"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg>`).join('');
   const miss=L.stars.filter(x=>!g.includes(x.id)).map(x=>x.text.toLowerCase());
-  $('again').textContent=guided?'Play level 1 yourself':'Play again';
-  $('wintext').textContent=guided?'You can free pieces, become them, capture, and block a line with stone. The next level brings a piece that jumps.':[[s.moves,'move'],[s.swaps,'transformation'],[s.captures,'capture']].map(([n,w])=>`${n} ${w}${n==1?'':'s'}`).join(', ')+'. '+(miss.length?`Still to try: ${miss.join('; ')}.`:'All three stars in one run.')}
+  $('again').textContent=guided&&!lv?'Play level 1 yourself':'Play again';
+  $('wintext').textContent=guided&&!lv?'You can free pieces, become them, capture, and block a line with stone. The next level brings a piece that jumps.':[[s.moves,'move'],[s.swaps,'transformation'],[s.captures,'capture']].map(([n,w])=>`${n} ${w}${n==1?'':'s'}`).join(', ')+'. '+(miss.length?`Still to try: ${miss.join('; ')}.`:'All three stars in one run.')}
 }
 const run=()=>({blind:!peeked&&!caught});
 function go(n){hist.push(n);tip=null;note='';bad=false;
@@ -282,22 +307,19 @@ function pick(el){
  busy=true;$('pads').innerHTML='';pieces(apply(L,s,m));if(n.lost)beams=[[n.lost.from,n.lost.at]];else if(n.last.bait)beams=[[n.last.from,n.last.to]];
  setTimeout(()=>{busy=false;go(n)},420);
 }
-function restart(i=lv,g=false){if(busy)return;guided=g;step=0;stepAt=[];load(i);hist=[newGame(L)];peeked=caught=false;tip=null;note='';bad=false;draw()}
+function restart(i=lv,g=false){if(busy)return;guided=g;step=0;stepAt=[];began={};load(i);hist=[newGame(L)];peeked=caught=false;tip=null;note='';bad=false;draw()}
 function become(t){if(guided&&STEPS[step].info)return nudge();if(!busy&&canTransform(L,S(),t)){go(transform(S(),t))}}
-function choose(id){if(busy||guided)return;sel=id||null;draw()}
+function choose(id){if(busy)return;if(guided&&STEPS[step].info)return nudge();sel=id||null;draw()}
 function undo(){if(!busy&&hist.length>1){hist.pop();if(guided)step=stepAt[hist.length]||0;tip=null;note='';bad=false;draw()}}
 $('board').addEventListener('click',e=>{const o=e.target.closest('.own');if(o)return choose(o.dataset.own);const g=e.target.closest('.dest');if(g){wasKey=false;pick(g)}});
 $('board').addEventListener('keydown',e=>{const o=e.target.closest('.own');if(o&&(e.key=='Enter'||e.key==' ')){e.preventDefault();choose(o.dataset.own);$('pads').querySelector('.dest')?.focus();return}const g=e.target.closest('.dest');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();wasKey=true;pick(g)}});
 $('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.own?choose(b.dataset.own):b.dataset.t==S().form?choose(null):(sel=null,become(b.dataset.t))});
 $('undo').onclick=undo;
-$('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>restart(lv+1);
+$('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>begin(lv+1);
 $('back').onclick=undo;$('help').onclick=()=>{undo();$('hint').onclick()};
-$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)restart(+b.dataset.i)});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)begin(+b.dataset.i)});
 $('zones').onchange=draw;
-$('hint').onclick=()=>{if(busy)return;const s0=S(),id=s=>JSON.stringify([s.at,s.form,s.pals,s.enemies,s.statues,s.moves,s.swaps]);
- // Reuse the rest of the last answer while the player follows it.
- const path=plan&&plan.key==id(s0)?plan.path:bestWay(L,s0)?.path,r=path?.length?{path}:null;bad=!r;
- if(r){const m=path[0],n=m.kind=='transform'?transform(s0,m.form):play(L,s0,m);plan={key:id(n),path:path.slice(1)};sel=m.who||null}
+$('hint').onclick=()=>{if(busy)return;const m=nextWay(S()),r=m&&{path:[m]};bad=!r;if(r)sel=m.who||null;
  if(!r){tip=null;note='I can’t find a way to win from here. Undo a few moves and try another way.'}
  else{tip=r.path[0];note=tip.form?`Become the ${NAME[tip.form]}.`:{move:tip.who?`Move the ${(p=>CNAME[p.k]+' '+NAME[p.t])(S().pals.find(p=>p.id==tip.who))} to the gold tile.`:'Move to the gold tile.',push:'Push the statue.',capture:`Capture the red ${NAME[S().enemies.find(e=>same(e.at,tip.to))?.t]}.`,rescue:'Open the cage.'}[tip.kind]}
  draw()};
@@ -323,7 +345,7 @@ function home(){
  const any=LEVELS.some(l=>best[l.id].length),n=LEVELS.findIndex(l=>!best[l.id].includes('exit'));
  $('start').textContent=hist.length>1&&!S().won?`Continue ${L.name}`:any?(n<0?'Play again':`Play ${LEVELS[n].name}`):'Start';
  $('start').onclick=()=>{if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
- $('list').innerHTML=WORLDS.map((w,k)=>`<h2 class="t">World ${k+1}: ${w.name}</h2>`+LEVELS.map((l,i)=>l.w!=k?'':`<button data-i="${i}" aria-label="Level ${l.n}, ${l.name}, ${best[l.id].length} of 3 stars"><big>${l.n}</big><span>${l.name}</span><small>${l.idea}<br>${l.stars.map((x,z)=>starSvg(best[l.id].length>z)).join(' ')}</small></button>`).join('')).join('');
+ $('list').innerHTML=WORLDS.map((w,k)=>`<h2 class="t">World ${k+1}: ${w.name} <small>${LEVELS.reduce((n,l)=>n+(l.w==k?best[l.id].length:0),0)} of ${w.levels.length*3} stars</small></h2>`+LEVELS.map((l,i)=>l.w!=k?'':`<button data-i="${i}" aria-label="Level ${l.n}, ${l.name}, ${best[l.id].length} of 3 stars"><big>${l.n}</big><span>${l.name}</span><small>${l.idea}<br>${l.stars.map((x,z)=>starSvg(best[l.id].length>z)).join(' ')}</small></button>`).join('')).join('');
 }
 $('art').insertAdjacentHTML('afterbegin',art());
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i!=lv||S().won||S().lost||hist.length<2)begin(i);view('play')};
@@ -362,9 +384,9 @@ const RULES=[
  ()=>frame({map:['.....','..#..','.....'],foes:[{t:'R',at:[0,2]},{t:'B',at:[2,0]}],zone:1},'The rook sees along the top row, but not past the hedge below it.')],
 ['capturing','Capturing and statues','<p>Move onto a red piece to capture it. If another red piece watches that tile, you are captured right back, so check first.</p><p>A captured piece turns to stone on the tile you attacked from. Statues block paths and lines of sight. As a rook or queen, slide into one to push it one tile.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],arrow:[[1.7,.3],[1.4,.6]]},'The pawn captures diagonally.')+frame({map:OPEN(3,3),me:['P',[1,1]],stone:[{t:'R',at:[2,0]}]},'The rook is stone where the pawn stood.')+frame({map:OPEN(3,3),foes:[{t:'Q',at:[0,0]}],stone:[{t:'R',at:[1,0]}],me:['R',[2,0]],zone:1},'Pushed up, it blocks the queen’s column.')],
-['promotion','Promotion','<p>A pawn only moves upwards. When it reaches the top row it can’t go any further, and it becomes a queen, the strongest piece.</p><p>The queen takes the pawn’s place for the rest of the level. You can still change to your other pieces. Promotion is possible in levels 5 and 7 of the Hedge Garden, and there the queen’s button says “Promote a pawn”.</p>',
+['promotion','Promotion','<p>A pawn only moves upwards. When it reaches the top row it can’t go any further, and it becomes a queen, the strongest piece.</p><p>The queen takes the pawn’s place for the rest of the level. You can still change to your other pieces. Promotion is possible in levels 5 and 7 of the first world, and there the queen’s button says “Promote a pawn”.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[1,1]],moved:1,arrow:[[.75,1],[.35,1]]},'One step from the top row.')+frame({map:OPEN(3,3),me:['Q',[0,1]],show:1},'The pawn is now a queen.')],
-['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>In The King’s Run the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
+['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>In some levels the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
  ()=>frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,0]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'Before your move.')+frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,1]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'After it, another column is watched.')],
 ['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does.</p>',
  ()=>frame({w:1,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1},'The rook guards the top row.')+frame({w:1,map:OPEN(3,3),foes:[{t:'R',at:[2,0]}],zone:1},'It took the bait, and the top row is free.')],
@@ -376,15 +398,15 @@ const RULES=[
  ()=>frame({w:2,map:OPEN(4,3),foes:[{t:'R',at:[0,0],shy:true},{t:'B',at:[0,2],shy:true}],me:['N',[2,1]]},'A fork: both are attacked.')+frame({w:2,map:OPEN(4,3),foes:[{t:'K',at:[0,3]}],pals:[{k:'blue',t:'R',at:[1,0]}],me:['R',[0,0]]},'Checkmate with two rooks.')],
 ['stars','Stars and hints','<p>Each level has three stars. One is for finishing. One asks for a different solution, such as fewer captures. One is for winning with watched tiles hidden and without being captured.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move.</p>',
  ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`]];
-$('rules').innerHTML=`<div class="bar"><h1>How to play</h1><div class="go" style="margin:0"><button id="rback">Back</button></div></div><div class="toc">${RULES.map(x=>`<button data-to="r-${x[0]}">${x[1]}</button>`).join('')}</div>`
+$('rules').innerHTML=`<div class="bar"><h1>Rules</h1><div class="go" style="margin:0"><button id="rback">Back</button></div></div><div class="toc">${RULES.map(x=>`<button data-to="r-${x[0]}">${x[1]}</button>`).join('')}</div>`
  +RULES.map(([id,t,txt,f])=>`<section class="rule" id="r-${id}"><div><h2>${t}</h2>${txt}</div>${typeof f=='string'?f:`<div class="fr">${f()}</div>`}</section>`).join('')+'<div class="go" style="margin:12px 0 0"><button id="rplay" class="gold">Play</button></div>';
 pickPiece('P');
 $('pick').onclick=e=>{const b=e.target.closest('button');if(b)pickPiece(b.dataset.t)};
 document.querySelector('.toc').onclick=e=>{const b=e.target.closest('button');if(b)$(b.dataset.to).scrollIntoView({block:'start'})};
 
 let now='home',from='home';
-function view(v){if(busy)return;if(v=='rules'&&now!='rules')from=now;now=v;for(const x of['home','rules','play'])$(x).hidden=x!=v;if(v=='home')home();scrollTo(0,0)}
-$('teach').onclick=()=>{restart(0,true);view('play')};
+function view(v){if(busy)return;if(v=='rules'&&now!='rules')from=now;now=v;for(const x of['home','worlds','rules','play'])$(x).hidden=x!=v;if(v=='home'||v=='worlds')home();scrollTo(0,0)}
+$('explain').onclick=()=>restart(lv,true);$('toworlds').onclick=$('toworlds2').onclick=()=>view('worlds');$('wback').onclick=()=>view('home');
 $('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
 $('rback').onclick=()=>view(from);$('rplay').onclick=()=>from=='play'?view('play'):$('start').onclick();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({hist,lv,peeked,caught,fails,now,from,guided,step,stepAt}));
