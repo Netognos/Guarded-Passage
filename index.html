@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Chess Adventure demo</title>
-<meta name="claude:search" content="A playable eight-level puzzle adventure where the player is a chess piece in a walled hedge garden. Slide, jump and capture by chess rules, rescue caged pieces and transform into them, dodge patrols, promote a pawn, and catch the running king in the finale. Level 1 doubles as a guided tutorial that lights up each next step. Opens on an illustrated home screen with a level list and a rules page with diagrams of every piece, transforming and promotion. Top-down board with game over, undo, hints and three stars per level. Also: chess puzzle game, Sokoban-like, stealth puzzle.">
+<title>Chess Adventure worlds</title>
+<meta name="claude:search" content="A playable puzzle adventure with 30 levels in three worlds, where the player is a chess piece. Rescue and become other pieces, lure guards with green bait, block lines with purple pieces, wake lanterns, fork, pin and checkmate. Level 1 doubles as a guided tutorial that lights up each next step. Opens on an illustrated home screen with a level list and a rules page with diagrams of every piece, transforming and promotion. Top-down board with game over, undo, hints and three stars per level. Also: chess puzzle game, Sokoban-like, stealth puzzle.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito+Sans:wght@400;700;800&display=swap">
 <style>
@@ -23,7 +23,7 @@ header p{margin:0;color:var(--soft)}
 #wrap{position:relative;width:100%;max-width:calc(100vh - 110px);min-width:min(100%,430px);justify-self:center}
 #board{display:block;width:100%;border-radius:20px;background:#0f3b30;touch-action:manipulation;user-select:none}
 .pc{transition:transform .32s cubic-bezier(.3,.8,.4,1)}
-.dest{cursor:pointer;outline:none}.dest:not(.no):hover .pad{fill-opacity:.95}.dest:focus-visible .pad{stroke:#0b3229;stroke-width:7}
+.own{cursor:pointer;outline:none}.own:hover ellipse,.own:focus-visible ellipse{fill:#fff;fill-opacity:.5}.dest{cursor:pointer;outline:none}.dest:not(.no):hover .pad{fill-opacity:.95}.dest:focus-visible .pad{stroke:#0b3229;stroke-width:7}
 .no{cursor:not-allowed}
 .bob{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
 .beam{animation:beam .9s ease-out forwards}@keyframes beam{70%{opacity:1}to{opacity:0}}
@@ -52,7 +52,7 @@ label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}in
 .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:32px}.go button{min-height:54px;padding:10px 28px;font-size:18px}.gold{background:var(--gold);color:#2b2000}.gold:hover:enabled{background:#ffd970}
 h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-#list button{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;text-align:left;padding:12px 14px;align-items:center}
+#list h2{grid-column:1/-1;margin:22px 0 2px}#list button{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;text-align:left;padding:12px 14px;align-items:center}
 #list big{grid-row:span 2;font:400 34px/1 "Berkshire Swash",Georgia,serif;color:var(--gold);text-align:center}#list small{font-weight:400;font-size:14px;color:var(--soft)}
 #list .star{width:16px;vertical-align:-3px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
@@ -72,7 +72,7 @@ main.tut{grid-template-rows:auto auto 1fr}.tut #wrap{grid-row:2/4}.tut aside{gri
 .tut nav,.tut #say,.tut #hint,.tut #stars,.tut label{display:none}
 @media(max-width:640px){#coach{grid-column:1;min-height:196px}main.tut{grid-template-rows:none}.tut #wrap{grid-row:auto}.tut aside{grid-column:1}.tut #where{display:none}}
 .want{animation:want 1s ease-in-out infinite}@keyframes want{50%{box-shadow:0 0 0 7px #ffc93c88}}
-nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,64px));gap:6px}
+nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(14,minmax(0,64px));gap:6px}@media(max-width:640px){nav{grid-template-columns:repeat(var(--n,8),minmax(0,1fr))}}
 nav button{padding:4px 0;line-height:1.15}nav button.on{background:var(--ink);color:#173b31}
 nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px;height:8px;border-radius:50%;background:#4b7d6c}nav b.y{background:var(--gold)}
 #over{animation:rise .3s .5s both}@keyframes rise{from{opacity:0}}
@@ -82,7 +82,7 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="art"><h1>Chess Adventure</h1></div>
 <p>You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out without being captured.</p>
 <div class="go"><button id="start" class="gold">Start</button><button id="teach">Tutorial</button><button id="learn">How to play</button></div>
-<h2 class="t" id="wname"></h2><div id="list"></div>
+<div id="list"></div>
 </div>
 <div id="rules" hidden></div>
 <main id="play" hidden>
@@ -104,10 +104,11 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <script src="levels.js"></script><script src="engine.js"></script>
 <script>
 {
-let lv=0,L=WORLD.levels[0];const $=i=>document.getElementById(i),NAME={R:'rook',P:'pawn',Q:'queen',B:'bishop',N:'knight',K:'king'};
-const SKIN={me:['#3f7df0','#2456b8','#8db6ff','#fff'],foe:['#d8352a','#97190f','#ff8a78','#fff'],caged:['#8db6ff','#4f7fd6','#cfe0ff','#fff'],stone:['#a3a7a3','#737a76','#cdd1cc','#737a76']};
+const LEVELS=WORLDS.flatMap((w,i)=>w.levels.map((l,k)=>({...l,w:i,n:k+1})));
+let lv=0,L=LEVELS[0],sel=null,plan=null,flash=[];const $=i=>document.getElementById(i),NAME={R:'rook',P:'pawn',Q:'queen',B:'bishop',N:'knight',K:'king'};
+const SKIN={me:['#3f7df0','#2456b8','#8db6ff','#fff'],foe:['#d8352a','#97190f','#ff8a78','#fff'],caged:['#8db6ff','#4f7fd6','#cfe0ff','#fff'],green:['#2fae6a','#19734a','#9ae8bd','#fff'],purple:['#8f58da','#5c2fa0','#cfaef8','#fff'],lamp:['#ffc93c','#c98a12','#fff3bf','#fff'],stone:['#a3a7a3','#737a76','#cdd1cc','#737a76']};
 let hist=[newGame(L)],peeked=false,caught=false,busy=false,fails={},best={},tip=null,note='',bad=false,beams=[],wasKey=false;
-for(const l of WORLD.levels)try{best[l.id]=(JSON.parse(localStorage.getItem('ca-stars-'+l.id))||[]).filter(i=>l.stars.some(x=>x.id==i))}catch{best[l.id]=[]}
+for(const l of LEVELS)try{best[l.id]=(JSON.parse(localStorage.getItem('ca-stars-'+l.id))||[]).filter(i=>l.stars.some(x=>x.id==i))}catch{best[l.id]=[]}
 const S=()=>hist[hist.length-1];
 
 // A piece in a 100x100 cell, feet at y=84, lit from the left.
@@ -119,6 +120,13 @@ B:'M28 80 Q42 62 36 46 Q30 24 50 4 Q70 24 64 46 Q58 62 72 80Z',
 K:'M27 80 Q38 60 30 40 L26 20 H45 V13 H38 V5 H45 V-3 H55 V5 H62 V13 H55 V20 H74 L70 40 Q62 60 73 80Z',
 N:'M28 80 Q40 60 34 50 L18 46 L22 34 L40 10 L46 18 Q74 24 70 80Z'};
 let uid=0;
+const PAL=[
+ {f:['#f0d9aa','#e3c389'],k:'#c9a568',h:['#2c7d52','#359162','#256c47','#174f36'],b:'#ffb3c4',s:'#7a5426'},
+ {f:['#cbd3cf','#b7c2bf'],k:'#97a5a3',h:['#27506b','#336684','#1e4059','#132c40'],b:'#ffe08a',s:'#2b3a4a'},
+ {f:['#f1e8da','#dfd0bc'],k:'#c2ac92',h:['#6f3049','#883e5b','#582438','#3c1627'],b:'#ffd1dc',s:'#4a2a2a'}];
+const SKINOF={green:'green',purple:'purple',blue:'me'},CNAME={green:'green',purple:'purple',blue:'blue'};
+const lampArt=t=>`<ellipse cx="50" cy="52" rx="48" ry="50" fill="#ffe066" opacity=".35"/><g transform="translate(17 22) scale(.66)">${piece(t,'lamp')}</g><g fill="none" stroke="#4a3a1c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 82V30L34 12H66L80 30V82"/><path d="M40 12Q50 -8 60 12"/></g><rect x="14" y="80" width="72" height="11" rx="5" fill="#4a3a1c"/>`;
+const sweat='<path d="M80 4q11 15 0 20q-11 -5 0 -20z" fill="#7fd0ff" stroke="#fff" stroke-width="2"/>';
 function piece(t,skin,look=0){
  const [a,b,c,w]=SKIN[skin],i='c'+uid++,y=t=='P'?35:t=='R'?46:t=='B'?36:42,stone=skin=='stone';
  const eye=stone?`<path d="M40 ${y}h7M53 ${y}h7" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`
@@ -135,15 +143,15 @@ const X=q=>q[1]*100,Y=q=>q[0]*100,at=q=>`transform="translate(${X(q)} ${Y(q)})"`
 
 // Scenery is drawn once. The engine never reads it.
 function scenery(L){
- let f='',w='';
+ let f='',w='';const C=PAL[L.w||0];
  L.map.forEach((row,r)=>[...row].forEach((ch,c)=>{
-  if(ch=='.'){f+=`<g ${at([r,c])}><rect width="100" height="100" fill="${(r+c)%2?'#e3c389':'#f0d9aa'}"/><path d="M${12+r*7%40} ${20+c*11%50}h9M${60-c*5%30} ${70+r*3%18}h13" stroke="#c9a568" stroke-width="3" stroke-linecap="round"/></g>`;
-   if(L.map[r-1]?.[c]!='.')f+=`<rect x="${c*100}" y="${r*100}" width="100" height="14" fill="#7a5426" opacity=".28"/>`;return}
+  if(ch=='.'){f+=`<g ${at([r,c])}><rect width="100" height="100" fill="${C.f[(r+c)%2]}"/><path d="M${12+r*7%40} ${20+c*11%50}h9M${60-c*5%30} ${70+r*3%18}h13" stroke="${C.k}" stroke-width="3" stroke-linecap="round"/></g>`;
+   if(L.map[r-1]?.[c]!='.')f+=`<rect x="${c*100}" y="${r*100}" width="100" height="14" fill="${C.s}" opacity=".28"/>`;return}
   const below=L.map[r+1]?.[c]=='.',k=r*13+c*7,x=c*100,y=r*100;
-  w+=`<g transform="translate(${x} ${y})"><rect y="-16" width="100.5" height="117" fill="#2c7d52"/>`
-   +[[22,14],[66,4],[44,46],[84,56],[14,68]].map(([a,b],i)=>`<circle cx="${a}" cy="${b+(k+i*5)%9}" r="${15+(k+i)%6}" fill="${i%2?'#359162':'#256c47'}"/>`).join('')
-   +((k%4==1)?`<circle cx="60" cy="30" r="7" fill="#ffb3c4"/><circle cx="60" cy="30" r="2.6" fill="#ffc93c"/><circle cx="31" cy="55" r="6" fill="#ffb3c4"/><circle cx="31" cy="55" r="2.4" fill="#ffc93c"/>`:'')
-   +(below?'<rect y="76" width="100.5" height="25" fill="#174f36"/><path d="M0 76q12 12 25 0t25 0 25 0 25.500 0v-4H0z" fill="#256c47"/>':'')+'</g>'}));
+  w+=`<g transform="translate(${x} ${y})"><rect y="-16" width="100.5" height="117" fill="${C.h[0]}"/>`
+   +[[22,14],[66,4],[44,46],[84,56],[14,68]].map(([a,b],i)=>`<circle cx="${a}" cy="${b+(k+i*5)%9}" r="${15+(k+i)%6}" fill="${i%2?C.h[1]:C.h[2]}"/>`).join('')
+   +((k%4==1)?`<circle cx="60" cy="30" r="7" fill="${C.b}"/><circle cx="60" cy="30" r="2.6" fill="#ffc93c"/><circle cx="31" cy="55" r="6" fill="${C.b}"/><circle cx="31" cy="55" r="2.4" fill="#ffc93c"/>`:'')
+   +(below?`<rect y="76" width="100.5" height="25" fill="${C.h[3]}"/><path d="M0 76q12 12 25 0t25 0 25 0 25.500 0v-4H0z" fill="${C.h[2]}"/>`:'')+'</g>'}));
  if(L.goal=='king'){const q=L.enemies.find(e=>e.route).route.at(-1);return f+w+`<g transform="translate(${q[1]*100} ${q[0]*100})"><path d="M10 96V20H26V32H40V20H60V32H74V20H90V96Z" fill="#6d5a86"/><path d="M64 32H74V20H90V96H64Z" fill="#4c3d63"/><path d="M34 96V68Q50 44 66 68V96Z" fill="#1c1030"/></g>`}
  const [r,c]=L.exit;
  const gate=`<g transform="translate(${c*100} ${r*100})"><rect width="100" height="100" fill="#ffe9a8"/><path d="M8 100V34Q50 -34 92 34V100H78V42Q50 -2 22 42V100Z" fill="#b98a3a"/><path d="M8 100V34Q50 -34 92 34L86 38Q50 -20 15 36V100Z" fill="#ffc93c"/></g>`;
@@ -151,30 +159,30 @@ function scenery(L){
 }
 const live=new Map;
 function load(i){
- lv=i;L=WORLD.levels[i];const h=L.map.length,w=L.map[0].length;live.clear();
+ lv=i;L=LEVELS[i];sel=null;plan=null;flash=[];const h=L.map.length,w=L.map[0].length;live.clear();
  $('board').setAttribute('viewBox',`-14 -30 ${w*100+28} ${h*100+46}`);
- $('board').innerHTML=`${scenery(L)}<g id="zone"></g><g id="way" fill="none" stroke="#7a1a10" stroke-width="7" stroke-linecap="round"></g><g id="pads"></g><g id="pcs" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="spot" pointer-events="none"></g>`;
- $('where').textContent=`World 1, ${WORLD.name}: ${L.name}`;
+ $('board').innerHTML=`${scenery(L)}<g id="light"></g><g id="zone"></g><g id="way" fill="none" stroke="#7a1a10" stroke-width="7" stroke-linecap="round"></g><g id="pads"></g><g id="pcs" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="spot" pointer-events="none"></g>`;
+ $('where').textContent=`World ${L.w+1}, ${WORLDS[L.w].name}: ${L.name}`;
 }
 function pieces(s){
- const list=[...s.cages.map(x=>['cage'+x.t+x.at,x,'caged']),...s.enemies.map((x)=>['e'+x.id,x,'foe']),...s.statues.map(x=>['e'+x.id,x,'stone']),...(s.lost&&!s.lost.escaped?[]:[['me',{t:s.form,at:s.at},'me']])];
+ const list=[...s.cages.map(x=>['cage'+x.t+x.at,x,'caged']),...s.enemies.map((x)=>['e'+x.id,x,'foe']),...s.statues.map(x=>['e'+x.id,x,'stone']),...s.lamps.map(x=>['l'+x.at,x,'lamp']),...s.pals.map(p=>[p.id,p,SKINOF[p.k]]),...(s.lost&&!s.lost.escaped&&!s.lost.pal?[]:[['me',{t:s.form,at:s.at},'me']])];
  const ids=new Set(list.map(x=>x[0]));
  for(const [k,g] of live)if(!ids.has(k)){g.remove();live.delete(k)}
  for(const [k,x,skin] of list){
   let g=live.get(k);if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pc');live.set(k,g)}
-  const look=skin=='foe'?Math.sign(s.at[1]-x.at[1])*2:0,sig=x.t+skin+look;
-  if(g.dataset.s!=sig){g.dataset.s=sig;g.innerHTML=skin=='me'?`<g class="bob">${piece(x.t,skin)}</g>`
-   :skin=='caged'?`<g transform="translate(9 14) scale(.82)">${piece(x.t,skin)}</g><g stroke="#5a3a18" stroke-width="6" stroke-linecap="round" fill="none"><path d="M14 88V22Q50 -14 86 22V88M32 88V10M50 88V4M68 88V10"/><path d="M10 88H90" stroke-width="10"/></g>`:piece(x.t,skin,look)}
+  const look=skin=='foe'?Math.sign(s.at[1]-x.at[1])*2:0,own=k=='me',sig=x.t+skin+look+(x.left??'')+(own&&!sel||sel==k);
+  if(g.dataset.s!=sig){g.dataset.s=sig;g.innerHTML=skin=='lamp'?lampArt(x.t):own||x.k?`<g class="${own&&!sel||sel==k?'bob':''}">${piece(x.t,skin)}${x.left!==undefined?`<circle cx="82" cy="74" r="15" fill="#fff" stroke="#5c2fa0" stroke-width="4"/><text x="82" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="#3d1c70">${x.left}</text>`:''}</g>`
+   :skin=='caged'?`<g transform="translate(9 14) scale(.82)">${piece(x.t,skin)}</g><g stroke="#5a3a18" stroke-width="6" stroke-linecap="round" fill="none"><path d="M14 88V22Q50 -14 86 22V88M32 88V10M50 88V4M68 88V10"/><path d="M10 88H90" stroke-width="10"/></g>`:piece(x.t,skin,look)+(x.shy&&skin=='foe'?sweat:'')}
   g.style.transform=`translate(${X(x.at)}px,${Y(x.at)}px)`;
   if(!g.parentNode)$('pcs').append(g);
  }
  list.sort((a,b)=>a[1].at[0]-b[1].at[0]);
  const want=list.map(x=>live.get(x[0])),now=[...$('pcs').children];
  if(want.some((g,i)=>g!=now[i])){ // keep nearer pieces in front, without restarting the moving one
-  const me=live.get(s.lost?'e'+s.lost.id:'me'),i=want.indexOf(me);want.forEach((g,j)=>{if(g!=me)j<i?$('pcs').insertBefore(g,me):$('pcs').append(g)})}
+  const me=live.get(s.lost?'e'+s.lost.id:sel||'me')||live.get('me'),i=want.indexOf(me);want.forEach((g,j)=>{if(g!=me)j<i?$('pcs').insertBefore(g,me):$('pcs').append(g)})}
 }
 
-const count=x=>{const s=S(),v=x.maxPushes?s.pushes:x.maxSwaps?s.swaps:x.maxMoves?s.moves:x.maxCaptures||x.minCaptures?s.captures:null;return v===null?'':` (${v} so far)`};
+const count=x=>{const s=S(),v=x.maxPushes?s.pushes:x.maxSwaps?s.swaps:x.maxMoves?s.moves:x.maxBaits?s.baits:x.maxCaptures!==undefined||x.minCaptures?s.captures:null;return v===null?'':` (${v} so far)`};
 function stars(got){const gone=S().won?[]:missed(L,S(),run());return L.stars.map(x=>`<li class="${got.includes(x.id)?'got':''} ${gone.includes(x.id)?'miss':''}"><svg class="star" viewBox="0 0 24 24" role="img" aria-label="${got.includes(x.id)?'Earned':'Not earned'}"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg><span>${x.text}${count(x)}${gone.includes(x.id)?`<small>${got.includes(x.id)?'Already earned, but m':'M'}issed in this attempt. Restart to try for it.</small>`:''}</span></li>`).join('')}
 
 const left=s=>{const k=s.enemies.find(e=>e.route);return k.route.length-1-(k.step||0)};
@@ -182,7 +190,7 @@ const left=s=>{const k=s.enemies.find(e=>e.route);return k.route.length-1-(k.ste
 // The marked tile is solved from wherever the player stands, so leaving the suggested route is fine.
 let guided=false,step=0,stepAt=[];
 const tutDone=v=>{try{if(v)localStorage.setItem('ca-tutorial','1');return!!localStorage.getItem('ca-tutorial')}catch{return false}};
-const begin=i=>restart(i,i==0&&!tutDone()&&!best[WORLD.levels[0].id].includes('exit'));
+const begin=i=>restart(i,i==0&&!tutDone()&&!best[LEVELS[0].id].includes('exit'));
 const stone=s=>s.statues[0]?.at||[-9,-9],took=s=>s.captures>0,safe=s=>!attackers(L,s,[2,4]).length;
 const STEPS=[
 {info:1,t:'This is you',x:'You are the blue rook. Get to the golden gate in the top right corner.',lit:s=>[s.at,L.exit]},
@@ -224,32 +232,36 @@ $('coach').onclick=e=>{const id=e.target.id;
  if(id=='cundo')undo();
  if(id=='cskip'){tutDone(1);guided=false;tip=null;draw()}};
 function draw(){
- const s=S(),ms=moves(L,s),see=guided||$('zones').checked;if(guided)tip=coach(s);else $('coach').hidden=true;$('play').classList.toggle('tut',guided);if(see&&s.moves&&!s.won)peeked=true;
+ const s=S();if(sel&&!s.pals.some(p=>p.id==sel&&p.left!==0))sel=null;const all=moves(L,s),team=s.pals.some(p=>p.left!==0)&&!s.won&&!s.lost,see=guided||$('zones').checked;if(guided)tip=coach(s);else $('coach').hidden=true;$('play').classList.toggle('tut',guided);if(see&&s.moves&&!s.won)peeked=true;
  pieces(s);
- const hot=new Map;s.enemies.forEach(e=>attacksOf(L,s,e).forEach(q=>hot.set(q+'',q)));
+ const hot=new Map;if(s.pals.length||strict(L)){if(!s.lost)watched(L,s).forEach(q=>hot.set(q+'',q))}else s.enemies.forEach(e=>attacksOf(L,s,e).forEach(q=>hot.set(q+'',q)));
+ $('light').innerHTML=s.lamps.flatMap(l=>lightOf(L,s,l)).map(q=>`<rect ${at(q)} width="100" height="100" fill="#ffd83d" opacity=".5"/>`).join('');
  $('zone').innerHTML=see?[...hot.values()].map(q=>`<g ${at(q)}><rect x="3" y="3" width="94" height="94" rx="10" fill="#d8352a" opacity=".22"/><rect x="3" y="3" width="94" height="94" rx="10" fill="url(#hz)" opacity=".3"/></g>`).join(''):'';
  $('way').innerHTML=s.enemies.filter(e=>e.route||e.patrol).map(e=>{const p=e.route?e.route.slice(e.step||0):e.patrol,to=e.route?e.route[(e.step||0)+1]:nextBeat(e).at,mid=q=>`${X(q)+50} ${Y(q)+60}`;
   return`<path d="M${p.map(mid).join('L')}" stroke-dasharray="1 16" opacity=".75"/>`+(to&&!s.lost?`<path d="M${X(e.at)+50+(to[1]-e.at[1])*38} ${Y(e.at)+60+(to[0]-e.at[0])*38}l${(to[1]-e.at[1])*24} ${(to[0]-e.at[0])*24}" marker-end="url(#ar2)"/>`:'')}).join('');
  const what={move:'Move to',push:'Push the statue from',capture:'Capture on',rescue:'Rescue the piece on'};
- $('pads').innerHTML=ms.map((m,i)=>{
+ const who=[...(sel?[[null,s.at,NAME[s.form]]]:[]),...s.pals.filter(p=>p.id!=sel&&p.left!==0).map(p=>[p.id,p.at,CNAME[p.k]+' '+NAME[p.t]])],cur=sel?s.pals.find(p=>p.id==sel).at:s.at;
+ $('pads').innerHTML=(team?`<ellipse cx="${X(cur)+50}" cy="${Y(cur)+82}" rx="44" ry="15" fill="#ffc93c" stroke="#fff" stroke-width="4"/>`+who.map(([id,q,n])=>`<g class="own" data-own="${id||''}" tabindex="0" role="button" aria-label="Choose the ${n}" ${at(q)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><ellipse cx="50" cy="82" rx="42" ry="14" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/></g>`).join(''):'')+all.map((m,i)=>{
+  if((m.who||null)!=sel)return'';
   const no=see&&m.watchers.length,name=`row ${m.to[0]+1}, column ${m.to[1]+1}${no?', watched':''}`,t=tip&&tip.to&&same(tip.to,m.to);
   const dx=m.pushTo?m.pushTo[1]-m.to[1]:0,dy=m.pushTo?m.pushTo[0]-m.to[0]:0;
-  return`<g class="dest" data-i="${i}" tabindex="0" role="button" aria-label="${what[m.kind]} ${name}" ${at(m.to)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><rect class="pad${t?' tip':''}" ${m.kind=='move'?'x="9" y="9" width="82" height="82"':'x="2" y="2" width="96" height="96"'} rx="16" fill="${t?'#ffc93c':no?'#ff9a86':m.kind=='move'?'#5b95ff':'#ffc93c'}" fill-opacity="${m.kind=='move'?.62:.85}" stroke="#fff" stroke-width="4"/>${m.pushTo?`<path d="M${50+dx*42} ${50+dy*42}l${dx*34} ${dy*34}" stroke="#2456b8" stroke-width="9" marker-end="url(#ar)"/>`:''}${no?'<path d="M40 40l20 20M60 40l-20 20" stroke="#97190f" stroke-width="8" stroke-linecap="round"/>':''}</g>`}).join('');
- $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('');beams=[];
+  return`<g class="dest" data-i="${i}" tabindex="0" role="button" aria-label="${what[m.kind]} ${name}" ${at(m.to)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><rect class="pad${t?' tip':''}" ${m.kind=='move'?'x="9" y="9" width="82" height="82"':'x="2" y="2" width="96" height="96"'} rx="16" fill="${t?'#ffc93c':no?'#ff9a86':m.kind=='move'?'#5b95ff':'#ffc93c'}" fill-opacity="${m.kind=='move'?.62:.85}" stroke="#fff" stroke-width="4"/>${m.pushTo?`<path d="M${50+dx*42} ${50+dy*42}l${dx*34} ${dy*34}" stroke="#2456b8" stroke-width="9" marker-end="url(#ar)"/>`:''}${see&&m.bait?`<path d="M${X(m.bait.by.at)-X(m.to)+50} ${Y(m.bait.by.at)-Y(m.to)+50}L50 50" stroke="#d8352a" stroke-width="6" stroke-dasharray="4 13" stroke-linecap="round" pointer-events="none"/>`:''}${no?'<path d="M40 40l20 20M60 40l-20 20" stroke="#97190f" stroke-width="8" stroke-linecap="round"/>':''}</g>`}).join('');
+ $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('')+flash.map(q=>`<circle class="beam" cx="${X(q)+50}" cy="${Y(q)+50}" r="54" fill="#fff2a8"/>`).join('');beams=[];flash=[];
  spotlight(s);
- $('say').textContent=note||(s.lost?'Game over.':s.won?'Level complete.':tipFor(L,s)+(s.enemies.some(e=>e.route)?` ${left(s)} ${left(s)==1?'move':'moves'} until he escapes.`:''));$('say').className=bad?'bad':'';
- const all=[...new Set([...L.available,...L.cages.map(x=>x.t),...(L.promotion?['Q']:[])])];
- $('forms').innerHTML=all.map(t=>{const own=s.have.includes(t),on=s.form==t;
-  return`<button data-t="${t}" class="${on?'on':''} ${guided&&tip?.form==t?'want':''}" aria-pressed="${on}" ${canTransform(L,s,t)?'':'disabled'} ${tip?.form==t?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(t,own?'me':'stone')}</svg>${NAME[t][0].toUpperCase()+NAME[t].slice(1)}<small>${on?'Active':own?'Become this':t=='Q'&&L.promotion?'Promote a pawn':s.cages.some(x=>x.t==t)?'Still caged':'Promoted'}</small></button>`}).join('');
+ $('say').textContent=note||(s.lost?'Game over.':s.won?'Level complete.':tipFor(L,s)+(s.enemies.some(e=>e.route)&&left(s)<99?` ${left(s)} ${left(s)==1?'move':'moves'} until he escapes.`:''));$('say').className=bad?'bad':'';
+ const kinds=[...new Set([...L.available,...(L.cages||[]).map(x=>x.t),...(L.promotion?['Q']:[])])];
+ $('forms').innerHTML=kinds.map(t=>{const own=s.have.includes(t),mine=s.form==t,on=mine&&!sel;
+  return`<button data-t="${t}" class="${on?'on':''} ${guided&&tip?.form==t?'want':''}" aria-pressed="${on}" ${canTransform(L,s,t)||mine&&sel?'':'disabled'} ${tip?.form==t?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(t,own?'me':'stone')}</svg>${NAME[t][0].toUpperCase()+NAME[t].slice(1)}<small>${on?'Active':mine?'This is you':own?'Become this':t=='Q'&&L.promotion?'Promote a pawn':s.cages.some(x=>x.t==t)?'Still caged':'Promoted'}</small></button>`}).join('')+s.pals.map(p=>`<button data-own="${p.id}" class="${sel==p.id?'on':''}" aria-pressed="${sel==p.id}" ${p.left===0||s.won||s.lost?'disabled':''} ${tip?.who==p.id&&sel!=p.id?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(p.t,SKINOF[p.k])}</svg>${CNAME[p.k][0].toUpperCase()+CNAME[p.k].slice(1)} ${NAME[p.t]}<small>${p.k=='green'?'Bait':p.k=='blue'?'Second hero':p.left==1?'1 move left':p.left+' moves left'}</small></button>`).join('');
  $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2;$('hint').disabled=s.won||!!s.lost;
  $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
- $('levels').innerHTML=WORLD.levels.map((l,i)=>`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="Level ${i+1}, ${l.name}, ${best[l.id].length} of 3 stars" ${i==lv?'aria-current="true"':''}>${i+1}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
- $('win').hidden=!s.won;$('next').hidden=lv==WORLD.levels.length-1;$('over').hidden=!s.lost;
+ $('levels').style.setProperty('--n',WORLDS[L.w].levels.length>8?7:8);
+ $('levels').innerHTML=LEVELS.map((l,i)=>l.w!=L.w?'':`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="Level ${l.n}, ${l.name}, ${best[l.id].length} of 3 stars" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
+ $('win').hidden=!s.won;$('next').hidden=lv==LEVELS.length-1;$('next').textContent=LEVELS[lv+1]?.n==1?`To world ${L.w+2}`:'Next level';$('over').hidden=!s.lost;
  if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
   $('over').querySelector('h2').textContent=esc?'The king got away':'Captured';
-  $('overtext').textContent=(esc?'He reached the tower before you could catch him. ':`The red ${NAME[s.lost.t]} could see that tile. `)+(f>1?L.clue:'')+(f>2&&!see?' You can also switch the watched tiles back on.':'');
+  $('overtext').textContent=(esc?'He reached the tower before you could catch him. ':`The red ${NAME[s.lost.t]} could see ${s.lost.pal?'your partner':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'you after that move':'that tile'}. `)+(f>1?L.clue:'')+(f>2&&!see?' You can also switch the watched tiles back on.':'');
   $('help').hidden=f<3}
- if(s.won){$('winhead').textContent=L.goal=='king'?'The king is captured':guided?'Tutorial complete':'You made it through';const g=earned(L,s,run());
+ if(s.won){$('winhead').textContent=L.goal=='mate'?'Checkmate!':L.goal=='hunt'?'Got one!':L.goal=='king'?'The king is captured':guided?'Tutorial complete':'You made it through';const g=earned(L,s,run());
   $('winstars').innerHTML=L.stars.map(x=>`<svg class="star" viewBox="0 0 24 24" style="${g.includes(x.id)?'fill:var(--gold);stroke:var(--gold)':''}"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg>`).join('');
   const miss=L.stars.filter(x=>!g.includes(x.id)).map(x=>x.text.toLowerCase());
   $('again').textContent=guided?'Play level 1 yourself':'Play again';
@@ -258,35 +270,39 @@ function draw(){
 const run=()=>({blind:!peeked&&!caught});
 function go(n){hist.push(n);tip=null;note='';bad=false;
  if(n.lost){caught=true;fails[L.id]=(fails[L.id]||0)+1}
+ flash=n.burnt||[];if(n.pals.length&&!guided)sel=n.pals.some(p=>p.id==sel)?sel:null;
  if(n.won){if(guided)tutDone(1);best[L.id]=[...new Set([...best[L.id],...earned(L,n,run())])];try{localStorage.setItem('ca-stars-'+L.id,JSON.stringify(best[L.id]))}catch{}}
  draw();if(n.won)$($('next').hidden?'again':'next').focus();else if(n.lost)$('retry').focus();else if(wasKey)$('pads').querySelector('[tabindex]')?.focus()}
 function pick(el){
  if(guided&&STEPS[step].info)return nudge();
  const s=S(),m=moves(L,s)[el.dataset.i];if(!m||busy)return;
  const n=play(L,s,m);
- if(!n.lost||n.lost.escaped)return go(n);
- // Show the player arriving first, then the red piece coming to take it.
- busy=true;$('pads').innerHTML='';pieces(apply(L,s,m));beams=[[n.lost.from,m.to]];
+ if((!n.lost||n.lost.escaped)&&!n.last)return go(n);
+ // Show the move first, then the red piece's answer.
+ busy=true;$('pads').innerHTML='';pieces(apply(L,s,m));if(n.lost)beams=[[n.lost.from,n.lost.at]];else if(n.last.bait)beams=[[n.last.from,n.last.to]];
  setTimeout(()=>{busy=false;go(n)},420);
 }
 function restart(i=lv,g=false){if(busy)return;guided=g;step=0;stepAt=[];load(i);hist=[newGame(L)];peeked=caught=false;tip=null;note='';bad=false;draw()}
 function become(t){if(guided&&STEPS[step].info)return nudge();if(!busy&&canTransform(L,S(),t)){go(transform(S(),t))}}
+function choose(id){if(busy||guided)return;sel=id||null;draw()}
 function undo(){if(!busy&&hist.length>1){hist.pop();if(guided)step=stepAt[hist.length]||0;tip=null;note='';bad=false;draw()}}
-$('board').addEventListener('click',e=>{const g=e.target.closest('.dest');if(g){wasKey=false;pick(g)}});
-$('board').addEventListener('keydown',e=>{const g=e.target.closest('.dest');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();wasKey=true;pick(g)}});
-$('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)become(b.dataset.t)});
+$('board').addEventListener('click',e=>{const o=e.target.closest('.own');if(o)return choose(o.dataset.own);const g=e.target.closest('.dest');if(g){wasKey=false;pick(g)}});
+$('board').addEventListener('keydown',e=>{const o=e.target.closest('.own');if(o&&(e.key=='Enter'||e.key==' ')){e.preventDefault();choose(o.dataset.own);$('pads').querySelector('.dest')?.focus();return}const g=e.target.closest('.dest');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();wasKey=true;pick(g)}});
+$('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.own?choose(b.dataset.own):b.dataset.t==S().form?choose(null):(sel=null,become(b.dataset.t))});
 $('undo').onclick=undo;
 $('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>restart(lv+1);
 $('back').onclick=undo;$('help').onclick=()=>{undo();$('hint').onclick()};
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)restart(+b.dataset.i)});
 $('zones').onchange=draw;
-$('hint').onclick=()=>{if(busy)return;const r=bestWay(L,S());bad=!r;
+$('hint').onclick=()=>{if(busy)return;const s0=S(),id=s=>JSON.stringify([s.at,s.form,s.pals,s.enemies,s.statues,s.moves,s.swaps]);
+ // Reuse the rest of the last answer while the player follows it.
+ const path=plan&&plan.key==id(s0)?plan.path:bestWay(L,s0)?.path,r=path?.length?{path}:null;bad=!r;
+ if(r){const m=path[0],n=m.kind=='transform'?transform(s0,m.form):play(L,s0,m);plan={key:id(n),path:path.slice(1)};sel=m.who||null}
  if(!r){tip=null;note='I can’t find a way to win from here. Undo a few moves and try another way.'}
- else{tip=r.path[0];note=tip.form?`Become the ${NAME[tip.form]}.`:{move:'Move to the gold tile.',push:'Push the statue.',capture:`Capture the red ${NAME[S().enemies.find(e=>same(e.at,tip.to))?.t]}.`,rescue:'Open the cage.'}[tip.kind]}
+ else{tip=r.path[0];note=tip.form?`Become the ${NAME[tip.form]}.`:{move:tip.who?`Move the ${(p=>CNAME[p.k]+' '+NAME[p.t])(S().pals.find(p=>p.id==tip.who))} to the gold tile.`:'Move to the gold tile.',push:'Push the statue.',capture:`Capture the red ${NAME[S().enemies.find(e=>same(e.at,tip.to))?.t]}.`,rescue:'Open the cage.'}[tip.kind]}
  draw()};
 addEventListener('keydown',e=>{if($('play').hidden)return;if(e.ctrlKey&&e.key!='z'||e.metaKey&&e.key!='z'||e.altKey)return;const k=e.key.toLowerCase();if(k=='z'||k=='u')undo();else if('rpnbqk'.includes(k)&&k.length==1&&!e.ctrlKey&&!e.metaKey)become(k.toUpperCase())});
 // Home screen
-const IDEA=['Block a line','The knight’s jump','Bishops and colour','A moving guard','Pawn promotion','Protected pieces','Everything together','Finale: catch the king'];
 const starSvg=on=>`<svg class="star" viewBox="0 0 24 24" aria-hidden="true" ${on?'style="fill:var(--gold);stroke:var(--gold)"':''}><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/></svg>`;
 function hedgeRow(y,h,fill,hi,n,k){let o=`<rect x="-400" y="${y}" width="2000" height="${h}" fill="${fill}"/>`;for(let i=0;i<n;i++){const x=-400+i*2000/n;o+=`<circle cx="${x+(i*k)%17}" cy="${y+(i*k)%13}" r="${2000/n*.72}" fill="${i%3?fill:hi}"/>`}return o}
 function art(){
@@ -304,11 +320,10 @@ ${''}`+
  ${[[70,350],[180,372],[-40,352],[1090,360],[1010,385],[1240,350]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffb3c4"/><circle cx="${x}" cy="${y}" r="3.500" fill="#ffc93c"/>`).join('')}
  ${put('Q','foe',790,262,1.35)}${put('R','foe',700,268,.62)}${put('N','me',455,300,1.25)}${put('P','me',650,372,1.2)}${put('R','me',520,318,1.95)}</svg>`}
 function home(){
- const any=WORLD.levels.some(l=>best[l.id].length),n=WORLD.levels.findIndex(l=>!best[l.id].includes('exit'));
- $('start').textContent=hist.length>1&&!S().won?`Continue level ${lv+1}`:any?(n<0?'Play again':`Play level ${n+1}`):'Start';
+ const any=LEVELS.some(l=>best[l.id].length),n=LEVELS.findIndex(l=>!best[l.id].includes('exit'));
+ $('start').textContent=hist.length>1&&!S().won?`Continue ${L.name}`:any?(n<0?'Play again':`Play ${LEVELS[n].name}`):'Start';
  $('start').onclick=()=>{if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
- $('wname').textContent=`World 1: ${WORLD.name}`;
- $('list').innerHTML=WORLD.levels.map((l,i)=>`<button data-i="${i}" aria-label="Level ${i+1}, ${l.name}, ${best[l.id].length} of 3 stars"><big>${i+1}</big><span>${l.name}</span><small>${IDEA[i]}<br>${l.stars.map((x,k)=>starSvg(best[l.id].length>k)).join(' ')}</small></button>`).join('');
+ $('list').innerHTML=WORLDS.map((w,k)=>`<h2 class="t">World ${k+1}: ${w.name}</h2>`+LEVELS.map((l,i)=>l.w!=k?'':`<button data-i="${i}" aria-label="Level ${l.n}, ${l.name}, ${best[l.id].length} of 3 stars"><big>${l.n}</big><span>${l.name}</span><small>${l.idea}<br>${l.stars.map((x,z)=>starSvg(best[l.id].length>z)).join(' ')}</small></button>`).join('')).join('');
 }
 $('art').insertAdjacentHTML('afterbegin',art());
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i!=lv||S().won||S().lost||hist.length<2)begin(i);view('play')};
@@ -316,16 +331,16 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b
 // Rules page: each picture is a small position drawn from the same engine as the levels.
 const OPEN=(w,h)=>Array(h).fill('.'.repeat(w));
 function frame(o,cap=''){
- const D={map:o.map,exit:o.exit||[-9,-9],pushers:['R','Q'],captured:'statue',promotion:!!o.promo,stars:[],cages:o.cages||[],enemies:o.foes||[],available:[],goal:o.goal,start:{type:o.me?.[0]||'R',at:o.me?.[1]||[-9,-9]}};
+ const D={map:o.map,exit:o.exit||[-9,-9],pushers:['R','Q'],captured:'statue',promotion:!!o.promo,stars:[],cages:o.cages||[],enemies:o.foes||[],pals:o.pals,lamps:o.lamps,w:o.w,pins:o.pins,available:[],goal:o.goal,start:{type:o.me?.[0]||'R',at:o.me?.[1]||[-9,-9]}};
  const g={...newGame(D),statues:o.stone||[],pawnMoved:!!o.moved},h=o.map.length,w=o.map[0].length,z=new Map;
- if(o.zone)g.enemies.forEach(e=>attacksOf(D,g,e).forEach(q=>z.set(q+'',q)));
- const all=[...g.cages.map(x=>[x,'caged']),...g.enemies.map(x=>[x,'foe']),...g.statues.map(x=>[x,'stone']),...(o.me?[[{t:o.me[0],at:o.me[1]},'me']]:[])].sort((a,b)=>a[0].at[0]-b[0].at[0]);
+ const lit=g.lamps.flatMap(l=>lightOf(D,g,l));if(o.zone)g.enemies.forEach(e=>attacksOf(D,g,e).forEach(q=>z.set(q+'',q)));
+ const all=[...g.cages.map(x=>[x,'caged']),...g.enemies.map(x=>[x,'foe']),...g.statues.map(x=>[x,'stone']),...g.lamps.map(x=>[x,'lamp']),...g.pals.map(x=>[x,SKINOF[x.k]]),...(o.me?[[{t:o.me[0],at:o.me[1]},'me']]:[])].sort((a,b)=>a[0].at[0]-b[0].at[0]);
  const pad=(q,c)=>`<rect ${at(q)} x="9" y="9" width="82" height="82" rx="16" fill="${c}" fill-opacity=".7" stroke="#fff" stroke-width="4"/>`;
  return`<figure><svg viewBox="-8 -24 ${w*100+16} ${h*100+34}" aria-hidden="true">${scenery(D)}
- ${[...z.values()].map(q=>`<g ${at(q)}><rect x="3" y="3" width="94" height="94" rx="10" fill="#d8352a" opacity=".22"/><rect x="3" y="3" width="94" height="94" rx="10" fill="url(#hz)" opacity=".3"/></g>`).join('')}
+ ${lit.map(q=>`<rect ${at(q)} width="100" height="100" fill="#ffd83d" opacity=".5"/>`).join('')}${[...z.values()].map(q=>`<g ${at(q)}><rect x="3" y="3" width="94" height="94" rx="10" fill="#d8352a" opacity=".22"/><rect x="3" y="3" width="94" height="94" rx="10" fill="url(#hz)" opacity=".3"/></g>`).join('')}
  ${o.dots?`<path d="M${o.dots.map(q=>`${X(q)+50} ${Y(q)+60}`).join('L')}" fill="none" stroke="#7a1a10" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 17"/>`:''}
  ${o.show&&o.me?moves(D,g).map(m=>pad(m.to,m.watchers.length?'#ff9a86':m.kind=='move'?'#5b95ff':'#ffc93c')).join(''):''}
- ${all.map(([x,k])=>`<g ${at(x.at)}>${k=='caged'?`<g transform="translate(9 14) scale(.82)">${piece(x.t,k)}</g><g stroke="#5a3a18" stroke-width="6" stroke-linecap="round" fill="none"><path d="M14 88V22Q50 -14 86 22V88M32 88V10M50 88V4M68 88V10M10 88H90"/></g>`:piece(x.t,k)}</g>`).join('')}
+ ${all.map(([x,k])=>`<g ${at(x.at)}>${k=='lamp'?lampArt(x.t):k=='caged'?`<g transform="translate(9 14) scale(.82)">${piece(x.t,k)}</g><g stroke="#5a3a18" stroke-width="6" stroke-linecap="round" fill="none"><path d="M14 88V22Q50 -14 86 22V88M32 88V10M50 88V4M68 88V10M10 88H90"/></g>`:piece(x.t,k)+(x.shy?sweat:'')}</g>`).join('')}
  ${o.arrow?`<path d="M${X(o.arrow[0])+50} ${Y(o.arrow[0])+50}L${X(o.arrow[1])+50} ${Y(o.arrow[1])+50}" stroke="#2456b8" stroke-width="10" stroke-linecap="round" marker-end="url(#ar)"/>`:''}</svg>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`}
 const MOVE={
  P:['Pawn','Steps one tile up, or two on its first move. It captures only diagonally upwards, never straight ahead.'],
@@ -347,10 +362,18 @@ const RULES=[
  ()=>frame({map:['.....','..#..','.....'],foes:[{t:'R',at:[0,2]},{t:'B',at:[2,0]}],zone:1},'The rook sees along the top row, but not past the hedge below it.')],
 ['capturing','Capturing and statues','<p>Move onto a red piece to capture it. If another red piece watches that tile, you are captured right back, so check first.</p><p>A captured piece turns to stone on the tile you attacked from. Statues block paths and lines of sight. As a rook or queen, slide into one to push it one tile.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],arrow:[[1.7,.3],[1.4,.6]]},'The pawn captures diagonally.')+frame({map:OPEN(3,3),me:['P',[1,1]],stone:[{t:'R',at:[2,0]}]},'The rook is stone where the pawn stood.')+frame({map:OPEN(3,3),foes:[{t:'Q',at:[0,0]}],stone:[{t:'R',at:[1,0]}],me:['R',[2,0]],zone:1},'Pushed up, it blocks the queen’s column.')],
-['promotion','Promotion','<p>A pawn only moves upwards. When it reaches the top row it can’t go any further, and it becomes a queen, the strongest piece.</p><p>The queen takes the pawn’s place for the rest of the level. You can still change to your other pieces. Promotion is possible in levels 5 and 7, and there the queen’s button says “Promote a pawn”.</p>',
+['promotion','Promotion','<p>A pawn only moves upwards. When it reaches the top row it can’t go any further, and it becomes a queen, the strongest piece.</p><p>The queen takes the pawn’s place for the rest of the level. You can still change to your other pieces. Promotion is possible in levels 5 and 7 of the Hedge Garden, and there the queen’s button says “Promote a pawn”.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[1,1]],moved:1,arrow:[[.75,1],[.35,1]]},'One step from the top row.')+frame({map:OPEN(3,3),me:['Q',[0,1]],show:1},'The pawn is now a queen.')],
-['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>In the last level the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
+['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>In The King’s Run the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
  ()=>frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,0]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'Before your move.')+frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,1]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'After it, another column is watched.')],
+['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does.</p>',
+ ()=>frame({w:1,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1},'The rook guards the top row.')+frame({w:1,map:OPEN(3,3),foes:[{t:'R',at:[2,0]}],zone:1},'It took the bait, and the top row is free.')],
+['purple','Purple pieces: blockers','<p>Purple friends can’t capture and can’t be captured. They block every line, for red, for you and for light.</p><p>The number shows how many moves they have left.</p>',
+ ()=>frame({w:1,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[1,1]}],zone:1},'The rook sees the whole row.')+frame({w:1,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[0,1]}],zone:1},'Not past purple.')],
+['lanterns','Lanterns','<p>A lantern stands still and sees like the chess piece inside it. Every red piece in its light disappears.</p><p>Statues, purple pieces and you yourself block the light. Clear the way, or lure a red piece onto a glowing tile.</p>',
+ ()=>frame({w:1,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[0,1]}],foes:[{t:'N',at:[0,3]}]},'The statue keeps the knight in the dark.')+frame({w:1,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[1,1]}]},'Statue gone, knight gone.')],
+['palace','Runaways, pins and checkmate','<p><b>Runaways</b> have a sweat drop. Attack one and it runs, but only one piece can run each turn.</p><p><b>Pins:</b> a red piece can’t capture you if that would leave its own king open to attack.</p><p><b>Checkmate:</b> attack the king so that he can’t step away, and nobody can block or capture for him.</p>',
+ ()=>frame({w:2,map:OPEN(4,3),foes:[{t:'R',at:[0,0],shy:true},{t:'B',at:[0,2],shy:true}],me:['N',[2,1]]},'A fork: both are attacked.')+frame({w:2,map:OPEN(4,3),foes:[{t:'K',at:[0,3]}],pals:[{k:'blue',t:'R',at:[1,0]}],me:['R',[0,0]]},'Checkmate with two rooks.')],
 ['stars','Stars and hints','<p>Each level has three stars. One is for finishing. One asks for a different solution, such as fewer captures. One is for winning with watched tiles hidden and without being captured.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move.</p>',
  ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`]];
 $('rules').innerHTML=`<div class="bar"><h1>How to play</h1><div class="go" style="margin:0"><button id="rback">Back</button></div></div><div class="toc">${RULES.map(x=>`<button data-to="r-${x[0]}">${x[1]}</button>`).join('')}</div>`
@@ -365,7 +388,7 @@ $('teach').onclick=()=>{restart(0,true);view('play')};
 $('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
 $('rback').onclick=()=>view(from);$('rplay').onclick=()=>from=='play'?view('play'):$('start').onclick();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({hist,lv,peeked,caught,fails,now,from,guided,step,stepAt}));
-const start=d=>{const ok=d?.hist?.[0]?.enemies?.[0]?.id!==undefined&&WORLD.levels[d.lv];load(ok?d.lv:0);if(ok){({hist,peeked,caught,fails}=d);guided=!!d.guided;step=d.step||0;stepAt=d.stepAt||[]}draw();home();view(ok&&d.now||'home');if(ok&&d.from)from=d.from};
+const start=d=>{const ok=d?.hist?.[0]?.enemies?.[0]?.id!==undefined&&d.hist[0].pals&&LEVELS[d.lv];load(ok?d.lv:0);if(ok){({hist,peeked,caught,fails}=d);guided=!!d.guided;step=d.step||0;stepAt=d.stepAt||[]}draw();home();view(ok&&d.now||'home');if(ok&&d.from)from=d.from};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>

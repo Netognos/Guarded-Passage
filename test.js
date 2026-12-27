@@ -1,4 +1,4 @@
-const G=require('./engine.js'),A=require('assert'),W=require('./levels.js'),L=W.levels[0],s0=G.newGame(L);
+const G=require('./engine.js'),A=require('assert'),W={levels:require('./levels.js').flatMap(w=>w.levels)},L=W.levels[0],s0=G.newGame(L);
 // rule tests on open boards
 const B=(map,o={})=>({...L,map,exit:[-9,-9],cages:[],enemies:[],start:{type:'R',at:[4,4]},...o});
 const E8=Array(8).fill('........'),mv=(L,o={})=>G.moves(L,{...G.newGame(L),...o});
@@ -21,9 +21,26 @@ let x=B(E8,{enemies:[{t:'R',at:[0,2],patrol:[[0,2],[0,3],[0,4]]}]}),q=G.newGame(
 for(let i=0;i<5;i++){q=G.play(x,q,{to:q.at,kind:'move',watchers:[]});seq.push(q.enemies[0].at[1])}
 A.equal(seq.join(''),'34323');
 x=B(E8,{enemies:[{t:'R',at:[0,3]}]});q=G.play(x,G.newGame(x),G.moves(x,G.newGame(x)).find(m=>m.to+''=='4,3'));A(q.lost&&q.enemies[0].at+''=='4,3'&&!G.moves(x,q).length);
+// Friends, lanterns, pins and checkmate
+const F=(o)=>{const D=B(E8,o);return[D,G.newGame(D)]},go=(D,s,who,to)=>G.play(D,s,G.moves(D,s).find(m=>m.who===who&&m.to+''==to));
+let [D,s]=F({pals:[{k:'green',t:'R',at:[7,0]}],enemies:[{t:'R',at:[0,1]},{t:'B',at:[0,3]}]});
+s=go(D,s,'p0','6,0');A(s.pals.length==1);s=go(D,s,'p0','6,1');A(!s.pals.length&&s.baits==1&&s.enemies[0].at+''=='6,1');       // bait lures
+[D,s]=F({pals:[{k:'purple',t:'R',at:[7,2],left:1}],enemies:[{t:'R',at:[1,0]}]});
+A(G.attackers(D,s,[1,5]).length);s=go(D,s,'p0','1,2');A(!G.attackers(D,s,[1,5]).length&&!G.moves(D,s).some(m=>m.who));       // purple blocks, then is out of moves
+[D,s]=F({lamps:[{t:'R',at:[0,0]}],statues:[{t:'P',at:[0,3]}],enemies:[{t:'N',at:[0,6]}],start:{type:'R',at:[1,3]}});
+A(s.enemies.length==1&&!G.moves(D,s).some(m=>m.kind=='push'));                                                             // edge: can't push off the board
+[D,s]=F({lamps:[{t:'R',at:[1,0]}],statues:[{t:'P',at:[1,3]}],enemies:[{t:'N',at:[1,6]}],start:{type:'R',at:[3,3]}});
+s=G.play(D,s,G.moves(D,s).find(m=>m.kind=='push'));A(s.enemies.length);s=go(D,s,undefined,'1,1')||s;s=go(D,s,undefined,'4,1');A(!s.enemies.length&&!s.won);                                           // opened light removes red
+[D,s]=F({pins:true,pals:[{k:'blue',t:'R',at:[0,0]}],enemies:[{t:'K',at:[0,7]},{t:'B',at:[0,4]}],start:{type:'R',at:[5,6]}});
+A(!G.attackers(D,s,[2,6]).length&&G.attackers({...D,pins:false},s,[2,6]).length);                                          // pinned bishop is harmless
+[D,s]=F({goal:'mate',pals:[{k:'blue',t:'R',at:[1,0]}],enemies:[{t:'K',at:[0,7]}],start:{type:'R',at:[5,1]}});
+A(go(D,s,undefined,'0,1').won);A(!go(D,s,undefined,'5,7').won);                                                            // ladder mate, and a plain check
+[D,s]=F({enemies:[{t:'R',at:[0,0],shy:true}],start:{type:'R',at:[5,5]}});
+s=go(D,s,undefined,'5,0');A(s.lost);[D,s]=F({enemies:[{t:'B',at:[3,3],shy:true}],start:{type:'R',at:[5,5]}});
+s=go(D,s,undefined,'5,3');A(!s.lost&&s.enemies[0].at+''!='3,3');                                                           // shy piece runs
 const routes=[];
-for(const L of W.levels){const s=G.newGame(L);console.time('  '+L.name);const r=G.bestWay(L,s);console.timeEnd('  '+L.name);
+for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,s);console.log('  '+L.name,r.end.moves+' moves',G.earned(L,r.end,{blind:true}).length+' stars',Date.now()-t0+'ms');
  A.equal(G.earned(L,r.end,{blind:true}).length,3,L.name);
- let k=s;for(const m of r.path)k=m.kind=='transform'?(A(G.canTransform(L,k,m.form)),G.transform(k,m.form)):G.play(L,k,G.moves(L,k).find(x=>x.to+''==m.to+''));A(k.won&&!k.lost);
+ let k=s;for(const m of r.path)k=m.kind=='transform'?(A(G.canTransform(L,k,m.form)),G.transform(k,m.form)):G.play(L,k,G.moves(L,k).find(x=>x.who===m.who&&x.to+''==m.to+''));A(k.won&&!k.lost);
  routes.push(r.path.length)}
 console.log('all three stars reachable in one run on',routes.length,'levels');
