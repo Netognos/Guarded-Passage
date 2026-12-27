@@ -44,8 +44,8 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         errors, outside = [], []
-        async def page(w=900, h=780, init=None):
-            c = await browser.new_context(viewport={'width': w, 'height': h}); g = await c.new_page()
+        async def page(w=900, h=780, init=None, locale='en-GB'):
+            c = await browser.new_context(viewport={'width': w, 'height': h}, locale=locale); g = await c.new_page()
             g.on('pageerror', lambda e: errors.append(str(e)))
             g.on('request', lambda r: None if r.url.startswith((URL[:20], 'data:')) else outside.append(r.url))
             if init: await g.add_init_script(init)
@@ -77,18 +77,20 @@ async def main():
         check(f'{n} levels, every star the hints allow, {explained} explanations', not short, short)
 
         # The star for playing without help: replay the same moves by hand
-        async def solo(g):
-            await g.click('#toworlds2'); b = g.locator('#list button', has_text='Picnic'); i = await b.get_attribute('data-i'); await b.click()
-            path = await g.evaluate("i => { const L = WORLDS.flatMap(w => w.levels)[i]; return bestWay(L, newGame(L)).path.map(m => ({ to: m.to, who: m.who || '' })); }", int(i))
-            await g.click('#again') if await g.is_visible('#again') else None
+        async def solo(g, i):
+            await g.click('#toworlds2'); await g.click(f'#list [data-i="{i}"]')
+            path = await g.evaluate("i => { const L = WORLDS.flatMap(w => w.levels)[i]; return bestWay(L, newGame(L)).path.map(m => ({ form: m.form, to: m.to + '', who: m.who || '' })); }", i)
             for m in path:
                 await settle(g)
-                b = g.locator(f'#forms [data-own="{m["who"]}"]') if m['who'] else g.locator('#forms [data-t]').first
-                if await b.is_enabled(): await b.click()
-                await g.locator(f'.dest[aria-label*="row {m["to"][0] + 1}, column {m["to"][1] + 1}"] .pad').click(force=True)
+                if m.get('form'): await g.click(f'#forms [data-t="{m["form"]}"]'); continue
+                b = g.locator(f'#forms [data-own="{m["who"]}"]') if m['who'] else g.locator('#forms [data-t]:not([disabled])').first
+                if await g.locator('#forms [data-own]').count() and await b.count() and await b.is_enabled(): await b.click()
+                await g.locator(f'.dest[data-to="{m["to"]}"] .pad').click(force=True)
             await g.wait_for_selector('#win:not([hidden])')
             return await g.inner_text('#wintext')
-        t = await solo(g); check('star without undo or hints', 'All three' in t, t)
+        alone = await g.evaluate("WORLDS.flatMap(w => w.levels).flatMap((l, i) => l.stars.some(s => s.solo) ? [i] : [])")
+        bad = [(i + 1, t) for i in alone if 'All three' not in (t := await solo(g, i))]
+        check(f'{len(alone)} stars without undo or hints', not bad, bad)
         stars = await g.evaluate("Object.keys(localStorage).filter(k => k.startsWith('ca-stars-')).reduce((n, k) => n + JSON.parse(localStorage[k]).length, 0)")
         check('all stars saved', stars == n * 3, stars)
 
@@ -101,9 +103,9 @@ async def main():
         await g.go_back(); check('Back again goes Home', await g.is_visible('#start') and 'Continue' in await g.inner_text('#start'))
 
         # Captured, then try again; third failure offers a move
-        g = await page(); await g.evaluate("localStorage.setItem('ca-tutorial', '1')"); await g.click('#toworlds'); await g.click('#list [data-i="0"]')
+        g = await page(); await g.evaluate("localStorage.setItem('ca-tutorial', '1')"); await g.click('#toworlds'); await g.click('#list [data-i="48"]')
         for i in range(3):
-            await g.locator('.dest[aria-label*=watched] .pad').first.click(force=True); await g.wait_for_selector('#over:not([hidden])')
+            await g.locator('.dest[data-watched] .pad').first.click(force=True); await g.wait_for_selector('#over:not([hidden])')
             seen = await g.is_visible('#help')
             await g.click('#retry')
         check('captured three times offers help', seen)
@@ -119,15 +121,29 @@ async def main():
             g = await page(init=init); await g.click('#start'); await settle(g); check(name, await g.is_visible('#coach'))
 
         # Phones: board and piece buttons on one screen, nothing wider than the screen
-        for w, h in ((360, 740), (390, 844)):
-            g = await page(w, h); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-seen-' + l.id, '1'))"); await g.reload()
+        for w, h, lang in ((360, 740, 'en'), (360, 740, 'nl'), (360, 740, 'fr'), (390, 844, 'nl')):
+            g = await page(w, h, locale=lang); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-seen-' + l.id, '1'))"); await g.reload()
             bad = []
-            for i in (6, 15, 27, 47):
+            for i in (4, 6, 15, 27, 47, 54):
                 await g.click('#toworlds' if await g.is_visible('#toworlds') else '#toworlds2'); await g.click(f'#list [data-i="{i}"]'); await settle(g)
                 m = await g.evaluate("[document.querySelector('#forms').getBoundingClientRect().bottom, document.documentElement.scrollWidth, Math.min(...[...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => b.offsetHeight))]")
                 if m[0] > h or m[1] > w or m[2] < 44: bad.append((i + 1, m))
-            check(f'phone {w}x{h}', not bad, bad)
-            if w == 390: await g.screenshot(path='/tmp/phone.png')
+            check(f'phone {w}x{h} {lang}', not bad, bad)
+
+        # Languages: follow the browser, switch by hand, remember it, and leave no English behind
+        for lang, start, play in (('nl', 'Start', 'Werelden'), ('fr', 'Jouer', 'Mondes')):
+            g = await page(locale=lang + '-BE')
+            ok = await g.inner_text('#toworlds') == play and await g.inner_text('#start') == start
+            await g.click('#learn'); await g.click('#rback'); await g.click('#toworlds')
+            for i in range(n):
+                await g.click(f'#list [data-i="{i}"]'); await settle(g)
+                while await g.is_visible('#cnext'): await g.click('#cnext')
+                if await g.is_visible('#cskip'): await g.click('#cskip')
+                await hint(g); await follow(g); await g.click('#toworlds2')
+            missing = await g.evaluate("[...(window.missing || [])]")
+            check(f'{lang}: {n} levels, no text missing', ok and not missing, missing[:5])
+        await g.click('#wback'); await g.click('#langs [data-l="en"]'); await g.reload()
+        check('chosen language is remembered', await g.inner_text('#learn') == 'Rules' and await g.evaluate('document.documentElement.lang') == 'en')
 
         fonts = await g.evaluate("document.fonts.ready.then(f => [...f].filter(x => x.status == 'loaded').length)")
         check('own fonts load', fonts >= 2, fonts)

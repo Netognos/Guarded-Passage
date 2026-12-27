@@ -1,4 +1,4 @@
-const G=require('./engine.js'),A=require('assert'),W={levels:require('./levels.js').flatMap(w=>w.levels)},L=W.levels[0],s0=G.newGame(L);
+const G=require('./engine.js'),A=require('assert'),W={levels:require('./levels.js').flatMap(w=>w.levels)},L=W.levels.find(l=>l.id=='guarded-passage'),s0=G.newGame(L);
 // rule tests on open boards
 const B=(map,o={})=>({...L,map,exit:[-9,-9],cages:[],enemies:[],start:{type:'R',at:[4,4]},...o});
 const E8=Array(8).fill('........'),mv=(L,o={})=>G.moves(L,{...G.newGame(L),...o});
@@ -57,3 +57,8 @@ for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,
  let k=s;for(const m of r.path)k=m.kind=='transform'?(A(G.canTransform(L,k,m.form)),G.transform(k,m.form)):G.play(L,k,G.moves(L,k).find(x=>x.who===m.who&&x.to+''==m.to+''));A(k.won&&!k.lost);
  routes.push(r.path.length)}
 console.log('all three stars reachable in one run on',routes.length,'levels');
+// Translations: every text in both languages, nothing left over
+const{TEXT}=require('./lang.js'),texts=require('./tools/texts.js');
+A.deepEqual(texts.filter(k=>TEXT[k]?.filter(Boolean).length!=2),[],'missing translations');
+A.deepEqual(Object.keys(TEXT).filter(k=>!texts.includes(k)),[],'translations nobody uses');
+console.log(texts.length,'texts in Dutch and French');
