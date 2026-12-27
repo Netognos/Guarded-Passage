@@ -34,24 +34,39 @@ function sight(L, s, p, up, me) {
   }
   return out;
 }
+// Same question as sight() for one square, without building the list. The solver asks this constantly.
+function sees(L, s, p, q, up, me) {
+  const r = q[0] - p.at[0], c = q[1] - p.at[1], ar = Math.abs(r), ac = Math.abs(c), t = p.t;
+  if (!r && !c) return false;
+  if (t === 'P') return ac === 1 && r === (up ? -1 : 1);
+  if (t === 'N') return ar + ac === 3 && ar && ac ? true : false;
+  if (t === 'K') return ar < 2 && ac < 2;
+  if (!((t !== 'B' && (!r || !c)) || (t !== 'R' && ar === ac))) return false;
+  const dr = Math.sign(r), dc = Math.sign(c);
+  for (let y = p.at[0] + dr, x = p.at[1] + dc; y !== q[0] || x !== q[1]; y += dr, x += dc) {
+    const z = [y, x];
+    if (L.map[y][x] !== '.' || solid(s, z) || (me && s.at && same(z, s.at))) return false;
+  }
+  return true;
+}
 const lightOf = (L, s, l) => sight(L, s, l, true, true);
 // Does the player's side attack square q? Bait and purple pieces never capture, so they don't count.
 function covered(L, s, q) {
-  if (s.at && sight(L, s, { t: s.form, at: s.at }, true).some(a => same(a, q))) return true;
-  return s.pals.some(p => p.k === 'blue' && sight(L, s, p, true, true).some(a => same(a, q))) ||
-    s.lamps.some(l => lightOf(L, s, l).some(a => same(a, q)));
+  return !!(s.at && sees(L, s, { t: s.form, at: s.at }, q, true)) ||
+    s.pals.some(p => p.k === 'blue' && sees(L, s, p, q, true, true)) || s.lamps.some(l => sees(L, s, l, q, true, true));
 }
 // The board after a red piece lands on q, taking whatever stood there.
 const landed = (s, e, q) => ({ ...s, at: s.at && same(s.at, q) ? null : s.at, pals: s.pals.filter(p => !same(p.at, q)),
   enemies: s.enemies.map(x => x.id === e.id ? { ...x, at: q } : x) });
 // Squares one enemy can capture on. The hero never shields the squares behind him.
 // In strict levels red pieces obey chess: no capture may leave their own king attacked.
+const guard = (L, s, e) => strict(L) && (e.t === 'K' ? e : (L.pins || L.goal === 'mate') && s.enemies.find(x => x.t === 'K'));
+const legal = (L, s, e, q, k = guard(L, s, e)) => !k || !covered(L, landed(s, e, q), e === k ? q : k.at);
 function attacksOf(L, s, e) {
-  const out = sight(L, s, e);
-  const k = strict(L) && (e.t === 'K' ? e : (L.pins || L.goal === 'mate') && s.enemies.find(x => x.t === 'K'));
-  return k ? out.filter(q => { const n = landed(s, e, q); return !covered(L, n, e === k ? q : k.at); }) : out;
+  const k = guard(L, s, e), out = sight(L, s, e);
+  return k ? out.filter(q => legal(L, s, e, q, k)) : out;
 }
-const attackers = (L, s, q) => s.enemies.filter(e => attacksOf(L, s, e).some(a => same(a, q)));
+const attackers = (L, s, q) => s.enemies.filter(e => sees(L, s, e, q) && legal(L, s, e, q));
 // Squares where the hero would be captured if he stood there now.
 function watched(L, s) {
   const out = [];
@@ -67,8 +82,7 @@ function watched(L, s) {
 // Lanterns remove what they see, again and again until nothing red is left in the light.
 function settle(L, n) {
   for (let hit = n.lamps.length > 0; hit;) {
-    const lit = n.lamps.flatMap(l => lightOf(L, n, l));
-    const left = n.enemies.filter(e => (e.t === 'K' && L.goal === 'mate') || !lit.some(q => same(q, e.at)));
+    const left = n.enemies.filter(e => (e.t === 'K' && L.goal === 'mate') || !n.lamps.some(l => sees(L, n, l, e.at, true, true)));
     hit = left.length < n.enemies.length;
     n.burnt = [...(n.burnt || []), ...n.enemies.filter(e => !left.includes(e)).map(e => e.at)];
     n.enemies = left;
@@ -221,7 +235,7 @@ function moves(L, s) {
     const n = apply(L, s, m);
     m.watchers = [];
     if (n.won && L.goal) continue;
-    const see = n.enemies.map(e => [e, attacksOf(L, n, e)]), on = q => see.filter(z => z[1].some(a => same(a, q))).map(z => z[0]);
+    const on = q => attackers(L, n, q);
     for (const q of [n.at, ...n.pals.filter(p => p.k === 'blue').map(p => p.at)]) {
       m.watchers = on(q);
       if (m.watchers.length) { m.victim = q; break; }
@@ -244,22 +258,22 @@ function canTransform(L, s, t) {
 }
 const transform = (s, t) => ({ ...s, form: t, swaps: s.swaps + 1 });
 
-// run.blind: watched tiles stayed hidden and the player was never captured in this attempt.
+// run.solo: no hint and no undo was used. run.blind: watched tiles stayed hidden and the player was never captured in this attempt.
 const earned = (L, s, run = {}) => !s.won ? [] : L.stars.filter(x =>
-  (!x.finishAs || s.form === x.finishAs) && (!x.blind || run.blind) && s.captures >= (x.minCaptures || 0) &&
+  (!x.finishAs || s.form === x.finishAs) && (!x.blind || run.blind) && (!x.solo || run.solo) && s.captures >= (x.minCaptures || 0) &&
   s.pushes <= (x.maxPushes ?? 99) && s.swaps <= (x.maxSwaps ?? 99) && s.captures <= (x.maxCaptures ?? 99) &&
   s.baits <= (x.maxBaits ?? 99) && s.slides <= (x.maxSlides ?? 99) &&
   s.moves <= (x.maxMoves ?? 999)).map(x => x.id);
 // Stars this attempt can no longer earn.
-const missed = (L, s, run = {}) => L.stars.filter(x => (x.blind && !run.blind) || s.pushes > (x.maxPushes ?? 99) ||
+const missed = (L, s, run = {}) => L.stars.filter(x => (x.blind && !run.blind) || (x.solo && !run.solo) || s.pushes > (x.maxPushes ?? 99) ||
   s.swaps > (x.maxSwaps ?? 99) || s.captures > (x.maxCaptures ?? 99) || s.baits > (x.maxBaits ?? 99) || s.slides > (x.maxSlides ?? 99) ||
   s.moves > (x.maxMoves ?? 999)).map(x => x.id);
 // Shortest way to win that also earns every star still open, or just the shortest win if there is none.
 function bestWay(L, s, cap = 60000) {
-  const open = L.stars.filter(x => !x.blind && !missed(L, s, { blind: true }).includes(x.id)).map(x => x.id);
+  const open = L.stars.filter(x => !x.blind && !missed(L, s, { blind: true, solo: true }).includes(x.id)).map(x => x.id);
   const count = n => ['Swaps', 'Pushes', 'Captures', 'Moves', 'Baits', 'Slides'].map(k => L.stars.some(x => x['max' + k]) ? n[k.toLowerCase()] : '').join();
-  const ok = n => !missed(L, n, { blind: true }).some(i => open.includes(i));
-  return solve(L, s, (m, n) => ok(n), n => { const g = earned(L, n); return n.won && open.every(i => g.includes(i)); }, { extra: count, cap })
+  const ok = n => !missed(L, n, { blind: true, solo: true }).some(i => open.includes(i));
+  return solve(L, s, (m, n) => ok(n), n => { const g = earned(L, n, { solo: true }); return n.won && open.every(i => g.includes(i)); }, { extra: count, cap })
     || solve(L, s, undefined, undefined, { cap });
 }
 function tipFor(L, s) {
@@ -285,4 +299,4 @@ function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '',
   }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = { sight, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, apply, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };
+if (typeof module !== 'undefined') module.exports = { sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, apply, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };

@@ -38,9 +38,22 @@ A(go(D,s,undefined,'0,1').won);A(!go(D,s,undefined,'5,7').won);                 
 [D,s]=F({enemies:[{t:'R',at:[0,0],shy:true}],start:{type:'R',at:[5,5]}});
 s=go(D,s,undefined,'5,0');A(s.lost);[D,s]=F({enemies:[{t:'B',at:[3,3],shy:true}],start:{type:'R',at:[5,5]}});
 s=go(D,s,undefined,'5,3');A(!s.lost&&s.enemies[0].at+''!='3,3');                                                           // shy piece runs
+// sees() must always agree with sight(), on random boards
+let seed=7;const rnd=n=>(seed=seed*48271%2147483647)%n;
+for(let k=0;k<4000;k++){const map=Array.from({length:6},()=>Array.from({length:6},()=>rnd(4)?'.':'#').join('')),D={map},p={t:'PRNBQK'[rnd(6)],at:[rnd(6),rnd(6)]},
+ z={at:[rnd(6),rnd(6)],enemies:[{at:[rnd(6),rnd(6)]}],statues:[{at:[rnd(6),rnd(6)]}],cages:[],pals:[],lamps:[]},up=!rnd(2),me=!rnd(2),list=G.sight(D,z,p,up,me);
+ map.forEach((w,r)=>[...w].forEach((c,x)=>{if(c=='.')A.equal(!!G.sees(D,z,p,[r,x],up,me),list.some(q=>q+''==r+','+x))}))}
+// Level data
+const seen=new Set;
+for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+L.id);seen.add(L.id);A.equal(new Set(L.map.map(r=>r.length)).size,1);
+ const at=[s.at,...[s.enemies,s.pals,s.lamps,s.statues,s.cages].flat().map(x=>x.at)];A.equal(new Set(at.map(String)).size,at.length,'overlap in '+L.id);
+ for(const[r,c]of at)A.equal(L.map[r][c],'.',L.id);if(!L.goal)A.equal(L.map[L.exit[0]][L.exit[1]],'.',L.id);A(L.tips.at(-1).text&&L.clue&&L.idea&&L.stars.length==3,L.id);
+ // The second star has to be missable, or it means nothing
+ const x=L.stars[1],k=Object.keys(x).find(k=>/^(max|min)/.test(k));
+ if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
 const routes=[];
-for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,s);console.log('  '+L.name,r.end.moves+' moves',G.earned(L,r.end,{blind:true}).length+' stars',Date.now()-t0+'ms');
- A.equal(G.earned(L,r.end,{blind:true}).length,3,L.name);
+for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,s);console.log('  '+L.name,r.end.moves+' moves',G.earned(L,r.end,{blind:true,solo:true}).length+' stars',Date.now()-t0+'ms');
+ A.equal(G.earned(L,r.end,{blind:true,solo:true}).length,3,L.name);
  let k=s;for(const m of r.path)k=m.kind=='transform'?(A(G.canTransform(L,k,m.form)),G.transform(k,m.form)):G.play(L,k,G.moves(L,k).find(x=>x.who===m.who&&x.to+''==m.to+''));A(k.won&&!k.lost);
  routes.push(r.path.length)}
 console.log('all three stars reachable in one run on',routes.length,'levels');

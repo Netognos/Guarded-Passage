@@ -557,7 +557,7 @@ const WORLDS = [
   goal: "king",
   stars: [
     {"id":"exit","text":"Stop the king"},
-    {"id":"fast","text":"Finish in 8 moves or fewer","maxMoves":8},
+    {"id":"solo","text":"Win without undo or hints","solo":true},
     {"id":"blind","text":"Win with watched tiles hidden, without being captured","blind":true}],
   clue: "Use the bait to clear your way out. Then get to the row where his path ends.",
   tips: [

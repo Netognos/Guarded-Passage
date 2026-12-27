@@ -4,16 +4,19 @@ A chess puzzle adventure for the browser. You are a chess piece in a garden full
 
 ## Play
 
-Open `index.html` in a browser. There is nothing to install or build. The fonts load from Google Fonts, with fallbacks when offline.
+Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites or sent anywhere: stars and the level in progress stay in the player's own browser.
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `index.html` | Home screen, rules page, board and artwork |
+| `index.html` | Page and styles |
+| `game.js` | Screens, board, artwork, explanations, hints and saving |
 | `engine.js` | Rules: moves, watched tiles, captures, statues, transforming, promotion, patrols, stars, solver |
 | `levels.js` | The levels, as data only |
-| `test.js` | Checks the rules, and that all three stars can be earned in one run on every level |
+| `test.js` | Checks the rules and the level data, and that all three stars can be earned in one run on every level |
+| `tools/play-all.py` | Plays the whole game in a real browser, and checks refresh, Back, keyboard, phones and damaged saves |
+| `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
 | `tools/find-levels.js` | Searches for level layouts like those in world 1 |
 | `tools/difficulty.js` | Scores how hard each level is; worlds 2 to 6 are sorted by it, with a king finale last where there is one |
 | `tools/find-worlds.js` | Searches for layouts with friends, lanterns, pins or checkmate |
@@ -22,7 +25,10 @@ Open `index.html` in a browser. There is nothing to install or build. The fonts 
 
 ```
 node test.js
+python3 tools/play-all.py
 ```
+
+The second one needs Python with Playwright and takes a few minutes.
 
 ## Add a level
 
