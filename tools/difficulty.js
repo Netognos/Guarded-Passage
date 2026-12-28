@@ -49,5 +49,5 @@ module.exports = (L, cap = 60000, tries = 300, big = tries > 100) => {
   return { states: nodes.length, steps, open: good / all, choice: all / live, ways, effort, score: Math.log2(effort) * 10 };
 };
 if (require.main === module) for (const w of require('../levels.js')) { console.log('\n' + w.name); w.levels.forEach((L, i) => {
-  if (w.parts && w.parts.length * 4 === w.levels.length && i % 4 === 0) console.log('  ' + w.parts[i / 4]);
+  if (w.parts && i % 8 === 0) console.log('  ' + w.parts[i / 8]);
   const r = module.exports(L); console.log('  ' + String(i + 1).padStart(3) + ' ' + L.id.padEnd(26) + (r.score || 0).toFixed(1).padStart(6) + '  steps ' + r.steps + '  open ' + (r.open?.toFixed(2) || '   ?') + '  choice ' + (r.choice || 0).toFixed(1) + '  ways ' + r.ways + '  positions ' + r.states); }); }

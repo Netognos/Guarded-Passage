@@ -1,6 +1,6 @@
 # Guarded Passage
 
-A chess puzzle adventure for the browser, in English, Dutch and French. You are a chess piece in a garden full of red ones. There are 152 levels, all open from the start, in three sections: Beginner, Intermediate and Advanced. Their pace follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. Every section has the same twelve themes with four levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. The page “For grown-ups” in the game explains what each theme trains and where it is found in the books.
+A chess puzzle adventure for the browser, in English, Dutch and French. You are a chess piece in a garden full of red ones. There are 296 levels, all open from the start, in three sections: Beginner, Intermediate and Advanced. Their pace follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. Every section has the same twelve themes with eight levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. The page “For grown-ups” in the game explains what each theme trains and where it is found in the books.
 
 ## Play
 
@@ -21,7 +21,7 @@ Each player makes a profile with a name and a piece, and has their own stars and
 | `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, refresh, Back, keyboard, phones, languages and damaged saves |
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |
-| `tools/difficulty.js` | Measures how hard a level is and how much freedom it gives, by letting a careful beginner wander through it. Within a theme the four levels get harder |
+| `tools/difficulty.js` | Measures how hard a level is and how much freedom it gives, by letting a careful beginner wander through it. Within a theme the eight levels get harder |
 | `tools/make-levels.js` | Makes levels for a theme: its idea has to be needed, it aims for a difficulty, and it prefers many routes and few dead ends |
 
 ## Test
@@ -31,7 +31,7 @@ node test.js
 python3 tools/play-all.py
 ```
 
-The second one needs Python with Playwright and takes about fifteen minutes. With `--quick` it skips playing every level.
+The second one needs Python with Playwright and takes about half an hour. With `--quick` it skips playing every level.
 
 ## Add a level
 

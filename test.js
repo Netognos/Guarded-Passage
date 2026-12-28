@@ -63,13 +63,14 @@ for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+
  // The second star has to be missable, or it means nothing
  const x=L.stars[1],k=Object.keys(x).find(k=>/^(max|min)/.test(k));
  if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(L.goal!='king'||L.enemies.some(e=>e.route));A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
-// Every theme has four levels that get harder, and the stored ratings are what the tool still measures
+// Every theme has eight levels that get harder, and the stored ratings are what the tool still measures
 const hard=require('./tools/difficulty.js'),SETS=require('./levels.js');
-for(const w of SETS){A.equal(w.levels.length,w.parts.length*4,w.name);w.levels.forEach((l,i)=>{A(l.rating>0,l.id);
-  if(i%4&&w.parts[i>>2]!='First steps'&&w.parts[i>>2]!='More first steps')A(l.rating>=w.levels[i-1].rating,l.id+' is easier than the level before');
+for(const w of SETS){A.equal(w.levels.length,w.parts.length*8,w.name);w.levels.forEach((l,i)=>{A(l.rating>0,l.id);
+  if(i%8&&w.parts[i>>3]!='First steps')A(l.rating>=w.levels[i-1].rating,l.id+' is easier than the level before');
   if(l.rating<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-l.rating)<.06,'rating of '+l.id)});
  console.log('  '+w.name,w.levels.map(l=>l.rating.toFixed(0)).join(' '))}
-for(const p of SETS[1].parts){const at=w=>w.levels.slice(w.parts.indexOf(p)*4,w.parts.indexOf(p)*4+4).reduce((n,l)=>n+l.rating,0);A(at(SETS[0])<at(SETS[1])&&at(SETS[1])<at(SETS[2]),p+' does not get harder from section to section')}
+for(const p of SETS[1].parts){const at=w=>w.levels.slice(w.parts.indexOf(p)*8,w.parts.indexOf(p)*8+8).reduce((n,l)=>n+l.rating,0);A(at(SETS[0])<at(SETS[1])&&at(SETS[1])<at(SETS[2]),p+' does not get harder from section to section')}
+{const seen=new Map;for(const l of SETS.flatMap(w=>w.levels)){const k=l.map.join()+l.start.at+l.exit;A(!seen.has(k),l.id+' is the same board as '+seen.get(k));seen.set(k,l.id)}}
 const routes=[];
 for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,s);console.log('  '+L.name,r.end.moves+' moves',G.earned(L,r.end,{blind:true,solo:true}).length+' stars',Date.now()-t0+'ms');
  A.equal(G.earned(L,r.end,{blind:true,solo:true}).length,3,L.name);

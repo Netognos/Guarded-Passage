@@ -97,7 +97,7 @@ const GEM='<path transform="translate(17 18) scale(2.75)" d="M12 2l3 6.500 7 .8-
 const live=new Map;
 function load(i){
  lv=i;L=LEVELS[i];tab=L.w;sel=null;plan=null;flash=[];STEPS=stepsOf(i);const h=L.map.length,w=L.map[0].length;live.clear();
- $('wrap').style.setProperty('--a',(w*100+28)/(h*100+46));page=L.n-1>>2;$('board').setAttribute('viewBox',`-14 -30 ${w*100+28} ${h*100+46}`);
+ $('wrap').style.setProperty('--a',(w*100+28)/(h*100+46));page=L.n-1>>3;$('board').setAttribute('viewBox',`-14 -30 ${w*100+28} ${h*100+46}`);
  $('board').innerHTML=`${scenery(L)}<g id="light"></g><g id="zone"></g><g id="way" fill="none" stroke="#7a1a10" stroke-width="7" stroke-linecap="round"></g><g id="pads"></g><g id="gems" pointer-events="none"></g><g id="pcs" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="spot" pointer-events="none"></g>`;
  $('where').textContent=`${T(WORLDS[L.w].name)}: ${T(L.name)}`;
 }
@@ -125,7 +125,7 @@ function stars(got){const gone=S().won?[]:missed(L,S(),run());return L.stars.map
 const left=s=>{const k=s.enemies.find(e=>e.route);return k.route.length-1-(k.step||0)};
 // The Guarded Passage has its own coach, for players who press “Explain this level”. A step either explains (info) or waits until its goal is reached.
 // The marked tile is solved from wherever the player stands, so leaving the suggested route is fine.
-// Longer worlds show their levels four at a time, one theme per page.
+// Longer worlds show their levels eight at a time, one theme per page.
 let page=0;
 let guided=false,step=0,stepAt=[],ready=false;
 // Every level that brings something new has its own explanation, shown the first time it is played.
@@ -218,7 +218,7 @@ function draw(){
  $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2;$('hint').disabled=s.won||!!s.lost;$('explain').hidden=!explained(lv);
  $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
  const size=WORLDS[L.w].levels.length,part=WORLDS[L.w].parts[page];
- $('levels').innerHTML=`<div id="page"><button data-p="-1" aria-label="${T('Earlier levels')}" ${page?'':'disabled'}>‹</button><span>${T(part)}<small>${T('Levels {a} to {b} of {c}',{a:page*4+1,b:page*4+4,c:size})}</small></span><button data-p="1" aria-label="${T('Later levels')}" ${page*4+4<size?'':'disabled'}>›</button></div>`+LEVELS.map((l,i)=>l.w!=L.w||l.n-1>>2!=page?'':`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="${T('Level {n}, {name}, {s} of 3 stars',{n:l.n,name:T(l.name),s:best[l.id].length})}" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
+ $('levels').innerHTML=`<div id="page"><button data-p="-1" aria-label="${T('Earlier levels')}" ${page?'':'disabled'}>‹</button><span>${T(part)}<small>${T('Levels {a} to {b} of {c}',{a:page*8+1,b:page*8+8,c:size})}</small></span><button data-p="1" aria-label="${T('Later levels')}" ${page*8+8<size?'':'disabled'}>›</button></div>`+LEVELS.map((l,i)=>l.w!=L.w||l.n-1>>3!=page?'':`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="${T('Level {n}, {name}, {s} of 3 stars',{n:l.n,name:T(l.name),s:best[l.id].length})}" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
  $('win').hidden=!s.won;$('next').hidden=lv==LEVELS.length-1;$('next').textContent=LEVELS[lv+1]?.n==1?T('To {name}',{name:T(WORLDS[L.w+1].name)}):T('Next level');$('over').hidden=!s.lost;
  if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
   $('over').querySelector('h2').textContent=T(esc?'The king got away':'Caught!');
@@ -295,7 +295,7 @@ function home(){
  $('start').onclick=()=>{if(!player)return view('players');if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
  $('tabs').innerHTML=WORLDS.map((w,k)=>`<button data-w="${k}" class="${k==tab?'on':''}" aria-pressed="${k==tab}">${T(w.name)}<small>${T('{a} of {b} stars',{a:LEVELS.reduce((n,l)=>n+(l.w==k?best[l.id].length:0),0),b:w.levels.length*3})}</small></button>`).join('');
  const w=WORLDS[tab];
- $('list').innerHTML=LEVELS.map((l,i)=>l.w!=tab?'':(l.n%4==1?`<h2 class="t">${T(w.parts[l.n-1>>2])}</h2>`:'')+`<button data-i="${i}" class="${did[l.id]?'done':''}" aria-label="${T('Level {n}, {name}, {s} of 3 stars',{n:l.n,name:T(l.name),s:best[l.id].length})}${did[l.id]?', '+T('done'):''}"><big>${l.n}</big><span>${T(l.name)}</span><small>${l.stars.map((x,z)=>starSvg(best[l.id].length>z)).join(' ')}${did[l.id]?` <b class="tick" aria-hidden="true">✓</b>`:''}</small></button>`).join('');
+ $('list').innerHTML=LEVELS.map((l,i)=>l.w!=tab?'':(l.n%8==1?`<h2 class="t">${T(w.parts[l.n-1>>3])}</h2>`:'')+`<button data-i="${i}" class="${did[l.id]?'done':''}" aria-label="${T('Level {n}, {name}, {s} of 3 stars',{n:l.n,name:T(l.name),s:best[l.id].length})}${did[l.id]?', '+T('done'):''}"><big>${l.n}</big><span>${T(l.name)}</span><small>${l.stars.map((x,z)=>starSvg(best[l.id].length>z)).join(' ')}${did[l.id]?` <b class="tick" aria-hidden="true">✓</b>`:''}</small></button>`).join('');
 }
 $('art').insertAdjacentHTML('afterbegin',art());
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.w;home();$('tabs').querySelector('.on').focus()}};
