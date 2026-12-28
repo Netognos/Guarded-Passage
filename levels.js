@@ -3906,6 +3906,39 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
+  id: "tower-climber",
+  name: "Tower Climber",
+  idea: "Pawn adventures",
+  rating: 77.1,
+  map: [
+    ".#.##.",
+    "...#.#",
+    "..#.##",
+    "#..##.",
+    "...###",
+    "......",
+    "#.#...",
+    "..#..."],
+  start: {"type":"P","at":[7,1]},
+  available: ["P"],
+  enemies: [
+    {"t":"R","at":[0,0]},
+    {"t":"R","at":[4,2]},
+    {"t":"N","at":[3,1]}],
+  exit: [3,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+  clue: "Hedges close in the gate on every side. Which piece can jump over them?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
   id: "a-friend-for-the-pawn",
   name: "A Friend for the Pawn",
   idea: "Pawn adventures",
@@ -3934,39 +3967,6 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "tower-climber",
-  name: "Tower Climber",
-  idea: "Pawn adventures",
-  rating: 80.9,
-  map: [
-    ".#.##.",
-    "...#.#",
-    "..#.##",
-    "#..##.",
-    "...###",
-    "......",
-    "#.#...",
-    "..#..."],
-  start: {"type":"P","at":[7,1]},
-  available: ["P"],
-  enemies: [
-    {"t":"R","at":[0,0]},
-    {"t":"R","at":[4,2]},
-    {"t":"N","at":[3,1]}],
-  exit: [0,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]

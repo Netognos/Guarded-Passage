@@ -4,7 +4,7 @@ A chess puzzle adventure for the browser, in English, Dutch and French. You are 
 
 ## Play
 
-Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites or sent anywhere: players, stars and the level in progress stay in the browser on that device. For dependable saving, play it from a web address (such as GitHub Pages) rather than as a loose file.
+Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites. Players, stars and the level in progress stay in the browser on that device. The public site only tells GoatCounter that there was a visit, and whether somebody played, without names or cookies (`tally` in `game.js`). For dependable saving, play it from a web address (such as GitHub Pages) rather than as a loose file.
 
 Each player makes a profile with a name and a piece, and has their own stars and progress. The scoreboard compares everyone who plays on the same device.
 

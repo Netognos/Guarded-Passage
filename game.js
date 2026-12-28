@@ -273,17 +273,17 @@ $('hint').onclick=()=>{
   draw()},30)};
 addEventListener('keydown',e=>{if($('play').hidden)return;if(e.ctrlKey&&e.key!='z'||e.metaKey&&e.key!='z'||e.altKey)return;const k=e.key.toLowerCase();if(k=='z'||k=='u')undo();else if('rpnbqk'.includes(k)&&k.length==1&&!e.ctrlKey&&!e.metaKey)become(k.toUpperCase())});
 // Home screen
-function hedgeRow(y,h,fill,hi,n,k){let o=`<rect x="-400" y="${y}" width="2000" height="${h}" fill="${fill}"/>`;for(let i=0;i<n;i++){const x=-400+i*2000/n;o+=`<circle cx="${x+(i*k)%17}" cy="${y+(i*k)%13}" r="${2000/n*.72}" fill="${i%3?fill:hi}"/>`}return o}
+function hedgeRow(y,h,fill,hi,n,k){let o=`<rect x="-1400" y="${y}" width="4000" height="${h}" fill="${fill}"/>`;for(let i=0;i<n;i++){const x=-1400+i*4000/n;o+=`<circle cx="${x+(i*k)%17}" cy="${y+(i*k)%13}" r="${4000/n*.72}" fill="${i%3?fill:hi}"/>`}return o}
 function art(){
  const put=(t,k,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${piece(t,k)}</g>`;
  let path='';const Y0=300,Y1=560,f=i=>Y0+(Y1-Y0)*(i/7)**1.7,X0=(c,y)=>600+(c-3)*(26+(y-Y0)*.62);
  for(let i=0;i<7;i++)for(let c=0;c<6;c++){const a=f(i),b=f(i+1);path+=`<path d="M${X0(c,a)} ${a}H${X0(c+1,a)}L${X0(c+1,b)} ${b}H${X0(c,b)}Z" fill="${(i+c)%2?'#dcb577':'#f3dcab'}"/>`}
- return`<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffb98a"/></linearGradient></defs>
- <rect x="-400" width="2000" height="560" fill="url(#sky)"/><circle cx="820" cy="190" r="62" fill="#fff4cf"/>
+ return`<svg viewBox="0 0 1200 520" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffb98a"/></linearGradient></defs>
+ <rect x="-1400" width="4000" height="560" fill="url(#sky)"/><circle cx="820" cy="190" r="62" fill="#fff4cf"/>
  <path d="M520 310V170H538V186H560V170H584V186H616V170H640V186H662V170H680V310Z" fill="#a78bb0"/><path d="M640 170V186H662V170H680V310H632Z" fill="#8a6d97"/><path d="M572 310V250Q600 206 628 250V310Z" fill="#fff0b8"/>
- ${hedgeRow(262,60,'#6fae7c','#83bf8c',34,7)}<rect x="560" y="236" width="80" height="80" fill="#ffe9a8"/><path d="M552 318V262Q600 178 648 262V318H634V266Q600 208 566 266V318Z" fill="#b98a3a"/>
- <rect x="-400" y="300" width="2000" height="270" fill="#3f9264"/>${path}
-<path d="M-400 330Q100 300 330 390T400 560H-400Z" fill="#2c7d52"/><path d="M1600 330Q1100 300 880 390T800 560H1600Z" fill="#256c47"/>
+ ${hedgeRow(262,60,'#6fae7c','#83bf8c',68,7)}<rect x="560" y="236" width="80" height="80" fill="#ffe9a8"/><path d="M552 318V262Q600 178 648 262V318H634V266Q600 208 566 266V318Z" fill="#b98a3a"/>
+ <rect x="-1400" y="300" width="4000" height="270" fill="#3f9264"/>${path}
+<path d="M-1400 330H-400Q100 300 330 390T400 560H-1400Z" fill="#2c7d52"/><path d="M2600 330H1600Q1100 300 880 390T800 560H2600Z" fill="#256c47"/>
  ${[[60,345,46],[150,350,40],[235,372,38],[-60,340,60],[-190,340,70],[300,415,36]].map(([x,y,q],i)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${i%2?'#359162':'#2c7d52'}"/><circle cx="${1200-x}" cy="${y}" r="${q}" fill="${i%2?'#2c7d52':'#256c47'}"/>`).join('')}
  ${[[70,350],[180,372],[-40,352],[1090,360],[1010,385],[1240,350]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffb3c4"/><circle cx="${x}" cy="${y}" r="3.500" fill="#ffc93c"/>`).join('')}
  ${put('Q','foe',790,262,1.35)}${put('R','foe',700,268,.62)}${put('N','me',455,300,1.25)}${put('P','me',650,372,1.2)}${put('R','me',520,318,1.95)}</svg>`}
@@ -450,7 +450,12 @@ $('langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;write('ca
 // Views follow the address (#worlds, #rules, #play), so the phone's Back button moves between them.
 const VIEWS=['home','worlds','rules','grown','play','players','scores'];
 let now='home',from='home';
-function show(v){if(v=='rules'&&now!='rules')from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v=='home'||v=='worlds')home();if(v=='players')lobby();if(v=='scores')scores();scrollTo(0,0)}
+// Counts visits, and visits where somebody plays, on the public site only. No names, no cookies, no code from elsewhere.
+const told=new Set;
+function tally(what,event){if(told.has(what)||location.hostname!='netognos.github.io'||navigator.webdriver)return;told.add(what);
+ new Image().src=`https://guarded-passage.goatcounter.com/count?p=${encodeURIComponent(what)}&e=${!!event}&rnd=${Math.random().toString(36).slice(2)}`}
+tally('/');
+function show(v){if(v=='rules'&&now!='rules')from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v=='play')tally('play',true);if(v=='home'||v=='worlds')home();if(v=='players')lobby();if(v=='scores')scores();scrollTo(0,0)}
 const title=v=>$(v).querySelector('h1').focus({preventScroll:true});
 function view(v){if(busy)return;show(v);v=now;try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);scrollTo(0,0)}
 const asked=()=>{const v=location.hash.slice(1)||'home';return VIEWS.includes(v)?v:'home'};

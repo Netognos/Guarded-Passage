@@ -217,6 +217,15 @@ async def main():
         fonts = await g.evaluate("document.fonts.ready.then(f => [...f].filter(x => x.status == 'loaded').length)")
         check('own fonts load', fonts >= 2, fonts)
         check('nothing loaded from other sites', not outside, outside[:3])
+        # The visit counter: one visit and one play, only on the public site
+        c = await browser.new_context(); g = await c.new_page(); told = []
+        async def site(r):
+            if 'goatcounter' in r.request.url: told.append(r.request.url); return await r.fulfill(status=200, content_type='image/gif', body='')
+            x = await c.request.get(URL.rsplit('/', 1)[0] + r.request.url.split('Guarded-Passage')[1]); await r.fulfill(response=x)
+        await c.route('**/*', site)
+        await g.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})"); await g.add_init_script(PLAYER)
+        await g.goto('https://netognos.github.io/Guarded-Passage/index.html'); await g.click('#start'); await g.click('#tohome'); await g.click('#start'); await g.wait_for_timeout(300)
+        check('counts one visit and one play', len(told) == 2 and 'p=%2F&e=false' in told[0] and 'p=play&e=true' in told[1], told)
         check('no script errors', not errors, errors[:3])
         await browser.close()
     print('\nAll good' if not failed else f'\n{len(failed)} failed'); raise SystemExit(bool(failed))
