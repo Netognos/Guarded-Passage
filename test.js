@@ -70,6 +70,8 @@ for(const w of SETS){A.equal(w.levels.length,w.parts.length*8,w.name);w.levels.f
   if(l.rating<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-l.rating)<.06,'rating of '+l.id)});
  console.log('  '+w.name,w.levels.map(l=>l.rating.toFixed(0)).join(' '))}
 for(const p of SETS[1].parts){const at=w=>w.levels.slice(w.parts.indexOf(p)*8,w.parts.indexOf(p)*8+8).reduce((n,l)=>n+l.rating,0);A(at(SETS[0])<at(SETS[1])&&at(SETS[1])<at(SETS[2]),p+' does not get harder from section to section')}
+// Kings never stand next to each other in a checkmate level
+for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l);for(const y of G.solve(l,x).path){x=y.form?G.transform(x,y.form):G.play(l,x,G.moves(l,x).find(m=>(m.who||0)==(y.who||0)&&m.to+''==y.to+''));const k=x.enemies.find(e=>e.t=='K'),near=q=>k&&Math.max(Math.abs(q[0]-k.at[0]),Math.abs(q[1]-k.at[1]))<2;A(!(x.form=='K'&&near(x.at))&&!x.pals.some(p=>p.t=='K'&&near(p.at)),l.id+': kings side by side')}}
 // Tower Climber needs a knight: no other promotion wins
 {const L=SETS[1].levels.find(l=>l.id=='tower-climber'),win=f=>G.solve(L,G.newGame(L),(m,n,p)=>!p.pick||m.form===f);A(win('N'));for(const f of'QRB')A(!win(f),'Tower Climber can be won with '+f)}
 {const seen=new Map;for(const l of SETS.flatMap(w=>w.levels)){const k=l.map.join()+l.start.at+l.exit;A(!seen.has(k),l.id+' is the same board as '+seen.get(k));seen.set(k,l.id)}}

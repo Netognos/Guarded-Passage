@@ -141,6 +141,7 @@ async def main():
 
         async def join(g, name, piece=0):
             await g.fill('#pname', name); await g.locator('#faces button').nth(piece).click(); await g.click('#psave')
+            if await g.is_visible('#play'): await g.click('#tohome')
         for name, init in {'damaged player list': "if(!window.name){window.name='x';localStorage.setItem('ca-players','{\"a\":[')}",
                            'blocked storage': "Object.defineProperty(window,'localStorage',{get(){throw new Error('no')}})"}.items():
             g = await page(init=init, player=False); await g.click('#start'); await join(g, 'Mia'); await g.click('#start'); await settle(g)

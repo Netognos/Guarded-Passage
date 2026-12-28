@@ -16,6 +16,8 @@ function newGame(L) {
     pawnMoved: false, moves: 0, swaps: 0, pushes: 0, captures: 0, baits: 0, slides: 0, checks: 0, gems: L.gems || [], pick: false, won: false };
 }
 const open = (L, [r, c]) => !!L.map[r] && L.map[r][c] === '.';
+// In checkmate levels the kings keep one tile between them, as in chess.
+const kings = (L, s, t, q) => t === 'K' && L.goal === 'mate' && s.enemies.some(e => e.t === 'K' && Math.abs(e.at[0] - q[0]) < 2 && Math.abs(e.at[1] - q[1]) < 2);
 const find = (list, q) => list.find(x => same(x.at, q));
 const solid = (s, q) => find(s.enemies, q) || find(s.statues, q) || find(s.cages, q) || find(s.pals, q) || find(s.lamps, q);
 const strict = L => !!(L.pins || L.goal === 'mate' || L.lamps?.length || L.pals?.some(p => p.k === 'blue') || L.enemies.some(e => e.hunt));
@@ -229,7 +231,7 @@ function moves(L, s) {
     const [r, c] = p.at, add = (to, kind, pushTo) => out.push({ to, kind, pushTo, who }), fights = p.k === 'blue';
     const mine = q => find(s.pals, q) || find(s.lamps, q) || (who && same(q, s.at));
     const enter = q => find(s.enemies, q) ? 'capture' : find(s.cages, q) ? 'rescue' : 'move';
-    const may = q => !who || (!same(q, L.exit) && !find(s.cages, q) && (fights || !find(s.enemies, q)));
+    const may = q => !kings(L, s, p.t, q) && (!who || (!same(q, L.exit) && !find(s.cages, q) && (fights || !find(s.enemies, q))));
     if (p.t === 'P') {
       const a = [r - 1, c], b = [r - 2, c];
       if (open(L, a) && !find(s.enemies, a) && !find(s.statues, a) && !mine(a) && may(a)) {
@@ -284,7 +286,7 @@ function moves(L, s) {
 
 function canTransform(L, s, t) {
   if (s.pick) return 'QRBN'.includes(t);
-  if (s.won || s.lost || t === s.form || !s.have.includes(t)) return false;
+  if (s.won || s.lost || t === s.form || !s.have.includes(t) || kings(L, s, t, s.at)) return false;
   const x = L.transform;
   if (x.rule === 'tiles') return x.tiles.some(q => same(q, s.at));
   if (x.rule === 'limited') return s.swaps < x.max;

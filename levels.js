@@ -164,7 +164,7 @@ const WORLDS = [
   tips: [
     {"when":{},"text":"Free the knight. Then press its button to become it."}],
   intro: [
-    {"t":"A friend in a cage","x":"There are hedges all around the gate. This knight can jump over them.","lit":["cage","goal"]},
+    {"t":"A friend in a cage","x":"Hedges stand in your way. This knight can jump over them.","lit":["cage","goal"]},
     {"t":"Free the knight","x":"Slide onto the cage.","goal":{"has":"N"}},
     {"t":"Become the knight","x":"Press the Knight button. Now you are a knight!","goal":{"form":"N"}},
     {"t":"You can change back","x":"You can change between your pieces whenever you like.","lit":["me"]},
@@ -2235,7 +2235,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture a red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
@@ -2868,37 +2868,6 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "queen-and-king",
-  name: "Queen and King",
-  idea: "Checkmate",
-  rating: 43.7,
-  map: [
-    "#..#.#.",
-    "...#..#",
-    "....#..",
-    "....#..",
-    "....#..",
-    ".....#.",
-    "#...###"],
-  start: {"type":"Q","at":[0,6]},
-  available: ["Q"],
-  pals: [{"k":"blue","t":"K","at":[4,5]}],
-  enemies: [
-    {"t":"K","at":[0,4]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
   id: "queen-and-rook",
   name: "Queen and Rook",
   idea: "Checkmate",
@@ -2924,6 +2893,37 @@ const WORLDS = [
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "queen-and-king",
+  name: "Queen and King",
+  idea: "Checkmate",
+  rating: 45.7,
+  map: [
+    "#..#.#.",
+    "...#..#",
+    "....#..",
+    "....#..",
+    "....#..",
+    ".....#.",
+    "#...###"],
+  start: {"type":"Q","at":[0,6]},
+  available: ["Q"],
+  pals: [{"k":"blue","t":"K","at":[4,5]}],
+  enemies: [
+    {"t":"K","at":[0,4]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
@@ -4457,7 +4457,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
   clue: "The patrol takes one step for every move you make. If the timing is wrong, spend a move somewhere safe.",
   tips: [
-    {"when":{},"text":"You have the bishop now. Rook and bishop together reach every tile, so watch the patrol and pick your moment."}],
+    {"when":{},"text":"Rook and bishop together reach every tile. Watch the patrol and pick your moment."}],
   intro: [
     {"t":"Walking pieces","x":"This red piece walks up and down the dotted line, one step after each of your moves. The arrow shows its next step.","lit":["patrol"]},
     {"t":"Orange dots","x":"Orange dots mark tiles that are safe now but watched after its next step.","lit":["patrol"]},
@@ -4559,7 +4559,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "You need a queen. Bring the pawn to the top row and it becomes one. The knight can do most of the travelling.",
   tips: [
-    {"when":{},"text":"You are a queen now. She moves like a rook and a bishop together."}]
+    {"when":{},"text":"A queen moves like a rook and a bishop together. A pawn on the top row becomes one."}]
 },
 {
   id: "the-open-door",
@@ -5984,38 +5984,6 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "the-king-helps",
-  name: "The King Helps",
-  idea: "Checkmate",
-  rating: 68.1,
-  map: [
-    "..##..#",
-    "...##..",
-    ".#.#...",
-    "#......",
-    ".#.#...",
-    "..#...#",
-    ".#.####"],
-  start: {"type":"Q","at":[4,2]},
-  available: ["Q"],
-  pals: [{"k":"blue","t":"K","at":[4,6]}],
-  enemies: [
-    {"t":"K","at":[0,5]},
-    {"t":"N","at":[0,0]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
   id: "row-by-row",
   name: "Row by Row",
   idea: "Checkmate",
@@ -6043,6 +6011,38 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "the-king-helps",
+  name: "The King Helps",
+  idea: "Checkmate",
+  rating: 78.4,
+  map: [
+    "..##..#",
+    "...##..",
+    ".#.#...",
+    "#......",
+    ".#.#...",
+    "..#...#",
+    ".#.####"],
+  start: {"type":"Q","at":[4,2]},
+  available: ["Q"],
+  pals: [{"k":"blue","t":"K","at":[4,6]}],
+  enemies: [
+    {"t":"K","at":[0,5]},
+    {"t":"N","at":[0,0]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
@@ -6174,7 +6174,7 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Close the rook’s row with purple, then step aside so the light can shine.",
+  clue: "The red rook watches its column. Close that column with purple, then go for the bishop next to the rook.",
   tips: [
     {"when":{},"text":"Follow the light. What is standing in it, and who should step into it?"}]
 },
@@ -7157,7 +7157,7 @@ const WORLDS = [
 },
 {
   id: "the-protected-four",
-  name: "The Protected Four",
+  name: "Find All Four",
   idea: "Capture them all",
   rating: 88.9,
   map: [
@@ -7185,7 +7185,7 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look which piece you can take without being taken back.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -8218,7 +8218,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture a red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
@@ -8417,7 +8417,7 @@ const WORLDS = [
   locked: true,
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture a red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
@@ -9007,7 +9007,7 @@ const WORLDS = [
   id: "the-royal-couple",
   name: "The Royal Couple",
   idea: "Checkmate",
-  rating: 78.2,
+  rating: 82.8,
   map: [
     "....#..",
     "#..#.##",
@@ -9101,39 +9101,6 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "close-the-net",
-  name: "Close the Net",
-  idea: "Checkmate",
-  rating: 93.6,
-  map: [
-    ".#...#.",
-    ".#.###.",
-    "#..#.#.",
-    "#......",
-    "..#.#.#",
-    "......#",
-    "...##.."],
-  start: {"type":"Q","at":[5,5]},
-  available: ["Q"],
-  pals: [{"k":"blue","t":"K","at":[2,1]}],
-  enemies: [
-    {"t":"K","at":[0,4]},
-    {"t":"B","at":[0,2]},
-    {"t":"N","at":[0,3]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
   id: "break-through-the-back",
   name: "Break Through the Back",
   idea: "Checkmate",
@@ -9164,6 +9131,39 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "close-the-net",
+  name: "Close the Net",
+  idea: "Checkmate",
+  rating: 103.6,
+  map: [
+    ".#...#.",
+    ".#.###.",
+    "#..#.#.",
+    "#......",
+    "..#.#.#",
+    "......#",
+    "...##.."],
+  start: {"type":"Q","at":[5,5]},
+  available: ["Q"],
+  pals: [{"k":"blue","t":"K","at":[2,1]}],
+  enemies: [
+    {"t":"K","at":[0,4]},
+    {"t":"B","at":[0,2]},
+    {"t":"N","at":[0,3]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
@@ -9496,7 +9496,7 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Push the statue down twice. Then bring the green knight in front of the queen.",
+  clue: "Push the statue down. Then bring the green knight in front of the queen.",
   tips: [
     {"when":{},"text":"Follow the light. What is standing in it, and who should step into it?"}]
 }
