@@ -13,12 +13,12 @@ function newGame(L) {
   return { at: L.start.at, form: L.start.type, have: [...L.available], cages: L.cages || [],
     enemies: L.enemies.map((e, id) => ({ ...e, id })), pals: (L.pals || []).map((p, i) => ({ ...p, id: 'p' + i })),
     lamps: L.lamps || [], statues: (L.statues || []).map((x, i) => ({ ...x, id: 's' + i })),
-    pawnMoved: false, moves: 0, swaps: 0, pushes: 0, captures: 0, baits: 0, slides: 0, won: false };
+    pawnMoved: false, moves: 0, swaps: 0, pushes: 0, captures: 0, baits: 0, slides: 0, checks: 0, gems: L.gems || [], pick: false, won: false };
 }
 const open = (L, [r, c]) => !!L.map[r] && L.map[r][c] === '.';
 const find = (list, q) => list.find(x => same(x.at, q));
 const solid = (s, q) => find(s.enemies, q) || find(s.statues, q) || find(s.cages, q) || find(s.pals, q) || find(s.lamps, q);
-const strict = L => !!(L.pins || L.goal === 'mate' || L.lamps?.length || L.pals?.some(p => p.k === 'blue'));
+const strict = L => !!(L.pins || L.goal === 'mate' || L.lamps?.length || L.pals?.some(p => p.k === 'blue') || L.enemies.some(e => e.hunt));
 
 // Squares a piece attacks. up: pawns of the player's side strike upwards. me: the hero blocks this line.
 function sight(L, s, p, up, me) {
@@ -87,6 +87,7 @@ function settle(L, n) {
     n.burnt = [...(n.burnt || []), ...n.enemies.filter(e => !left.includes(e)).map(e => e.at)];
     n.enemies = left;
   }
+  if (L.goal === 'clear') n.won = !n.enemies.length;
   if (L.goal === 'king') n.won = !n.enemies.some(e => e.t === 'K');
   if (L.goal === 'hunt') n.won = n.enemies.filter(e => e.shy).length < L.enemies.filter(e => e.shy).length;
   return n;
@@ -112,9 +113,36 @@ function apply(L, s, m) {
     n.cages = s.cages.filter(x => x !== g);
     n.have = [...new Set([...s.have, g.t])];
   }
-  if (!pal && L.promotion && s.form === 'P' && m.to[0] === 0) { n.form = 'Q'; n.have = [...new Set([...n.have.filter(t => t !== 'P'), 'Q'])]; }
-  if (!L.goal) n.won = same(n.at, L.exit);
-  return settle(L, n);
+  if (!pal && L.promotion && s.form === 'P' && m.to[0] === 0) { if (L.promotion === 'choose') n.pick = true; else return settle(L, gate(L, promote(n, 'Q'))); }
+  return settle(L, gate(L, n));
+}
+const promote = (n, t) => ({ ...n, form: t, pick: false, have: [...new Set([...n.have.filter(x => x !== 'P'), t])] });
+// Golden stars are picked up by landing on them. A locked gate opens when they are all gone.
+function gate(L, n) {
+  if (n.gems.length) n.gems = n.gems.filter(g => !same(g, n.at) && !n.pals.some(p => p.k === 'blue' && same(p.at, g)));
+  if (!L.goal) n.won = !n.pick && same(n.at, L.exit) && !(L.locked && n.gems.length);
+  return n;
+}
+// The hunter is a red king who walks one step towards the hero, by the shortest way around the hedges.
+// He never steps onto a tile the player attacks. If he is attacked he has to step away.
+function chase(L, s, e) {
+  const far = new Map([[s.at + '', 0]]), all = [...ORTH, ...DIAG];
+  for (const q of [s.at]) { const todo = [q]; for (const x of todo) for (const [r, c] of all) {
+    const z = [x[0] + r, x[1] + c];
+    if (open(L, z) && !far.has(z + '') && (same(z, e.at) || !solid(s, z))) { far.set(z + '', far.get(x + '') + 1); todo.push(z); }
+  } }
+  const at = q => far.get(q + '') ?? 99, near = q => Math.hypot(q[0] - s.at[0], q[1] - s.at[1]), to = all.map(([r, c]) => [e.at[0] + r, e.at[1] + c])
+    .filter(q => open(L, q) && !solid(s, q) && !same(q, s.at) && !covered(L, landed(s, e, q), q)).sort((a, b) => at(a) - at(b) || near(a) - near(b))[0];
+  return to && (at(to) < at(e.at) || covered(L, s, e.at)) ? to : null;
+}
+// Where a moving red piece goes next if nothing changes.
+const nextOf = (L, s, e) => e.hunt ? chase(L, s, e) : e.route ? e.route[(e.step || 0) + 1] : e.patrol ? nextBeat(e).at : null;
+// Tiles that are safe now but watched once the moving pieces have taken their next step.
+function soon(L, s) {
+  const go = s.enemies.map(e => { const q = nextOf(L, s, e); return q && !solid(s, q) && !same(q, s.at) ? { ...e, at: q } : e; });
+  if (go.every((e, i) => e === s.enemies[i])) return [];
+  const now = new Set(watched(L, s).map(String));
+  return watched(L, { ...s, enemies: go }).filter(q => !now.has(q + ''));
 }
 
 // Every legal red move that leaves the red king unattacked: the king's own steps first.
@@ -155,6 +183,7 @@ function play(L, s, m) {
     return n;
   }
   if (checked(L, n)) {
+    n.checks++;
     const r = replies(L, n);
     if (r.length) red(r[0].e, r[0].to);
     else if (L.goal === 'mate') n.won = true;
@@ -175,6 +204,10 @@ function play(L, s, m) {
       if (!n.won && step === k.route.length - 1) n.lost = { t: 'K', id: k.id, escaped: true };
     }
   }
+  for (const e of n.enemies) if (e.hunt && !n.won) {
+    const to = chase(L, n, e);
+    if (to) n.enemies = n.enemies.map(x => x === e ? { ...e, at: to } : x);
+  }
   // Patrols walk their beat there and back, one tile per move, and also wait when blocked.
   for (const e of n.enemies) if (e.patrol) {
     const { step, at: to } = nextBeat(e);
@@ -190,7 +223,7 @@ function nextBeat(e) {
 // Every move of every piece the player controls. m.who is a friend's id, or undefined for the hero.
 // m.watchers: enemies that would capture a hero after it. m.bait: the red piece that takes a green one.
 function moves(L, s) {
-  if (s.won || s.lost) return [];
+  if (s.won || s.lost || s.pick) return [];
   const out = [];
   const list = (p, who) => {
     const [r, c] = p.at, add = (to, kind, pushTo) => out.push({ to, kind, pushTo, who }), fights = p.k === 'blue';
@@ -250,31 +283,35 @@ function moves(L, s) {
 }
 
 function canTransform(L, s, t) {
+  if (s.pick) return 'QRBN'.includes(t);
   if (s.won || s.lost || t === s.form || !s.have.includes(t)) return false;
   const x = L.transform;
   if (x.rule === 'tiles') return x.tiles.some(q => same(q, s.at));
   if (x.rule === 'limited') return s.swaps < x.max;
   return true;
 }
-const transform = (s, t) => ({ ...s, form: t, swaps: s.swaps + 1 });
+const transform = (s, t) => s.pick ? promote(s, t) : ({ ...s, form: t, swaps: s.swaps + 1 });
 
-// run.solo: no hint and no undo was used. run.blind: watched tiles stayed hidden and the player was never captured in this attempt.
+// run.solo: no hint was used. run.blind: watched tiles stayed hidden and the player was never captured in this attempt.
 const earned = (L, s, run = {}) => !s.won ? [] : L.stars.filter(x =>
-  (!x.finishAs || s.form === x.finishAs) && (!x.blind || run.blind) && (!x.solo || run.solo) && s.captures >= (x.minCaptures || 0) &&
+  (!x.finishAs || s.form === x.finishAs) && (!x.blind || run.blind) && (!x.solo || run.solo) && s.captures >= (x.minCaptures || 0) && (!x.allGems || !s.gems.length) && s.checks <= (x.maxChecks ?? 99) &&
   s.pushes <= (x.maxPushes ?? 99) && s.swaps <= (x.maxSwaps ?? 99) && s.captures <= (x.maxCaptures ?? 99) &&
   s.baits <= (x.maxBaits ?? 99) && s.slides <= (x.maxSlides ?? 99) &&
   s.moves <= (x.maxMoves ?? 999)).map(x => x.id);
 // Stars this attempt can no longer earn.
 const missed = (L, s, run = {}) => L.stars.filter(x => (x.blind && !run.blind) || (x.solo && !run.solo) || s.pushes > (x.maxPushes ?? 99) ||
-  s.swaps > (x.maxSwaps ?? 99) || s.captures > (x.maxCaptures ?? 99) || s.baits > (x.maxBaits ?? 99) || s.slides > (x.maxSlides ?? 99) ||
+  s.swaps > (x.maxSwaps ?? 99) || s.captures > (x.maxCaptures ?? 99) || s.baits > (x.maxBaits ?? 99) || s.slides > (x.maxSlides ?? 99) || s.checks > (x.maxChecks ?? 99) ||
   s.moves > (x.maxMoves ?? 999)).map(x => x.id);
+const ALL = { blind: true, solo: true };
 // Shortest way to win that also earns every star still open, or just the shortest win if there is none.
 function bestWay(L, s, cap = 60000) {
-  const open = L.stars.filter(x => !x.blind && !missed(L, s, { blind: true, solo: true }).includes(x.id)).map(x => x.id);
-  const count = n => ['Swaps', 'Pushes', 'Captures', 'Moves', 'Baits', 'Slides'].map(k => L.stars.some(x => x['max' + k]) ? n[k.toLowerCase()] : '').join();
-  const ok = n => !missed(L, n, { blind: true, solo: true }).some(i => open.includes(i));
-  return solve(L, s, (m, n) => ok(n), n => { const g = earned(L, n, { solo: true }); return n.won && open.every(i => g.includes(i)); }, { extra: count, cap })
-    || solve(L, s, undefined, undefined, { cap });
+  const open = L.stars.filter(x => !missed(L, s, ALL).includes(x.id)).map(x => x.id);
+  const count = n => ['Swaps', 'Pushes', 'Captures', 'Moves', 'Baits', 'Slides', 'Checks'].map(k => L.stars.some(x => x['max' + k]) ? n[k.toLowerCase()] : '').join();
+  const ok = n => !missed(L, n, ALL).some(i => open.includes(i));
+  // The shortest win usually earns them all, and is much quicker to find.
+  const quick = solve(L, s, undefined, undefined, { cap });
+  if (!quick || (ok(quick.end) && open.every(i => earned(L, quick.end, ALL).includes(i)))) return quick;
+  return solve(L, s, (m, n) => ok(n), n => { const g = earned(L, n, ALL); return n.won && open.every(i => g.includes(i)); }, { extra: count, cap }) || quick;
 }
 function tipFor(L, s) {
   return L.tips.find(({ when: w }) => (w.moves === undefined || s.moves === w.moves) && (!w.lacks || !s.have.includes(w.lacks)) &&
@@ -283,20 +320,25 @@ function tipFor(L, s) {
 }
 
 // Breadth-first search for the shortest way to the exit; a transformation counts as one action.
+const keyOf = L => s => s.at + s.form + s.have + s.pawnMoved + s.pick + s.gems.map(g => '*' + g) + '|' + s.enemies.map(e => e.id + '@' + e.at + '.' + (e.step || 0)) + '|' + s.pals.map(p => p.id + p.at + '.' + p.left + (p.t === 'P' && p.moved)) + '|' + s.statues.map(x => x.id + ':' + x.at)
+    + '|' + s.cages.map(x => x.at) + '|' + (L.transform.rule === 'limited' ? s.swaps : '');
+// Everything the player can do next without being captured.
+function nexts(L, s) {
+  const next = moves(L, s).filter(m => !m.watchers.length).map(m => [m, play(L, s, m)]).filter(x => !x[1].lost);
+  for (const t of s.pick ? ['Q', 'R', 'B', 'N'] : s.have) if (canTransform(L, s, t)) next.push([{ kind: 'transform', form: t }, transform(s, t)]);
+  return next;
+}
 function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '', cap = Infinity } = {}) {
-  const key = s => s.at + s.form + s.have + s.pawnMoved + '|' + s.enemies.map(e => e.id + '@' + e.at + '.' + (e.step || 0)) + '|' + s.pals.map(p => p.id + p.at + '.' + p.left + (p.t === 'P' && p.moved)) + '|' + s.statues.map(x => x.id + ':' + x.at)
-    + '|' + s.cages.map(x => x.at) + '|' + (L.transform.rule === 'limited' ? s.swaps : '') + extra(s);
+  const same = keyOf(L), key = s => same(s) + extra(s);
   const seen = new Set([key(s0)]), q = [{ s: s0 }];
   for (let i = 0; i < q.length && i < cap; i++) {
     const { s } = q[i];
     if (goal(s)) { const path = []; for (let x = q[i]; x.by; x = x.up) path.unshift(x.by); return { path, end: s, seen: seen.size }; }
-    const next = moves(L, s).filter(m => !m.watchers.length).map(m => [m, play(L, s, m)]).filter(x => !x[1].lost);
-    for (const t of s.have) if (canTransform(L, s, t)) next.push([{ kind: 'transform', form: t }, transform(s, t)]);
-    for (const [by, n] of next) {
+    for (const [by, n] of nexts(L, s)) {
       const k = key(n);
       if (allow(by, n, s) && !seen.has(k)) { seen.add(k); q.push({ s: n, by, up: q[i] }); }
     }
   }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = { sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, apply, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };
+if (typeof module !== 'undefined') module.exports = { nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, apply, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };

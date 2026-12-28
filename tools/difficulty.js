@@ -1,35 +1,53 @@
-// How hard is a level? Walks every reachable position, then follows the shortest solution and adds up:
-// spot  - how hard the right move is to find (bits: log2 of all choices / best choices, per step)
-// fatal - the share of choices per step that lose at once or make the level unwinnable
+// How hard is a level, and how much freedom does it give? It maps every position a player can reach, then lets a
+// careful beginner wander through it: someone who never steps onto a danger tile, likes to try new things and
+// starts again when lost. More tries needed means harder.
+//   effort  moves that player needs on average before the first win
+//   score   effort on a scale where +10 is twice as hard
+//   open    share of the safe moves after which you can still win (1 = you can't get stuck)
+//   choice  safe moves to choose from in an average position
+//   ways    number of different routes that are at most two steps longer than the shortest
 const G = require('../engine.js');
-function difficulty(L, cap = 40000) {
-  const key = s => JSON.stringify([s.at, s.form, s.have, s.pawnMoved, s.enemies.map(e => [e.id, e.at, e.step]), s.statues.map(x => [x.id, x.at]), s.pals, s.cages.length]);
-  const s0 = G.newGame(L), id = new Map([[key(s0), 0]]), S = [s0], out = [], back = [[]], won = [];
-  for (let i = 0; i < S.length && i < cap; i++) {
-    out[i] = [];
-    if (S[i].won) { won.push(i); continue; }
-    const next = G.moves(L, S[i]).map(m => G.play(L, S[i], m));
-    for (const t of S[i].have) if (G.canTransform(L, S[i], t)) next.push(G.transform(S[i], t));
-    for (const n of next) {
-      if (n.lost) { out[i].push(-1); continue; }
-      const k = key(n); let j = id.get(k);
-      if (j === undefined) { j = S.length; id.set(k, j); S.push(n); back.push([]); }
-      out[i].push(j); back[j].push(i);
+// Levels with too many positions to map: let the same beginner play them directly.
+function wander(L, tries = 60) {
+  const key = G.keyOf(L), seen = new Map(), near = s => { const k = key(s); if (!seen.has(k)) { if (seen.size > 150000) seen.clear(); seen.set(k, [s, G.nexts(L, s).map(x => x[1])]); } return seen.get(k); };
+  const steps = G.solve(L, G.newGame(L), undefined, undefined, { cap: 400000 }).path.length, limit = Math.max(30, steps * 4);
+  let seed = 7, total = 0, wins = 0, picks = 0, at = 0; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647;
+  while (wins < tries && total < 4e6) { let s = G.newGame(L), prev = '', k = 0; const been = new Set([key(s)]);
+    for (; k < limit && !s.won; k++) { const to = near(s)[1]; if (!to.length) break; at++; picks += to.length;
+      const w = to.map(n => { const i = key(n); return i === prev ? .1 : been.has(i) ? .5 : 2; }); let x = rnd() * w.reduce((a, b) => a + b), c = 0; while (c < to.length - 1 && (x -= w[c]) > 0) c++;
+      prev = key(s); s = to[c]; been.add(key(s)); }
+    total += Math.max(k, 1); wins += s.won; }
+  return { states: seen.size, steps, choice: picks / at, effort: total / Math.max(wins, 1), score: Math.log2(total / Math.max(wins, 1)) * 10 };
+}
+module.exports = (L, cap = 60000, tries = 300, big = tries > 100) => {
+  const key = G.keyOf(L), ids = new Map(), nodes = [], add = s => { const k = key(s); let i = ids.get(k); if (i === undefined) { ids.set(k, i = nodes.length); nodes.push({ s, to: [], from: [], d: Infinity }); } return i; };
+  add(G.newGame(L));
+  for (let i = 0; i < nodes.length; i++) {
+    if (nodes.length > cap) return big ? wander(L) : { states: nodes.length, over: true, score: Infinity };
+    const n = nodes[i];
+    if (!n.s.won) for (const [, x] of G.nexts(L, n.s)) { const j = add(x); if (j !== i && !n.to.includes(j)) { n.to.push(j); nodes[j].from.push(i); } }
+  }
+  const q = []; nodes.forEach((n, i) => { if (n.s.won) { n.d = 0; q.push(i); } });
+  for (const i of q) for (const j of nodes[i].from) if (nodes[j].d === Infinity) { nodes[j].d = nodes[i].d + 1; q.push(j); }
+  const steps = nodes[0].d; if (steps === Infinity) return { states: nodes.length, steps, score: Infinity };
+  let good = 0, all = 0, live = 0; nodes.forEach(n => { if (n.d < Infinity && n.d) live++; if (n.d < Infinity) for (const j of n.to) { all++; good += nodes[j].d < Infinity; } });
+  let now = new Map([[0, 1]]), ways = 0;
+  for (let k = 0; k <= steps + 2; k++) { const nx = new Map(); for (const [i, c] of now) { if (!nodes[i].d) { ways += c; continue; }
+    for (const j of nodes[i].to) if (nodes[j].d + k + 1 <= steps + 2) nx.set(j, (nx.get(j) || 0) + c); } now = nx; }
+  let seed = 7, total = 0; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647, limit = Math.max(30, steps * 4);
+  let wins = 0;
+  for (let t = 0; t < tries && total < tries * 3000; t++) for (;;) {
+    let i = 0, prev = -1, k = 0; const been = new Set([0]);
+    for (; k < limit && nodes[i].d; k++) {
+      const to = nodes[i].to; if (!to.length) break;
+      const w = to.map(j => j === prev ? .1 : been.has(j) ? .5 : 2); let x = rnd() * w.reduce((a, b) => a + b); let c = 0; while (c < to.length - 1 && (x -= w[c]) > 0) c++;
+      prev = i; i = to[c]; been.add(i);
     }
+    total += Math.max(k, 1); if (!nodes[i].d) { wins++; break; } if (total >= tries * 3000) break;
   }
-  const d = Array(S.length).fill(Infinity), q = [...won]; for (const w of won) d[w] = 0;
-  for (let i = 0; i < q.length; i++) for (const p of back[q[i]]) if (d[p] === Infinity) { d[p] = d[q[i]] + 1; q.push(p); }
-  let spot = 0, fatal = 0;
-  for (let i = 0; d[i] > 0;) {
-    const good = out[i].filter(j => j >= 0 && d[j] === d[i] - 1);
-    spot += Math.log2(out[i].length / good.length);
-    fatal += out[i].filter(j => j < 0 || (d[j] === Infinity && j < cap)).length / out[i].length;
-    i = good[0];
-  }
-  return { steps: d[0], spot, fatal, states: S.length, score: spot + 2 * fatal };
-}
-module.exports = difficulty;
-if (require.main === module) for (const w of require('../levels.js')) {
-  console.log('\n' + w.name);
-  for (const l of w.levels) { const r = difficulty(l); console.log(`${r.score.toFixed(1).padStart(5)}  steps ${r.steps}  spot ${r.spot.toFixed(1)}  fatal ${r.fatal.toFixed(1)}  ${l.name}`); }
-}
+  const effort = total / Math.max(wins, 1);
+  return { states: nodes.length, steps, open: good / all, choice: all / live, ways, effort, score: Math.log2(effort) * 10 };
+};
+if (require.main === module) for (const w of require('../levels.js')) { console.log('\n' + w.name); w.levels.forEach((L, i) => {
+  if (w.parts && w.parts.length * 4 === w.levels.length && i % 4 === 0) console.log('  ' + w.parts[i / 4]);
+  const r = module.exports(L); console.log('  ' + String(i + 1).padStart(3) + ' ' + L.id.padEnd(26) + (r.score || 0).toFixed(1).padStart(6) + '  steps ' + r.steps + '  open ' + (r.open?.toFixed(2) || '   ?') + '  choice ' + (r.choice || 0).toFixed(1) + '  ways ' + r.ways + '  positions ' + r.states); }); }

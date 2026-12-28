@@ -24,11 +24,19 @@ h1:focus{outline:none}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hz" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="20" fill="#d8352a"/></pattern>
 <marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#2456b8"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#7a1a10"/></marker></defs></svg>
 <style>
-main{max-width:1080px;margin:auto;padding:16px;display:grid;gap:14px 24px;grid-template-columns:minmax(0,1fr) 250px;align-items:start}
-header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
+/* The board is as big as the screen height allows, so all of it is visible at once. --a is the width of the board divided by its height. */
+main{--side:clamp(210px,20vw,380px);--head:78px;margin:auto;padding:10px 16px;display:grid;gap:12px 20px;align-items:start;justify-content:center}
+@media(min-width:900px){main{min-width:0;grid-template-columns:var(--side) auto var(--side);grid-template-rows:auto auto 1fr}
+ #levels,#info,#coach{grid-column:1}#wrap{grid-column:2;grid-row:2/4}#acts{grid-column:3;grid-row:2/4}#info{grid-row:3}#coach{grid-row:2/4}
+ #wrap{width:min((100vh - var(--head))*var(--a),100vw - 2*var(--side) - 80px);width:min((100dvh - var(--head))*var(--a),100vw - 2*var(--side) - 80px)}}
+@media(min-width:641px) and (max-width:899px){main{grid-template-columns:minmax(0,1fr) 220px;grid-template-rows:auto auto auto 1fr}
+ #levels{grid-column:1/-1}#wrap{grid-column:1;grid-row:3/5;width:min(100%,(100vh - 150px)*var(--a));justify-self:center}#info,#acts,#coach{grid-column:2}#coach{grid-row:3}}
+@media(min-width:900px) and (max-height:700px){#forms svg{height:50px!important}#forms button{padding:3px 4px 6px!important;font-size:15px}#say{min-height:0!important}#play button{min-height:40px}main{gap:8px 20px}aside{gap:9px!important}}
+@media(min-width:1600px) and (min-height:850px){main{--head:96px}#play header{zoom:1.25}#levels,#info,#acts,#coach{zoom:1.3}}
+#play h1{font-size:30px}header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
 h1{font:400 clamp(30px,5vw,42px)/1.1 "Berkshire Swash",Georgia,serif;margin:0}
 header p{margin:0;color:var(--soft)}
-#wrap{position:relative;width:100%;max-width:calc(100vh - 110px);min-width:min(100%,430px);justify-self:center}
+#wrap{position:relative}
 #board{display:block;width:100%;border-radius:20px;background:#0f3b30;touch-action:manipulation;user-select:none}
 .pc{transition:transform .32s cubic-bezier(.3,.8,.4,1)}
 .own{cursor:pointer;outline:none}.own:hover ellipse,.own:focus-visible ellipse{fill:#fff;fill-opacity:.5}.dest{cursor:pointer;outline:none}.dest:not(.no):hover .pad{fill-opacity:.95}.dest:focus-visible .pad{stroke:#0b3229;stroke-width:7}
@@ -51,9 +59,9 @@ li{display:grid;grid-template-columns:24px 1fr;gap:8px;line-height:1.35;font-siz
 #win[hidden],#over[hidden]{display:none}#win h2,#over h2{font:400 clamp(30px,6vw,46px)/1.1 "Berkshire Swash",Georgia,serif;margin:0}
 #win .star{width:52px}#win p,#over p{margin:0;max-width:34ch}#win button,#over button{background:var(--gold);color:#2b2000}
 label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:var(--gold)}
-@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding:12px}#wrap{max-width:none}#say{min-height:0}#forms{order:-1;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}#forms button{padding:4px 4px 8px;font-size:15px}#forms svg{height:46px}header p{font-size:15px}}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding:12px}aside{display:contents}#forms{order:1}#say{order:2;min-height:0}#acts .row{order:3}#hint{order:4}#explain{order:5}#stars{order:6}#info label{order:7}#forms{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}#forms button{padding:4px 4px 8px;font-size:15px}#forms svg{height:46px}header p{font-size:15px}}
 [hidden]{display:none!important}
-#home,#worlds,#players,#scores,#rules{max-width:1080px;margin:auto;padding:0 16px 40px}
+#home,#worlds,#players,#scores,#rules,#grown{max-width:1080px;margin:auto;padding:0 16px 40px}
 #art{position:relative;margin:0 calc(50% - 50vw);background:#ffe0a0;overflow:hidden}#art svg{display:block;width:100%;height:clamp(300px,50vh,560px)}
 #art h1{position:absolute;top:clamp(20px,4vw,40px);left:0;right:0;text-align:center;font-size:clamp(44px,8vw,76px);color:#12463a}
 #home>p{font-size:18px;max-width:56ch;margin:22px auto 16px;text-align:center}
@@ -72,11 +80,14 @@ label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}in
 #table big{font:400 36px/1 "Berkshire Swash",Georgia,serif;color:var(--gold);text-align:center}#table div>b{font-size:20px;overflow-wrap:anywhere}#table p{margin:0;color:var(--soft);white-space:nowrap}#table p b{color:var(--ink);font-size:22px}#table .star{vertical-align:-5px}
 .line{display:block;height:8px;border-radius:4px;background:#2a6151;margin-top:6px;overflow:hidden}.line i{display:block;height:100%;background:var(--gold)}
 @media(max-width:640px){#table li{grid-template-columns:34px 46px minmax(0,1fr) auto;column-gap:10px}#table div{grid-column:3/-1}#table p{grid-column:3/-1}#table li{row-gap:2px}#faces{grid-template-columns:repeat(3,1fr)}#plist{grid-template-columns:1fr 1fr}}
-#langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#langs button{min-width:104px}#langs .on{background:var(--ink);color:#173b31}#list p{grid-column:1/-1;margin:0;color:var(--soft)}
+#langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#langs button{min-width:104px}#langs .on{background:var(--ink);color:#173b31}#list h3{grid-column:1/-1;margin:10px 0 0;font-size:18px}#list h3 small{margin-left:8px}
 h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 #list h2{grid-column:1/-1;margin:22px 0 2px}#list h2 small{font:400 15px/1 "Nunito Sans",system-ui,sans-serif!important;margin-left:8px;white-space:nowrap}#list button{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;text-align:left;padding:12px 14px;align-items:center}
 #list big{grid-row:span 2;font:400 34px/1 "Berkshire Swash",Georgia,serif;color:var(--gold);text-align:center}#list small{font-weight:400;font-size:14px;color:var(--soft)}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#tabs button{font-size:19px;padding:10px 6px}#tabs small{display:block;font-weight:400;font-size:14px;color:var(--soft)}#tabs .on{background:var(--ink);color:#173b31}#tabs .on small{color:#2c5a4b}@media(max-width:640px){#tabs{gap:6px}#tabs button{font-size:15px}}
+#list button.done{border-color:#7fd69a}.tick{color:#8ee6a8;margin-left:4px;font-size:16px}
+#grown p{max-width:70ch}#grown .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}#grown section{background:var(--card,#0d3a2e);border-radius:14px;padding:14px 18px}#grown h2{margin:0 0 6px;font-size:24px}#grown h3{margin:12px 0 2px;font-size:15px;color:var(--gold)}#grown section p{margin:0}
 #list .star{width:16px;vertical-align:-3px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin-bottom:12px}.toc button{flex:none}
@@ -86,16 +97,16 @@ h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 #pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}#pick button{padding:4px 0 6px;font-size:14px}#pick svg{display:block;height:48px;margin:auto}#pick .on{background:var(--blue)}
 .head{display:flex;gap:8px;margin-left:auto}.miss{color:var(--soft)}.miss small{display:block;font-size:13px;color:#ffb3a6}
 @media(max-width:640px){#art svg{height:40vh}#home>p{font-size:16px;margin:16px auto 14px}.go{margin-bottom:18px;gap:8px}.go button{padding:10px 18px}#langs button{min-width:0;flex:1}.rule{grid-template-columns:minmax(0,1fr)}.head{margin:6px 0 0;width:100%}.head button{flex:1}}
-#coach{grid-column:2;background:var(--ink);color:#173b31;border-radius:14px;padding:14px 16px 16px;display:grid;gap:10px;align-content:start}
+#coach{background:var(--ink);color:#173b31;border-radius:14px;padding:14px 16px 16px;display:grid;gap:10px;align-content:start}
 #coach h2{font:400 25px/1.1 "Berkshire Swash",Georgia,serif;margin:0}#coach p{margin:0}
 #coach progress{width:100%;height:8px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:#d9d2ba}#coach progress::-webkit-progress-bar{background:#d9d2ba}#coach progress::-webkit-progress-value{background:var(--blue)}#coach progress::-moz-progress-bar{background:var(--blue)}
 #coach div{display:flex;gap:8px;flex-wrap:wrap}#coach button{background:#e6dfc8;color:#173b31}#coach #cnext{background:var(--gold);color:#2b2000;flex:1}#coach.stop{background:#ffd9d2;color:#6b130c}
 #coach.nudge{animation:nudge .35s}@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-main.tut{grid-template-rows:auto auto 1fr}.tut #wrap{grid-row:2/4}.tut aside{grid-column:2}
 .tut nav,.tut #say,.tut #hint,.tut #explain,.tut #stars,.tut label{display:none}
-@media(max-width:640px){#coach{grid-column:1;min-height:196px}main.tut{grid-template-rows:none}.tut #wrap{grid-row:auto}.tut aside{grid-column:1}.tut #where{display:none}}
+@media(max-width:640px){#coach{min-height:196px}.tut #where{display:none}}
 .want{animation:want 1s ease-in-out infinite}@keyframes want{50%{box-shadow:0 0 0 7px #ffc93c88}}
-nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,64px));gap:6px}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}@media(min-width:900px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#page{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-weight:700;line-height:1.2}#page small{display:block;font-weight:400;color:var(--soft)}#page button{padding:0;font-size:22px}
 nav button{padding:4px 0;line-height:1.15}nav button.on{background:var(--ink);color:#173b31}
 nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px;height:8px;border-radius:50%;background:#4b7d6c}nav b.y{background:var(--gold)}
 #over{animation:rise .3s .5s both}@keyframes rise{from{opacity:0}}
@@ -105,10 +116,10 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="art"><h1 tabindex="-1">Chess Adventure</h1></div>
 <p>You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out without being captured.</p>
 <button id="who" hidden></button>
-<div class="go"><button id="start" class="gold">Start</button><button id="toworlds">Worlds</button><button id="toscores">Scoreboard</button><button id="learn">Rules</button></div>
+<div class="go"><button id="start" class="gold">Start</button><button id="toworlds">Worlds</button><button id="toscores">Scoreboard</button><button id="learn">Rules</button><button id="togrown">For grown-ups</button></div>
 <div id="langs" role="group" aria-label="Language"></div>
 </div>
-<div id="worlds" hidden><div class="bar"><h1 tabindex="-1">Worlds</h1><button id="wback">Back</button></div><div id="list"></div></div>
+<div id="worlds" hidden><div class="bar"><h1 tabindex="-1">Worlds</h1><button id="wback">Back</button></div><div id="tabs" role="group" aria-label="Sections"></div><div id="list"></div></div>
 <div id="players" hidden><div class="bar"><h1 tabindex="-1" id="ptitle">Who is playing?</h1><button id="pback">Back</button></div>
 <div id="plist"></div>
 <form id="pform" hidden><label for="pname">Your name</label><input id="pname" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="perr"><p id="perr" role="alert"></p>
@@ -116,6 +127,7 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <button id="psave" class="gold">Start playing</button><button type="button" id="pgone" hidden>Remove player</button><p class="soft">Names and stars stay on this device.</p></form></div>
 <div id="scores" hidden><div class="bar"><h1 tabindex="-1">Scoreboard</h1><button id="sback">Back</button></div><ol id="table"></ol><p class="soft">Everyone who plays on this device is on this list.</p></div>
 <div id="rules" hidden></div>
+<div id="grown" hidden></div>
 <main id="play" hidden>
 <header><h1 tabindex="-1">Chess Adventure</h1><p id="where"></p><div class="head"><button id="tohome">Home</button><button id="toworlds2">Worlds</button><button id="torules">Rules</button></div></header>
 <nav id="levels" aria-label="Levels"></nav>
@@ -123,14 +135,16 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="wrap"><svg id="board" viewBox="-14 -30 828 846" role="group" aria-label="Game board"></svg>
 <div id="win" hidden><h2 id="winhead">You made it through!</h2><div id="winstars"></div><p id="wintext"></p><div class="acts"><button id="next">Next level</button><button id="again">Play again</button></div></div>
 <div id="over" role="alert" hidden><h2>Caught!</h2><p id="overtext"></p><div class="acts"><button id="retry">Try again</button><button id="back">Take back that move</button><button id="help">Show me a move</button></div></div></div>
-<aside>
+<aside id="info">
 <p id="say" aria-live="polite"></p>
+<ul id="stars"></ul>
+<label for="zones"><input type="checkbox" id="zones" checked>Show watched tiles</label>
+</aside>
+<aside id="acts">
 <div id="forms"></div>
 <div class="row"><button id="undo">Undo</button><button id="restart">Restart</button></div>
 <button id="hint">Show me a move</button>
 <button id="explain">Explain this level</button>
-<ul id="stars"></ul>
-<label for="zones"><input type="checkbox" id="zones" checked>Show watched tiles</label>
 </aside>
 </main>
 <script src="lang.js"></script><script src="levels.js"></script><script src="engine.js"></script>

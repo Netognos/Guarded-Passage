@@ -1,6 +1,6 @@
 # Guarded Passage
 
-A chess puzzle adventure for the browser. You are a chess piece in a garden full of red ones: free caged pieces, become them, and use their moves to get out without being captured. There are 56 levels: six worlds of eight and a demo. The Little Garden is for children who have never played chess. In every world but the demo the levels get harder up to level 7, and level 8 is a king to catch. After the garden come The Green Meadow (bait), The Purple Market (blockers), The Lantern Forest, The Nervous Court (runaways, forks, a second hero, pins) and The Red Palace (checkmate). The demo, The Hedge Garden, holds the first and hardest levels. Every new idea is explained inside the first level that uses it. The game is in English, Dutch and French.
+A chess puzzle adventure for the browser, in English, Dutch and French. You are a chess piece in a garden full of red ones. There are 152 levels, all open from the start, in three sections: Beginner, Intermediate and Advanced. Their pace follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. Every section has the same twelve themes with four levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. The page “For grown-ups” in the game explains what each theme trains and where it is found in the books.
 
 ## Play
 
@@ -20,10 +20,9 @@ Each player makes a profile with a name and a piece, and has their own stars and
 | `test.js` | Checks the rules and the level data, and that all three stars can be earned in one run on every level |
 | `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, refresh, Back, keyboard, phones, languages and damaged saves |
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
-| `tools/find-levels.js` | Searches for level layouts like those in world 1 |
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |
-| `tools/difficulty.js` | Scores how hard each level is; in worlds 1 to 6, levels 1 to 7 get steadily harder and level 8 is a running king |
-| `tools/find-worlds.js` | Searches for layouts with friends, lanterns, pins or checkmate |
+| `tools/difficulty.js` | Measures how hard a level is and how much freedom it gives, by letting a careful beginner wander through it. Within a theme the four levels get harder |
+| `tools/make-levels.js` | Makes levels for a theme: its idea has to be needed, it aims for a difficulty, and it prefers many routes and few dead ends |
 
 ## Test
 
@@ -32,14 +31,14 @@ node test.js
 python3 tools/play-all.py
 ```
 
-The second one needs Python with Playwright and takes a few minutes.
+The second one needs Python with Playwright and takes about fifteen minutes. With `--quick` it skips playing every level.
 
 ## Add a level
 
 Add an entry to `levels.js`, translate its texts in `lang.js`, then run the tests. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation.
 
-To search for a layout, pass a theme (`leap`, `colour`, `walk`, `king`, `court`, `watch` or `boss`), a seed and a number of seconds. The result is printed and saved as a JSON file:
+To make a layout, pass a theme, a section and a number, then a seed and a number of seconds. The result is saved as a JSON file:
 
 ```
-node tools/find-levels.js leap 11 60
+node tools/make-levels.js hunt2.1 11 60
 ```

@@ -38,6 +38,18 @@ A(go(D,s,undefined,'0,1').won);A(!go(D,s,undefined,'5,7').won);                 
 [D,s]=F({enemies:[{t:'R',at:[0,0],shy:true}],start:{type:'R',at:[5,5]}});
 s=go(D,s,undefined,'5,0');A(s.lost);[D,s]=F({enemies:[{t:'B',at:[3,3],shy:true}],start:{type:'R',at:[5,5]}});
 s=go(D,s,undefined,'5,3');A(!s.lost&&s.enemies[0].at+''!='3,3');                                                           // shy piece runs
+// Golden stars, the locked gate, choosing a promotion, clearing the board, the hunter and the next danger
+[D,s]=F({gems:[[7,3]],locked:true,start:{type:'R',at:[7,0]},exit:[0,0]});
+A(!go(D,s,undefined,'0,0').won);A.equal(go(D,s,undefined,'7,5').gems.length,1);s=go(D,s,undefined,'7,3');A(!s.gems.length);s=go(D,s,undefined,'0,3');A(go(D,s,undefined,'0,0').won);
+[D,s]=F({promotion:'choose',start:{type:'P',at:[1,2]},available:['P']});s={...s,pawnMoved:true};s=go(D,s,undefined,'0,2');
+A(s.pick&&!G.moves(D,s).length&&['Q','R','B','N'].every(t=>G.canTransform(D,s,t))&&!G.canTransform(D,s,'K'));s=G.transform(s,'N');A(!s.pick&&s.form=='N'&&!s.have.includes('P')&&s.swaps==0);
+[D,s]=F({goal:'clear',captured:'gone',enemies:[{t:'N',at:[0,0]}],start:{type:'R',at:[5,0]}});A(go(D,s,undefined,'0,0').won);
+[D,s]=F({enemies:[{t:'K',at:[0,0],hunt:true}],start:{type:'R',at:[7,7]}});s=go(D,s,undefined,'7,6');A.equal(s.enemies[0].at+'','1,1');
+s=go(D,s,undefined,'2,6');A.equal(s.enemies[0].at[0],1);A(!G.covered(D,s,s.enemies[0].at));                               // comes closer, but never crosses the rook's row
+[D,s]=F({enemies:[{t:'K',at:[3,3],hunt:true}],start:{type:'R',at:[0,0]}});s=go(D,s,undefined,'3,0');A(s.enemies[0].at[0]!=3); // attacked, so he steps away
+[D,s]=F({enemies:[{t:'R',at:[0,0],patrol:[[0,0],[0,1],[0,2]]}],start:{type:'N',at:[7,7]}});
+A(G.soon(D,s).some(q=>q+''=='5,1')&&!G.watched(D,s).some(q=>q+''=='5,1'));                                                // the column he sees next
+[D,s]=F({goal:'king',enemies:[{t:'K',at:[0,0],route:[[0,0],[0,1],[0,2]]}],start:{type:'N',at:[7,7]}});A(G.soon(D,s).some(q=>q+''=='1,2'));
 // sees() must always agree with sight(), on random boards
 let seed=7;const rnd=n=>(seed=seed*48271%2147483647)%n;
 for(let k=0;k<4000;k++){const map=Array.from({length:6},()=>Array.from({length:6},()=>rnd(4)?'.':'#').join('')),D={map},p={t:'PRNBQK'[rnd(6)],at:[rnd(6),rnd(6)]},
@@ -46,15 +58,18 @@ for(let k=0;k<4000;k++){const map=Array.from({length:6},()=>Array.from({length:6
 // Level data
 const seen=new Set;
 for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+L.id);seen.add(L.id);A.equal(new Set(L.map.map(r=>r.length)).size,1);
- const at=[s.at,...[s.enemies,s.pals,s.lamps,s.statues,s.cages].flat().map(x=>x.at)];A.equal(new Set(at.map(String)).size,at.length,'overlap in '+L.id);
+ const at=[s.at,...[s.enemies,s.pals,s.lamps,s.statues,s.cages].flat().map(x=>x.at),...(L.gems||[])];A.equal(new Set(at.map(String)).size,at.length,'overlap in '+L.id);
  for(const[r,c]of at)A.equal(L.map[r][c],'.',L.id);if(!L.goal)A.equal(L.map[L.exit[0]][L.exit[1]],'.',L.id);A(L.tips.at(-1).text&&L.clue&&L.idea&&L.stars.length==3,L.id);
  // The second star has to be missable, or it means nothing
  const x=L.stars[1],k=Object.keys(x).find(k=>/^(max|min)/.test(k));
- if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
-// Every world except the demo gets harder level by level. Level 7 is the hardest and level 8 is the running king
-const hard=require('./tools/difficulty.js');
-for(const w of require('./levels.js').filter(w=>!w.demo)){const d=w.levels.map(l=>hard(l).score);A.equal(w.levels.length,8);A.equal(w.levels[7].goal,'king',w.name);
- for(let i=1;i<7;i++)A(d[i]>d[i-1],w.name+': level '+(i+1)+' is not harder than level '+i);A(d[7]<d[6],w.name+': the king is harder than level 7');console.log('  '+w.name,d.map(x=>x.toFixed(1)).join(' '))}
+ if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(L.goal!='king'||L.enemies.some(e=>e.route));A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
+// Every theme has four levels that get harder, and the stored ratings are what the tool still measures
+const hard=require('./tools/difficulty.js'),SETS=require('./levels.js');
+for(const w of SETS){A.equal(w.levels.length,w.parts.length*4,w.name);w.levels.forEach((l,i)=>{A(l.rating>0,l.id);
+  if(i%4&&w.parts[i>>2]!='First steps'&&w.parts[i>>2]!='More first steps')A(l.rating>=w.levels[i-1].rating,l.id+' is easier than the level before');
+  if(l.rating<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-l.rating)<.06,'rating of '+l.id)});
+ console.log('  '+w.name,w.levels.map(l=>l.rating.toFixed(0)).join(' '))}
+for(const p of SETS[1].parts){const at=w=>w.levels.slice(w.parts.indexOf(p)*4,w.parts.indexOf(p)*4+4).reduce((n,l)=>n+l.rating,0);A(at(SETS[0])<at(SETS[1])&&at(SETS[1])<at(SETS[2]),p+' does not get harder from section to section')}
 const routes=[];
 for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,s);console.log('  '+L.name,r.end.moves+' moves',G.earned(L,r.end,{blind:true,solo:true}).length+' stars',Date.now()-t0+'ms');
  A.equal(G.earned(L,r.end,{blind:true,solo:true}).length,3,L.name);
