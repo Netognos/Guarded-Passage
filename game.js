@@ -145,7 +145,7 @@ function nextWay(s){
  const id=s=>JSON.stringify([s.at,s.form,s.pals,s.enemies,s.statues,s.moves,s.swaps,s.gems,s.pick]),k=id(s);
  const path=plan?.key==k?plan.path:plan?.next==k?plan.path.slice(1):bestWay(L,s)?.path;
  if(!path?.length)return null;
- const m=path[0];plan={key:k,path,next:id(m.kind=='transform'?transform(s,m.form):play(L,s,m))};
+ const m=path[0];plan={key:k,path,next:id(m.kind=='transform'?spend(L,transform(s,m.form)):play(L,s,m))};
  return m}
 const stone=s=>s.statues[0]?.at||[-9,-9],took=s=>s.captures>0,safe=s=>!attackers(L,s,[2,4]).length;
 const TUT=[
@@ -216,15 +216,16 @@ function draw(){
  const kinds=[...new Set([...L.available,...(L.cages||[]).map(x=>x.t),...(L.promotion===true?['Q']:[]),...(s.pick?['Q','R','B','N']:[]),...s.have])].filter(t=>!s.pick||t!='P');
  $('forms').innerHTML=kinds.map(t=>{const own=s.pick||s.have.includes(t),mine=s.form==t,on=mine&&!sel;
   return`<button data-t="${t}" class="${on?'on':''} ${guided&&tip?.form==t?'want':''}" aria-pressed="${on}" ${canTransform(L,s,t)||mine&&sel?'':'disabled'} ${tip?.form==t||mine&&sel&&tip&&!tip.who&&!tip.form?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(t,own?'me':'stone')}</svg>${cap(name(t))}<small>${T(s.pick?'Choose this':on?'Active':mine?'This is you':own?'Become this':t=='Q'&&L.promotion?'Promote a pawn':s.cages.some(x=>x.t==t)?'Still caged':'Promoted')}</small></button>`}).join('')+s.pals.map(p=>`<button data-own="${p.id}" class="${sel==p.id?'on':''}" aria-pressed="${sel==p.id}" ${p.left===0||s.won||s.lost?'disabled':''} ${tip?.who==p.id&&sel!=p.id?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(p.t,SKINOF[p.k])}</svg>${cap(name(p.t,p.k))}<small>${p.k=='green'?T('Bait'):p.k=='blue'?T('Second hero'):T(p.left==1?'{n} move left':'{n} moves left',{n:p.left})}</small></button>`).join('');
+ $('left').hidden=!L.limit;if(L.limit){const n=budget(L,s);$('left').innerHTML=`<b>${n}</b> ${T(n==1?'move left':'moves left')}`;$('left').className='left'+(n<3&&!s.won?' low':'')}
  $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2;$('hint').disabled=s.won||!!s.lost;$('explain').hidden=!explained(lv);
  $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
  const size=WORLDS[L.w].levels.length,part=WORLDS[L.w].parts[page];
  $('levels').innerHTML=`<div id="page"><button data-p="-1" aria-label="${T('Earlier levels')}" ${page?'':'disabled'}>‹</button><span>${T(part)}<small>${T('Levels {a} to {b} of {c}',{a:page*8+1,b:page*8+8,c:size})}</small></span><button data-p="1" aria-label="${T('Later levels')}" ${page*8+8<size?'':'disabled'}>›</button></div>`+LEVELS.map((l,i)=>l.w!=L.w||l.n-1>>3!=page?'':`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="${T('Level {n}, {name}, {s} of 3 stars',{n:l.n,name:T(l.name),s:best[l.id].length})}" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
  $('win').hidden=!s.won;$('next').hidden=lv==LEVELS.length-1;$('next').textContent=LEVELS[lv+1]?.n==1?T('To {name}',{name:T(WORLDS[L.w+1].name)}):T('Next level');$('over').hidden=!s.lost;
- if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
-  $('over').querySelector('h2').textContent=T(esc?'The king got away':'Caught!');
-  $('overtext').textContent=(esc?T('He reached the tower before you could catch him.'):T(s.lost.pal?'{piece} could see your partner.':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'{piece} could see you after that move.':'{piece} could see that tile.',{piece:cap(name(s.lost.t,'red',1))}))
-   +(f>1?' '+T(L.clue):'')+(f>2&&!see?' '+T('You can also switch the watched tiles back on.'):'');
+ if(s.lost){const f=fails[L.id]||1,out=s.lost.out,esc=s.lost.escaped;
+  $('over').querySelector('h2').textContent=T(out?'No moves left':esc?'The king got away':'Caught!');
+  $('overtext').textContent=(out?T('This level has {n} moves. Undo a few, or start again and look for a shorter way.',{n:L.limit}):esc?T('He reached the tower before you could catch him.'):T(s.lost.pal?'{piece} could see your partner.':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'{piece} could see you after that move.':'{piece} could see that tile.',{piece:cap(name(s.lost.t,'red',1))}))
+   +(f>1?' '+T(L.clue):'')+(f>2&&!see&&!out?' '+T('You can also switch the watched tiles back on.'):'');
   $('help').hidden=f<3}
  if(s.won){$('winhead').textContent=T(L.goal=='mate'?'Checkmate!':L.goal=='hunt'?'Got one!':L.goal=='clear'?'All captured!':L.goal=='king'?'You got the king!':'You made it through!');const g=earned(L,s,run());
   $('winstars').innerHTML=L.stars.map(x=>starSvg(g.includes(x.id))).join('');
@@ -255,7 +256,7 @@ function pick(el){
  setTimeout(()=>{busy=false;go(n)},420);
 }
 function restart(i=lv,g=false){if(busy)return;guided=g;step=0;stepAt=[];began={};load(i);hist=[newGame(L)];peeked=caught=helped=false;tip=null;note='';bad=false;draw()}
-function become(t){if(guided&&STEPS[step].info)return nudge();if(!busy&&canTransform(L,S(),t)){go(transform(S(),t))}}
+function become(t){if(guided&&STEPS[step].info)return nudge();if(!busy&&canTransform(L,S(),t)){go(spend(L,transform(S(),t)))}}
 function choose(id){if(busy)return;if(guided&&STEPS[step].info)return nudge();sel=id||null;draw()}
 function undo(){if(!busy&&hist.length>1){hist.pop();if(guided)step=stepAt[hist.length]||0;tip=null;note='';bad=false;draw()}}
 $('board').addEventListener('click',e=>{const o=e.target.closest('.own');if(o)return choose(o.dataset.own);const g=e.target.closest('.dest');if(g){wasKey=false;pick(g)}});
@@ -402,10 +403,12 @@ const RULES=[
  ()=>frame({map:OPEN(3,3),me:['P',[1,1]],moved:1,arrow:[[.75,1],[.35,1]]},'One step from the top row.')+frame({map:OPEN(3,3),me:['Q',[0,1]],show:1},'The pawn is now a queen.')],
 ['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>The arrow shows their next step. Orange dots mark tiles that are safe now but watched after that step.</p><p>In some levels the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
  ()=>frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,0]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'Before your move.')+frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,1]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'After it, another column is watched.')],
-['hunter','The hunter','<p>In some levels a red king hunts you. After each of your moves he takes one step towards you, by the shortest way. The arrow shows where he goes next.</p><p>He can’t jump hedges and he never steps onto a tile you attack. So a rook can keep him behind a line, and a knight can leave him behind a hedge.</p>',
+['hunter','The hunter','<p>In some levels a red king hunts you. After each of your moves he takes one step towards you. The arrow shows exactly which tile that is.</p><p>If your move closes that tile or attacks it, he waits. If you attack him, he has to step away.</p><p>He can’t jump hedges and he never steps onto a tile you attack. So a rook can keep him behind a line, and a knight can leave him behind a hedge.</p>',
  ()=>frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[2,2]],arrow:[[0,0],[1,1]]},'He comes closer.')+frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[1,3]]},'He can’t cross the row your rook attacks.')],
 ['golden','Golden stars and gates','<p>Land on a golden star to pick it up. Sliding over it is not enough.</p><p>A gate with bars opens when you have all the golden stars. If there is no gate, the level tells you what to do: capture every red piece, catch the king or give checkmate.</p>',
  ()=>frame({map:OPEN(3,2),me:['R',[1,0]],gems:[[1,2],[0,2]],arrow:[[1,.3],[1,1.6]]},'Stop on the star.')],
+['expert','Expert levels','<p>The last world is for players who like to think ahead. Every level there has a number of moves, only two more than the shortest way needs.</p><p>Changing piece counts as a move too. Choosing what your pawn becomes is free. When the moves run out before you win, the level is over.</p>',
+ ()=>`<figure><p class="left low"><b>2</b> ${T('moves left')}</p></figure>`],
 ['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does.</p>',
  ()=>frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1},'The rook guards the top row.')+frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[2,0]}],zone:1},'It took the bait, and the top row is free.')],
 ['purple','Purple pieces: blockers','<p>Purple friends can’t capture and can’t be captured. They block every line, for red, for you and for light.</p><p>The number shows how many moves they have left.</p>',
@@ -430,9 +433,10 @@ const GUIDE=[
 ['Working together','Two pieces that help and protect each other.','Step 1, lessons 5 and 11: protecting, and attacking with two pieces.','“What can your other piece do?”'],
 ['The running king','Thinking ahead: being in the right place at the right time.','Step 1, lesson 6: attacking the king. The race against time is our own idea.','“Where will the king be in two moves?”'],
 ['Checkmate','The easy patterns: the back row, two rooks, and a queen with a helper.','Step 1, lessons 7, 8 and 13: mate, and mate with the queen. Step 1 plus, lessons 3 and 7.','“Which tiles can the king still go to?”'],
+['Everything together','Several ideas in one puzzle: bait, blockers, lanterns and changing piece. You have to find out in which order they help.','Our own idea, for children who have finished Step 1 plus.','“What has to happen last, and what must come before it?”'],
 ['Lanterns and statues','Seeing lines, and what happens when something moves out of the way.','Our own idea. It prepares for the discovered attack, which comes in a later step.','“What is standing in the light?”']];
 const ABOUT=['This page is for parents, teachers and anyone who helps. It shows which chess idea each theme trains and where you find that idea in the Steps Method, the chess books by Rob Brunia and Cor van Wijgerden.',
-'Beginner has the pace of the pre-step book, Intermediate of Step 1, and Advanced of Step 1 plus. The same themes come back in every section, a little harder each time.',
+'Beginner has the pace of the pre-step book, Intermediate of Step 1, and Advanced of Step 1 plus. The same themes come back in every section, a little harder each time. Expert goes further: every level has a number of moves, so you have to work out the whole plan before you start.',
 'All levels are our own. None are copied from the books, and this game is not connected to their authors or publisher. The match between themes and lessons is our own too.',
 'Most levels have many solutions on purpose. Let a child try things out: Undo is free, and being captured only means trying again. A question often helps more than the answer.',
 'Within a theme the levels get harder. We measure that by letting a careful computer beginner try each level hundreds of times and counting how many moves it needs.'];

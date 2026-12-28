@@ -20,6 +20,8 @@ const open = (L, [r, c]) => !!L.map[r] && L.map[r][c] === '.';
 const kings = (L, s, t, q) => t === 'K' && L.goal === 'mate' && s.enemies.some(e => e.t === 'K' && Math.abs(e.at[0] - q[0]) < 2 && Math.abs(e.at[1] - q[1]) < 2);
 const find = (list, q) => list.find(x => same(x.at, q));
 const solid = (s, q) => find(s.enemies, q) || find(s.statues, q) || find(s.cages, q) || find(s.pals, q) || find(s.lamps, q);
+// What ends a line of sight. L.glass is for tools/jobs.js only: friends listed there are see-through.
+const stops = (L, s, q) => { const x = solid(s, q); return x && !(L.glass && L.glass.includes(x.id)); };
 const strict = L => !!(L.pins || L.goal === 'mate' || L.lamps?.length || L.pals?.some(p => p.k === 'blue') || L.enemies.some(e => e.hunt));
 
 // Squares a piece attacks. up: pawns of the player's side strike upwards. me: the hero blocks this line.
@@ -30,7 +32,7 @@ function sight(L, s, p, up, me) {
     let q = [p.at[0] + dr, p.at[1] + dc];
     while (open(L, q)) {
       out.push(q);
-      if (!slide || solid(s, q) || (me && s.at && same(q, s.at))) break;
+      if (!slide || stops(L, s, q) || (me && s.at && same(q, s.at))) break;
       q = [q[0] + dr, q[1] + dc];
     }
   }
@@ -47,7 +49,7 @@ function sees(L, s, p, q, up, me) {
   const dr = Math.sign(r), dc = Math.sign(c);
   for (let y = p.at[0] + dr, x = p.at[1] + dc; y !== q[0] || x !== q[1]; y += dr, x += dc) {
     const z = [y, x];
-    if (L.map[y][x] !== '.' || solid(s, z) || (me && s.at && same(z, s.at))) return false;
+    if (L.map[y][x] !== '.' || stops(L, s, z) || (me && s.at && same(z, s.at))) return false;
   }
   return true;
 }
@@ -163,7 +165,11 @@ const WORTH = { P: 1, N: 3, B: 4, R: 5, Q: 9, K: 99 };
 
 // A full turn: the player's move, the lanterns, then red's answer. Red takes a hero if it can, otherwise it
 // answers a check, takes bait with its least valuable piece, or lets one timid piece run. Then patrols walk.
-function play(L, s, m) {
+const play = (L, s, m) => spend(L, turn(L, s, m));
+// Expert levels have a number of moves. Changing piece counts as one; choosing what a pawn becomes does not.
+const budget = (L, s) => L.limit ? L.limit - s.moves - s.swaps : Infinity;
+const spend = (L, n) => !n.won && !n.lost && !n.pick && budget(L, n) <= 0 ? { ...n, lost: { out: true, escaped: true } } : n;
+function turn(L, s, m) {
   let n = apply(L, s, m);
   const by = m.watchers[0];
   if (n.won && L.goal) return n;
@@ -206,8 +212,10 @@ function play(L, s, m) {
       if (!n.won && step === k.route.length - 1) n.lost = { t: 'K', id: k.id, escaped: true };
     }
   }
-  for (const e of n.enemies) if (e.hunt && !n.won) {
-    const to = chase(L, n, e);
+  for (const e of n.enemies) if (e.hunt && !n.won && !(n.last && same(n.last.to, e.at))) { // taking bait was his step
+    // He takes the step the arrow showed before the move. If the move closed that tile he waits, unless he has to flee.
+    const told = chase(L, s, e), free = told && !solid(n, told) && !same(told, n.at) && !covered(L, landed(n, e, told), told);
+    const to = free ? told : covered(L, n, e.at) ? chase(L, n, e) : null;
     if (to) n.enemies = n.enemies.map(x => x === e ? { ...e, at: to } : x);
   }
   // Patrols walk their beat there and back, one tile per move, and also wait when blocked.
@@ -327,7 +335,7 @@ const keyOf = L => s => s.at + s.form + s.have + s.pawnMoved + s.pick + s.gems.m
 // Everything the player can do next without being captured.
 function nexts(L, s) {
   const next = moves(L, s).filter(m => !m.watchers.length).map(m => [m, play(L, s, m)]).filter(x => !x[1].lost);
-  for (const t of s.pick ? ['Q', 'R', 'B', 'N'] : s.have) if (canTransform(L, s, t)) next.push([{ kind: 'transform', form: t }, transform(s, t)]);
+  for (const t of s.pick ? ['Q', 'R', 'B', 'N'] : s.have) if (canTransform(L, s, t)) { const n = spend(L, transform(s, t)); if (!n.lost) next.push([{ kind: 'transform', form: t }, n]); }
   return next;
 }
 function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '', cap = Infinity } = {}) {
@@ -343,4 +351,4 @@ function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '',
   }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = { nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, apply, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };
+if (typeof module !== 'undefined') module.exports = { spend, budget, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };

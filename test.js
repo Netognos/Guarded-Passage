@@ -70,6 +70,16 @@ for(const w of SETS){A.equal(w.levels.length,w.parts.length*8,w.name);w.levels.f
   if(l.rating<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-l.rating)<.06,'rating of '+l.id)});
  console.log('  '+w.name,w.levels.map(l=>l.rating.toFixed(0)).join(' '))}
 for(const p of SETS[1].parts){const at=w=>w.levels.slice(w.parts.indexOf(p)*8,w.parts.indexOf(p)*8+8).reduce((n,l)=>n+l.rating,0);A(at(SETS[0])<at(SETS[1])&&at(SETS[1])<at(SETS[2]),p+' does not get harder from section to section')}
+// Every special piece does its job: without it there is no win, or only a longer one. See tools/jobs.js.
+const jobs=require('./tools/jobs.js');for(const w of SETS)for(const l of w.levels)for(const x of jobs(l,200000))A(x.extra>=2,l.id+': '+x.what+' is not needed');
+// Red is never a guess on the way to three stars: one reply to a check, and no two equal pieces that want the same bait
+for(const w of SETS)for(const l of w.levels){let k=G.newGame(l);for(const m of G.bestWay(l,k).path){const x=!m.form&&G.moves(l,k).find(y=>y.who===m.who&&y.to+''==m.to+'');if(x){const n=G.apply(l,k,x);
+  if(!n.won&&G.checked(l,n))A(G.replies(l,n).length<2,l.id+': more than one reply to a check');if(x.bait){const c=G.attackers(l,n,x.bait.at).map(e=>e.t);A.equal(new Set(c).size,c.length,l.id+': equal pieces want the same bait')}
+  // the hunter goes where the arrow pointed, waits, or runs from an attack
+  const h=k.enemies.find(e=>e.hunt),to=h&&G.nextOf(l,k,h),z=G.play(l,k,x),e=h&&z.enemies.find(e=>e.id==h.id);if(e&&!z.lost&&!z.won&&!(z.last&&z.last.to+''==e.at)&&!G.covered(l,n,h.at))A(e.at+''==h.at||e.at+''==to,l.id+': the arrow was wrong');k=z}else k=G.transform(k,m.form)}}
+// Expert: a number of moves, two more than the shortest win, and running out of them ends the level
+for(const l of SETS[3].levels){const r=G.solve(l,G.newGame(l)),e=r.end;A.equal(l.limit,e.moves+e.swaps+2,l.id);A.equal(G.budget(l,G.newGame(l)),l.limit)}
+{const l={...SETS[3].levels.find(l=>!l.goal&&l.start.type=='R'),limit:1},s=G.newGame(l),m=G.moves(l,s).find(m=>!m.watchers.length);A(G.play(l,s,m).lost.out);A(!G.nexts(l,s).length)}
 // Kings never stand next to each other in a checkmate level
 for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l);for(const y of G.solve(l,x).path){x=y.form?G.transform(x,y.form):G.play(l,x,G.moves(l,x).find(m=>(m.who||0)==(y.who||0)&&m.to+''==y.to+''));const k=x.enemies.find(e=>e.t=='K'),near=q=>k&&Math.max(Math.abs(q[0]-k.at[0]),Math.abs(q[1]-k.at[1]))<2;A(!(x.form=='K'&&near(x.at))&&!x.pals.some(p=>p.t=='K'&&near(p.at)),l.id+': kings side by side')}}
 // Tower Climber needs a knight: no other promotion wins
