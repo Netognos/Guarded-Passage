@@ -400,7 +400,7 @@ const RULES=[
  ()=>frame({look:5,map:OPEN(4,3),foes:[{t:'K',at:[0,3]}],pals:[{k:'blue',t:'R',at:[1,0]}],me:['R',[0,0]]},'Checkmate with two rooks.')],
 ['stars','Stars and hints','<p>Finish a level and it is done. The three stars are extra.</p><p>The first star is for winning by yourself: no hints, watched tiles hidden and never captured. The second asks for something special, such as capturing nothing or taking every golden star. The third is for a short solution.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move and never costs a star.</p>',
  ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`]];
-// For grown-ups: [theme, what it trains, where it is in the Steps Method, a question that helps].
+// Chess concepts page: [theme, what it trains, where it is in the Steps Method, a question that helps].
 const GUIDE=[
 ['First steps','How each piece moves, how to capture, and which tiles are dangerous.','Step 1, lessons 1 to 4: board and pieces, moves, attack and capture, the pawn.','“Where can this piece go from here?”'],
 ['Mazes','Planning a route for one piece and choosing a safe one.','Step 1, lesson 2: how the pieces move. The route planner exercises in Step 1 plus.','“Which tile do you want to reach first?”'],
@@ -421,7 +421,7 @@ const ABOUT=['This page is for parents, teachers and anyone who helps. It shows 
 'Most levels have many solutions on purpose. Let a child try things out: Undo is free, and being captured only means trying again. A question often helps more than the answer.',
 'Within a theme the levels get harder. We measure that by letting a careful computer beginner try each level hundreds of times and counting how many moves it needs.'];
 function guide(){
- $('grown').innerHTML=`<div class="bar"><h1 tabindex="-1">${T('For grown-ups')}</h1><button id="gback">${T('Back')}</button></div>${ABOUT.map(x=>`<p>${T(x)}</p>`).join('')}<div class="cards">`
+ $('grown').innerHTML=`<div class="bar"><h1 tabindex="-1">${T('Chess concepts used in the game')}</h1><button id="gback">${T('Back')}</button></div>${ABOUT.map(x=>`<p>${T(x)}</p>`).join('')}<div class="cards">`
   +GUIDE.map(([t,learn,book,ask])=>`<section><h2>${T(t)}</h2><p>${T(learn)}</p><h3>${T('In the books')}</h3><p>${T(book)}</p><h3>${T('A question that helps')}</h3><p>${T(ask)}</p></section>`).join('')+'</div>';
  $('gback').onclick=()=>view('home')}
 function rules(){

@@ -6,7 +6,7 @@ const TEXT = {
 "Worlds": ["Werelden", "Mondes"],
 "Scoreboard": ["Scorebord", "Classement"],
 "Rules": ["Regels", "Règles"],
-"For grown-ups": ["Voor volwassenen", "Pour les adultes"],
+'Chess concepts used in the game':['Schaakconcepten in het spel','Les concepts d’échecs du jeu'],
 "Back": ["Terug", "Retour"],
 "Who is playing?": ["Wie speelt er?", "Qui joue ?"],
 "Your name": ["Je naam", "Ton nom"],
