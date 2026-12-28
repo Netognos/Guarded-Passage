@@ -120,6 +120,7 @@ function level(g) {
     exit: o.goal ? [-9, -9] : g.ex, transform: { rule: 'free' }, captured: o.lamps || o.stone ? 'statue' : 'gone', pushers: ['R', 'Q'], ...(o.promo ? { promotion: 'choose' } : {}), ...(o.goal ? { goal: o.goal } : {}), stars: [] };
 }
 const sol = (L, allow) => G.solve(L, G.newGame(L), allow, undefined, { cap: CAP });
+const sol2 = (L, s) => G.solve(L, s, undefined, undefined, { cap: CAP });
 function value(g) {
   const L = level(g); if (!L) return [-99];
   const s = G.newGame(L), foes = s.enemies; if (G.attackers(L, s, s.at).length || s.pals.some(p => p.k !== 'purple' && G.attackers(L, s, p.at).length) || G.checked(L, s)) return [-90];
@@ -133,6 +134,7 @@ function value(g) {
   // Expert: plenty of safe moves, few that still win. Elsewhere: many routes, few dead ends.
   if (o.expert) { v += Math.min(d.choice, 7) * .8 - Math.max(0, d.grip - .3) * 30 + Math.min(d.only, 5) * 2 - Math.max(0, Math.log2(d.ways) - 3); must(d.grip <= (theme === 'pawn' ? .7 : .5) && (d.only >= 2 || d.grip <= .35)); if (!o.len) v -= Math.max(0, 6 - len) * 3 + Math.max(0, len - 13); }
   else v += Math.min(Math.log2(d.ways), 8) * .6 + Math.min(d.choice, 7) * .8 - Math.max(0, .92 - d.open) * (soft ? 25 : 40);
+  if (!o.expert && !o.promo && !o.carve && !soft) { const n = G.nexts(L, s), ok = n.filter(x => sol2(L, x[1])).length; must(ok >= 2 && ok / n.length >= .5); } // a real choice from the first move
   const walls = L.map.join('').split('#').length - 1; if (!o.carve) v -= Math.max(0, walls / (h * w) - (o.lamps ? .46 : .36)) * 40;
   if (!o.goal) v += Math.min(4, Math.hypot(L.exit[0] - s.at[0], L.exit[1] - s.at[1])) * .5;
   // Every friend, lantern, statue and cage has to do its job: without it the level can't be won, or takes at least two moves more.

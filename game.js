@@ -98,7 +98,7 @@ const live=new Map;
 function load(i){
  lv=i;L=LEVELS[i];tab=L.w;sel=null;plan=null;flash=[];STEPS=stepsOf(i);const h=L.map.length,w=L.map[0].length;live.clear();
  $('wrap').style.setProperty('--a',(w*100+28)/(h*100+46));page=L.n-1>>3;$('board').setAttribute('viewBox',`-14 -30 ${w*100+28} ${h*100+46}`);
- $('board').innerHTML=`${scenery(L)}<g id="light"></g><g id="zone"></g><g id="way" fill="none" stroke="#7a1a10" stroke-width="7" stroke-linecap="round"></g><g id="pads"></g><g id="gems" pointer-events="none"></g><g id="pcs" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="spot" pointer-events="none"></g>`;
+ $('board').innerHTML=`${scenery(L)}<g id="light"></g><g id="zone"></g><g id="way" fill="none" stroke="#7a1a10" stroke-width="7" stroke-linecap="round"></g><g id="pads"></g><g id="gems" pointer-events="none"></g><g id="pcs" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="ahead" pointer-events="none" stroke="#7a1a10" stroke-width="10" stroke-linecap="round"></g><g id="spot" pointer-events="none"></g>`;
  $('where').textContent=`${T(WORLDS[L.w].name)}${lang=='fr'?'\u00a0:':':'} ${T(L.name)}`;
 }
 function pieces(s){
@@ -238,6 +238,11 @@ function draw(){
  if(held&&held!=document.body&&(!held.isConnected||held.disabled||held.checkVisibility?.()===false)&&!$('play').hidden&&!s.won&&!s.lost)((spot&&$('play').querySelector(spot+':enabled'))||(guided&&$('cnext'))||$('pads').querySelector('.dest'))?.focus({preventScroll:true});
  if(ready)save()}
 const run=()=>({blind:!peeked&&!caught,solo:!helped});
+// Mouse or keyboard on a tile: show what red will do after that move. Not when watched tiles are hidden.
+function ahead(e){const a=$('ahead'),el=e.target.closest?.('.dest'),s=S();if(!a)return;a.innerHTML='';if(!el||busy||guided||!$('zones').checked)return;
+ const m=moves(L,s)[el.dataset.i],n=m&&!m.watchers.length&&play(L,s,m);if(!n||n.lost||n.won)return;
+ a.innerHTML=s.enemies.map(x=>{const y=n.enemies.find(z=>z.id==x.id);return y&&!same(y.at,x.at)?`<path d="M${X(x.at)+50} ${Y(x.at)+55}L${X(y.at)+50} ${Y(y.at)+55}" marker-end="url(#ar2)"/>`:''}).join('')}
+for(const k of['pointerover','focusin'])$('board').addEventListener(k,ahead);$('board').addEventListener('pointerleave',ahead);
 // A second tap of a double tap must not land on what has just appeared under the finger.
 let calm=0;
 document.addEventListener('click',e=>{if(Date.now()<calm&&e.detail>1){e.stopPropagation();e.preventDefault()}},true);
@@ -264,7 +269,7 @@ $('board').addEventListener('keydown',e=>{const o=e.target.closest('.own');if(o&
 $('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.own?choose(b.dataset.own):b.dataset.t==S().form?choose(null):(sel=null,become(b.dataset.t))});
 $('undo').onclick=undo;
 $('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>{begin(lv+1);scrollTo(0,0)};
-$('back').onclick=undo;$('help').onclick=()=>{undo();$('hint').onclick()};
+$('back').onclick=undo;$('help').onclick=()=>{do undo();while(hist.length>1&&!solve(L,S(),undefined,undefined,{cap:60000}));$('hint').onclick()};
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page+=+b.dataset.p;draw();($('levels').querySelector(`[data-p="${b.dataset.p}"]:enabled`)||$('levels').querySelector('[data-p]:enabled')).focus()}else{begin(+b.dataset.i);scrollTo(0,0)}});
 $('zones').onchange=draw;
 $('hint').onclick=()=>{
@@ -393,7 +398,7 @@ function pickPiece(t){shown=t;const pawn=t=='P';
  $('pboard').innerHTML=frame({map:t=='N'?['.....','.###.','.#.#.','.###.','.....']:OPEN(5,5),me:[t,pawn?[3,2]:[2,2]],foes:pawn?[{t:'N',at:[2,3]}]:[],show:1})}
 const RULES=[
 ['moving','Pieces and moves','<p>Every piece moves as in chess. Blue tiles are where you can go, and gold tiles are captures, rescues or pushes. Pick a piece to see its moves.</p><div id="pick"></div><p id="ptext" aria-live="polite"></p>','<div class="fr" id="pboard"></div>'],
-['changing','Changing piece','<p>You begin most levels as one piece. Others sit in cages. Move onto a cage to free the piece inside.</p><p>From then on you can become it: press its button next to the board. You stay on the same tile, and changing doesn’t use up a move, so patrols and the king stand still. Change back whenever you like.</p>',
+['changing','Changing piece','<p>You begin most levels as one piece. Others sit in cages. Move onto a cage to free the piece inside.</p><p>From then on you can become it: press its button next to the board. You stay on the same tile, and patrols and the king stand still. Change back whenever you like. Changing is free, except in Expert, where it costs a move.</p>',
  ()=>frame({map:OPEN(3,2),me:['R',[1,2]],cages:[{t:'N',at:[1,0]}],arrow:[[1,1.6],[1,1]]},'Move onto the cage.')+frame({map:OPEN(3,2),me:['R',[1,0]]},'The knight is free.')+frame({map:OPEN(3,2),me:['N',[1,0]]},'Press Knight and you are one.')],
 ['watched','Watched tiles','<p>Striped tiles are the ones a red piece could capture on. Stop on one and it takes you: game over.</p><p>You may slide across them, as long as you don’t stop. Hedges, statues and other pieces block the view. Knights see over everything.</p><p>You can hide the stripes with “Show watched tiles”. There is a star for winning without them.</p>',
  ()=>frame({map:['.....','..#..','.....'],foes:[{t:'R',at:[0,2]},{t:'B',at:[2,0]}],zone:1},'The rook sees along the top row, but not past the hedge below it.')],
@@ -403,11 +408,11 @@ const RULES=[
  ()=>frame({map:OPEN(3,3),me:['P',[1,1]],moved:1,arrow:[[.75,1],[.35,1]]},'One step from the top row.')+frame({map:OPEN(3,3),me:['Q',[0,1]],show:1},'The pawn is now a queen.')],
 ['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>The arrow shows their next step. Orange dots mark tiles that are safe now but watched after that step.</p><p>In some levels the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
  ()=>frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,0]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'Before your move.')+frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,1]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'After it, another column is watched.')],
-['hunter','The hunter','<p>In some levels a red king hunts you. After each of your moves he takes one step towards you. The arrow shows exactly which tile that is.</p><p>If your move closes that tile or attacks it, he waits. If you attack him, he has to step away.</p><p>He can’t jump hedges and he never steps onto a tile you attack. So a rook can keep him behind a line, and a knight can leave him behind a hedge.</p>',
+['hunter','The hunter','<p>In some levels a red king hunts you. After each of your moves he takes one step towards you. The arrow shows exactly which tile that is.</p><p>If your move closes that tile or attacks it, he waits. If you attack him, he runs to the first safe tile, clockwise from the top. He also likes green bait: if he can take it, that is his step.</p><p>With a mouse you can point at a tile to see what red will do after that move.</p><p>He can’t jump hedges and he never steps onto a tile you attack. So a rook can keep him behind a line, and a knight can leave him behind a hedge.</p>',
  ()=>frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[2,2]],arrow:[[0,0],[1,1]]},'He comes closer.')+frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[1,3]]},'He can’t cross the row your rook attacks.')],
 ['golden','Golden stars and gates','<p>Land on a golden star to pick it up. Sliding over it is not enough.</p><p>A gate with bars opens when you have all the golden stars. If there is no gate, the level tells you what to do: capture every red piece, catch the king or give checkmate.</p>',
  ()=>frame({map:OPEN(3,2),me:['R',[1,0]],gems:[[1,2],[0,2]],arrow:[[1,.3],[1,1.6]]},'Stop on the star.')],
-['expert','Expert levels','<p>The last world is for players who like to think ahead. Every level there has a number of moves, only two more than the shortest way needs.</p><p>Changing piece counts as a move too. Choosing what your pawn becomes is free. When the moves run out before you win, the level is over.</p>',
+['expert','Expert levels','<p>The last world is for players who like to think ahead. Every level there has a number of moves, only two more than the shortest way needs.</p><p>Changing piece counts as a move too. Choosing what your pawn becomes is free. The task “Finish in … moves” only counts real moves. When the moves run out before you win, the level is over.</p>',
  ()=>`<figure><p class="left low"><b>2</b> ${T('moves left')}</p></figure>`],
 ['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does.</p>',
  ()=>frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1},'The rook guards the top row.')+frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[2,0]}],zone:1},'It took the bait, and the top row is free.')],
@@ -415,7 +420,7 @@ const RULES=[
  ()=>frame({look:3,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[1,1]}],zone:1},'The rook sees the whole row.')+frame({look:3,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[0,1]}],zone:1},'Not past purple.')],
 ['lanterns','Lanterns','<p>A lantern stands still and sees like the chess piece inside it. Every red piece in its light disappears.</p><p>Statues, purple pieces and you yourself block the light. Clear the way, or lure a red piece onto a glowing tile.</p>',
  ()=>frame({look:3,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[0,1]}],foes:[{t:'N',at:[0,3]}]},'The statue keeps the knight in the dark.')+frame({look:3,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[1,1]}]},'Statue gone, knight gone.')],
-['palace','Pins and checkmate','<p><b>Pins:</b> in checkmate levels, a red piece can’t capture you if that would leave its own king open to attack.</p><p><b>Checkmate:</b> attack the king so that he can’t step away, and nobody can block or capture for him. Two kings never stand next to each other.</p>',
+['palace','Pins and checkmate','<p><b>Pins:</b> in checkmate levels, a red piece can’t capture you if that would leave its own king open to attack.</p><p><b>Checkmate:</b> attack the king so that he can’t step away, and nobody can block or capture for him. Two kings never stand next to each other.</p><p>If you give check and he can step away, he takes the first safe tile, clockwise from the top. If he can’t, the least valuable piece that can help captures or blocks. When there is no check, red waits.</p>',
  ()=>frame({look:5,map:OPEN(4,3),foes:[{t:'K',at:[0,3]}],pals:[{k:'blue',t:'R',at:[1,0]}],me:['R',[0,0]]},'Checkmate with two rooks.')],
 ['stars','Stars and hints','<p>Finish a level and it is done. The three stars are extra.</p><p>The first star is for winning by yourself: no hints, watched tiles hidden and never captured. The second asks for something special, such as capturing nothing or taking every golden star. The third is for a short solution.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move and never costs a star.</p>',
  ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`]];
@@ -485,12 +490,14 @@ $('toworlds').onclick=$('toworlds2').onclick=()=>view('worlds');$('wback').oncli
 $('toscores').onclick=()=>view('scores');$('sback').onclick=()=>view('home');
 $('togrown').onclick=()=>view('grown');$('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
 // The level in progress survives a refresh. A save only counts if that level hasn't changed since.
-const sign=i=>JSON.stringify([LEVELS[i].id,LEVELS[i].map,LEVELS[i].enemies,LEVELS[i].pals,LEVELS[i].exit,LEVELS[i].gems,LEVELS[i].cages]);
+const sign=i=>JSON.stringify([LEVELS[i].id,LEVELS[i].map,LEVELS[i].enemies,LEVELS[i].pals,LEVELS[i].exit,LEVELS[i].gems,LEVELS[i].cages,LEVELS[i].limit]);
 const state=()=>({player:player?.id,hist,lv,peeked,caught,helped,fails,guided,step,stepAt,sign:sign(lv)});
 const save=()=>{if(player)write(mine('game'),JSON.stringify(state()))};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...state(),now,from}));
 function resume(d){
- if(!d?.hist?.length||!LEVELS[d.lv]||d.sign!=sign(d.lv))return false;
+ // Levels can move to another place in the list, so look for the one with the same name and board.
+ if(d?.hist?.length&&LEVELS[d.lv]&&d.sign!=sign(d.lv)){const i=LEVELS.findIndex((l,i)=>sign(i)==d.sign);if(i<0)return false;d={...d,lv:i}}
+ if(!d?.hist?.length||!LEVELS[d.lv])return false;
  try{load(d.lv);({hist,peeked,caught,helped,fails}=d);guided=!!d.guided;step=d.step||0;stepAt=d.stepAt||[];draw();return true}
  catch{fails={};guided=false;return false}}
 const start=d=>{

@@ -218,6 +218,15 @@ async def main():
         fonts = await g.evaluate("document.fonts.ready.then(f => [...f].filter(x => x.status == 'loaded').length)")
         check('own fonts load', fonts >= 2, fonts)
         check('nothing loaded from other sites', not outside, outside[:3])
+        # Expert: the counter runs down, and at zero the level is over and can be taken back
+        g = await page(); await level(g, await g.evaluate("WORLDS.slice(0, 3).flatMap(w => w.levels).length + WORLDS[3].levels.findIndex(l => l.idea == 'Blockers')"))
+        first = int(await g.inner_text('#left b'))
+        for i in range(60):
+            if await g.is_visible('#over'): break
+            q = g.locator('.dest:not([data-watched])'); await q.nth(i % await q.count()).click(force=True); await settle(g)
+            if await g.is_visible('#win'): await g.click('#again')
+        check('Expert ends when the moves run out', first > 3 and await g.inner_text('#left b') == '0' and await g.is_visible('#over'), first)
+        await g.click('#back'); check('the last move can be taken back', await g.inner_text('#left b') == '1' and not await g.is_visible('#over'))
         # The visit counter: one visit and one play, only on the public site
         c = await browser.new_context(); g = await c.new_page(); told = []
         async def site(r):

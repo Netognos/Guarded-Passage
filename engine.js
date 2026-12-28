@@ -129,7 +129,12 @@ function gate(L, n) {
 }
 // The hunter is a red king who walks one step towards the hero, by the shortest way around the hedges.
 // He never steps onto a tile the player attacks. If he is attacked he has to step away.
+const steps = new WeakMap(); // the same position is asked about for every move the player could make
 function chase(L, s, e) {
+  if (!steps.has(s)) steps.set(s, chaseFrom(L, s, e));
+  return steps.get(s);
+}
+function chaseFrom(L, s, e) {
   const far = new Map([[s.at + '', 0]]), all = [...ORTH, ...DIAG];
   for (const q of [s.at]) { const todo = [q]; for (const x of todo) for (const [r, c] of all) {
     const z = [x[0] + r, x[1] + c];
@@ -149,13 +154,15 @@ function soon(L, s) {
   return watched(L, { ...s, enemies: go }).filter(q => !now.has(q + ''));
 }
 
-// Every legal red move that leaves the red king unattacked: the king's own steps first.
+// Every legal red move that leaves the red king unattacked. Red plays the first one, and the rules page says which that is:
+// the king takes the first safe tile, clockwise from the top. If he has none, the cheapest piece that can help does.
+const CLOCK = [[-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1]];
 function replies(L, s) {
   const out = [], k = s.enemies.find(e => e.t === 'K');
-  for (const e of [k, ...s.enemies.filter(x => x !== k)]) {
+  for (const e of [k, ...s.enemies.filter(x => x !== k).sort((a, b) => WORTH[a.t] - WORTH[b.t])]) {
     const a = [e.at[0] + 1, e.at[1]], free = q => open(L, q) && !solid(s, q) && !same(q, s.at);
     const to = e.t === 'P' ? [...(free(a) ? [a] : []), ...sight(L, s, e).filter(q => find(s.pals, q)?.k === 'green')]
-      : sight(L, s, e, false, true).filter(q => free(q) || find(s.pals, q)?.k === 'green');
+      : (e === k ? CLOCK.map(([r, c]) => [e.at[0] + r, e.at[1] + c]) : sight(L, s, e, false, true)).filter(q => free(q) || find(s.pals, q)?.k === 'green');
     for (const q of to) { const n = landed(s, e, q); if (!covered(L, n, e === k ? q : k.at)) out.push({ e, to: q }); }
   }
   return out;
@@ -215,7 +222,7 @@ function turn(L, s, m) {
   for (const e of n.enemies) if (e.hunt && !n.won && !(n.last && same(n.last.to, e.at))) { // taking bait was his step
     // He takes the step the arrow showed before the move. If the move closed that tile he waits, unless he has to flee.
     const told = chase(L, s, e), free = told && !solid(n, told) && !same(told, n.at) && !covered(L, landed(n, e, told), told);
-    const to = free ? told : covered(L, n, e.at) ? chase(L, n, e) : null;
+    const to = free ? told : covered(L, n, e.at) ? CLOCK.map(([r, c]) => [e.at[0] + r, e.at[1] + c]).find(q => open(L, q) && !solid(n, q) && !same(q, n.at) && !covered(L, landed(n, e, q), q)) : null; // clockwise from the top, like a king in check
     if (to) n.enemies = n.enemies.map(x => x === e ? { ...e, at: to } : x);
   }
   // Patrols walk their beat there and back, one tile per move, and also wait when blocked.

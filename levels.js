@@ -1697,37 +1697,6 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
-  id: "look-over-there",
-  name: "Look Over There",
-  idea: "Bait",
-  rating: 61.8,
-  map: [
-    ".#.#...",
-    "##.#...",
-    "#..#...",
-    ".#.##.#",
-    "##.....",
-    "#..#.#.",
-    "....#.."],
-  start: {"type":"R","at":[6,5]},
-  available: ["R"],
-  pals: [{"k":"green","t":"B","at":[4,3]}],
-  enemies: [
-    {"t":"B","at":[6,3]},
-    {"t":"N","at":[6,6]}],
-  exit: [0,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
   id: "follow-me",
   name: "Follow Me",
   idea: "Bait",
@@ -1758,118 +1727,54 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
-  id: "close-the-curtain",
-  name: "Close the Curtain",
-  idea: "Blockers",
-  rating: 38.1,
+  id: "look-over-there",
+  name: "Look Over There",
+  idea: "Bait",
+  rating: 63.8,
   map: [
-    ".......",
-    ".......",
-    ".#.....",
-    "..###.#",
-    ".##..##",
-    ".....#.",
-    "..##.##"],
-  start: {"type":"R","at":[0,5]},
+    ".#.#...",
+    "##.#...",
+    "#..#...",
+    ".#.##.#",
+    "##.....",
+    "#..#.#.",
+    "....#.."],
+  start: {"type":"R","at":[6,5]},
   available: ["R"],
-  pals: [{"k":"purple","t":"B","at":[3,0],"left":2}],
+  pals: [{"k":"green","t":"B","at":[4,3]}],
   enemies: [
-    {"t":"R","at":[5,0]}],
-  exit: [1,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
-    {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}],
-  intro: [
-    {"t":"Purple blocks","x":"Red can’t capture the purple piece and can’t see through it.","lit":["purple"]},
-    {"t":"Close the line","x":"You move purple as well. The number shows how many moves it has.","lit":["purple","watched"]},
-    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
-},
-{
-  id: "the-purple-wall",
-  name: "The Purple Wall",
-  idea: "Blockers",
-  rating: 48,
-  map: [
-    ".###..#",
-    "#......",
-    "#.####.",
-    ".......",
-    "..##...",
-    ".#...#.",
-    "#.#..#."],
-  start: {"type":"N","at":[3,0]},
-  available: ["N"],
-  pals: [{"k":"purple","t":"R","at":[3,4],"left":2}],
-  enemies: [
-    {"t":"R","at":[3,6]}],
-  exit: [5,2],
+    {"t":"B","at":[6,3]}],
+  exit: [0,4],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Find the red piece that guards your way and put the green one where it can take it.",
   tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "a-purple-friend",
-  name: "A Purple Friend",
-  idea: "Blockers",
-  rating: 48.4,
-  map: [
-    ".......",
-    ".#.#..#",
-    "##.#...",
-    "#..#..#",
-    "###..#.",
-    "..##..#",
-    ".....#."],
-  start: {"type":"R","at":[5,5]},
-  available: ["R"],
-  pals: [{"k":"purple","t":"N","at":[4,3],"left":2}],
-  enemies: [
-    {"t":"B","at":[3,2]}],
-  exit: [0,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
   id: "stand-right-there",
   name: "Stand Right There",
   idea: "Blockers",
-  rating: 48.4,
+  rating: 46.6,
   map: [
+    "#.##.##",
+    "....#.#",
     ".......",
-    ".#.....",
-    "#.#.##.",
-    "##.#...",
-    "###.#..",
-    "##.....",
-    "....#.#"],
-  start: {"type":"B","at":[1,6]},
+    "..##...",
+    ".......",
+    "#.#.#..",
+    "##...##"],
+  start: {"type":"B","at":[1,1]},
   available: ["B"],
-  pals: [{"k":"purple","t":"N","at":[0,4],"left":2}],
+  pals: [{"k":"purple","t":"N","at":[4,3],"left":2}],
   enemies: [
-    {"t":"R","at":[0,1]}],
-  exit: [6,3],
+    {"t":"R","at":[2,6]}],
+  exit: [6,2],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
@@ -1879,7 +1784,11 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}],
+  intro: [
+    {"t":"Purple blocks","x":"Red can’t capture the purple piece and can’t see through it.","lit":["purple"]},
+    {"t":"Close the line","x":"You move purple as well. The number shows how many moves it has.","lit":["purple","watched"]},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
   id: "stop-queen",
@@ -1912,6 +1821,66 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
+  id: "the-purple-wall",
+  name: "The Purple Wall",
+  idea: "Blockers",
+  rating: 50.7,
+  map: [
+    "....#.#",
+    ".#....#",
+    "....#..",
+    "..#...#",
+    "#....##",
+    "..#....",
+    "###...#"],
+  start: {"type":"N","at":[5,6]},
+  available: ["N"],
+  pals: [{"k":"purple","t":"R","at":[6,5],"left":2}],
+  enemies: [
+    {"t":"R","at":[3,4]}],
+  exit: [1,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "a-purple-friend",
+  name: "A Purple Friend",
+  idea: "Blockers",
+  rating: 55.4,
+  map: [
+    "##...#.",
+    ".#....#",
+    "...##..",
+    "#..#...",
+    "#..#..#",
+    ".....#.",
+    "...##.."],
+  start: {"type":"R","at":[1,4]},
+  available: ["R"],
+  pals: [{"k":"purple","t":"N","at":[6,6],"left":2}],
+  enemies: [
+    {"t":"B","at":[2,6]}],
+  exit: [6,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
   id: "the-slanted-door",
   name: "The Slanted Door",
   idea: "Blockers",
@@ -1937,6 +1906,36 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "close-the-curtain",
+  name: "Close the Curtain",
+  idea: "Blockers",
+  rating: 56.7,
+  map: [
+    ".....##",
+    "..#....",
+    "#.#.#.#",
+    ".......",
+    "#.#.#.#",
+    "#...#..",
+    "#.#.#.."],
+  start: {"type":"R","at":[1,0]},
+  available: ["R"],
+  pals: [{"k":"purple","t":"B","at":[1,5],"left":2}],
+  enemies: [
+    {"t":"R","at":[0,3]}],
+  exit: [3,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -1975,28 +1974,28 @@ const WORLDS = [
   id: "behind-the-tower",
   name: "Behind the Tower",
   idea: "Blockers",
-  rating: 65,
+  rating: 63.7,
   map: [
-    ".#..#..",
-    "..#....",
-    "..#....",
-    "#.##...",
-    "####..#",
-    "....#..",
-    "##..#.#"],
-  start: {"type":"Q","at":[1,1]},
+    ".##....",
+    ".####..",
+    "#.##.##",
+    "#..#..#",
+    "#...#..",
+    "......#",
+    "......."],
+  start: {"type":"Q","at":[0,5]},
   available: ["Q"],
-  pals: [{"k":"purple","t":"R","at":[1,3],"left":2}],
+  pals: [{"k":"purple","t":"R","at":[2,4],"left":2}],
   enemies: [
-    {"t":"B","at":[3,5]}],
-  exit: [1,6],
+    {"t":"B","at":[4,6]}],
+  exit: [4,3],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -2005,7 +2004,7 @@ const WORLDS = [
   id: "queen-on-the-run",
   name: "Queen on the Run",
   idea: "Escape the hunter",
-  rating: 44,
+  rating: 45.4,
   map: [
     "..#..#.",
     "..#....",
@@ -2028,7 +2027,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}],
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}],
   intro: [
     {"t":"The hunter","x":"This red king hunts you. After each of your moves he takes one step. The arrow shows where he wants to go.","lit":["next"]},
     {"t":"Stay away from him","x":"All tiles around him are dangerous, and he can’t jump over hedges.","lit":["round"]},
@@ -2039,7 +2038,7 @@ const WORLDS = [
   id: "the-slippery-bishop",
   name: "The Slippery Bishop",
   idea: "Escape the hunter",
-  rating: 46.4,
+  rating: 48.4,
   map: [
     "..##..#",
     "...#...",
@@ -2062,13 +2061,42 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "jump-away",
+  name: "Jump Away",
+  idea: "Escape the hunter",
+  rating: 52.4,
+  map: [
+    "..##..#",
+    "....#..",
+    "....#..",
+    "......#",
+    "##....#",
+    ".......",
+    "..#...."],
+  start: {"type":"N","at":[0,4]},
+  available: ["N"],
+  enemies: [
+    {"t":"K","at":[1,2],"hunt":true}],
+  exit: [3,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-hunter-wakes-up",
   name: "The Hunter Wakes Up",
   idea: "Escape the hunter",
-  rating: 52.1,
+  rating: 53.3,
   map: [
     "##......",
     "#.#.###.",
@@ -2092,42 +2120,43 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "jump-away",
-  name: "Jump Away",
+  id: "quick-bishop",
+  name: "Quick, Bishop!",
   idea: "Escape the hunter",
-  rating: 52.2,
+  rating: 54.3,
   map: [
-    "..##..#",
-    "....#..",
-    "....#..",
-    "......#",
-    "##....#",
-    ".......",
-    "..#...."],
-  start: {"type":"N","at":[0,4]},
-  available: ["N"],
+    "#......",
+    ".....#.",
+    "#......",
+    ".#.#.#.",
+    "..#.#..",
+    "...#...",
+    "#..#.#."],
+  start: {"type":"B","at":[5,2]},
+  available: ["B"],
   enemies: [
-    {"t":"K","at":[1,2],"hunt":true}],
-  exit: [3,0],
+    {"t":"K","at":[0,3],"hunt":true},
+    {"t":"N","at":[2,1]}],
+  exit: [1,2],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "gallop-away",
   name: "Gallop Away",
   idea: "Escape the hunter",
-  rating: 58,
+  rating: 58.1,
   map: [
     "#.#....",
     "##...#.",
@@ -2150,43 +2179,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
-},
-{
-  id: "quick-bishop",
-  name: "Quick, Bishop!",
-  idea: "Escape the hunter",
-  rating: 58.9,
-  map: [
-    ".#..#..",
-    ".#....#",
-    ".#....#",
-    "#.#..#.",
-    "#...#.#",
-    "..#...#",
-    ".....#."],
-  start: {"type":"B","at":[6,6]},
-  available: ["B"],
-  enemies: [
-    {"t":"K","at":[1,0],"hunt":true},
-    {"t":"N","at":[4,2]}],
-  exit: [1,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "over-the-hedge-and-gone",
   name: "Over the Hedge and Gone",
   idea: "Escape the hunter",
-  rating: 61,
+  rating: 59.4,
   map: [
     ".#..##.",
     ".......",
@@ -2210,7 +2209,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "run-rook-run",
@@ -2239,7 +2238,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "best-friends",
@@ -2533,8 +2532,7 @@ const WORLDS = [
   start: {"type":"R","at":[3,6]},
   available: ["R"],
   enemies: [
-    {"t":"K","at":[2,3],"route":[[2,3],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[7,3]]},
-    {"t":"N","at":[0,2]}],
+    {"t":"K","at":[2,3],"route":[[2,3],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[7,3]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -2658,8 +2656,7 @@ const WORLDS = [
   start: {"type":"Q","at":[0,1]},
   available: ["Q"],
   enemies: [
-    {"t":"K","at":[0,3],"route":[[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]]},
-    {"t":"N","at":[1,6]}],
+    {"t":"K","at":[0,3],"route":[[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -2690,8 +2687,7 @@ const WORLDS = [
   start: {"type":"B","at":[6,3]},
   available: ["B"],
   enemies: [
-    {"t":"K","at":[2,0],"route":[[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7]]},
-    {"t":"N","at":[0,0]}],
+    {"t":"K","at":[2,0],"route":[[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -2810,7 +2806,7 @@ const WORLDS = [
   id: "two-rooks",
   name: "Two Rooks",
   idea: "Checkmate",
-  rating: 35.7,
+  rating: 36.4,
   map: [
     "......",
     ".##...",
@@ -2840,7 +2836,7 @@ const WORLDS = [
   id: "queen-and-bishop",
   name: "Queen and Bishop",
   idea: "Checkmate",
-  rating: 41.8,
+  rating: 41,
   map: [
     ".###.#.",
     "..#.#..",
@@ -2871,7 +2867,7 @@ const WORLDS = [
   id: "queen-and-rook",
   name: "Queen and Rook",
   idea: "Checkmate",
-  rating: 44.4,
+  rating: 45.2,
   map: [
     ".#.#.#.",
     "###.#..",
@@ -3777,7 +3773,7 @@ const WORLDS = [
   id: "up-the-stairs",
   name: "Up the Stairs",
   idea: "Pawn adventures",
-  rating: 68.3,
+  rating: 68.4,
   map: [
     "....#.",
     ".#..#.",
@@ -3791,7 +3787,6 @@ const WORLDS = [
   available: ["P"],
   enemies: [
     {"t":"N","at":[3,2]},
-    {"t":"B","at":[1,0]},
     {"t":"N","at":[6,2]}],
   exit: [3,3],
   transform: {"rule":"free"},
@@ -3800,8 +3795,8 @@ const WORLDS = [
   promotion: "choose",
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":3},
-    {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
@@ -4319,7 +4314,6 @@ const WORLDS = [
   available: ["R"],
   cages: [{"t":"N","at":[7,4]}],
   enemies: [
-    {"t":"R","at":[4,7]},
     {"t":"B","at":[5,6]}],
   exit: [0,5],
   transform: {"rule":"free"},
@@ -4327,8 +4321,8 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
@@ -4691,7 +4685,7 @@ const WORLDS = [
   id: "the-wrong-way",
   name: "The Wrong Way",
   idea: "Bait",
-  rating: 76,
+  rating: 77,
   map: [
     ".#...#.",
     "...##..",
@@ -4704,8 +4698,7 @@ const WORLDS = [
   available: ["N"],
   pals: [{"k":"green","t":"B","at":[2,4]}],
   enemies: [
-    {"t":"Q","at":[0,2]},
-    {"t":"R","at":[5,2]}],
+    {"t":"Q","at":[0,2]}],
   exit: [1,0],
   transform: {"rule":"free"},
   captured: "gone",
@@ -4817,28 +4810,28 @@ const WORLDS = [
   id: "the-purple-shield",
   name: "The Purple Shield",
   idea: "Blockers",
-  rating: 56.4,
+  rating: 54.6,
   map: [
     ".......",
-    "....#.#",
-    "..#.#..",
+    ".......",
+    ".###.#.",
+    ".###...",
     ".##....",
-    ".##....",
-    ".##.#..",
-    "..#..#."],
-  start: {"type":"R","at":[2,3]},
+    "....#..",
+    ".###..."],
+  start: {"type":"R","at":[3,5]},
   available: ["R"],
-  pals: [{"k":"purple","t":"N","at":[5,3],"left":2}],
+  pals: [{"k":"purple","t":"N","at":[3,4],"left":2}],
   enemies: [
-    {"t":"Q","at":[6,3]}],
-  exit: [6,0],
+    {"t":"Q","at":[5,6]}],
+  exit: [2,0],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
-    {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -4847,29 +4840,28 @@ const WORLDS = [
   id: "door-by-door",
   name: "Door by Door",
   idea: "Blockers",
-  rating: 67.2,
+  rating: 65.7,
   map: [
-    ".####.#",
-    "...##.#",
-    ".#..#..",
+    "#.....#",
     ".......",
-    "##.#...",
-    "......#",
-    "...##.."],
-  start: {"type":"B","at":[6,0]},
+    "#......",
+    "...#...",
+    "##..###",
+    "...#.##",
+    "......#"],
+  start: {"type":"B","at":[0,5]},
   available: ["B"],
-  pals: [{"k":"purple","t":"R","at":[3,5],"left":2}],
+  pals: [{"k":"purple","t":"R","at":[5,4],"left":2}],
   enemies: [
-    {"t":"R","at":[1,5]},
-    {"t":"B","at":[6,1]}],
-  exit: [4,6],
+    {"t":"R","at":[6,0]}],
+  exit: [6,3],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -4909,29 +4901,29 @@ const WORLDS = [
   id: "two-bishops-looking",
   name: "Two Bishops Looking",
   idea: "Blockers",
-  rating: 73.9,
+  rating: 76.2,
   map: [
-    ".....#.",
-    "....###",
-    "##..#..",
-    "##....#",
-    ".#.#...",
-    ".....#.",
-    "......."],
-  start: {"type":"R","at":[5,6]},
+    "#..##..",
+    "#......",
+    ".....##",
+    "......#",
+    "#......",
+    "...#..#",
+    "##....."],
+  start: {"type":"R","at":[0,5]},
   available: ["R"],
-  pals: [{"k":"purple","t":"N","at":[5,3],"left":2}],
+  pals: [{"k":"purple","t":"N","at":[1,2],"left":2}],
   enemies: [
-    {"t":"B","at":[2,6]},
-    {"t":"B","at":[4,0]}],
-  exit: [6,2],
+    {"t":"B","at":[4,2]},
+    {"t":"B","at":[6,4]}],
+  exit: [5,5],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -4971,29 +4963,29 @@ const WORLDS = [
   id: "step-in-between",
   name: "Step in Between",
   idea: "Blockers",
-  rating: 83.1,
+  rating: 79,
   map: [
-    "#.....#",
-    "#.#.#..",
-    ".##.#..",
-    "..#..#.",
-    "...##..",
-    "..#..#.",
-    "....#.#"],
-  start: {"type":"B","at":[2,6]},
+    "#.#.#.#",
+    ".###...",
+    "....#..",
+    "##...#.",
+    "#.#....",
+    ".....##",
+    "...#..#"],
+  start: {"type":"B","at":[6,1]},
   available: ["B"],
-  pals: [{"k":"purple","t":"N","at":[2,3],"left":3}],
+  pals: [{"k":"purple","t":"N","at":[0,3],"left":3}],
   enemies: [
-    {"t":"R","at":[3,3]},
-    {"t":"N","at":[1,1]}],
-  exit: [3,1],
+    {"t":"R","at":[6,4]},
+    {"t":"N","at":[3,6]}],
+  exit: [3,4],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -5033,30 +5025,30 @@ const WORLDS = [
   id: "the-royal-umbrella",
   name: "The Royal Umbrella",
   idea: "Blockers",
-  rating: 89.2,
+  rating: 87.3,
   map: [
+    "#....#..",
+    ".....#.#",
+    ".####..#",
+    ".....#.#",
+    "....##..",
+    ".#..#.#.",
     ".#......",
-    "....#...",
-    "........",
-    "#..#.#..",
-    "........",
-    "#..#....",
-    "#...##..",
-    ".###.#.#"],
-  start: {"type":"Q","at":[6,2]},
+    "...###.."],
+  start: {"type":"Q","at":[7,6]},
   available: ["Q"],
   pals: [{"k":"purple","t":"B","at":[3,4],"left":2}],
   enemies: [
-    {"t":"R","at":[1,3]},
-    {"t":"B","at":[5,6]}],
-  exit: [2,3],
+    {"t":"R","at":[6,2]},
+    {"t":"B","at":[3,6]}],
+  exit: [6,4],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -5065,7 +5057,7 @@ const WORLDS = [
   id: "hide-and-seek",
   name: "Hide and Seek",
   idea: "Escape the hunter",
-  rating: 62.3,
+  rating: 62.8,
   map: [
     "..##.##.",
     "#.##....",
@@ -5090,13 +5082,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "tag-youre-it",
   name: "Tag, You’re It!",
   idea: "Escape the hunter",
-  rating: 69.7,
+  rating: 68.9,
   map: [
     "......##",
     ".....#..",
@@ -5121,13 +5113,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "around-the-corner",
   name: "Around the Corner",
   idea: "Escape the hunter",
-  rating: 70.2,
+  rating: 71.1,
   map: [
     "..#.....",
     "...####.",
@@ -5152,13 +5144,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "catch-me-if-you-can",
   name: "Catch Me If You Can",
   idea: "Escape the hunter",
-  rating: 73.6,
+  rating: 76.3,
   map: [
     ".##...#.",
     ".#.#....",
@@ -5184,13 +5176,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "stars-on-the-run",
   name: "Stars on the Run",
   idea: "Escape the hunter",
-  rating: 92.6,
+  rating: 93,
   map: [
     "..##..#.",
     "#.###...",
@@ -5216,13 +5208,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "stars-and-a-hunter",
   name: "Stars and a Hunter",
   idea: "Escape the hunter",
-  rating: 94.3,
+  rating: 96.7,
   map: [
     "..##.#.#",
     "........",
@@ -5248,13 +5240,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-brave-queen",
   name: "The Brave Queen",
   idea: "Escape the hunter",
-  rating: 97.2,
+  rating: 96.9,
   map: [
     "#.#....",
     "#.....#",
@@ -5280,13 +5272,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-long-chase",
   name: "The Long Chase",
   idea: "Escape the hunter",
-  rating: 112.4,
+  rating: 111.9,
   map: [
     "..#...#.",
     "#.##....",
@@ -5312,13 +5304,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "side-by-side",
   name: "Side by Side",
   idea: "Working together",
-  rating: 61.2,
+  rating: 62.5,
   map: [
     "##.#.#.",
     "...#...",
@@ -5331,16 +5323,15 @@ const WORLDS = [
   available: ["R"],
   pals: [{"k":"blue","t":"N","at":[4,0]}],
   enemies: [
-    {"t":"R","at":[6,1]},
-    {"t":"B","at":[2,3]}],
+    {"t":"R","at":[6,1]}],
   exit: [2,0],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
@@ -5565,7 +5556,7 @@ const WORLDS = [
   id: "cut-him-off",
   name: "Cut Him Off",
   idea: "The running king",
-  rating: 58.4,
+  rating: 57.7,
   map: [
     "###...#.",
     "#....#..",
@@ -5578,8 +5569,7 @@ const WORLDS = [
   start: {"type":"R","at":[6,7]},
   available: ["R"],
   enemies: [
-    {"t":"K","at":[0,3],"route":[[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]]},
-    {"t":"N","at":[1,4]}],
+    {"t":"K","at":[0,3],"route":[[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -5597,7 +5587,7 @@ const WORLDS = [
   id: "royal-race",
   name: "Royal Race",
   idea: "The running king",
-  rating: 62.7,
+  rating: 62.6,
   map: [
     "##..##.#",
     "...#.#.#",
@@ -5610,8 +5600,7 @@ const WORLDS = [
   start: {"type":"Q","at":[7,2]},
   available: ["Q"],
   enemies: [
-    {"t":"K","at":[3,7],"route":[[3,7],[3,6],[3,5],[3,4],[3,3],[3,2],[3,1],[3,0]]},
-    {"t":"R","at":[2,4]}],
+    {"t":"K","at":[3,7],"route":[[3,7],[3,6],[3,5],[3,4],[3,3],[3,2],[3,1],[3,0]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -5706,8 +5695,7 @@ const WORLDS = [
   start: {"type":"B","at":[3,4]},
   available: ["B"],
   enemies: [
-    {"t":"K","at":[7,7],"route":[[7,7],[7,6],[7,5],[7,4],[7,3],[7,2],[7,1],[7,0]]},
-    {"t":"N","at":[3,0]}],
+    {"t":"K","at":[7,7],"route":[[7,7],[7,6],[7,5],[7,4],[7,3],[7,2],[7,1],[7,0]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -5772,8 +5760,7 @@ const WORLDS = [
   available: ["B"],
   cages: [{"t":"R","at":[3,7]}],
   enemies: [
-    {"t":"K","at":[7,2],"route":[[7,2],[6,2],[5,2],[4,2],[3,2],[2,2],[1,2],[0,2]]},
-    {"t":"R","at":[5,0]}],
+    {"t":"K","at":[7,2],"route":[[7,2],[6,2],[5,2],[4,2],[3,2],[2,2],[1,2],[0,2]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -5836,7 +5823,6 @@ const WORLDS = [
   available: ["R"],
   enemies: [
     {"t":"K","at":[0,1]},
-    {"t":"N","at":[0,0]},
     {"t":"P","at":[1,0]},
     {"t":"P","at":[1,1]},
     {"t":"P","at":[1,2]}],
@@ -5870,7 +5856,6 @@ const WORLDS = [
   available: ["R"],
   enemies: [
     {"t":"K","at":[0,5]},
-    {"t":"B","at":[0,3]},
     {"t":"P","at":[1,4]},
     {"t":"P","at":[1,5]},
     {"t":"P","at":[1,6]}],
@@ -5891,7 +5876,7 @@ const WORLDS = [
   id: "the-big-pieces",
   name: "The Big Pieces",
   idea: "Checkmate",
-  rating: 60.1,
+  rating: 60.6,
   map: [
     ".#....#",
     "..#..#.",
@@ -5904,8 +5889,7 @@ const WORLDS = [
   available: ["Q"],
   pals: [{"k":"blue","t":"R","at":[3,6]}],
   enemies: [
-    {"t":"K","at":[0,3]},
-    {"t":"N","at":[0,0]}],
+    {"t":"K","at":[0,3]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -5913,8 +5897,8 @@ const WORLDS = [
   goal: "mate",
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
+    {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
@@ -5923,7 +5907,7 @@ const WORLDS = [
   id: "the-rook-ladder",
   name: "The Rook Ladder",
   idea: "Checkmate",
-  rating: 64.7,
+  rating: 65.5,
   map: [
     "..#....",
     "#.#..#.",
@@ -5955,7 +5939,7 @@ const WORLDS = [
   id: "protected-queen",
   name: "Protected Queen",
   idea: "Checkmate",
-  rating: 68,
+  rating: 66.5,
   map: [
     "#......",
     "#..##..",
@@ -5987,21 +5971,21 @@ const WORLDS = [
   id: "row-by-row",
   name: "Row by Row",
   idea: "Checkmate",
-  rating: 73.7,
+  rating: 75.8,
   map: [
-    "##....#",
-    ".......",
-    ".#...#.",
-    "....#..",
-    "###.##.",
+    "#....##",
     "..##..#",
-    "..#.#.."],
-  start: {"type":"R","at":[2,4]},
+    "......#",
+    ".#...#.",
+    ".##..#.",
+    ".#.....",
+    ".##..#."],
+  start: {"type":"R","at":[4,4]},
   available: ["R"],
-  pals: [{"k":"blue","t":"R","at":[1,6]}],
+  pals: [{"k":"blue","t":"R","at":[4,0]}],
   enemies: [
     {"t":"K","at":[0,3]},
-    {"t":"N","at":[6,1]}],
+    {"t":"N","at":[6,6]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -6019,7 +6003,7 @@ const WORLDS = [
   id: "the-king-helps",
   name: "The King Helps",
   idea: "Checkmate",
-  rating: 78.4,
+  rating: 77.6,
   map: [
     "..##..#",
     "...##..",
@@ -6098,8 +6082,7 @@ const WORLDS = [
   pals: [{"k":"green","t":"B","at":[3,2]}],
   lamps: [{"t":"N","at":[1,5]}],
   enemies: [
-    {"t":"Q","at":[2,4]},
-    {"t":"N","at":[7,5]}],
+    {"t":"Q","at":[2,4]}],
   exit: [0,2],
   transform: {"rule":"free"},
   captured: "statue",
@@ -6108,9 +6091,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
+  clue: "Which red piece can you lure into the light?",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Red always takes the bait, even in the light."}]
 },
 {
   id: "the-long-corridor",
@@ -6199,7 +6182,6 @@ const WORLDS = [
   statues: [{"t":"P","at":[4,5]}],
   enemies: [
     {"t":"B","at":[2,3]},
-    {"t":"Q","at":[0,1]},
     {"t":"R","at":[1,2]}],
   exit: [2,2],
   transform: {"rule":"free"},
@@ -6315,7 +6297,7 @@ const WORLDS = [
   id: "the-knight-lamp",
   name: "The Knight Lamp",
   idea: "Lanterns and statues",
-  rating: 92.8,
+  rating: 93.5,
   map: [
     ".#..#...",
     "....#.#.",
@@ -6330,8 +6312,7 @@ const WORLDS = [
   pals: [{"k":"green","t":"B","at":[0,3]}],
   lamps: [{"t":"N","at":[4,6]}],
   enemies: [
-    {"t":"Q","at":[5,7]},
-    {"t":"R","at":[7,1]}],
+    {"t":"Q","at":[5,7]}],
   exit: [1,5],
   transform: {"rule":"free"},
   captured: "statue",
@@ -6340,9 +6321,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
+  clue: "Which red piece can you lure into the light?",
   tips: [
-    {"when":{},"text":"Follow the light. What is standing in it, and who should step into it?"}]
+    {"when":{},"text":"Red always takes the bait, even in the light."}]
 }
 ]},
 { name: "Advanced", look: 5, parts: ["Mazes","Golden stars","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
@@ -6906,8 +6887,8 @@ const WORLDS = [
   promotion: "choose",
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
+    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
@@ -7151,7 +7132,7 @@ const WORLDS = [
   promotion: "choose",
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 2 pieces or fewer","maxCaptures":2},
+    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
@@ -7489,7 +7470,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
+    {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
@@ -7842,7 +7823,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
   tips: [
@@ -7943,10 +7924,42 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
+  id: "two-purple-helpers",
+  name: "Two Purple Helpers",
+  idea: "Blockers",
+  rating: 92.1,
+  map: [
+    ".#....#",
+    "...#...",
+    "###....",
+    "#.#####",
+    ".......",
+    ".#...#.",
+    "..#..##"],
+  start: {"type":"N","at":[1,6]},
+  available: ["N"],
+  pals: [{"k":"purple","t":"N","at":[4,4],"left":2},{"k":"purple","t":"B","at":[3,1],"left":2}],
+  enemies: [
+    {"t":"R","at":[4,0]},
+    {"t":"R","at":[0,4]},
+    {"t":"B","at":[2,6]}],
+  exit: [4,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":3},
+    {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
   id: "two-walls",
   name: "Two Walls",
   idea: "Blockers",
-  rating: 91,
+  rating: 92.5,
   map: [
     ".##....",
     ".....#.",
@@ -7959,8 +7972,7 @@ const WORLDS = [
   available: ["R"],
   pals: [{"k":"purple","t":"N","at":[6,1],"left":2},{"k":"purple","t":"B","at":[4,2],"left":1}],
   enemies: [
-    {"t":"Q","at":[2,4]},
-    {"t":"R","at":[0,0]}],
+    {"t":"Q","at":[2,4]}],
   exit: [5,0],
   transform: {"rule":"free"},
   captured: "gone",
@@ -7977,61 +7989,29 @@ const WORLDS = [
   id: "the-purple-team",
   name: "The Purple Team",
   idea: "Blockers",
-  rating: 95.3,
+  rating: 94.1,
   map: [
-    "..###.#",
-    ".#.#.#.",
-    "#.....#",
+    "..#####",
+    "#......",
+    ".##.###",
     "...#...",
-    ".......",
-    "..#...#",
-    "#..##.#"],
+    "#......",
+    ".#..##.",
+    "......#"],
   start: {"type":"B","at":[6,1]},
   available: ["B"],
-  pals: [{"k":"purple","t":"R","at":[4,2],"left":2},{"k":"purple","t":"N","at":[5,1],"left":1}],
+  pals: [{"k":"purple","t":"R","at":[3,1],"left":2},{"k":"purple","t":"N","at":[1,4],"left":1}],
   enemies: [
-    {"t":"Q","at":[0,5]},
-    {"t":"R","at":[3,1]}],
-  exit: [6,5],
+    {"t":"Q","at":[3,6]},
+    {"t":"R","at":[3,4]}],
+  exit: [5,6],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "two-purple-helpers",
-  name: "Two Purple Helpers",
-  idea: "Blockers",
-  rating: 96.6,
-  map: [
-    ".#..#.#",
-    "....#..",
-    "..#....",
-    "#..#.#.",
-    ".......",
-    "..#.###",
-    "..#...."],
-  start: {"type":"N","at":[0,2]},
-  available: ["N"],
-  pals: [{"k":"purple","t":"N","at":[4,0],"left":2},{"k":"purple","t":"B","at":[4,4],"left":2}],
-  enemies: [
-    {"t":"R","at":[4,6]},
-    {"t":"R","at":[1,6]},
-    {"t":"B","at":[6,0]}],
-  exit: [6,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -8062,8 +8042,8 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -8094,8 +8074,8 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":3},
-    {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -8104,29 +8084,29 @@ const WORLDS = [
   id: "the-double-door",
   name: "The Double Door",
   idea: "Blockers",
-  rating: 110.9,
+  rating: 112.4,
   map: [
+    "..##...",
     ".#.....",
-    "......#",
-    "..#.#..",
-    "#...#.#",
-    "####...",
-    ".##...#",
-    ".....#."],
-  start: {"type":"Q","at":[0,2]},
+    "#..#...",
+    "....#.#",
+    ".#.....",
+    "....###",
+    "#..##.#"],
+  start: {"type":"Q","at":[1,0]},
   available: ["Q"],
-  pals: [{"k":"purple","t":"N","at":[1,1],"left":2},{"k":"purple","t":"B","at":[2,6],"left":2}],
+  pals: [{"k":"purple","t":"N","at":[0,4],"left":2},{"k":"purple","t":"B","at":[2,5],"left":2}],
   enemies: [
-    {"t":"Q","at":[1,4]},
-    {"t":"R","at":[1,0]}],
-  exit: [6,3],
+    {"t":"Q","at":[4,5]},
+    {"t":"R","at":[2,2]}],
+  exit: [0,5],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -8197,7 +8177,7 @@ const WORLDS = [
   id: "lose-him-in-the-maze",
   name: "Lose Him in the Maze",
   idea: "Escape the hunter",
-  rating: 73.4,
+  rating: 74.2,
   map: [
     ".........",
     ".#.....#.",
@@ -8223,13 +8203,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "a-king-behind-you",
   name: "A King Behind You",
   idea: "Escape the hunter",
-  rating: 89.2,
+  rating: 89.6,
   map: [
     "...#.##.",
     ".#.###.#",
@@ -8254,13 +8234,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "change-and-run",
   name: "Change and Run",
   idea: "Escape the hunter",
-  rating: 107.1,
+  rating: 105.1,
   map: [
     ".#..##..",
     "..#.#.##",
@@ -8287,7 +8267,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-tower-hides",
@@ -8319,13 +8299,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-great-escape-route",
   name: "The Great Escape Route",
   idea: "Escape the hunter",
-  rating: 112.1,
+  rating: 112,
   map: [
     "..##..#.#",
     ".##...##.",
@@ -8352,13 +8332,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-hunters-garden",
   name: "The Hunter’s Garden",
   idea: "Escape the hunter",
-  rating: 117,
+  rating: 118.4,
   map: [
     "...#.#..",
     "......##",
@@ -8385,13 +8365,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "no-time-to-rest",
   name: "No Time to Rest",
   idea: "Escape the hunter",
-  rating: 124.2,
+  rating: 123.8,
   map: [
     ".##....#",
     "..#...##",
@@ -8415,17 +8395,17 @@ const WORLDS = [
   locked: true,
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "starlight-escape",
   name: "Starlight Escape",
   idea: "Escape the hunter",
-  rating: 130.1,
+  rating: 131.4,
   map: [
     "........",
     "....####",
@@ -8452,7 +8432,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 17 moves or fewer","maxMoves":17}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "queen-and-rook-watch",
@@ -8541,7 +8521,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
@@ -8673,7 +8653,7 @@ const WORLDS = [
 },
 {
   id: "all-colours",
-  name: "All Colours",
+  name: "Three Colours",
   idea: "Working together",
   rating: 129,
   map: [
@@ -8753,8 +8733,7 @@ const WORLDS = [
   available: ["R"],
   pals: [{"k":"blue","t":"B","at":[6,0]}],
   enemies: [
-    {"t":"K","at":[0,7],"route":[[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[6,6]]},
-    {"t":"B","at":[3,4]}],
+    {"t":"K","at":[0,7],"route":[[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[6,6]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -9102,22 +9081,22 @@ const WORLDS = [
   id: "the-final-attack",
   name: "The Final Attack",
   idea: "Checkmate",
-  rating: 90.7,
+  rating: 88.1,
   map: [
-    "#....#.",
-    "##.#..#",
-    "..#..#.",
-    "##.##..",
-    "##.#...",
-    ".#.#...",
-    "......."],
-  start: {"type":"Q","at":[5,5]},
+    "##..#..",
+    "....#..",
+    "##....#",
+    "..##...",
+    ".......",
+    "..#.#..",
+    "#..####"],
+  start: {"type":"Q","at":[3,4]},
   available: ["Q"],
-  pals: [{"k":"blue","t":"B","at":[2,3]}],
+  pals: [{"k":"blue","t":"B","at":[4,2]}],
   enemies: [
-    {"t":"K","at":[0,3]},
-    {"t":"R","at":[2,0]},
-    {"t":"N","at":[1,4]}],
+    {"t":"K","at":[0,5]},
+    {"t":"R","at":[6,1]},
+    {"t":"N","at":[2,5]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -9125,8 +9104,8 @@ const WORLDS = [
   goal: "mate",
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+    {"id":"special","text":"Win with only one check","maxChecks":1},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
@@ -9135,7 +9114,7 @@ const WORLDS = [
   id: "break-through-the-back",
   name: "Break Through the Back",
   idea: "Checkmate",
-  rating: 95.1,
+  rating: 91.1,
   map: [
     "#......",
     "....###",
@@ -9149,7 +9128,6 @@ const WORLDS = [
   cages: [{"t":"B","at":[4,6]}],
   enemies: [
     {"t":"K","at":[0,1]},
-    {"t":"N","at":[0,4]},
     {"t":"P","at":[1,0]},
     {"t":"P","at":[1,1]},
     {"t":"P","at":[1,2]}],
@@ -9167,10 +9145,42 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
+  id: "close-the-net",
+  name: "Close the Net",
+  idea: "Checkmate",
+  rating: 101.7,
+  map: [
+    ".#...#.",
+    ".#.###.",
+    "#..#.#.",
+    "#......",
+    "..#.#.#",
+    "......#",
+    "...##.."],
+  start: {"type":"Q","at":[5,5]},
+  available: ["Q"],
+  pals: [{"k":"blue","t":"K","at":[2,1]}],
+  enemies: [
+    {"t":"K","at":[0,4]},
+    {"t":"N","at":[0,3]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
   id: "queen-and-horse",
   name: "Queen and Horse",
   idea: "Checkmate",
-  rating: 103.2,
+  rating: 102.2,
   map: [
     "...#...",
     "#.##..#",
@@ -9193,39 +9203,6 @@ const WORLDS = [
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "close-the-net",
-  name: "Close the Net",
-  idea: "Checkmate",
-  rating: 103.6,
-  map: [
-    ".#...#.",
-    ".#.###.",
-    "#..#.#.",
-    "#......",
-    "..#.#.#",
-    "......#",
-    "...##.."],
-  start: {"type":"Q","at":[5,5]},
-  available: ["Q"],
-  pals: [{"k":"blue","t":"K","at":[2,1]}],
-  enemies: [
-    {"t":"K","at":[0,4]},
-    {"t":"B","at":[0,2]},
-    {"t":"N","at":[0,3]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
@@ -9805,9 +9782,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  clue: "Here a change costs a move too. Change only where it saves you a detour.",
   tips: [
-    {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
   id: "no-step-to-waste",
@@ -9837,9 +9814,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  clue: "Here a change costs a move too. Change only where it saves you a detour.",
   tips: [
-    {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
   id: "two-minds",
@@ -9870,9 +9847,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  clue: "Here a change costs a move too. Change only where it saves you a detour.",
   tips: [
-    {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
   id: "the-quick-costume",
@@ -9903,9 +9880,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  clue: "Here a change costs a move too. Change only where it saves you a detour.",
   tips: [
-    {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
   id: "now-or-never",
@@ -9936,9 +9913,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  clue: "Here a change costs a move too. Change only where it saves you a detour.",
   tips: [
-    {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
   id: "the-queens-net",
@@ -9969,9 +9946,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  clue: "Here a change costs a move too. Change only where it saves you a detour.",
   tips: [
-    {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
   id: "the-third-face",
@@ -10002,9 +9979,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 4 times or fewer","maxSwaps":4},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  clue: "Here a change costs a move too. Change only where it saves you a detour.",
   tips: [
-    {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
   id: "the-perfect-switch",
@@ -10035,9 +10012,9 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  clue: "Here a change costs a move too. Change only where it saves you a detour.",
   tips: [
-    {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
   id: "the-hungry-crown",
@@ -10107,31 +10084,31 @@ const WORLDS = [
   id: "who-bites-first",
   name: "Who Bites First?",
   idea: "Bait",
-  rating: 131,
+  rating: 145.7,
   map: [
-    ".#...##",
-    "..#.##.",
-    "#.#....",
     ".......",
-    ".......",
-    "#......",
-    "##....#"],
-  start: {"type":"N","at":[3,0]},
+    "#.#.#..",
+    ".##....",
+    "...##.#",
+    "#.##...",
+    "......#",
+    ".#.#.#."],
+  start: {"type":"N","at":[5,4]},
   available: ["N"],
-  pals: [{"k":"green","t":"B","at":[3,2]},{"k":"green","t":"N","at":[5,2]}],
+  pals: [{"k":"green","t":"B","at":[1,1]},{"k":"green","t":"N","at":[1,3]}],
   enemies: [
-    {"t":"Q","at":[0,3]},
-    {"t":"R","at":[4,3]},
-    {"t":"B","at":[5,6]}],
-  exit: [3,4],
+    {"t":"Q","at":[3,0]},
+    {"t":"R","at":[6,2]},
+    {"t":"B","at":[2,6]}],
+  exit: [5,2],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 8,
+  limit: 9,
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
   tips: [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
@@ -10465,30 +10442,30 @@ const WORLDS = [
   id: "the-blind-tower",
   name: "The Blind Tower",
   idea: "Blockers",
-  rating: 171.2,
+  rating: 170.8,
   map: [
     "##.....",
-    ".#.#...",
-    "......#",
     ".#.....",
-    "..##..#",
-    "#.###..",
-    "####..."],
-  start: {"type":"B","at":[2,1]},
+    "#.....#",
+    ".#..##.",
+    ".#.##..",
+    ".##.#..",
+    ".#....#"],
+  start: {"type":"B","at":[1,0]},
   available: ["B"],
-  pals: [{"k":"purple","t":"N","at":[3,5],"left":1},{"k":"purple","t":"R","at":[0,4],"left":1}],
+  pals: [{"k":"purple","t":"N","at":[3,3],"left":1},{"k":"purple","t":"R","at":[2,5],"left":1}],
   enemies: [
-    {"t":"Q","at":[0,5]},
-    {"t":"R","at":[0,2]}],
-  exit: [6,5],
+    {"t":"Q","at":[1,3]},
+    {"t":"R","at":[1,2]}],
+  exit: [5,6],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 8,
+  limit: 11,
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -10497,31 +10474,31 @@ const WORLDS = [
   id: "three-lines-closed",
   name: "Three Lines Closed",
   idea: "Blockers",
-  rating: 186.2,
+  rating: 181.5,
   map: [
-    ".###..#",
-    "...#.##",
-    "...#..#",
-    ".......",
+    "#.#....",
     "..##...",
-    "#.##.#.",
-    "......#"],
-  start: {"type":"R","at":[2,1]},
+    "##...#.",
+    ".#..#..",
+    ".......",
+    ".......",
+    "..#..##"],
+  start: {"type":"R","at":[0,3]},
   available: ["R"],
-  pals: [{"k":"purple","t":"B","at":[6,3],"left":1},{"k":"purple","t":"N","at":[1,2],"left":1}],
+  pals: [{"k":"purple","t":"B","at":[3,3],"left":1},{"k":"purple","t":"N","at":[2,2],"left":1}],
   enemies: [
-    {"t":"Q","at":[6,2]},
-    {"t":"R","at":[1,0]},
-    {"t":"B","at":[4,0]}],
-  exit: [6,5],
+    {"t":"Q","at":[5,4]},
+    {"t":"R","at":[1,6]},
+    {"t":"B","at":[1,1]}],
+  exit: [6,1],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 8,
+  limit: 12,
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -10530,23 +10507,23 @@ const WORLDS = [
   id: "the-queens-screen",
   name: "The Queen’s Screen",
   idea: "Blockers",
-  rating: 210.3,
+  rating: 202.8,
   map: [
-    "#.....#",
-    "#.#....",
-    ".#..##.",
-    ".#..###",
-    ".#..#..",
-    ".####..",
-    "......."],
-  start: {"type":"Q","at":[2,6]},
+    "...##.#",
+    "##.##.#",
+    "#......",
+    "##.....",
+    ".......",
+    ".#....#",
+    "..###.."],
+  start: {"type":"Q","at":[1,5]},
   available: ["Q"],
-  pals: [{"k":"purple","t":"N","at":[0,3],"left":1},{"k":"purple","t":"N","at":[2,3],"left":1}],
+  pals: [{"k":"purple","t":"N","at":[2,2],"left":1},{"k":"purple","t":"N","at":[2,3],"left":1}],
   enemies: [
-    {"t":"Q","at":[1,3]},
-    {"t":"R","at":[4,2]},
+    {"t":"Q","at":[3,4]},
+    {"t":"R","at":[5,2]},
     {"t":"B","at":[3,2]}],
-  exit: [4,3],
+  exit: [5,4],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
@@ -10563,7 +10540,7 @@ const WORLDS = [
   id: "one-step-ahead",
   name: "One Step Ahead",
   idea: "Escape the hunter",
-  rating: 97.9,
+  rating: 97.1,
   map: [
     "#......",
     ".##.#..",
@@ -10588,13 +10565,45 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "between-king-and-queen",
+  name: "Between King and Queen",
+  idea: "Escape the hunter",
+  rating: 107.9,
+  map: [
+    "..###.#",
+    ".......",
+    "...####",
+    ".###.#.",
+    ".......",
+    "....##.",
+    "......#"],
+  start: {"type":"N","at":[0,1]},
+  available: ["N"],
+  cages: [{"t":"B","at":[6,3]}],
+  enemies: [
+    {"t":"K","at":[1,3],"hunt":true},
+    {"t":"Q","at":[4,5]}],
+  exit: [6,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  limit: 11,
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "close-it-behind-you",
   name: "Close It Behind You",
   idea: "Escape the hunter",
-  rating: 120.3,
+  rating: 120.8,
   map: [
     "...#.#.",
     "#......",
@@ -10621,13 +10630,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-cold-trail",
   name: "The Cold Trail",
   idea: "Escape the hunter",
-  rating: 131.3,
+  rating: 125.8,
   map: [
     "...#...",
     "...#..#",
@@ -10641,7 +10650,6 @@ const WORLDS = [
   cages: [{"t":"R","at":[6,3]}],
   enemies: [
     {"t":"K","at":[0,4],"hunt":true},
-    {"t":"R","at":[0,6]},
     {"t":"N","at":[6,4]}],
   exit: [4,5],
   transform: {"rule":"free"},
@@ -10650,11 +10658,11 @@ const WORLDS = [
   limit: 9,
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "he-follows-your-shadow",
@@ -10686,39 +10694,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
-},
-{
-  id: "between-king-and-queen",
-  name: "Between King and Queen",
-  idea: "Escape the hunter",
-  rating: 145.2,
-  map: [
-    "..###.#",
-    ".......",
-    "...####",
-    ".###.#.",
-    ".......",
-    "....##.",
-    "......#"],
-  start: {"type":"N","at":[0,1]},
-  available: ["N"],
-  cages: [{"t":"B","at":[6,3]}],
-  enemies: [
-    {"t":"K","at":[1,3],"hunt":true},
-    {"t":"Q","at":[4,5]}],
-  exit: [6,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  limit: 11,
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-trapdoor",
@@ -10750,13 +10726,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "bait-for-a-kings-guard",
   name: "Bait for a King’s Guard",
   idea: "Escape the hunter",
-  rating: 161.4,
+  rating: 170.1,
   map: [
     "..##...",
     "....##.",
@@ -10782,13 +10758,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "the-final-chase",
   name: "The Final Chase",
   idea: "Escape the hunter",
-  rating: 184.6,
+  rating: 185.2,
   map: [
     ".#...#.",
     "#..###.",
@@ -10815,7 +10791,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
-    {"when":{},"text":"After your move the red king steps exactly where the arrow points."}]
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "two-plans-one-gate",
@@ -11080,7 +11056,7 @@ const WORLDS = [
   id: "no-escape",
   name: "No Escape",
   idea: "Checkmate",
-  rating: 99.2,
+  rating: 96,
   map: [
     "#......",
     ".#.....",
@@ -11113,21 +11089,21 @@ const WORLDS = [
   id: "the-silent-move",
   name: "The Silent Move",
   idea: "Checkmate",
-  rating: 109.2,
+  rating: 110.5,
   map: [
-    "#....#.",
-    "#.#...#",
-    ".......",
-    "#......",
-    "..#....",
-    "...#..#",
-    "##..#.."],
-  start: {"type":"R","at":[0,6]},
+    ".##.#.#",
+    "#.#....",
+    "#.#..#.",
+    ".#..#..",
+    "....#..",
+    "...##..",
+    "..#.##."],
+  start: {"type":"R","at":[6,3]},
   available: ["R"],
-  pals: [{"k":"blue","t":"R","at":[6,3]},{"k":"blue","t":"N","at":[1,4]}],
+  pals: [{"k":"blue","t":"R","at":[4,1]},{"k":"blue","t":"N","at":[3,3]}],
   enemies: [
-    {"t":"K","at":[0,1]},
-    {"t":"R","at":[4,0]}],
+    {"t":"K","at":[0,3]},
+    {"t":"R","at":[2,4]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -11136,7 +11112,7 @@ const WORLDS = [
   goal: "mate",
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
+    {"id":"special","text":"Win with 2 checks or fewer","maxChecks":2},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
@@ -11212,7 +11188,7 @@ const WORLDS = [
   id: "the-kings-last-tile",
   name: "The King’s Last Tile",
   idea: "Checkmate",
-  rating: 140.3,
+  rating: 140.5,
   map: [
     "#...#.#",
     "#.#...#",
@@ -11243,10 +11219,44 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
+  id: "one-perfect-plan",
+  name: "One Perfect Plan",
+  idea: "Checkmate",
+  rating: 153.7,
+  map: [
+    "##..#..",
+    "#.#....",
+    "....#..",
+    "..#...#",
+    "#......",
+    "...##..",
+    "...####"],
+  start: {"type":"R","at":[1,6]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"R","at":[4,3]},{"k":"blue","t":"B","at":[2,1]}],
+  enemies: [
+    {"t":"K","at":[0,2]},
+    {"t":"B","at":[6,0]},
+    {"t":"N","at":[1,5]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  limit: 8,
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
   id: "queen-against-queen",
   name: "Queen Against Queen",
   idea: "Checkmate",
-  rating: 163.7,
+  rating: 162.6,
   map: [
     "#..#.#.",
     "....#..",
@@ -11271,40 +11281,6 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "four-perfect-moves",
-  name: "Four Perfect Moves",
-  idea: "Checkmate",
-  rating: 179.1,
-  map: [
-    "....##.",
-    "....##.",
-    "##...#.",
-    "...#...",
-    ".....#.",
-    ".##.#..",
-    ".##..#."],
-  start: {"type":"R","at":[3,6]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"R","at":[0,0]},{"k":"blue","t":"B","at":[0,1]}],
-  enemies: [
-    {"t":"K","at":[0,3]},
-    {"t":"B","at":[3,5]},
-    {"t":"N","at":[3,2]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  limit: 9,
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Win with only one check","maxChecks":1},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
@@ -11377,6 +11353,38 @@ const WORLDS = [
     {"when":{},"text":"Every helper on the board has a job. Find out what it is before you move."}]
 },
 {
+  id: "open-and-close",
+  name: "Open and Close",
+  idea: "Everything together",
+  rating: 129,
+  map: [
+    "..###..",
+    ".....##",
+    ".......",
+    ".##...#",
+    "......#",
+    "#.#.#.#",
+    ".#.#.#."],
+  start: {"type":"N","at":[3,5]},
+  available: ["N"],
+  pals: [{"k":"green","t":"B","at":[0,5]},{"k":"purple","t":"R","at":[5,3],"left":1}],
+  enemies: [
+    {"t":"Q","at":[2,2]},
+    {"t":"R","at":[2,3]}],
+  exit: [1,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  limit: 8,
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every helper on the board has a job. Find out what it is before you move."}]
+},
+{
   id: "the-grand-puzzle",
   name: "The Grand Puzzle",
   idea: "Everything together",
@@ -11403,41 +11411,8 @@ const WORLDS = [
   limit: 10,
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
-  tips: [
-    {"when":{},"text":"Every helper on the board has a job. Find out what it is before you move."}]
-},
-{
-  id: "the-clockwork-garden",
-  name: "The Clockwork Garden",
-  idea: "Everything together",
-  rating: 130.9,
-  map: [
-    "###...#",
-    "..#...#",
-    "..#....",
-    "...#...",
-    "..#.#.#",
-    "#.....#",
-    ".#....."],
-  start: {"type":"N","at":[1,3]},
-  available: ["N"],
-  cages: [{"t":"R","at":[0,4]}],
-  pals: [{"k":"purple","t":"B","at":[2,0],"left":1}],
-  enemies: [
-    {"t":"Q","at":[1,0]},
-    {"t":"R","at":[4,3]}],
-  exit: [3,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  limit: 8,
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Move purple 0 times or fewer","maxSlides":0},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
     {"when":{},"text":"Every helper on the board has a job. Find out what it is before you move."}]
@@ -11477,38 +11452,6 @@ const WORLDS = [
     {"when":{},"text":"Every helper on the board has a job. Find out what it is before you move."}]
 },
 {
-  id: "open-and-close",
-  name: "Open and Close",
-  idea: "Everything together",
-  rating: 158.7,
-  map: [
-    "#.....#",
-    "##.#...",
-    "#...#.#",
-    "......#",
-    "#.....#",
-    ".#.#...",
-    "..#.###"],
-  start: {"type":"N","at":[1,5]},
-  available: ["N"],
-  pals: [{"k":"green","t":"B","at":[4,2]},{"k":"purple","t":"R","at":[3,2],"left":1}],
-  enemies: [
-    {"t":"Q","at":[5,4]},
-    {"t":"R","at":[3,4]}],
-  exit: [4,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  limit: 8,
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Move purple 0 times or fewer","maxSlides":0},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
-  tips: [
-    {"when":{},"text":"Every helper on the board has a job. Find out what it is before you move."}]
-},
-{
   id: "the-borrowed-horse",
   name: "The Borrowed Horse",
   idea: "Everything together",
@@ -11535,7 +11478,7 @@ const WORLDS = [
   limit: 11,
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
+    {"id":"special","text":"Give away 0 green pieces or fewer","maxBaits":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
@@ -11569,6 +11512,39 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every helper on the board has a job. Find out what it is before you move."}]
+},
+{
+  id: "the-secret-order",
+  name: "The Secret Order",
+  idea: "Everything together",
+  rating: 173.8,
+  map: [
+    "...##..",
+    "...##.#",
+    "..#....",
+    "......#",
+    ".......",
+    ".......",
+    ".####.."],
+  start: {"type":"N","at":[4,3]},
+  available: ["N"],
+  cages: [{"t":"R","at":[0,0]}],
+  pals: [{"k":"purple","t":"B","at":[4,2],"left":1}],
+  enemies: [
+    {"t":"Q","at":[2,1]},
+    {"t":"R","at":[3,2]}],
+  exit: [5,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  limit: 10,
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
     {"when":{},"text":"Every helper on the board has a job. Find out what it is before you move."}]
