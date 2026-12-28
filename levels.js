@@ -5693,21 +5693,21 @@ const WORLDS = [
   id: "the-slanted-ambush",
   name: "The Slanted Ambush",
   idea: "The running king",
-  rating: 72.3,
+  rating: 71.2,
   map: [
-    ".##...#.",
-    "...###..",
-    "#....##.",
-    "#.......",
-    ".#.#.##.",
-    ".#..#.##",
-    "..#.#...",
-    "....#.#."],
-  start: {"type":"B","at":[2,2]},
+    "#..#..#.",
+    "#....#.#",
+    ".##.#...",
+    ".#.#....",
+    ".#......",
+    "#..#....",
+    "..#.####",
+    "........"],
+  start: {"type":"B","at":[3,4]},
   available: ["B"],
   enemies: [
-    {"t":"K","at":[1,6],"route":[[1,6],[1,7],[2,7],[3,7],[3,6],[3,5],[3,4],[3,3]]},
-    {"t":"N","at":[0,4]}],
+    {"t":"K","at":[7,7],"route":[[7,7],[7,6],[7,5],[7,4],[7,3],[7,2],[7,1],[7,0]]},
+    {"t":"N","at":[3,0]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -5715,8 +5715,8 @@ const WORLDS = [
   goal: "king",
   stars: [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
   tips: [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
@@ -8705,39 +8705,6 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
-  id: "towers-and-bishops",
-  name: "Towers and Bishops",
-  idea: "The running king",
-  rating: 70.3,
-  map: [
-    "........",
-    "#..###..",
-    ".#.#..#.",
-    ".....#.#",
-    ".....#.#",
-    "##..#.##",
-    "####...#",
-    "........"],
-  start: {"type":"R","at":[7,4]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"B","at":[3,6]}],
-  enemies: [
-    {"t":"K","at":[0,0],"route":[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7]]},
-    {"t":"B","at":[3,4]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "king",
-  stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Pick a tile further along his path and wait where you can reach it.",
-  tips: [
-    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
-},
-{
   id: "two-against-one",
   name: "Two Against One",
   idea: "The running king",
@@ -8766,6 +8733,39 @@ const WORLDS = [
     {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Pick a tile further along his path and wait where you can reach it.",
+  tips: [
+    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
+},
+{
+  id: "towers-and-bishops",
+  name: "Towers and Bishops",
+  idea: "The running king",
+  rating: 90.9,
+  map: [
+    "...#.##.",
+    "..#.#...",
+    "......#.",
+    "..#..##.",
+    "#..#.#..",
+    "...##.#.",
+    "..#..#..",
+    "#.##..#."],
+  start: {"type":"R","at":[0,4]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"B","at":[6,0]}],
+  enemies: [
+    {"t":"K","at":[0,7],"route":[[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[6,6]]},
+    {"t":"B","at":[3,4]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "king",
+  stars: [
+    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
   tips: [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]

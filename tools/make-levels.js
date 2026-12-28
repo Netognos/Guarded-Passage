@@ -117,6 +117,7 @@ function value(g) {
   const walls = L.map.join('').split('#').length - 1; if (!o.carve) v -= Math.max(0, walls / (h * w) - (theme === 'lamp' ? .46 : .36)) * 40;
   if (!o.goal) v += Math.min(4, Math.hypot(L.exit[0] - s.at[0], L.exit[1] - s.at[1])) * .5;
   if (L.lamps.length) { const dark = sol({ ...L, lamps: [], statues: [...L.statues, ...L.lamps] }); must(!dark || dark.path.length >= len + 3); v += dark ? Math.min(dark.path.length - len, 5) * 2 - 8 : 8; if (r.end.enemies.length + r.end.captures < s.enemies.length) v += 4; if (G.settle(L, { ...s }).enemies.length < s.enemies.length) return [-80]; }
+  if (theme === 'king') must(!!G.solve(L, s, undefined, n => n.won && n.moves > len, { extra: n => '|' + Math.min(n.moves, len + 1), cap: CAP })); // he can be caught at more than one moment
   if (L.cages.length) must(!sol(L, m => m.kind !== 'transform'));
   if (o.promo) { must(!sol(L, (m, n, p) => !p.pick || m.form !== 'Q')); const t = r.path.findIndex(m => m.form), eaten = r.path.slice(0, t).filter(m => m.kind === 'capture').length; v += Math.min(eaten, 3) * 5; must(eaten >= Math.min(+sec + (no > 1), 3)); }
   for (const k of ['green', 'purple', 'blue']) if (s.pals.some(p => p.k === k)) must(!sol(L, m => !m.who || s.pals.find(p => p.id === m.who).k !== k));
