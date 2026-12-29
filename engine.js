@@ -118,9 +118,11 @@ function apply(L, s, m) {
     n.have = [...new Set([...s.have, g.t])];
   }
   if (!pal && L.promotion && s.form === 'P' && m.to[0] === 0) { if (L.promotion === 'choose') n.pick = true; else return settle(L, gate(L, promote(n, 'Q'))); }
+  // A friend's pawn promotes too, on the same row. s.pick then holds the friend's id.
+  if (pal && pal.t === 'P' && L.promotion === 'choose' && m.to[0] === 0) n.pick = pal.id;
   return settle(L, gate(L, n));
 }
-const promote = (n, t) => ({ ...n, form: t, pick: false, have: [...new Set([...n.have.filter(x => x !== 'P'), t])] });
+const promote = (n, t) => typeof n.pick === 'string' ? { ...n, pick: false, pals: n.pals.map(p => p.id === n.pick ? { ...p, t } : p) } : ({ ...n, form: t, pick: false, have: [...new Set([...n.have.filter(x => x !== 'P'), t])] });
 // Golden stars are picked up by landing on them. A locked gate opens when they are all gone.
 function gate(L, n) {
   if (n.gems.length) n.gems = n.gems.filter(g => !same(g, n.at) && !n.pals.some(p => p.k === 'blue' && same(p.at, g)));
@@ -172,7 +174,9 @@ const WORTH = { P: 1, N: 3, B: 4, R: 5, Q: 9, K: 99 };
 
 // A full turn: the player's move, the lanterns, then red's answer. Red takes a hero if it can, otherwise it
 // answers a check, takes bait with its least valuable piece, or lets one timid piece run. Then patrols walk.
-function play(L, s, m) {
+// A pawn that red takes as bait doesn't promote.
+const play = (L, s, m) => { const n = turn(L, s, m); return typeof n.pick === 'string' && !n.pals.some(p => p.id === n.pick) ? { ...n, pick: false } : n; };
+function turn(L, s, m) {
   let n = apply(L, s, m);
   const by = m.watchers[0];
   if (n.won && L.goal) return n;
@@ -366,7 +370,7 @@ function tipFor(L, s) {
 }
 
 // Breadth-first search for the shortest way to the exit; a transformation counts as one action.
-const keyOf = L => s => s.at + s.form + s.have + s.pawnMoved + s.pick + s.gems.map(g => '*' + g) + '|' + s.enemies.map(e => e.id + '@' + e.at + '.' + (e.step || 0)) + '|' + s.pals.map(p => p.id + p.at + '.' + p.left + (p.t === 'P' && p.moved)) + '|' + s.statues.map(x => x.id + ':' + x.at)
+const keyOf = L => s => s.at + s.form + s.have + s.pawnMoved + s.pick + s.gems.map(g => '*' + g) + '|' + s.enemies.map(e => e.id + '@' + e.at + '.' + (e.step || 0)) + '|' + s.pals.map(p => p.id + p.t + p.at + '.' + p.left + (p.t === 'P' && p.moved)) + '|' + s.statues.map(x => x.id + ':' + x.at)
     + '|' + s.cages.map(x => x.at) + '|' + (L.transform.rule === 'limited' ? s.swaps : '');
 // Everything the player can do next without being captured.
 function nexts(L, s) {

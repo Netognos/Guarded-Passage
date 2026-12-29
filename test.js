@@ -43,6 +43,9 @@ s=go(D,s,undefined,'5,3');A(!s.lost&&s.enemies[0].at+''!='3,3');                
 A(!go(D,s,undefined,'0,0').won);A.equal(go(D,s,undefined,'7,5').gems.length,1);s=go(D,s,undefined,'7,3');A(!s.gems.length);s=go(D,s,undefined,'0,3');A(go(D,s,undefined,'0,0').won);
 [D,s]=F({promotion:'choose',start:{type:'P',at:[1,2]},available:['P']});s={...s,pawnMoved:true};s=go(D,s,undefined,'0,2');
 A(s.pick&&!G.moves(D,s).length&&['Q','R','B','N'].every(t=>G.canTransform(D,s,t))&&!G.canTransform(D,s,'K'));s=G.transform(s,'N');A(!s.pick&&s.form=='N'&&!s.have.includes('P')&&s.swaps==0);
+[D,s]=F({promotion:'choose',pals:[{k:'purple',t:'P',at:[1,2]},{k:'green',t:'P',at:[1,6]}],enemies:[{t:'R',at:[0,7]}]});{const z=go(D,s,'p0','0,2');A(z.pick=='p0'&&!G.moves(D,z).length);const k=G.transform(z,'N');
+ A(!k.pick&&k.pals[0].t=='N'&&k.form=='R'&&k.swaps==0&&G.moves(D,k).some(m=>m.who=='p0'&&m.to+''=='2,1'));                      // a friend's pawn becomes the piece you choose
+ const b=go(D,s,'p1','0,6');A(!b.pick&&b.baits==1&&b.pals.length==1);}                                                      // unless red takes it as bait
 [D,s]=F({goal:'clear',captured:'gone',enemies:[{t:'N',at:[0,0]}],start:{type:'R',at:[5,0]}});A(go(D,s,undefined,'0,0').won);
 [D,s]=F({enemies:[{t:'K',at:[0,0],hunt:true}],start:{type:'R',at:[7,7]}});s=go(D,s,undefined,'7,6');A.equal(s.enemies[0].at+'','1,1');
 s=go(D,s,undefined,'2,6');A.equal(s.enemies[0].at[0],1);A(!G.covered(D,s,s.enemies[0].at));                               // comes closer, but never crosses the rook's row
@@ -84,10 +87,15 @@ for(const w of SETS)for(const l of w.levels){let k=G.newGame(l);for(const m of G
 // Expert: the stored plan is legal and wins with three stars. No level has a move limit: nobody loses because moves run out.
 for(const l of SETS[3].levels){const p=G.planned(l),e=p.end,s=G.newGame(l);A(e.won,l.id);A.equal(l.stars[2].maxMoves,e.moves,l.id);}
 for(const w of SETS)for(const l of w.levels)A(l.limit===undefined,l.id+' has a move limit');
-// tools/expert.c knows the same rules, finds no shorter win, and every special piece is needed (skipped without gcc)
-{const cp=require('child_process'),exe=require('os').tmpdir()+'/expert-test';let ok=true;try{cp.execSync(`gcc -O3 -w -o ${exe} tools/expert.c -lm`,{stdio:'ignore'})}catch{ok=false;console.log('no gcc: Expert difficulty not checked')}
- if(ok){const out=cp.execFileSync(exe,['rate'],{input:SETS[3].levels.map(require('./tools/make-expert.js').text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse);
-  SETS[3].levels.forEach((l,i)=>{const r=out[i],e=G.planned(l).end;A.equal(r.steps,e.moves+e.swaps,l.id+' has a shorter win');A(r.weak<=(l.idea=='Everything together'?1:0),l.id+' has too many pieces that are not needed');A(Math.abs(r.D-l.rating)<.11,l.id+' difficulty '+r.D);A(r.cavg>=6.5,l.id+' has too few options')})}}
+// Expert templates: tools/forge.c looks at every position and every win there is (skipped without gcc). It finds no shorter win than
+// the stored one, every piece has to move at least four times, every helper does its job, and the difficulty is the stored one.
+{const cp=require('child_process'),{text,LEAST}=require('./tools/templates.js'),exe=require('os').tmpdir()+'/forge-test';let ok=true;try{cp.execSync(`gcc -O3 -w -mcmodel=medium -o ${exe} tools/forge.c -lm`,{stdio:'ignore'})}catch{ok=false;console.log('no gcc: Expert templates not checked')}
+ A(SETS[3].levels.every(l=>(l.pals||[]).every(p=>p.left===undefined)),'a limit on a blocker gives away how often it moves');
+ if(ok){const out=cp.execFileSync(exe,['rate'],{input:SETS[3].levels.map(text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse);
+  SETS[3].levels.forEach((l,i)=>{const r=out[i].r,e=G.planned(l).end;A.equal(r.steps,e.moves+e.swaps,l.id+' has a shorter win');A(r.least.every(n=>n>=LEAST),l.id+': a piece needs fewer than four moves: '+r.least);A.equal(r.jobs,0,l.id+': a helper does not do its job');A(Math.abs(r.D-l.rating)<.3,l.id+' difficulty '+r.D)})}}
+// The same positions and shortest wins as the game itself, on the other three worlds
+{const cp=require('child_process'),{text}=require('./tools/templates.js'),exe=require('os').tmpdir()+'/forge-test';if(require('fs').existsSync(exe)){const ls=SETS.slice(0,3).flatMap(w=>w.levels).filter(L=>!L.gems?.length&&(!L.goal||L.goal=='mate')&&!L.enemies.some(e=>e.patrol||e.route||e.shy)&&L.promotion!==true&&L.enemies.length<7&&L.transform.rule=='free'&&!L.pins);
+ const out=cp.execFileSync(exe,['rate'],{input:ls.map(text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse);ls.forEach((L,i)=>{const e=G.solve(L,G.newGame(L)).end;A.equal(out[i].r.steps,e.moves+e.swaps,L.id+': rules.c and engine.js differ')});console.log('rules.c agrees with engine.js on',ls.length,'levels')}}
 {const l=SETS[3].levels.find(l=>!l.goal&&l.start.type=='R');let s=G.newGame(l);for(let i=0;i<300;i++){const m=G.moves(l,s).filter(m=>!m.watchers.length&&m.kind=='move'&&!m.bait);s=G.play(l,s,m[i*7%m.length]);A(!s.lost);if(s.won||s.pick)break}A(s.moves==300,'wandering ended after '+s.moves+' moves')}
 // The hint still finds a way after a lot of wandering, and says so when there is none. Won means won: play the hint to the end.
 {let seed=5,found=0;const rnd=n=>(seed=seed*48271%2147483647)%n;for(const l of SETS[3].levels){let s=G.newGame(l);for(let i=0;i<25;i++){const n=G.moves(l,s).filter(m=>!m.watchers.length).map(m=>G.play(l,s,m)).filter(x=>!x.won&&!x.lost&&!x.pick);if(!n.length)break;s=n[rnd(n.length)]}
