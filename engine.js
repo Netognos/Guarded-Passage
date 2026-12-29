@@ -320,8 +320,29 @@ const missed = (L, s, run = {}) => L.stars.filter(x => (x.blind && !run.blind) |
   s.swaps > (x.maxSwaps ?? 99) || s.captures > (x.maxCaptures ?? 99) || s.baits > (x.maxBaits ?? 99) || s.slides > (x.maxSlides ?? 99) || s.checks > (x.maxChecks ?? 99) ||
   s.moves > (x.maxMoves ?? 999)).map(x => x.id);
 const ALL = { blind: true, solo: true };
+// Expert levels are too big to search in a browser, so they carry their shortest win: L.plan, a list of
+// [who, row, column] (0 is the hero, 1 the first friend) and [letter] for a change of piece or a pawn's new form.
+const plans = new WeakMap();
+function planned(L) {
+  if (!plans.has(L)) { const key = keyOf(L), at = new Map(), path = []; let s = newGame(L); at.set(key(s), 0);
+    for (const p of L.plan) { const m = p.length === 1 ? { kind: 'transform', form: p[0] } : moves(L, s).find(x => (x.who ? +x.who.slice(1) + 1 : 0) === p[0] && same(x.to, [p[1], p[2]]));
+      s = m.form ? transform(s, m.form) : play(L, s, m); path.push(m); at.set(key(s), path.length); }
+    plans.set(L, { at, path, end: s }); }
+  return plans.get(L);
+}
+// On the plan: the rest of it. Off the plan: a short search for a win or for the way back to it.
+function follow(L, s) {
+  const { at, path } = planned(L), key = keyOf(L), cost = i => path.slice(i).filter((m, j) => !(m.form && path[i + j - 1]?.to?.[0] === 0 && L.promotion)).length;
+  const fits = n => { const i = at.get(key(n)); return i !== undefined && cost(i) <= budget(L, n); };
+  const r = fits(s) ? { path: [], end: s } : solve(L, s, undefined, n => n.won || fits(n), { cap: 15000 });
+  if (!r) return null;
+  const rest = r.end.won ? [] : path.slice(at.get(key(r.end)));
+  let e = r.end; for (const m of rest) e = m.form ? transform(e, m.form) : play(L, e, moves(L, e).find(x => x.who === m.who && same(x.to, m.to)));
+  return { path: [...r.path, ...rest], end: e };
+}
 // Shortest way to win that also earns every star still open, or just the shortest win if there is none.
 function bestWay(L, s, cap = 60000) {
+  if (L.plan) return follow(L, s);
   const open = L.stars.filter(x => !missed(L, s, ALL).includes(x.id)).map(x => x.id);
   const count = n => ['Swaps', 'Pushes', 'Captures', 'Moves', 'Baits', 'Slides', 'Checks'].map(k => L.stars.some(x => x['max' + k]) ? n[k.toLowerCase()] : '').join();
   const ok = n => !missed(L, n, ALL).some(i => open.includes(i));
@@ -358,4 +379,4 @@ function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '',
   }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = { spend, budget, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };
+if (typeof module !== 'undefined') module.exports = { planned, spend, budget, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };

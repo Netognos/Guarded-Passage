@@ -269,7 +269,7 @@ $('board').addEventListener('keydown',e=>{const o=e.target.closest('.own');if(o&
 $('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.own?choose(b.dataset.own):b.dataset.t==S().form?choose(null):(sel=null,become(b.dataset.t))});
 $('undo').onclick=undo;
 $('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>{begin(lv+1);scrollTo(0,0)};
-$('back').onclick=undo;$('help').onclick=()=>{do undo();while(hist.length>1&&!solve(L,S(),undefined,undefined,{cap:60000}));$('hint').onclick()};
+$('back').onclick=undo;$('help').onclick=()=>{do undo();while(hist.length>1&&!bestWay(L,S()));$('hint').onclick()};
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page+=+b.dataset.p;draw();($('levels').querySelector(`[data-p="${b.dataset.p}"]:enabled`)||$('levels').querySelector('[data-p]:enabled')).focus()}else{begin(+b.dataset.i);scrollTo(0,0)}});
 $('zones').onchange=draw;
 $('hint').onclick=()=>{
@@ -412,7 +412,7 @@ const RULES=[
  ()=>frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[2,2]],arrow:[[0,0],[1,1]]},'He comes closer.')+frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[1,3]]},'He can’t cross the row your rook attacks.')],
 ['golden','Golden stars and gates','<p>Land on a golden star to pick it up. Sliding over it is not enough.</p><p>A gate with bars opens when you have all the golden stars. If there is no gate, the level tells you what to do: capture every red piece, catch the king or give checkmate.</p>',
  ()=>frame({map:OPEN(3,2),me:['R',[1,0]],gems:[[1,2],[0,2]],arrow:[[1,.3],[1,1.6]]},'Stop on the star.')],
-['expert','Expert levels','<p>The last world is for players who like to think ahead. Every level there has a number of moves, only two more than the shortest way needs.</p><p>Changing piece counts as a move too. Choosing what your pawn becomes is free. The task “Finish in … moves” only counts real moves. When the moves run out before you win, the level is over.</p>',
+['expert','Expert levels','<p>The last world is for players who like to think ahead. Every level there has a number of moves, a few more than the shortest way needs. There are always many moves to choose from, but few of them help.</p><p>Changing piece counts as a move too. Choosing what your pawn becomes is free. The task “Finish in … moves” only counts real moves. When the moves run out before you win, the level is over.</p>',
  ()=>`<figure><p class="left low"><b>2</b> ${T('moves left')}</p></figure>`],
 ['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does.</p>',
  ()=>frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1},'The rook guards the top row.')+frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[2,0]}],zone:1},'It took the bait, and the top row is free.')],

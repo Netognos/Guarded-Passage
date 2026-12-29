@@ -1,6 +1,6 @@
 # Guarded Passage
 
-A chess puzzle adventure for the browser, in English, Dutch and French. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. Expert levels have to be won in a number of moves (`limit`), two more than the shortest win. Their pace follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. Every section has the same twelve themes with eight levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
+A chess puzzle adventure for the browser, in English, Dutch and French. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. Expert levels have to be won in a number of moves (`limit`), a few more than the shortest win, and carry that win as a `plan` for hints. Their pace follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. Every section has the same twelve themes with eight levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
 
 ## Play
 
@@ -33,6 +33,17 @@ python3 tools/play-all.py
 ```
 
 The second one needs Python with Playwright and takes about half an hour. With `--quick` it skips playing every level.
+
+## How hard is an Expert level?
+
+`tools/expert.c` maps every position of a level and gives it a difficulty, D:
+
+- **Choices**: for each step of the shortest win, log2(safe moves / moves that make progress). A step with fewer than four safe moves counts for nothing, because a person sees it at once.
+- **Order**: that sum grows by up to a factor two when neighbouring moves can't be swapped and the plan keeps going from one piece to another.
+- **Traps**: 2 points for each step where the right move looks wrong, such as walking away from the gate.
+- **Ideas**: 2 points for each kind of special piece.
+
+`node tools/make-expert.js results.json` searches for new levels with the recipes in that file and checks each one with the real rules. It needs gcc and takes a few hours for all 64.
 
 ## Add a level
 

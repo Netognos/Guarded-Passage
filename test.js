@@ -62,26 +62,34 @@ for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+
  for(const[r,c]of at)A.equal(L.map[r][c],'.',L.id);if(!L.goal)A.equal(L.map[L.exit[0]][L.exit[1]],'.',L.id);A(L.tips.at(-1).text&&L.clue&&L.idea&&L.stars.length==3,L.id);
  // The second star has to be missable, or it means nothing
  const x=L.stars[1],k=Object.keys(x).find(k=>/^(max|min)/.test(k));
- if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(L.goal!='king'||L.enemies.some(e=>e.route));A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
+ if(L.plan){const D=L;{const key=G.keyOf(D);let p=s,hit=false;const steps=[...G.planned(D).path];for(let i=0;i<steps.length&&!hit;i++){let q=p;for(let r=0;r<3&&!hit;r++){const b=G.nexts(D,q).flatMap(([,n])=>n.moves>q.moves&&!n.won?G.nexts(D,n).map(x=>x[1]).filter(z=>key(z)==key(q)&&z.moves>q.moves+1):[])[0];if(!b)break;q=b;const w=G.bestWay(D,q);hit=!!w&&w.end.moves>x.maxMoves}
+  const m=steps[i];p=m.form?G.transform(p,m.form):G.play(D,p,G.moves(D,p).find(y=>y.who===m.who&&y.to+''==m.to+''))}
+ for(let i=0,seed=5;i<60&&!hit;i++){const rnd=n=>(seed=seed*48271%2147483647)%n;let q=s;for(let j=1+rnd(3);j--;){const n=G.nexts(D,q);if(n.length)q=n[rnd(n.length)][1]}const r=!q.won&&G.bestWay(D,q);hit=!!r&&r.end.moves>x.maxMoves}
+ A(hit,'second star always earned in '+L.id)}}
+ else if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(L.goal!='king'||L.enemies.some(e=>e.route));A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
 // Every theme has eight levels that get harder, and the stored ratings are what the tool still measures
 const hard=require('./tools/difficulty.js'),SETS=require('./levels.js');
 for(const w of SETS){A.equal(w.levels.length,w.parts.length*8,w.name);w.levels.forEach((l,i)=>{A(l.rating>0,l.id);
   if(i%8&&w.parts[i>>3]!='First steps')A(l.rating>=w.levels[i-1].rating,l.id+' is easier than the level before');
-  if(l.rating<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-l.rating)<.06,'rating of '+l.id)});
+  if(!l.plan&&l.rating<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-l.rating)<.06,'rating of '+l.id)});
  console.log('  '+w.name,w.levels.map(l=>l.rating.toFixed(0)).join(' '))}
 for(const p of SETS[1].parts){const at=w=>w.levels.slice(w.parts.indexOf(p)*8,w.parts.indexOf(p)*8+8).reduce((n,l)=>n+l.rating,0);A(at(SETS[0])<at(SETS[1])&&at(SETS[1])<at(SETS[2]),p+' does not get harder from section to section')}
 // Every special piece does its job: without it there is no win, or only a longer one. See tools/jobs.js.
-const jobs=require('./tools/jobs.js');for(const w of SETS)for(const l of w.levels)for(const x of jobs(l,200000))A(x.extra>=2,l.id+': '+x.what+' is not needed');
+const jobs=require('./tools/jobs.js');for(const w of SETS)for(const l of w.levels)if(!l.plan)for(const x of jobs(l,200000))A(x.extra>=2,l.id+': '+x.what+' is not needed');
 // Red is never a guess on the way to three stars: one reply to a check, and no two equal pieces that want the same bait
 for(const w of SETS)for(const l of w.levels){let k=G.newGame(l);for(const m of G.bestWay(l,k).path){const x=!m.form&&G.moves(l,k).find(y=>y.who===m.who&&y.to+''==m.to+'');if(x){const n=G.apply(l,k,x);
   if(!n.won&&G.checked(l,n))A(G.replies(l,n).length<2,l.id+': more than one reply to a check');if(x.bait){const c=G.attackers(l,n,x.bait.at).map(e=>e.t);A.equal(new Set(c).size,c.length,l.id+': equal pieces want the same bait')}
   // the hunter goes where the arrow pointed, waits, or runs from an attack
   const h=k.enemies.find(e=>e.hunt),to=h&&G.nextOf(l,k,h),z=G.play(l,k,x),e=h&&z.enemies.find(e=>e.id==h.id);if(e&&!z.lost&&!z.won&&!(z.last&&z.last.to+''==e.at)&&!G.covered(l,n,h.at))A(e.at+''==h.at||e.at+''==to,l.id+': the arrow was wrong');k=z}else k=G.transform(k,m.form)}}
-// Expert: a number of moves, two more than the shortest win, and running out of them ends the level
-for(const l of SETS[3].levels){const r=G.solve(l,G.newGame(l)),e=r.end;A.equal(l.limit,e.moves+e.swaps+2,l.id);A.equal(G.budget(l,G.newGame(l)),l.limit)}
+// Expert: the stored plan is legal, wins with three stars, and there are moves to spare.
+for(const l of SETS[3].levels){const p=G.planned(l),e=p.end,s=G.newGame(l);A(e.won,l.id);A.equal(l.stars[2].maxMoves,e.moves,l.id);A(l.limit>=e.moves+e.swaps+3,l.id);}
+// tools/expert.c knows the same rules, finds no shorter win, and every special piece is needed (skipped without gcc)
+{const cp=require('child_process'),exe=require('os').tmpdir()+'/expert-test';let ok=true;try{cp.execSync(`gcc -O3 -w -o ${exe} tools/expert.c -lm`,{stdio:'ignore'})}catch{ok=false;console.log('no gcc: Expert difficulty not checked')}
+ if(ok){const out=cp.execFileSync(exe,['rate'],{input:SETS[3].levels.map(require('./tools/make-expert.js').text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse);
+  SETS[3].levels.forEach((l,i)=>{const r=out[i],e=G.planned(l).end;A.equal(r.steps,e.moves+e.swaps,l.id+' has a shorter win');A(r.weak<=(l.idea=='Everything together'?1:0),l.id+' has too many pieces that are not needed');A(Math.abs(r.D-l.rating)<.11,l.id+' difficulty '+r.D);A(r.cavg>=6.5,l.id+' has too few options')})}}
 {const l={...SETS[3].levels.find(l=>!l.goal&&l.start.type=='R'),limit:1},s=G.newGame(l),m=G.moves(l,s).find(m=>!m.watchers.length);A(G.play(l,s,m).lost.out);A(!G.nexts(l,s).length)}
 // Kings never stand next to each other in a checkmate level
-for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l);for(const y of G.solve(l,x).path){x=y.form?G.transform(x,y.form):G.play(l,x,G.moves(l,x).find(m=>(m.who||0)==(y.who||0)&&m.to+''==y.to+''));const k=x.enemies.find(e=>e.t=='K'),near=q=>k&&Math.max(Math.abs(q[0]-k.at[0]),Math.abs(q[1]-k.at[1]))<2;A(!(x.form=='K'&&near(x.at))&&!x.pals.some(p=>p.t=='K'&&near(p.at)),l.id+': kings side by side')}}
+for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l);for(const y of(l.plan?G.bestWay(l,x):G.solve(l,x)).path){x=y.form?G.transform(x,y.form):G.play(l,x,G.moves(l,x).find(m=>(m.who||0)==(y.who||0)&&m.to+''==y.to+''));const k=x.enemies.find(e=>e.t=='K'),near=q=>k&&Math.max(Math.abs(q[0]-k.at[0]),Math.abs(q[1]-k.at[1]))<2;A(!(x.form=='K'&&near(x.at))&&!x.pals.some(p=>p.t=='K'&&near(p.at)),l.id+': kings side by side')}}
 // Tower Climber needs a knight: no other promotion wins
 {const L=SETS[1].levels.find(l=>l.id=='tower-climber'),win=f=>G.solve(L,G.newGame(L),(m,n,p)=>!p.pick||m.form===f);A(win('N'));for(const f of'QRB')A(!win(f),'Tower Climber can be won with '+f)}
 {const seen=new Map;for(const l of SETS.flatMap(w=>w.levels)){const k=l.map.join()+l.start.at+l.exit;A(!seen.has(k),l.id+' is the same board as '+seen.get(k));seen.set(k,l.id)}}
