@@ -33,17 +33,11 @@ module.exports = (L, cap = 60000, tries = 300, big = tries > 100) => {
   for (const i of q) for (const j of nodes[i].from) if (nodes[j].d === Infinity) { nodes[j].d = nodes[i].d + 1; q.push(j); }
   const steps = nodes[0].d; if (steps === Infinity) return { states: nodes.length, steps, score: Infinity };
   let good = 0, all = 0, live = 0; nodes.forEach(n => { if (n.d < Infinity && n.d) live++; if (n.d < Infinity) for (const j of n.to) { all++; good += nodes[j].d < Infinity; } });
-  // Levels with a number of moves: spare is how many you can waste, and the beginner's chance can be worked out exactly.
-  const picks = L.promotion === 'choose' ? 1 : 0, spare = L.limit ? L.limit + picks - steps : 0;
   let grip = 0, only = 0;
-  for (let i = 0; nodes[i].d;) { const to = nodes[i].to, ok = to.filter(j => nodes[j].d <= (L.limit ? nodes[i].d - 1 + spare : 1e9)).length; grip += ok / to.length / steps; only += ok === 1 && to.length > 1; i = to.find(j => nodes[j].d === nodes[i].d - 1); }
+  for (let i = 0; nodes[i].d;) { const to = nodes[i].to, ok = to.filter(j => nodes[j].d < Infinity).length; grip += ok / to.length / steps; only += ok === 1 && to.length > 1; i = to.find(j => nodes[j].d === nodes[i].d - 1); }
   let now = new Map([[0, 1]]), ways = 0;
   for (let k = 0; k <= steps + 2; k++) { const nx = new Map(); for (const [i, c] of now) { if (!nodes[i].d) { ways += c; continue; }
     for (const j of nodes[i].to) if (nodes[j].d + k + 1 <= steps + 2) nx.set(j, (nx.get(j) || 0) + c); } now = nx; }
-  if (L.limit) {
-    let p = nodes.map(n => +!n.d); for (let k = 0; k < L.limit + picks; k++) p = nodes.map((n, i) => !n.d ? 1 : n.to.length ? n.to.reduce((a, j) => a + p[j], 0) / n.to.length : 0);
-    return { states: nodes.length, steps, open: good / all, grip, only, choice: all / live, ways, effort: L.limit / p[0], score: Math.log2(L.limit / p[0]) * 10 };
-  }
   let seed = 7, total = 0; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647, limit = Math.max(30, steps * 4);
   let wins = 0;
   for (let t = 0; t < tries && total < tries * 3000; t++) for (;;) {

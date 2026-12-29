@@ -47,7 +47,10 @@ async def level(g, i, sizes=[]):
     """Open level i (counted over all sections) from the Worlds screen."""
     if not await g.is_visible('#tabs'): await g.click('#toworlds' if await g.is_visible('#toworlds') else '#toworlds2')
     w = await g.evaluate("i => { let w = 0; while (i >= WORLDS[w].levels.length) i -= WORLDS[w++].levels.length; return w }", i)
-    await g.click(f'#tabs [data-w="{w}"]'); await g.click(f'#list [data-i="{i}"]')
+    await g.click(f'#tabs [data-w="{w}"]')
+    b = g.locator(f'#list [data-i="{i}"]')
+    if not await b.is_visible(): await g.locator('#list details', has=g.locator(f'[data-i="{i}"]')).locator('summary').click()
+    await b.click()
 
 async def hint(g):
     await g.click('#hint'); await settle(g)
@@ -168,7 +171,7 @@ async def main():
         check('scoreboard', rows[0][0] == 'Mia' and rows[0][1] == 2 and rows[0][2] >= 1 and rows[1][1:] == [0, 0], rows)
         await g.reload(); check('scoreboard survives a refresh', await g.locator('#table li').count() == 2)
         await g.click('#sback'); await g.click('#who'); await g.locator('#plist .pl', has_text='Mia').click()
-        await g.click('#toworlds'); check('back to the first player with her stars', await g.evaluate("document.querySelectorAll('#list .star[style]').length") == rows[0][2])
+        await g.click('#toworlds'); check('back to the first player with her stars', await g.evaluate("document.querySelectorAll('.lvls .star[style]').length") == rows[0][2])
         await g.click('#wback'); await g.click('#who'); await g.locator('#plist .ed').first.click(); await join(g, 'Mila', 3)
         check('rename keeps the stars', 'Mila' in await g.inner_text('#plist') and f'{rows[0][2]} stars' in await g.inner_text('#plist'))
         await g.locator('#plist .ed').first.click(); await g.click('#pgone'); still = await g.is_visible('#pname'); await g.click('#pgone')
@@ -218,15 +221,43 @@ async def main():
         fonts = await g.evaluate("document.fonts.ready.then(f => [...f].filter(x => x.status == 'loaded').length)")
         check('own fonts load', fonts >= 2, fonts)
         check('nothing loaded from other sites', not outside, outside[:3])
-        # Expert: the counter runs down, and at zero the level is over and can be taken back
-        g = await page(); await level(g, await g.evaluate("WORLDS.slice(0, 3).flatMap(w => w.levels).length + WORLDS[3].levels.findIndex(l => l.idea == 'Blockers')"))
-        first = int(await g.inner_text('#left b'))
+        # Expert: no move limit. The line above the goals counts, and nothing ends the level.
+        EXPERT = "WORLDS.slice(0, 3).flatMap(w => w.levels).length + WORLDS[3].levels.findIndex(l => l.idea == 'Blockers')"
+        g = await page(); e = await g.evaluate(EXPERT); await level(g, e); start = await g.inner_text('#moves')
         for i in range(60):
-            if await g.is_visible('#over'): break
             q = g.locator('.dest:not([data-watched])'); await q.nth(i % await q.count()).click(force=True); await settle(g)
             if await g.is_visible('#win'): await g.click('#again')
-        check('Expert ends when the moves run out', first > 3 and await g.inner_text('#left b') == '0' and await g.is_visible('#over'), first)
-        await g.click('#back'); check('the last move can be taken back', await g.inner_text('#left b') == '1' and not await g.is_visible('#over'))
+        check('Expert has no move limit', start == 'Your moves: 0' and not await g.is_visible('#over') and 'moves left' not in await g.inner_text('#acts') and 'so far' not in await g.inner_text('#stars'), start)
+
+        # A level that was in progress before the move limit went away can still be continued, also when the moves had run out
+        for name, lost in (('goes on', 'false'), ('is free again after running out of moves', 'true')):
+            g = await page(); await g.evaluate("""([e, lost]) => { const l = WORLDS.flatMap(w => w.levels)[e], s = newGame(l), m = moves(l, s).find(m => !m.watchers.length), n = play(l, s, m);
+              localStorage.setItem('ca-p-t1-stars-' + l.id, '["moves","done"]');
+              localStorage.setItem('ca-p-t1-game', JSON.stringify({ player: 't1', hist: [s, lost == 'true' ? { ...n, lost: { out: true, escaped: true } } : n], lv: e, fails: {}, stepAt: [], sign: JSON.stringify([l.id, l.map, l.enemies, l.pals, l.exit, l.gems, l.cages, 12]) })) }""", [e, lost])
+            await g.reload(); await g.click('#start'); await settle(g)
+            check('an old Expert save ' + name, await g.inner_text('#moves') == 'Your moves: 1' and not await g.is_visible('#over') and await g.evaluate("document.querySelectorAll('#stars .got').length") == 1, await g.inner_text('#moves'))
+
+        # Level list: themes fold, every level can be opened, names only show inside a level
+        g = await page(); await g.click('#toworlds')
+        for w in range(4):
+            await g.click(f'#tabs [data-w="{w}"]'); m = await g.evaluate("""w => { const d = [...document.querySelectorAll('#list details')], t = document.querySelector('#list').innerText + [...document.querySelectorAll('#list [aria-label]')].map(x => x.ariaLabel).join();
+              return [d.length == WORLDS[w].parts.length, d.filter(x => x.open).length, document.querySelectorAll('.lvls button:enabled').length == WORLDS[w].levels.length, WORLDS[w].levels.filter(l => t.includes(l.name) && !WORLDS[w].parts.some(p => p.includes(l.name))).map(l => l.name)] }""", w)
+            check(f'level list {w + 1}: one theme open, all levels open to play, no names', m[0] and m[1] == 1 and m[2] and not m[3], m)
+        s1 = g.locator('#list summary').nth(2); await s1.click(); opened = await g.locator('#list details[open]').count(); await g.click('#wback'); await g.click('#toworlds')
+        await g.click('#tabs [data-w="3"]'); same = await g.locator('#list details[open]').count(); await s1.click(); check('themes fold open and shut, and stay that way', opened == 2 and same == 2 and await g.locator('#list details[open]').count() == 1, (opened, same))
+
+        # Legend: what is in the level and nothing else, on every level; closes by button, Escape and a tap outside
+        for w, h, lang in ((1366, 700, 'en'), (390, 844, 'nl'), (360, 640, 'fr'), (1920, 950, 'en'), (3840, 2000, 'nl')):
+            g = await page(w, h, locale=lang); await level(g, 359); await settle(g); await g.click('#tolegend')
+            m = await g.evaluate("(() => { const d = document.querySelector('#legend'), b = d.getBoundingClientRect(); return [d.open, b.left >= 0 && b.right <= innerWidth + 1 && b.top >= 0 && b.bottom <= innerHeight + 1, d.scrollWidth <= d.clientWidth + 1, document.querySelectorAll('#lines li').length, document.querySelector('#lclose').offsetHeight] })()")
+            await g.click('#lclose'); shut = not await g.is_visible('#legend'); await g.click('#tolegend'); await g.keyboard.press('Escape'); shut = shut and not await g.is_visible('#legend')
+            await g.click('#tolegend'); await g.mouse.click(w / 2, 4); check(f'legend {w}x{h} {lang}', m[0] and m[1] and m[2] and m[3] > 12 and m[4] >= 44 and shut and not await g.is_visible('#legend'), (m, shut))
+        g = await page(); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), has = { Green: l => l.pals?.some(p => p.k == 'green'), Purple: l => l.pals?.some(p => p.k == 'purple'), Second: l => l.pals?.some(p => p.k == 'blue'), Cage: l => l.cages?.length, Lantern: l => l.lamps?.length, Golden: l => l.gems?.length,
+            'Gate:': l => !l.goal && !l.locked, 'Barred': l => !l.goal && l.locked, Tower: l => l.goal == 'king', Striped: l => l.enemies.length, Number: l => l.pals?.some(p => p.left !== undefined), Dotted: l => l.enemies.some(e => e.patrol || e.route), 'Gold ring': l => l.pals?.length, 'Red king: follows': l => l.enemies.some(e => e.hunt), 'Red with': l => l.enemies.some(e => e.shy), 'Blue tile': () => 1, 'You:': () => 1 };
+          WORLDS.flatMap(w => w.levels).forEach((l, i) => { location.hash = 'worlds'; document.querySelector('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click(); q('#tolegend').click(); const t = [...document.querySelectorAll('#lines li span')].map(x => x.innerText); q('#lclose').click();
+            for (const k in has) if (t.some(x => x.startsWith(k)) != !!has[k](l)) bad.push(l.id + ' ' + k) }); return bad }""")
+        check(f'legend shows what is in the level on all {n} levels', not wrong, (len(wrong), wrong[:6]))
+        names = await g.evaluate("document.title + '|' + [...document.querySelectorAll('h1')].map(x => x.textContent).join()"); check('the name is Guarded Passage everywhere', names.count('Guarded Passage') == 3 and 'Chess Adventure' not in await g.content(), names)
         # The visit counter: one visit and one play, only on the public site
         c = await browser.new_context(); g = await c.new_page(); told = []
         async def site(r):

@@ -4,7 +4,6 @@
 // enemies: patrol walks there and back, shy runs when attacked. pins: red may not leave its own king attacked.
 // intro: the explanation played the first time. A step with a goal waits until it is reached.
 // transform.rule: free | tiles | limited. captured: statue | remove. tips: the first whose conditions hold is shown.
-// limit: the number of moves (changing piece included) in which the level has to be won. Expert only.
 // plan: the shortest win of an Expert level, for hints: [who, row, column], or [piece] for a change.
 // parts: a theme for every eight levels. rating: how hard, measured by tools/difficulty.js (Expert: tools/expert.c).
 const WORLDS = [
@@ -29,7 +28,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Go all the way up, then all the way to the right.",
@@ -62,7 +61,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Jump from island to island. Every jump is two tiles and one to the side.",
@@ -94,7 +93,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Slide up to the right first. Then one step up to the left.",
@@ -108,7 +107,7 @@ const WORLDS = [
 {
   id: "watch-out",
   name: "Watch Out!",
-  idea: "Watched tiles",
+  idea: "Danger tiles",
   rating: 31.3,
   map: [
     "##.##",
@@ -125,7 +124,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Don’t stop in the middle column. Slide all the way to the other side.",
@@ -159,7 +158,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Free the knight, then become the knight.",
@@ -192,7 +191,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Stand below the red bishop and slide up.",
@@ -226,7 +225,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Take two steps, capture the red knight and walk to the top row. Then slide the queen down to the gate.",
@@ -261,7 +260,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 4 moves or fewer","maxMoves":4},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Go to the column with the opening, then up. The king walks right up to you.",
@@ -296,7 +295,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -326,7 +325,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -356,7 +355,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -386,7 +385,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -416,7 +415,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -446,7 +445,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -476,7 +475,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -506,7 +505,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -537,7 +536,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -572,7 +571,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -603,7 +602,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -634,7 +633,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -665,7 +664,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -696,7 +695,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -727,7 +726,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -758,7 +757,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -787,7 +786,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -821,7 +820,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -852,7 +851,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -884,7 +883,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":3},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -915,7 +914,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -943,7 +942,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -973,7 +972,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -1004,7 +1003,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -1036,7 +1035,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Start with a piece that no other red piece protects.",
@@ -1072,7 +1071,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Start with a piece that no other red piece protects.",
@@ -1104,7 +1103,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
@@ -1136,7 +1135,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
@@ -1168,7 +1167,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start with a piece that no other red piece protects.",
@@ -1200,7 +1199,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Start with a piece that no other red piece protects.",
@@ -1233,7 +1232,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start with a piece that no other red piece protects.",
@@ -1266,7 +1265,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
@@ -1296,7 +1295,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -1326,7 +1325,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -1356,7 +1355,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -1386,7 +1385,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -1416,7 +1415,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -1446,7 +1445,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -1476,7 +1475,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -1506,7 +1505,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -1536,7 +1535,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -1570,7 +1569,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -1600,7 +1599,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -1630,7 +1629,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -1660,7 +1659,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -1690,7 +1689,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -1720,7 +1719,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -1750,7 +1749,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -1780,7 +1779,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -1814,7 +1813,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -1844,7 +1843,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -1874,7 +1873,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -1904,7 +1903,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -1934,7 +1933,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -1964,7 +1963,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -1994,7 +1993,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -2023,7 +2022,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -2057,7 +2056,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -2086,7 +2085,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -2116,7 +2115,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -2146,7 +2145,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -2175,7 +2174,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -2205,7 +2204,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -2234,7 +2233,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -2264,7 +2263,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -2298,7 +2297,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -2328,7 +2327,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -2358,7 +2357,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -2388,7 +2387,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -2418,7 +2417,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -2448,7 +2447,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -2478,7 +2477,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -2509,7 +2508,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -2540,7 +2539,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -2571,7 +2570,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -2602,7 +2601,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -2633,7 +2632,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -2664,7 +2663,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -2695,7 +2694,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -2726,7 +2725,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -2759,7 +2758,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -2796,7 +2795,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -2826,7 +2825,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -2857,7 +2856,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -2888,7 +2887,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -2919,7 +2918,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -2953,7 +2952,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -2984,7 +2983,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -3015,7 +3014,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -3051,7 +3050,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -3081,7 +3080,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Get above the statue and push it down.",
@@ -3119,7 +3118,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -3150,7 +3149,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -3181,7 +3180,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -3213,7 +3212,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Bring the green rook to a glowing tile that the red knight can jump to.",
@@ -3245,7 +3244,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -3280,7 +3279,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -3313,7 +3312,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -3344,7 +3343,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -3376,7 +3375,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -3408,7 +3407,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -3441,7 +3440,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -3473,7 +3472,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -3506,7 +3505,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -3538,7 +3537,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -3570,7 +3569,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -3602,7 +3601,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -3634,7 +3633,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 20 moves or fewer","maxMoves":20},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -3665,7 +3664,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -3697,7 +3696,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -3730,7 +3729,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -3763,7 +3762,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -3795,7 +3794,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -3828,7 +3827,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -3861,7 +3860,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 2 pieces or fewer","maxCaptures":2},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -3894,7 +3893,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Hedges close in the gate on every side. Which piece can jump over them?",
@@ -3927,7 +3926,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -3960,7 +3959,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -3994,7 +3993,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -4028,7 +4027,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":4},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -4061,7 +4060,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
@@ -4094,7 +4093,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Start with a piece that no other red piece protects.",
@@ -4127,7 +4126,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Start with a piece that no other red piece protects.",
@@ -4160,7 +4159,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start with a piece that no other red piece protects.",
@@ -4193,7 +4192,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
@@ -4225,7 +4224,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start with a piece that no other red piece protects.",
@@ -4258,7 +4257,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
@@ -4290,7 +4289,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
@@ -4321,7 +4320,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -4353,7 +4352,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -4384,7 +4383,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "The knight ignores hedges. Look for the tiles it can land on, not the way in between.",
@@ -4416,7 +4415,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -4447,7 +4446,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
   clue: "The patrol takes one step for every move you make. If the timing is wrong, spend a move somewhere safe.",
@@ -4483,7 +4482,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 3 times or fewer","maxSwaps":3},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Every knight jump lands on the other colour. Jump once and the bishop can use tiles it could never reach before.",
@@ -4515,7 +4514,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -4549,7 +4548,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":3},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "You need a queen. Bring the pawn to the top row and it becomes one. The knight can do most of the travelling.",
@@ -4580,7 +4579,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -4611,7 +4610,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -4643,7 +4642,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -4675,7 +4674,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -4705,7 +4704,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -4736,7 +4735,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -4768,7 +4767,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -4800,7 +4799,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -4830,7 +4829,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -4860,7 +4859,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -4891,7 +4890,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -4922,7 +4921,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -4953,7 +4952,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -4984,7 +4983,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -5015,7 +5014,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -5047,7 +5046,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -5078,7 +5077,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -5109,7 +5108,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -5140,7 +5139,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -5172,7 +5171,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -5204,7 +5203,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -5236,7 +5235,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -5268,7 +5267,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -5300,7 +5299,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -5330,7 +5329,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -5361,7 +5360,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -5392,7 +5391,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -5423,7 +5422,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -5454,7 +5453,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -5485,7 +5484,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -5515,7 +5514,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -5546,7 +5545,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -5577,7 +5576,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -5608,7 +5607,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -5640,7 +5639,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -5672,7 +5671,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -5703,7 +5702,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -5736,7 +5735,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -5768,7 +5767,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -5800,7 +5799,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -5833,7 +5832,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -5866,7 +5865,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -5897,7 +5896,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -5929,7 +5928,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -5961,7 +5960,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -5993,7 +5992,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -6025,7 +6024,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -6057,7 +6056,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -6089,7 +6088,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Which red piece can you lure into the light?",
@@ -6122,7 +6121,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -6155,7 +6154,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -6189,7 +6188,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -6221,7 +6220,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Go up and around. Push the statue next to the lantern’s diagonal from above.",
@@ -6254,7 +6253,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -6287,7 +6286,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -6319,7 +6318,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Which red piece can you lure into the light?",
@@ -6354,7 +6353,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -6387,7 +6386,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -6421,7 +6420,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -6454,7 +6453,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -6488,7 +6487,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -6521,7 +6520,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -6555,7 +6554,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -6589,7 +6588,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -6622,7 +6621,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -6655,7 +6654,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -6688,7 +6687,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -6721,7 +6720,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 19 moves or fewer","maxMoves":19},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -6754,7 +6753,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
     {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -6787,7 +6786,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -6820,7 +6819,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 4 times or fewer","maxSwaps":4},
     {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -6853,7 +6852,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -6887,7 +6886,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -6922,7 +6921,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without changing piece","maxSwaps":0},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -6957,7 +6956,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -6992,7 +6991,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -7027,7 +7026,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 18 moves or fewer","maxMoves":18},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -7062,7 +7061,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without changing piece","maxSwaps":0},
     {"id":"moves","text":"Finish in 17 moves or fewer","maxMoves":17}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -7097,7 +7096,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -7132,7 +7131,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
@@ -7166,7 +7165,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Look which piece you can take without being taken back.",
@@ -7200,7 +7199,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Start with a piece that no other red piece protects.",
@@ -7234,7 +7233,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Start with a piece that no other red piece protects.",
@@ -7268,7 +7267,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start with a piece that no other red piece protects.",
@@ -7302,7 +7301,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start with a piece that no other red piece protects.",
@@ -7336,7 +7335,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start with a piece that no other red piece protects.",
@@ -7371,7 +7370,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Start with a piece that no other red piece protects.",
@@ -7406,7 +7405,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "clear",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Start with a piece that no other red piece protects.",
@@ -7438,7 +7437,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -7470,7 +7469,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -7502,7 +7501,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -7535,7 +7534,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 3 pieces or fewer","maxCaptures":3},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
   clue: "If a red piece stands on a striped tile, another one protects it. Take the protector first.",
@@ -7567,7 +7566,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -7599,7 +7598,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 3 times or fewer","maxSwaps":3},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
@@ -7631,7 +7630,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 20 moves or fewer","maxMoves":20}],
   clue: "A pawn can stand diagonally from the red rook without being seen. Once the rook is stone, push it into the queen’s row.",
@@ -7665,7 +7664,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   promotion: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":3},
     {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
   clue: "You need everything here: jump with the knight, promote the pawn, and push a statue into a red piece’s line of sight.",
@@ -7696,7 +7695,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -7727,7 +7726,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -7759,7 +7758,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -7791,7 +7790,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -7823,7 +7822,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -7854,7 +7853,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -7886,7 +7885,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -7917,7 +7916,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
@@ -7949,7 +7948,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":3},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -7979,7 +7978,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -8010,7 +8009,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -8042,7 +8041,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -8074,7 +8073,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -8105,7 +8104,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -8136,7 +8135,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -8167,7 +8166,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
@@ -8199,7 +8198,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without changing piece","maxSwaps":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -8230,7 +8229,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without changing piece","maxSwaps":0},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -8263,7 +8262,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -8295,7 +8294,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -8328,7 +8327,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -8361,7 +8360,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 3 times or fewer","maxSwaps":3},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -8395,7 +8394,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -8428,7 +8427,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 21 moves or fewer","maxMoves":21},
     {"id":"moves","text":"Finish in 17 moves or fewer","maxMoves":17}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
@@ -8459,7 +8458,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -8490,7 +8489,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -8521,7 +8520,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -8552,7 +8551,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -8583,7 +8582,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -8614,7 +8613,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 20 moves or fewer","maxMoves":20},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -8645,7 +8644,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -8676,7 +8675,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
@@ -8709,7 +8708,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -8741,7 +8740,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -8774,7 +8773,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -8807,7 +8806,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -8840,7 +8839,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -8873,7 +8872,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -8906,7 +8905,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
@@ -8939,7 +8938,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "king",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":3},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "You can’t chase him down a line, he moves on. Work out where he will be and have the knight waiting.",
@@ -8974,7 +8973,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -9006,7 +9005,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -9039,7 +9038,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -9071,7 +9070,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -9104,7 +9103,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -9138,7 +9137,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -9170,7 +9169,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -9202,7 +9201,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
@@ -9235,7 +9234,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -9268,7 +9267,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -9301,7 +9300,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -9335,7 +9334,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Use the bait first. Then push the statue twice, go around, and push it once more.",
@@ -9369,7 +9368,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 4 times or fewer","maxSwaps":4},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -9402,7 +9401,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 18 moves or fewer","maxMoves":18},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Step out of the light first. Take the knight, then push the other statue three times.",
@@ -9435,7 +9434,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
   clue: "Lure the queen with the bishop: she lands in the light. Then free the knight and take the rook.",
@@ -9470,7 +9469,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
@@ -9504,10 +9503,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[0,5,6],[0,4,6],[0,3,6],[0,2,6],[0,1,6],[0,0,6],["Q"],[0,4,6],[0,4,2],[1,4,3],[0,3,1],[0,1,1],[0,3,3]],
@@ -9540,10 +9538,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[0,5,6],[0,4,6],[0,3,6],[1,4,6],[1,2,5],[0,2,6],[0,1,6],[0,0,6],["Q"],[0,7,6],[0,5,4],[0,4,4],[0,0,0]],
@@ -9577,10 +9574,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   plan: [[1,5,2],[1,3,4],[0,5,2],[0,4,2],[0,3,2],["B"],[0,1,4],["P"],[0,0,5],["Q"],[0,0,6],[0,1,7],[0,7,7]],
@@ -9615,10 +9611,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[1,1,2],[0,6,0],[0,5,0],[0,4,0],[0,3,0],[0,2,0],[0,1,0],[0,0,0],["N"],[0,2,1],[0,4,2],[0,6,3],[0,8,4]],
@@ -9652,10 +9647,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   plan: [[0,6,5],["N"],[0,4,4],[0,2,5],[0,1,7],["P"],[0,0,7],["Q"],[0,3,4],[0,6,4],[1,4,2],[0,4,2],[0,5,1]],
@@ -9690,10 +9684,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[1,2,5],[2,6,3],[0,6,4],[0,5,4],[0,4,4],[0,3,4],[0,2,4],[0,1,4],[0,0,4],["Q"],[0,8,4],[0,8,5],[0,7,6]],
@@ -9732,10 +9725,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 28,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 22 moves or fewer","maxMoves":22},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
   plan: [[1,9,7],[1,7,8],[1,8,6],[1,9,4],[0,10,5],["N"],[0,8,6],[2,2,5],[0,7,4],[0,6,2],[0,4,3],[0,2,2],[0,1,0],["P"],[0,0,0],["Q"],[0,2,2],[0,0,4],[0,0,5],[0,3,8],[0,4,7],["N"],[0,6,8]],
@@ -9772,10 +9764,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 27,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 24 moves or fewer","maxMoves":24},
     {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
   plan: [[1,7,4],[1,8,4],[2,7,5],[0,8,3],[0,7,3],[0,6,3],[2,5,4],[0,5,4],[0,4,4],[0,3,4],[0,2,4],[0,1,4],[0,0,4],["N"],[0,1,6],[0,3,5],[0,1,4],[0,2,2],[0,0,1],[0,2,2],[0,1,4],[0,0,2]],
@@ -9808,13 +9799,12 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 12,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   plan: [[0,6,6],[0,6,5],[0,6,1],[1,4,4],[0,4,1],["N"],[0,3,3],[0,2,5],[0,1,7]],
-  clue: "Here a change costs a move too. Change only where it saves you a detour.",
+  clue: "Each piece is good at something else. Change where it saves you a detour.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9843,13 +9833,12 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 13,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   plan: [[0,1,2],["N"],[0,3,1],[0,5,0],["B"],[0,7,2],[0,4,5],[0,3,4],[1,0,6],[0,0,7]],
-  clue: "Here a change costs a move too. Change only where it saves you a detour.",
+  clue: "Each piece is good at something else. Change where it saves you a detour.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9879,13 +9868,12 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 13,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   plan: [[0,5,4],[0,3,5],[0,4,7],[0,2,6],[0,3,4],[0,2,2],[0,0,1],["R"],[1,5,3],[0,3,1]],
-  clue: "Here a change costs a move too. Change only where it saves you a detour.",
+  clue: "Each piece is good at something else. Change where it saves you a detour.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9915,13 +9903,12 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 13,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   plan: [[0,2,7],["B"],[0,0,5],[0,1,4],[0,0,3],[0,1,2],["R"],[0,4,2],[1,3,1],[0,6,2]],
-  clue: "Here a change costs a move too. Change only where it saves you a detour.",
+  clue: "Each piece is good at something else. Change where it saves you a detour.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9951,13 +9938,12 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 14,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   plan: [[0,2,1],[0,3,3],[0,2,5],[0,0,6],[0,2,7],["B"],[0,4,5],[0,3,4],["N"],[1,6,4],[0,5,3]],
-  clue: "Here a change costs a move too. Change only where it saves you a detour.",
+  clue: "Each piece is good at something else. Change where it saves you a detour.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9987,13 +9973,12 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   plan: [[1,4,6],[1,3,4],[1,2,2],[0,3,4],[0,2,3],[0,3,4],["R"],[0,4,4],["B"],[0,6,6],["R"],[0,6,7]],
-  clue: "Here a change costs a move too. Change only where it saves you a detour.",
+  clue: "Each piece is good at something else. Change where it saves you a detour.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -10027,13 +10012,12 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 30,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 22 moves or fewer","maxMoves":22},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
   plan: [[0,5,8],[0,2,8],[0,2,6],[0,3,6],[0,2,6],[0,2,8],[0,5,8],[0,5,4],[0,9,4],[0,9,3],[0,9,4],["N"],[0,10,2],[0,9,4],["R"],[0,5,4],[0,5,0],["B"],[0,2,3],[1,5,1],["N"],[0,3,1],["R"],[0,4,1]],
-  clue: "Here a change costs a move too. Change only where it saves you a detour.",
+  clue: "Each piece is good at something else. Change where it saves you a detour.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -10067,13 +10051,12 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 27,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 19 moves or fewer","maxMoves":19},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   plan: [[0,6,1],[0,8,2],[0,6,3],[0,7,5],[0,8,7],[0,6,6],[0,8,7],[0,7,5],[0,6,3],["R"],[0,6,0],["B"],[0,8,2],[1,4,6],[0,4,6],["R"],[0,5,6],["B"],[0,0,1],["R"],[0,1,1]],
-  clue: "Here a change costs a move too. Change only where it saves you a detour.",
+  clue: "Each piece is good at something else. Change where it saves you a detour.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -10101,9 +10084,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 12,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   plan: [[0,2,1],[0,0,3],[0,2,5],[0,3,4],[0,4,5],[0,6,3],[1,6,2],[1,4,0],[0,5,2]],
@@ -10135,9 +10117,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 11,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   plan: [[0,6,6],[0,3,6],[0,3,7],[1,4,6],[0,3,4],[1,5,4],[0,5,4],[0,5,2]],
@@ -10169,9 +10150,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 14,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   plan: [[0,2,4],[0,3,6],[0,1,7],[0,2,5],[0,3,3],[0,4,1],[0,3,3],[0,2,5],[1,4,4],[1,5,6],[0,3,7]],
@@ -10204,9 +10184,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 13,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   plan: [[0,2,6],[0,4,7],[0,6,6],[0,5,4],[0,3,3],[1,4,3],[2,5,4],[2,4,2],[1,3,2],[0,1,2]],
@@ -10239,9 +10218,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[0,1,7],[0,0,6],[0,2,4],[0,1,3],[0,3,1],[0,4,0],[2,5,0],[2,7,2],[1,5,0],[1,6,2],[0,6,2],[0,7,3]],
@@ -10274,9 +10252,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[1,3,4],[0,4,6],[0,4,7],[0,3,7],[0,2,7],[1,2,2],[0,2,2],[0,6,2],[2,4,2],[2,6,0],[0,6,0],[0,4,0]],
@@ -10313,9 +10290,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 25,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 22 moves or fewer","maxMoves":22},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
   plan: [[1,6,3],[1,8,5],[0,8,5],[0,9,3],[0,10,1],[0,9,3],[2,3,3],[0,8,5],[0,10,6],[0,9,4],[0,10,2],[0,8,3],[0,7,1],[0,5,2],[0,3,1],[0,4,3],[0,5,1],[2,4,1],[0,7,0]],
@@ -10352,9 +10328,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 29,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 26 moves or fewer","maxMoves":26},
     {"id":"moves","text":"Finish in 23 moves or fewer","maxMoves":23}],
   plan: [[2,3,3],[0,1,2],[2,1,4],[1,3,6],[0,3,2],[1,5,5],[0,3,7],[0,5,7],[0,5,6],[0,5,7],[0,3,7],[0,3,3],[0,5,3],[0,5,1],[0,7,1],[0,7,0],[0,10,0],[0,10,2],[0,8,2],[0,8,4],[1,7,4],[0,7,4],[0,7,8]],
@@ -10387,9 +10362,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 11,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   plan: [[0,6,6],[0,7,6],[0,7,3],[0,5,3],[0,5,1],[0,0,1],[1,1,1],[0,0,0]],
@@ -10422,9 +10396,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 12,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   plan: [[0,5,4],[0,3,3],[0,5,4],[0,3,5],[0,2,3],[0,3,5],[1,0,1],[0,2,3],[0,0,2]],
@@ -10457,9 +10430,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 12,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   plan: [[0,5,6],[0,4,7],[0,3,6],[0,2,7],[0,0,5],[0,2,3],[0,3,4],[1,5,3],[0,5,2]],
@@ -10492,9 +10464,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 13,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   plan: [[0,0,2],[0,6,2],[1,3,2],[0,6,5],[0,5,5],[0,6,5],[0,6,2],[0,4,2],[2,5,2],[0,4,3]],
@@ -10527,9 +10498,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[1,4,3],[0,6,3],[0,7,5],[0,6,3],[0,5,1],[0,7,2],[0,6,4],[0,4,5],[0,3,3],[0,4,5],[2,4,4],[0,5,3]],
@@ -10562,9 +10532,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[0,6,0],[0,5,1],[0,4,0],[0,0,4],[1,1,3],[0,1,5],[0,2,4],[0,3,5],[0,4,4],[0,5,5],[2,4,3],[0,3,3]],
@@ -10601,9 +10570,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 25,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 22 moves or fewer","maxMoves":22},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
   plan: [[1,3,2],[0,2,3],[3,4,2],[0,4,3],[0,4,4],[0,8,4],[0,8,2],[0,9,2],[0,9,5],[0,7,5],[0,7,3],[0,8,3],[0,8,6],[2,5,7],[0,6,6],[0,6,7],[0,6,8],[0,0,8],[0,0,7]],
@@ -10640,9 +10608,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 26,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 23 moves or fewer","maxMoves":23},
     {"id":"moves","text":"Finish in 20 moves or fewer","maxMoves":20}],
   plan: [[1,7,5],[2,4,5],[3,2,6],[0,1,7],[0,3,6],[0,2,8],[0,4,7],[0,2,8],[0,3,6],[0,1,7],[0,3,8],[0,4,6],[0,6,7],[0,8,6],[0,6,7],[0,8,8],[0,9,6],[0,10,8],[0,8,7],[0,9,5]],
@@ -10675,9 +10642,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 12,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   plan: [[0,6,4],[0,5,2],[0,7,3],["R"],[1,3,3],[1,2,5],[0,3,3],[0,3,7],[0,0,7]],
@@ -10710,9 +10676,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 11,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   plan: [[0,6,6],[0,6,0],[1,4,1],[0,6,6],[0,3,6],["N"],[1,2,2],[0,1,5]],
@@ -10745,9 +10710,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 14,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   plan: [[0,4,3],[0,3,4],[1,4,2],[0,1,2],[0,0,3],[0,3,6],[0,2,5],[0,5,2],["N"],[1,5,0],[0,7,3]],
@@ -10780,9 +10744,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 14,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   plan: [[0,1,4],[0,2,3],[0,6,7],[0,4,5],[1,6,4],[0,6,3],[0,4,5],[1,4,6],["R"],[0,4,6],[0,3,6]],
@@ -10815,9 +10778,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[0,7,0],[0,4,0],[0,4,4],[0,5,4],[0,4,4],[0,4,0],[1,3,5],[0,3,0],[1,4,3],[0,4,0],[0,4,2],[0,5,2]],
@@ -10850,9 +10812,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 14,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   plan: [[0,3,5],[0,1,4],[0,3,5],["B"],[1,5,4],["N"],[0,4,3],[0,6,4],[0,7,2],[1,3,2],[0,6,0]],
@@ -10887,9 +10848,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 22,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 19 moves or fewer","maxMoves":19},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   plan: [[0,8,8],[0,10,7],[1,3,4],[1,4,6],[2,5,6],[0,8,8],[0,7,6],[0,8,4],[0,7,2],[0,5,3],[0,3,4],[0,4,6],[0,3,8],[0,5,7],[0,3,6],[0,2,8]],
@@ -10926,9 +10886,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 27,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 21 moves or fewer","maxMoves":21},
     {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
   plan: [[0,5,8],[1,4,2],[1,5,4],[0,2,8],[0,2,5],[0,1,5],[0,1,3],[0,2,3],[0,2,1],[0,1,1],[0,1,0],[0,0,0],["B"],[0,3,3],[0,4,2],[0,8,6],["R"],[0,9,6],["B"],[2,6,4],[0,7,4]],
@@ -10960,9 +10919,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 12,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   plan: [[1,1,4],[1,0,2],[1,2,1],[1,1,3],[1,3,2],[1,4,4],[1,5,6],[1,7,5],[0,5,5]],
@@ -10994,9 +10952,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[1,5,5],[1,4,3],[1,5,1],[1,7,2],[1,6,0],[1,5,2],[1,4,4],[1,2,5],[1,1,3],[1,0,1],[1,2,0],[0,5,3]],
@@ -11028,9 +10985,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[1,2,4],[0,1,4],[0,3,5],[0,4,3],[0,5,1],[0,3,2],[0,2,0],[0,3,2],[0,5,1],[0,4,3],[0,3,1],[0,1,0]],
@@ -11063,9 +11019,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 14,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   plan: [[1,5,6],[1,4,7],[1,3,6],[1,2,7],[1,0,5],[1,2,3],[1,3,4],[1,4,3],[1,5,4],[0,4,3],[0,4,2]],
@@ -11098,9 +11053,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 14,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   plan: [[0,3,2],[1,7,1],[1,7,5],[1,6,5],[1,6,3],[1,4,3],[1,4,4],[1,2,4],[1,2,7],[0,2,4],[0,0,5]],
@@ -11132,9 +11086,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 15,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   plan: [[2,4,3],[1,3,2],[1,1,1],[1,2,3],[1,4,2],[1,5,4],[1,4,2],[1,3,4],[1,5,5],[0,3,7],[0,3,6],[0,4,6]],
@@ -11171,9 +11124,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 25,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 22 moves or fewer","maxMoves":22},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
   plan: [[1,5,6],[1,3,5],[1,1,4],[1,3,3],[1,1,4],[1,3,5],[1,5,6],[1,7,5],[2,4,2],[2,6,1],[1,8,3],[0,9,3],[0,10,2],[0,8,0],[0,5,3],[0,4,2],[0,2,4],[0,0,6],[0,1,7]],
@@ -11210,9 +11162,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 24,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 21 moves or fewer","maxMoves":21},
     {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
   plan: [[3,2,5],[0,9,7],[2,7,6],[2,10,3],[0,8,5],[0,7,3],[0,6,1],[0,4,2],[1,6,0],[1,6,4],[1,3,4],[1,3,5],[0,5,4],[1,3,4],[0,3,5],[0,1,6],[0,3,5],[0,2,7]],
@@ -11245,10 +11196,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 9,
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   plan: [[1,5,2],[1,5,1],[1,4,1],[1,4,3],[1,2,3],[0,3,4]],
@@ -11280,10 +11230,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 9,
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   plan: [[1,0,4],[1,1,2],[1,2,0],[1,3,2],[1,5,3],[0,7,4]],
@@ -11315,10 +11264,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 9,
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   plan: [[1,3,4],[1,5,2],[1,4,1],[1,3,0],[1,2,1],[0,0,2]],
@@ -11351,10 +11299,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 9,
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   plan: [[0,1,3],[0,4,6],[1,4,5],[1,3,4],[1,2,5],[0,2,6]],
@@ -11387,10 +11334,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 9,
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   plan: [[1,4,2],[1,7,2],[2,4,2],[2,6,3],[2,7,1],[2,5,2]],
@@ -11422,10 +11368,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 9,
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   plan: [[1,4,1],[1,6,2],[1,5,4],[1,4,2],[1,2,1],[0,0,6]],
@@ -11458,10 +11403,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 9,
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   plan: [[1,6,5],[2,6,6],[2,7,5],[2,6,4],[2,7,3],[1,6,2]],
@@ -11494,10 +11438,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 9,
   goal: "mate",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   plan: [[1,2,2],[1,2,3],[1,5,3],[0,4,4],[1,6,3],[0,6,2]],
@@ -11534,9 +11477,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 27,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 23 moves or fewer","maxMoves":23},
     {"id":"moves","text":"Finish in 20 moves or fewer","maxMoves":20}],
   plan: [[0,1,7],[1,2,0],[1,2,3],[1,5,3],[1,3,3],[1,3,5],[1,4,5],[1,4,6],[1,5,6],[2,4,6],[2,5,8],[1,5,8],[0,2,8],["N"],[0,1,6],[0,2,4],[0,4,5],[0,5,3],[3,8,2],[0,7,2],[0,8,0]],
@@ -11573,9 +11515,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  limit: 27,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 21 moves or fewer","maxMoves":21},
     {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
   plan: [[0,8,0],[2,10,4],[0,10,1],[0,8,0],[0,7,2],[0,5,3],[0,3,4],[0,1,3],["R"],[0,1,4],[0,0,4],[1,2,5],[0,0,8],[0,3,8],[1,3,6],[0,3,6],[0,8,6],["N"],[0,10,7],["R"],[0,7,7]],
@@ -11614,9 +11555,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
-  limit: 27,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 23 moves or fewer","maxMoves":23},
     {"id":"moves","text":"Finish in 20 moves or fewer","maxMoves":20}],
   plan: [[0,7,1],[0,7,5],[0,8,5],[0,7,5],[0,7,8],[1,6,6],[0,5,8],[0,5,7],[2,1,6],[0,2,7],[0,2,8],[0,0,8],[0,0,7],[0,0,5],[0,1,5],[0,1,4],["B"],[0,2,3],[1,4,5],[0,4,5],[0,3,4]],
@@ -11655,9 +11595,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
-  limit: 29,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 22 moves or fewer","maxMoves":22},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
   plan: [[0,9,5],[2,3,6],[0,10,3],[0,8,4],[0,6,5],[0,5,3],[0,7,4],[0,6,2],[3,4,3],[0,4,3],[0,2,2],[0,3,0],[0,2,2],[0,4,3],[0,3,5],["R"],[0,2,5],["N"],[0,3,7],["R"],[0,2,7],["N"],[0,1,5]],
@@ -11698,9 +11637,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
-  limit: 31,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
     {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
   plan: [[1,0,6],[1,2,5],[1,4,4],[1,6,3],[2,4,4],[2,5,5],[1,5,5],[0,6,3],[0,5,3],[0,5,4],[0,2,4],[0,2,8],[0,2,4],[0,5,4],["N"],[0,6,2],[0,8,1],[0,9,3],[0,11,2],["R"],[0,11,3],[0,10,3],[0,10,5],["N"],[0,11,7]],
@@ -11741,10 +11679,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
-  limit: 30,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
     {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
   plan: [[1,4,6],[1,5,8],[1,6,6],[1,8,5],[3,5,3],[1,9,3],[2,8,5],[2,7,3],[1,10,1],[1,8,0],[0,10,2],["R"],[0,11,2],[0,11,1],[0,10,1],[0,10,0],[1,10,1],[0,1,0],["P"],[0,0,0],["Q"],[0,3,0],[0,3,2],[0,4,3],[0,4,2]],
@@ -11782,9 +11719,8 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
-  limit: 26,
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 23 moves or fewer","maxMoves":23},
     {"id":"moves","text":"Finish in 20 moves or fewer","maxMoves":20}],
   plan: [[1,8,1],[1,10,0],[1,9,2],[1,8,4],[1,9,6],[1,10,8],[1,8,7],[1,6,6],[1,4,5],[1,3,7],[1,2,5],[0,3,7],[0,2,7],[1,3,7],[0,2,4],[1,4,5],[1,6,4],[2,4,2],[2,2,3],[0,1,4]],
@@ -11825,10 +11761,9 @@ const WORLDS = [
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
-  limit: 32,
   promotion: "choose",
   stars: [
-    {"id":"clean","text":"Win without hints, with watched tiles hidden, and without being captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
     {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
   plan: [[1,11,6],[1,9,4],[0,9,7],[2,8,6],[0,8,6],[0,7,6],[3,5,7],[0,6,6],[0,5,6],["N"],[0,7,5],[0,8,3],[0,6,2],[0,5,0],[0,3,1],[0,1,2],[0,0,4],[0,2,3],[0,1,1],["P"],[0,0,1],["Q"],[0,2,3],[0,3,3],[0,5,1],[0,8,4],[0,11,1]],

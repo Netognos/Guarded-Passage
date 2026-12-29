@@ -81,13 +81,17 @@ for(const w of SETS)for(const l of w.levels){let k=G.newGame(l);for(const m of G
   if(!n.won&&G.checked(l,n))A(G.replies(l,n).length<2,l.id+': more than one reply to a check');if(x.bait){const c=G.attackers(l,n,x.bait.at).map(e=>e.t);A.equal(new Set(c).size,c.length,l.id+': equal pieces want the same bait')}
   // the hunter goes where the arrow pointed, waits, or runs from an attack
   const h=k.enemies.find(e=>e.hunt),to=h&&G.nextOf(l,k,h),z=G.play(l,k,x),e=h&&z.enemies.find(e=>e.id==h.id);if(e&&!z.lost&&!z.won&&!(z.last&&z.last.to+''==e.at)&&!G.covered(l,n,h.at))A(e.at+''==h.at||e.at+''==to,l.id+': the arrow was wrong');k=z}else k=G.transform(k,m.form)}}
-// Expert: the stored plan is legal, wins with three stars, and there are moves to spare.
-for(const l of SETS[3].levels){const p=G.planned(l),e=p.end,s=G.newGame(l);A(e.won,l.id);A.equal(l.stars[2].maxMoves,e.moves,l.id);A(l.limit>=e.moves+e.swaps+3,l.id);}
+// Expert: the stored plan is legal and wins with three stars. No level has a move limit: nobody loses because moves run out.
+for(const l of SETS[3].levels){const p=G.planned(l),e=p.end,s=G.newGame(l);A(e.won,l.id);A.equal(l.stars[2].maxMoves,e.moves,l.id);}
+for(const w of SETS)for(const l of w.levels)A(l.limit===undefined,l.id+' has a move limit');
 // tools/expert.c knows the same rules, finds no shorter win, and every special piece is needed (skipped without gcc)
 {const cp=require('child_process'),exe=require('os').tmpdir()+'/expert-test';let ok=true;try{cp.execSync(`gcc -O3 -w -o ${exe} tools/expert.c -lm`,{stdio:'ignore'})}catch{ok=false;console.log('no gcc: Expert difficulty not checked')}
  if(ok){const out=cp.execFileSync(exe,['rate'],{input:SETS[3].levels.map(require('./tools/make-expert.js').text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse);
   SETS[3].levels.forEach((l,i)=>{const r=out[i],e=G.planned(l).end;A.equal(r.steps,e.moves+e.swaps,l.id+' has a shorter win');A(r.weak<=(l.idea=='Everything together'?1:0),l.id+' has too many pieces that are not needed');A(Math.abs(r.D-l.rating)<.11,l.id+' difficulty '+r.D);A(r.cavg>=6.5,l.id+' has too few options')})}}
-{const l={...SETS[3].levels.find(l=>!l.goal&&l.start.type=='R'),limit:1},s=G.newGame(l),m=G.moves(l,s).find(m=>!m.watchers.length);A(G.play(l,s,m).lost.out);A(!G.nexts(l,s).length)}
+{const l=SETS[3].levels.find(l=>!l.goal&&l.start.type=='R');let s=G.newGame(l);for(let i=0;i<300;i++){const m=G.moves(l,s).filter(m=>!m.watchers.length&&m.kind=='move'&&!m.bait);s=G.play(l,s,m[i*7%m.length]);A(!s.lost);if(s.won||s.pick)break}A(s.moves==300,'wandering ended after '+s.moves+' moves')}
+// The hint still finds a way after a lot of wandering, and says so when there is none. Won means won: play the hint to the end.
+{let seed=5,found=0;const rnd=n=>(seed=seed*48271%2147483647)%n;for(const l of SETS[3].levels){let s=G.newGame(l);for(let i=0;i<25;i++){const n=G.moves(l,s).filter(m=>!m.watchers.length).map(m=>G.play(l,s,m)).filter(x=>!x.won&&!x.lost&&!x.pick);if(!n.length)break;s=n[rnd(n.length)]}
+ const w=G.bestWay(l,s);if(w){found++;for(const m of w.path)s=m.form?G.transform(s,m.form):G.play(l,s,G.moves(l,s).find(x=>x.who===m.who&&x.to+''==m.to+''));A(s.won&&!s.lost,'hint fails in '+l.id)}}A(found>15,'hints found only '+found)}
 // Kings never stand next to each other in a checkmate level
 for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l);for(const y of(l.plan?G.bestWay(l,x):G.solve(l,x)).path){x=y.form?G.transform(x,y.form):G.play(l,x,G.moves(l,x).find(m=>(m.who||0)==(y.who||0)&&m.to+''==y.to+''));const k=x.enemies.find(e=>e.t=='K'),near=q=>k&&Math.max(Math.abs(q[0]-k.at[0]),Math.abs(q[1]-k.at[1]))<2;A(!(x.form=='K'&&near(x.at))&&!x.pals.some(p=>p.t=='K'&&near(p.at)),l.id+': kings side by side')}}
 // Tower Climber needs a knight: no other promotion wins

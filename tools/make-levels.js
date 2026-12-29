@@ -126,7 +126,6 @@ function value(g) {
   const s = G.newGame(L), foes = s.enemies; if (G.attackers(L, s, s.at).length || s.pals.some(p => p.k !== 'purple' && G.attackers(L, s, p.at).length) || G.checked(L, s)) return [-90];
   if (L.lamps.length && G.settle(L, { ...s }).enemies.length < foes.length) return [-80];
   const r = sol(L); if (!r) { if (o.goal !== 'clear') return [-60, L]; let k = foes.length - 1; while (k && !G.solve(L, s, undefined, n => n.captures >= k, { cap: 1500 })) k--; return [-60 + k, L]; } const len = r.path.length; if (len < 2) return [-50, L];
-  if (o.expert) L.limit = len - (o.promo ? 1 : 0) + 1; // one spare move
   const d = rate(L, CAP, 60); if (d.score === Infinity) return [-55, L];
   let v = 0, bad = 0; const must = ok => { v += ok ? 6 : -4; bad += !ok; };
   v -= Math.abs(d.score - aim) * .2;

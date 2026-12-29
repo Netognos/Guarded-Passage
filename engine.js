@@ -1,4 +1,4 @@
-// Chess Adventure rules engine. No drawing code here: the page only reads what this returns.
+// Guarded Passage rules engine. No drawing code here: the page only reads what this returns.
 
 const ORTH = [[-1, 0], [0, 1], [1, 0], [0, -1]], DIAG = [[-1, -1], [-1, 1], [1, 1], [1, -1]];
 const STEPS = {
@@ -172,11 +172,7 @@ const WORTH = { P: 1, N: 3, B: 4, R: 5, Q: 9, K: 99 };
 
 // A full turn: the player's move, the lanterns, then red's answer. Red takes a hero if it can, otherwise it
 // answers a check, takes bait with its least valuable piece, or lets one timid piece run. Then patrols walk.
-const play = (L, s, m) => spend(L, turn(L, s, m));
-// Expert levels have a number of moves. Changing piece counts as one; choosing what a pawn becomes does not.
-const budget = (L, s) => L.limit ? L.limit - s.moves - s.swaps : Infinity;
-const spend = (L, n) => !n.won && !n.lost && !n.pick && budget(L, n) <= 0 ? { ...n, lost: { out: true, escaped: true } } : n;
-function turn(L, s, m) {
+function play(L, s, m) {
   let n = apply(L, s, m);
   const by = m.watchers[0];
   if (n.won && L.goal) return n;
@@ -324,21 +320,33 @@ const ALL = { blind: true, solo: true };
 // [who, row, column] (0 is the hero, 1 the first friend) and [letter] for a change of piece or a pawn's new form.
 const plans = new WeakMap();
 function planned(L) {
-  if (!plans.has(L)) { const key = keyOf(L), at = new Map(), path = []; let s = newGame(L); at.set(key(s), 0);
+  if (!plans.has(L)) { const key = keyOf(L), at = new Map(), path = []; let s = newGame(L); const along = [s]; at.set(key(s), 0);
     for (const p of L.plan) { const m = p.length === 1 ? { kind: 'transform', form: p[0] } : moves(L, s).find(x => (x.who ? +x.who.slice(1) + 1 : 0) === p[0] && same(x.to, [p[1], p[2]]));
-      s = m.form ? transform(s, m.form) : play(L, s, m); path.push(m); at.set(key(s), path.length); }
-    plans.set(L, { at, path, end: s }); }
+      s = m.form ? transform(s, m.form) : play(L, s, m); path.push(m); along.push(s); at.set(key(s), path.length); }
+    plans.set(L, { at, path, along, end: s }); }
   return plans.get(L);
 }
-// On the plan: the rest of it. Off the plan: a short search for a win or for the way back to it.
+// On the plan: the rest of it. Off the plan: a short search for a win or for the way back to it. Further away: a search
+// that first looks at the positions that differ least from the plan.
 function follow(L, s) {
-  const { at, path } = planned(L), key = keyOf(L), cost = i => path.slice(i).filter((m, j) => !(m.form && path[i + j - 1]?.to?.[0] === 0 && L.promotion)).length;
-  const fits = n => { const i = at.get(key(n)); return i !== undefined && cost(i) <= budget(L, n); };
-  const r = fits(s) ? { path: [], end: s } : solve(L, s, undefined, n => n.won || fits(n), { cap: 15000 });
+  const { at, path, along } = planned(L), key = keyOf(L), home = n => n.won || at.has(key(n));
+  const r = home(s) ? { path: [], end: s } : solve(L, s, undefined, home, { cap: 6000 }) || solve(L, s, undefined, home, { cap: 25000, first: n => away(n, along) });
   if (!r) return null;
   const rest = r.end.won ? [] : path.slice(at.get(key(r.end)));
   let e = r.end; for (const m of rest) e = m.form ? transform(e, m.form) : play(L, e, moves(L, e).find(x => x.who === m.who && same(x.to, m.to)));
   return { path: [...r.path, ...rest], end: e };
+}
+// How far a position is from the plan: pieces on another tile count 1, things that still have to happen count more.
+// A position that has lost something the plan still needs can't get back to that part of it.
+function away(s, along) {
+  let best = 99;
+  for (const p of along) {
+    let d = !same(p.at, s.at) + (p.form !== s.form) * .5;
+    const list = (now, then, id) => { for (const x of then) { const y = now.find(z => id(z) === id(x)); d += !y ? 99 : !same(x.at, y.at) || (x.left ?? 0) > (y.left ?? 0) * 99; } d += (now.length - then.length) * 3; };
+    list(s.enemies, p.enemies, x => x.id); list(s.pals, p.pals, x => x.id); list(s.cages, p.cages, x => x.t); d += p.statues.filter(x => !find(s.statues, x.at)).length;
+    if (d < best) best = d;
+  }
+  return best;
 }
 // Shortest way to win that also earns every star still open, or just the shortest win if there is none.
 function bestWay(L, s, cap = 60000) {
@@ -363,20 +371,24 @@ const keyOf = L => s => s.at + s.form + s.have + s.pawnMoved + s.pick + s.gems.m
 // Everything the player can do next without being captured.
 function nexts(L, s) {
   const next = moves(L, s).filter(m => !m.watchers.length).map(m => [m, play(L, s, m)]).filter(x => !x[1].lost);
-  for (const t of s.pick ? ['Q', 'R', 'B', 'N'] : s.have) if (canTransform(L, s, t)) { const n = spend(L, transform(s, t)); if (!n.lost) next.push([{ kind: 'transform', form: t }, n]); }
+  for (const t of s.pick ? ['Q', 'R', 'B', 'N'] : s.have) if (canTransform(L, s, t)) next.push([{ kind: 'transform', form: t }, transform(s, t)]);
   return next;
 }
-function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '', cap = Infinity } = {}) {
-  const same = keyOf(L), key = s => same(s) + extra(s);
-  const seen = new Set([key(s0)]), q = [{ s: s0 }];
-  for (let i = 0; i < q.length && i < cap; i++) {
-    const { s } = q[i];
-    if (goal(s)) { const path = []; for (let x = q[i]; x.by; x = x.up) path.unshift(x.by); return { path, end: s, seen: seen.size }; }
-    for (const [by, n] of nexts(L, s)) {
-      const k = key(n);
-      if (allow(by, n, s) && !seen.has(k)) { seen.add(k); q.push({ s: n, by, up: q[i] }); }
+// first: look at positions with the lowest value first, instead of the nearest ones. That is quicker over a long distance, but
+// the way it finds isn't always the shortest.
+function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '', cap = Infinity, first } = {}) {
+  const same = keyOf(L), key = s => same(s) + extra(s), seen = new Set([key(s0)]);
+  const piles = [[]], done = [0], put = x => { const v = first ? Math.min(999, Math.round(first(x.s) * 3 + x.d)) : 0; (piles[v] ||= []).push(x); done[v] ||= 0; };
+  put({ s: s0, d: 0 });
+  for (let i = 0; i < cap; i++) {
+    const v = first ? piles.findIndex((p, k) => p && done[k] < p.length) : 0, at = piles[v]?.[done[v]++];
+    if (!at) break;
+    if (goal(at.s)) { const path = []; for (let x = at; x.by; x = x.up) path.unshift(x.by); return { path, end: at.s, seen: seen.size }; }
+    for (const [by, s] of nexts(L, at.s)) {
+      const k = key(s);
+      if (allow(by, s, at.s) && !seen.has(k)) { seen.add(k); put({ s, by, up: at, d: at.d + 1 }); }
     }
   }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = { planned, spend, budget, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };
+if (typeof module !== 'undefined') module.exports = { planned, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };
