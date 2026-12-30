@@ -246,7 +246,7 @@ function draw(){
  $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('')+flash.map(q=>`<circle class="beam" cx="${X(q)+50}" cy="${Y(q)+50}" r="54" fill="#fff2a8"/>`).join('');beams=[];flash=[];
  spotlight(s);
  const chooser=s.pals.find(p=>p.id===s.pick); // a friend's pawn at the top
- $('say').textContent=asking?T('Thinking…'):note||(nokey?notYou():chooser?T('Your {piece} reached the top! Choose the piece it becomes.',{piece:name('P',chooser.k)}):s.pick?T('Your pawn reached the top! Choose the piece it becomes.')+' '+T(L.clue):s.lost?T('Oh no!'):s.won?T('Level complete.'):T(tipFor(L,s))+(s.enemies.some(e=>e.route)&&left(s)<99?' '+T(left(s)==1?'{n} move until he escapes.':'{n} moves until he escapes.',{n:left(s)}):''));$('say').className=bad?'bad':'';
+ $('say').setAttribute('aria-busy',asking?'true':'false');$('say').textContent=asking?T('Thinking…'):note||(nokey?notYou():chooser?T('Your {piece} reached the top! Choose the piece it becomes.',{piece:name('P',chooser.k)}):s.pick?T('Your pawn reached the top! Choose the piece it becomes.')+' '+T(L.clue):s.lost?T('Oh no!'):s.won?T('Level complete.'):T(tipFor(L,s))+(s.enemies.some(e=>e.route)&&left(s)<99?' '+T(left(s)==1?'{n} move until he escapes.':'{n} moves until he escapes.',{n:left(s)}):''));$('say').className=bad?'bad':'';
  const kinds=chooser?['Q','R','B','N']:[...new Set([...L.available,...(L.cages||[]).map(x=>x.t),...(L.promotion===true?['Q']:[]),...(s.pick?['Q','R','B','N']:[]),...s.have])].filter(t=>!s.pick||t!='P');
  $('forms').className=!s.pick&&L.pals?.length>3?'many':'';
  $('forms').innerHTML=kinds.map(t=>{const own=s.pick||s.have.includes(t),mine=!chooser&&s.form==t,on=mine&&!sel;
@@ -279,7 +279,7 @@ function ahead(e){const a=$('ahead'),el=e.target.closest?.('.dest'),s=S();if(!a)
 for(const k of['pointerover','focusin'])$('board').addEventListener(k,ahead);$('board').addEventListener('pointerleave',ahead);
 // A second tap of a double tap must not land on what has just appeared under the finger. Not every phone counts taps, so look at the place too.
 let calm=0,tap=null;
-document.addEventListener('click',e=>{const near=tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<24;if(e.detail)tap={x:e.clientX,y:e.clientY};if(Date.now()<calm&&e.detail&&(e.detail>1||near)){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('click',e=>{const near=tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<24;if(e.detail)tap={x:e.clientX,y:e.clientY};if(!e.detail||Date.now()>calm)return;if(e.detail>1||near){e.stopPropagation();e.preventDefault()}else calm=0},true); // a tap somewhere else is a new one
 function go(n){if(n.won||n.lost||S().pick||n.pick)calm=Date.now()+450;hist.push(n);tip=null;note='';bad=nokey=false;$('news').textContent=n.won||n.lost?'':news(hist[hist.length-2],n);
  if(n.lost){caught=true;fails[L.id]=(fails[L.id]||0)+1}
  flash=n.burnt||[];if(n.pals.length&&!guided)sel=n.pals.some(p=>p.id==sel)?sel:null;
@@ -314,7 +314,7 @@ let helper=null,alone=!window.Worker,asking=null; // alone: this page has to sea
 function think(list,then){
  const s=asking=S(),done=r=>{if(asking===s){asking=null;then(r)}};
  const self=()=>{busy=true;setTimeout(()=>{let r=null;try{r=lastWay(L,list)}catch{}busy=false;done(r)},30)};
- $('say').textContent=T('Thinking…');
+ $('say').textContent=T('Thinking…');$('say').setAttribute('aria-busy','true');
  if(alone)return self();
  try{
   helper??=new Worker('think.js'+(version?'?'+version:''));

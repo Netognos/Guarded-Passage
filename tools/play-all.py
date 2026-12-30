@@ -31,7 +31,7 @@ def check(name, ok, info=''):
     if not ok: failed.append(name)
 
 SETTLED = """() => { const q = s => document.querySelector(s), on = s => q(s) && !q(s).hidden;
-  return q('#say').textContent != 'Thinking…' && (q('#pads').innerHTML != '' || on('#win') || on('#over') || (on('#coach') && !!q('#cnext'))); }"""
+  return q('#say').getAttribute('aria-busy') != 'true' && (q('#pads').innerHTML != '' || on('#win') || on('#over') || (on('#coach') && !!q('#cnext'))); }"""
 PLAYING = "document.querySelector('#win').hidden && document.querySelector('#over').hidden"
 
 async def until(g, js, ms):
@@ -42,7 +42,7 @@ async def until(g, js, ms):
     raise TimeoutError(js[:80])
 
 async def settle(g):
-    await until(g, "document.querySelector('#say').textContent != 'Thinking…'", 30000)
+    await until(g, "document.querySelector('#say').getAttribute('aria-busy') != 'true'", 30000)
     # A pawn can be left without moves, so an empty board that outlasts red's animation is fine too.
     try: await until(g, SETTLED, 1200)
     except Exception: pass
