@@ -176,9 +176,9 @@ const NEW={
  orange:()=>[['Orange guards','Orange guards move and watch like red ones. But when you capture one, it turns into a statue on the tile you came from.','foes']],
  statue:l=>[['Statues','A statue blocks the way and every view. A rook or a queen can push it, one tile at a time.',l.statues?.length?'statue':'foes']],
  walking:()=>[['Walking pieces','This guard walks up and down the dotted line, one step after each of your moves. The arrow shows its next step.','patrol'],['A frame of dots','A frame of dots marks tiles that are safe now but watched after its next step.','patrol']]};
-// The steps for this player. With a lot of news there is one line about each thing.
-function lesson(i){
- const l=LEVELS[i],known=learnt(),fresh=topics(l).filter(t=>!known.has(t)),own=l.teaches?.some(t=>fresh.includes(t)),rest=fresh.filter(t=>NEW[t]&&!(own&&l.teaches.includes(t)));
+// The steps for this player, or all of them again. With a lot of news there is one line about each thing.
+function lesson(i,again){
+ const l=LEVELS[i],known=again?new Set:learnt(),fresh=topics(l).filter(t=>!known.has(t)),own=l.teaches?.some(t=>fresh.includes(t)),rest=fresh.filter(t=>NEW[t]&&!(own&&l.teaches.includes(t)));
  return[...rest.flatMap(t=>NEW[t](l).slice(0,rest.length>4?1:9).map(([t,x,...lit])=>({t,x,lit}))),...own?l.intro:[]]}
 const begin=i=>restart(i,lesson(i).length>0);
 let began={};
@@ -188,7 +188,7 @@ const spots=(w,s)=>({me:()=>[s.at],cage:()=>s.cages,lamp:()=>s.lamps,light:()=>s
  watched:()=>watched(L,s),K:()=>s.enemies.filter(e=>e.t=='K'),shy:()=>s.enemies.filter(e=>e.shy),route:()=>s.enemies.flatMap(e=>e.route||[]),patrol:()=>s.enemies.flatMap(e=>e.patrol?[e,...e.patrol]:[]),
  row0:()=>[...L.map[0]].flatMap((c,i)=>c=='.'?[[0,i]]:[]),moves:()=>moves(L,s).filter(m=>!m.who).map(m=>m.to),round:()=>s.enemies.filter(e=>e.t=='K').flatMap(e=>[...ORTH,...DIAG].map(d=>[e.at[0]+d[0],e.at[1]+d[1]])).filter(q=>L.map[q[0]]?.[q[1]]!==undefined),
  gems:()=>s.gems,hunter:()=>s.enemies.filter(e=>e.hunt),next:()=>s.enemies.flatMap(e=>nextOf(L,s,e)?[e.at,nextOf(L,s,e)]:e.hunt?[e.at]:[]),goal:()=>L.goal=='clear'?s.enemies:L.goal=='hunt'?s.enemies.filter(e=>e.shy):L.goal?s.enemies.filter(e=>e.t=='K'):[L.exit]}[w]||(()=>s.pals.filter(p=>p.k==w)))().map(x=>Array.isArray(x)?x:x.at);
-const stepsOf=(i,all)=>{const own=i==DEMO?TUT:LEVELS[i].intro||[],now=all?own:lesson(i);return now==TUT?TUT:(now.length||i==DEMO?now:own).map(c=>c.goal?{...c,goal:s=>met(c.goal,s)}:{...c,info:1,lit:s=>c.lit.flatMap(w=>spots(w,s))})};
+const stepsOf=(i,all)=>{const own=i==DEMO?TUT:LEVELS[i].intro||lesson(i,1),now=all?own:lesson(i);return now==TUT?TUT:(now.length||i==DEMO?now:own).map(c=>c.goal?{...c,goal:s=>met(c.goal,s)}:{...c,info:1,lit:s=>c.lit.flatMap(w=>spots(w,s))})};
 // The next move on the way to every star still open; the last answer is reused while the player follows it.
 const spot=s=>JSON.stringify({...s,burnt:0,last:0});
 const known=s=>{const k=spot(s);return plan?.key==k?plan.path:plan?.next==k?plan.path.slice(1):null};
@@ -276,7 +276,7 @@ function draw(){
  $('forms').className=!s.pick&&L.pals?.length>3?'many':'';
  $('forms').innerHTML=kinds.map(t=>{const own=s.pick||s.have.includes(t),mine=!chooser&&s.form==t,on=mine&&!sel;
   return`<button data-t="${t}" class="${on?'on':''} ${guided&&tip?.form==t?'want':''}" aria-pressed="${on}" ${canTransform(L,s,t)||mine&&sel?'':'disabled'} ${tip?.form==t||mine&&sel&&tip&&!tip.who&&!tip.form?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(t,chooser?SKINOF[chooser.k]:own?'me':'stone')}${own&&!chooser&&keyed()?HELD:''}</svg>${cap(chooser?name(t,chooser.k):name(t))}<small>${T(s.pick?'Choose this':on?'Active':mine?'This is you':own?'Become this':t=='Q'&&L.promotion?'Promote a pawn':s.cages.some(x=>x.t==t)?'Still caged':'Promoted')}</small></button>`}).join('')+s.pals.map(p=>`<button data-own="${p.id}" class="${sel==p.id?'on':''}" aria-pressed="${sel==p.id}" ${p.left===0||s.won||s.lost?'disabled':''} ${tip?.who==p.id&&sel!=p.id?'style="border-color:var(--gold)"':''}><svg viewBox="8 -10 84 104" aria-hidden="true">${piece(p.t,SKINOF[p.k])}</svg>${cap(name(p.t,p.k))}<small>${p.k=='green'?T('Bait'):p.k=='blue'?T('Partner'):p.left==null?T('Blocker'):T(p.left==1?'{n} move left':'{n} moves left',{n:p.left})}</small></button>`).join('');
- $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2&&!S().moves&&!S().swaps;$('hint').disabled=s.won||!!s.lost;$('explain').hidden=!explained(lv);
+ $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2&&!S().moves&&!S().swaps;$('hint').disabled=s.won||!!s.lost;$('explain').hidden=!explained(lv)&&!tutDone(0);
  $('moves').innerHTML=T('Your moves: {n}',{n:`<b>${s.moves}</b>`});
  $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
  const size=WORLDS[L.w].levels.length,part=WORLDS[L.w].parts[Math.floor(page*8/per(L.w))];
@@ -721,7 +721,7 @@ function resume(d){
  // Levels can move to another place in the list, so look for the one with the same name and board.
  if(d?.hist?.length&&LEVELS[d.lv]&&d.sign!=sign(d.lv)){const i=LEVELS.findIndex((l,i)=>sign(i)==d.sign);if(i<0)return false;d={...d,lv:i}}
  if(!d?.hist?.length||!LEVELS[d.lv])return false;
- try{load(d.lv);({hist,peeked,caught,helped}=d);fails=d.fails||{};free=d.free||0;step=d.step||0;stepAt=d.stepAt||[];began={};guided=d.guided=='all'?'all':!!d.guided;if(guided){STEPS=stepsOf(lv,guided=='all');if(!STEPS[step])guided=false}$('zones').checked=d.zones!==false;draw();return true}
+ try{load(d.lv);({hist,peeked,caught,helped}=d);fails=d.fails||{};free=d.free||0;step=d.step||0;stepAt=d.stepAt||[];began={};guided=d.guided=='all'||d.guided&&d.zones===undefined?'all':!!d.guided;if(guided){STEPS=stepsOf(lv,guided=='all');if(!STEPS[step])guided=false}$('zones').checked=d.zones!==false;draw();return true}
  catch{fails={};guided=false;return false}}
 const start=d=>{
  window.gameRuns=true;$('old')?.remove(); // the message of old.js

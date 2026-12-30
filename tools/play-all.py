@@ -221,6 +221,11 @@ async def main():
             await g.click('#retry')
         check('captured three times offers help', seen)
 
+        # The message after a capture is not there yet for half a second. Its buttons must not work before anybody can see them
+        g = await page(); await level(g, await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => !l.intro && !l.pals?.length && moves(l, newGame(l)).some(m => m.watchers.length))")); await settle(g)
+        await g.locator('.dest[data-watched] .pad').first.click(force=True); await until(g, "!document.querySelector('#over').hidden", 3000); soon = await g.evaluate("(() => { const b = document.querySelector('#retry').getBoundingClientRect(); return document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2).id })()")
+        await g.wait_for_timeout(1000); check('Try again only works when you can see it', soon != 'retry' and await g.evaluate("(() => { const b = document.querySelector('#retry').getBoundingClientRect(); return document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2).id })()") == 'retry', soon)
+
         # The first star is gone after being captured, also when you undo it or refresh, and after a hint. Restart gives a new chance
         FIND = "WORLDS.flatMap(w => w.levels).findIndex(l => !l.intro && !l.pals?.length && !l.goal && l.start.type == 'R' && moves(l, newGame(l)).some(m => m.watchers.length))"
         async def caught(g, i):
@@ -392,6 +397,7 @@ async def main():
         check('a new thing is explained in the first level that has it, also in a later world', 'Green is bait' in new and 'You have the key' in new and 'Danger tiles' in new, new)
         check('and not again in another world or in the level that teaches it', again == [] and home == [], (again, home))
         await g.click('#explain'); check('“Explain this level” still has it', 'Green is bait' in await g.evaluate(SAYS))
+        await level(g, at['later'], False); await g.click('#explain'); check('and it is there again in the level where it was shown', 'Green is bait' in await g.evaluate(SAYS))
         await level(g, at['other'], False); check('only what is new is explained', await g.evaluate(SAYS) == ['Purple blocks', 'Close the line'])
         for name, js in (('won before', "localStorage.setItem('ca-p-t1-stars-a-tasty-bishop', '[\"done\"]')"), ('explained before', "localStorage.setItem('ca-p-t1-seen-a-tasty-bishop', '1')")):
             g = await page(); await g.evaluate(js); await g.reload(); await level(g, at['later'], False); check(f'an old player who had it {name} doesn’t get it again', await g.evaluate(SAYS) == [])

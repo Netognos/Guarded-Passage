@@ -824,7 +824,7 @@ const TEXT = {
 "Three Friends in the Garden": ["Drie vrienden in de tuin", "Trois amis au jardin"],
 "The Queen’s Guard": ["De wacht van de dame", "La garde de la dame"],
 "Close Protection": ["Goed beschermd", "Bien protégés"],
-"Take the pieces nobody protects first. Every capture leaves another one alone. A king steps one tile in any direction.": ["Sla eerst de stukken die niemand beschermt. Na elke slag staat er weer een ander stuk onbeschermd. Een koning gaat één vakje, in om het even welke richting.", "Prends d’abord les pièces que personne ne protège. Chaque capture en laisse une autre toute seule. Un roi se déplace d’une case, dans n’importe quelle direction."],
+"Take the pieces nobody protects first. Every capture leaves another one alone. A king steps one tile in any direction.": ["Sla eerst de stukken die niemand beschermt. Na elke slag staat er weer een ander stuk onbeschermd. Een koning gaat één vakje, in om het even welke richting.", "Prends d’abord les pièces que personne ne protège. Chaque capture en laisse une autre toute seule. Un roi se déplace d’une case, dans tous les sens."],
 "If a guard stands on a striped tile, another one protects it. Take the protector first.": ["Staat een bewaker op een gestreept vakje, dan beschermt een andere hem. Sla eerst de beschermer.", "Si un garde est sur une case rayée, un autre le protège. Prends d’abord le protecteur."],
 "Between Two Towers": ["Tussen twee torens", "Entre deux tours"],
 "Three Costumes": ["Drie kostuums", "Trois costumes"],

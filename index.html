@@ -115,7 +115,7 @@ nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}@media(mi
 #page{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-weight:700;line-height:1.2}#page small{display:block;font-weight:400;color:var(--soft)}#page button{padding:0;font-size:22px}
 nav button{padding:4px 0;line-height:1.15}nav button.on{background:var(--ink);color:#173b31}
 nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px;height:8px;border-radius:50%;background:#4b7d6c}nav b.y{background:var(--gold)}
-#over{animation:rise .3s .5s both}@keyframes rise{from{opacity:0}}
+#over{animation:rise .3s .5s both}@keyframes rise{from{opacity:0;pointer-events:none}}
 #moves{margin:0;font-weight:700}#moves b{color:var(--gold);font-size:20px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .row button{padding:8px 4px}@media(min-width:900px) and (max-width:1200px){.row button{font-size:13.5px}.row{gap:6px}}#coach button{flex:0 0 auto}#coach #cnext{flex:1 0 auto}
