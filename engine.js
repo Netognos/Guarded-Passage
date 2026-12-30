@@ -370,12 +370,24 @@ function away(s, along) {
 function bestWay(L, s, cap = 60000) {
   if (L.plan) return follow(L, s);
   const open = L.stars.filter(x => !missed(L, s, ALL).includes(x.id)).map(x => x.id);
-  const count = n => ['Swaps', 'Pushes', 'Captures', 'Moves', 'Baits', 'Slides', 'Checks'].map(k => L.stars.some(x => x['max' + k]) ? n[k.toLowerCase()] : '').join();
+  const counted = ['Swaps', 'Pushes', 'Captures', 'Moves', 'Baits', 'Slides', 'Checks'].filter(k => L.stars.some(x => x['max' + k])).map(k => k.toLowerCase());
+  const count = n => { let out = ''; for (const k of counted) out += ',' + n[k]; return out; };
   const ok = n => !missed(L, n, ALL).some(i => open.includes(i));
   // The shortest win usually earns them all, and is much quicker to find.
   const quick = solve(L, s, undefined, undefined, { cap });
   if (!quick || (ok(quick.end) && open.every(i => earned(L, quick.end, ALL).includes(i)))) return quick;
   return solve(L, s, (m, n) => ok(n), n => { const g = earned(L, n, ALL); return n.won && open.every(i => g.includes(i)); }, { extra: count, cap }) || quick;
+}
+// For hints: the last position in this list that can still be won, and the way from there. What can't be won now can't be won
+// after another move either, so every search leaves half of the rest.
+function lastWay(L, list) {
+  let from = 0, to = list.length - 1, k = to, found = null;
+  while (from <= to) {
+    const r = bestWay(L, list[k]);
+    if (r) { found = { at: k, path: r.path }; from = k + 1; } else to = k - 1;
+    k = from + to + 1 >> 1;
+  }
+  return found;
 }
 function tipFor(L, s) {
   return L.tips.find(({ when: w }) => (w.moves === undefined || s.moves === w.moves) && (!w.lacks || !s.have.includes(w.lacks)) &&
@@ -384,8 +396,18 @@ function tipFor(L, s) {
 }
 
 // Breadth-first search for the shortest way to the exit; a transformation counts as one action.
-const keyOf = L => s => s.at + s.form + s.have + s.pawnMoved + s.pick + s.gems.map(g => '*' + g) + '|' + s.enemies.map(e => e.id + '@' + e.at + '.' + (e.step || 0)) + '|' + s.pals.map(p => p.id + p.t + p.at + '.' + p.left + (p.t === 'P' && p.moved)) + '|' + s.statues.map(x => x.id + ':' + x.at)
-    + '|' + s.cages.map(x => x.at) + '|' + (L.transform.rule === 'limited' ? s.swaps : '');
+// A position as a short text: what is the same for the rest of the game gets the same text. A search makes tens of thousands
+// of these, so a tile is one character and nothing is built that is thrown away again.
+const mark = q => String.fromCharCode(256 + q[0] * 32 + q[1]);
+const keyOf = L => s => {
+  let k = mark(s.at) + s.form + s.have.join('') + +s.pawnMoved + s.pick;
+  for (const g of s.gems) k += mark(g);
+  k += '|'; for (const e of s.enemies) k += e.id + mark(e.at) + (e.step || 0) + ',';
+  k += '|'; for (const p of s.pals) k += p.id + p.t + mark(p.at) + p.left + (p.t === 'P' && p.moved);
+  k += '|'; for (const x of s.statues) k += x.id + mark(x.at);
+  k += '|'; for (const x of s.cages) k += mark(x.at);
+  return L.transform.rule === 'limited' ? k + '|' + s.swaps : k;
+};
 // Everything the player can do next without being captured.
 function nexts(L, s) {
   const next = moves(L, s).filter(m => !m.watchers.length).map(m => [m, play(L, s, m)]).filter(x => !x[1].lost);
@@ -409,4 +431,4 @@ function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '',
   }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = { planned, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };
+if (typeof module !== 'undefined') module.exports = { planned, lastWay, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };

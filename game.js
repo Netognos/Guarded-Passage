@@ -163,12 +163,13 @@ const spots=(w,s)=>({me:()=>[s.at],cage:()=>s.cages,lamp:()=>s.lamps,light:()=>s
  gems:()=>s.gems,hunter:()=>s.enemies.filter(e=>e.hunt),next:()=>s.enemies.flatMap(e=>nextOf(L,s,e)?[e.at,nextOf(L,s,e)]:[]),goal:()=>L.goal=='clear'?s.enemies:L.goal=='hunt'?s.enemies.filter(e=>e.shy):L.goal?s.enemies.filter(e=>e.t=='K'):[L.exit]}[w]||(()=>s.pals.filter(p=>p.k==w)))().map(x=>Array.isArray(x)?x:x.at);
 const stepsOf=i=>i!=DEMO?(LEVELS[i].intro||[]).map(c=>c.goal?{...c,goal:s=>met(c.goal,s)}:{...c,info:1,lit:s=>c.lit.flatMap(w=>spots(w,s))}):TUT;
 // The next move on the way to every star still open; the last answer is reused while the player follows it.
-function nextWay(s){
- const id=s=>JSON.stringify([s.at,s.form,s.pals,s.enemies,s.statues,s.moves,s.swaps,s.gems,s.pick]),k=id(s);
- const path=plan?.key==k?plan.path:plan?.next==k?plan.path.slice(1):bestWay(L,s)?.path;
+const spot=s=>JSON.stringify([s.at,s.form,s.pals,s.enemies,s.statues,s.moves,s.swaps,s.gems,s.pick]);
+const known=s=>{const k=spot(s);return plan?.key==k?plan.path:plan?.next==k?plan.path.slice(1):null};
+function first(s,path){
  if(!path?.length)return null;
- const m=path[0];plan={key:k,path,next:id(m.kind=='transform'?transform(L,s,m.form):play(L,s,m))};
+ const [a]=path,m=a.form?a:moves(L,s).find(x=>x.who===a.who&&same(x.to,a.to));plan={key:spot(s),path,next:spot(m.form?transform(L,s,m.form):play(L,s,m))};
  return m}
+const nextWay=s=>first(s,known(s)||bestWay(L,s)?.path);
 const stone=s=>s.statues[0]?.at||[-9,-9],took=s=>s.captures>0,safe=s=>!attackers(L,s,[2,4]).length;
 const TUT=[
 {info:1,t:'This is you',x:'You are the blue rook. Get to the golden gate in the top right corner.',lit:s=>[s.at,L.exit]},
@@ -220,7 +221,7 @@ const news=(a,b)=>a.enemies.flatMap(e=>{const x=b.enemies.find(y=>y.id==e.id),n=
 const notYou=()=>T('Only the piece with the key can go through the gate.');
 function draw(){
  const held=document.activeElement,spot=held?.closest('#forms,#levels')&&['t','own','i'].filter(k=>held.dataset[k]!=null).map(k=>`#${held.closest('#forms,#levels').id} [data-${k}="${held.dataset[k]}"]`)[0];
- const s=S();if(sel&&!s.pals.some(p=>p.id==sel&&p.left!==0))sel=null;const all=moves(L,s),team=s.pals.some(p=>p.left!==0)&&!s.won&&!s.lost,red=L.enemies.length>0,see=red&&(guided||$('zones').checked);if(guided){free=s.moves;tip=coach(s)}else $('coach').hidden=true;$('zones').parentNode.hidden=!red;$('play').classList.toggle('tut',guided);$('play').classList.toggle('picking',!!s.pick);if(see&&s.moves>free&&!s.won)peeked=true; // what an explanation shows doesn’t count (free: moves made with it)
+ const s=S();if(asking&&asking!==s)forget();if(sel&&!s.pals.some(p=>p.id==sel&&p.left!==0))sel=null;const all=moves(L,s),team=s.pals.some(p=>p.left!==0)&&!s.won&&!s.lost,red=L.enemies.length>0,see=red&&(guided||$('zones').checked);if(guided){free=s.moves;tip=coach(s)}else $('coach').hidden=true;$('zones').parentNode.hidden=!red;$('play').classList.toggle('tut',guided);$('play').classList.toggle('picking',!!s.pick);if(see&&s.moves>free&&!s.won)peeked=true; // what an explanation shows doesn’t count (free: moves made with it)
  pieces(s);
  const hot=new Map;if(s.pals.length||strict(L)){if(!s.lost)watched(L,s).forEach(q=>hot.set(q+'',q))}else s.enemies.forEach(e=>attacksOf(L,s,e).forEach(q=>hot.set(q+'',q)));
  // A helper can't leave. If the gate is within its reach, show that, and say why when somebody tries.
@@ -243,7 +244,7 @@ function draw(){
  $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('')+flash.map(q=>`<circle class="beam" cx="${X(q)+50}" cy="${Y(q)+50}" r="54" fill="#fff2a8"/>`).join('');beams=[];flash=[];
  spotlight(s);
  const chooser=s.pals.find(p=>p.id===s.pick); // a friend's pawn at the top
- $('say').textContent=note||(nokey?notYou():chooser?T('Your {piece} reached the top! Choose the piece it becomes.',{piece:name('P',chooser.k)}):s.pick?T('Your pawn reached the top! Choose the piece it becomes.')+' '+T(L.clue):s.lost?T('Oh no!'):s.won?T('Level complete.'):T(tipFor(L,s))+(s.enemies.some(e=>e.route)&&left(s)<99?' '+T(left(s)==1?'{n} move until he escapes.':'{n} moves until he escapes.',{n:left(s)}):''));$('say').className=bad?'bad':'';
+ $('say').textContent=asking?T('Thinking…'):note||(nokey?notYou():chooser?T('Your {piece} reached the top! Choose the piece it becomes.',{piece:name('P',chooser.k)}):s.pick?T('Your pawn reached the top! Choose the piece it becomes.')+' '+T(L.clue):s.lost?T('Oh no!'):s.won?T('Level complete.'):T(tipFor(L,s))+(s.enemies.some(e=>e.route)&&left(s)<99?' '+T(left(s)==1?'{n} move until he escapes.':'{n} moves until he escapes.',{n:left(s)}):''));$('say').className=bad?'bad':'';
  const kinds=chooser?['Q','R','B','N']:[...new Set([...L.available,...(L.cages||[]).map(x=>x.t),...(L.promotion===true?['Q']:[]),...(s.pick?['Q','R','B','N']:[]),...s.have])].filter(t=>!s.pick||t!='P');
  $('forms').className=!s.pick&&L.pals?.length>3?'many':'';
  $('forms').innerHTML=kinds.map(t=>{const own=s.pick||s.have.includes(t),mine=!chooser&&s.form==t,on=mine&&!sel;
@@ -302,23 +303,37 @@ $('board').addEventListener('keydown',e=>{const o=e.target.closest('.own');if(o&
 $('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.own?choose(b.dataset.own):b.dataset.t==S().form?choose(null):(sel=null,become(b.dataset.t))});
 $('undo').onclick=undo;
 $('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>{begin(lv+1);scrollTo(0,0)};
-$('back').onclick=undo;$('help').onclick=()=>{do undo();while(hist.length>1&&!bestWay(L,S()));$('hint').onclick()};
+$('back').onclick=undo;
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page+=+b.dataset.p;draw();($('levels').querySelector(`[data-p="${b.dataset.p}"]:enabled`)||$('levels').querySelector('[data-p]:enabled')).focus()}else if(+b.dataset.i!=lv||S().won||S().lost){begin(+b.dataset.i);scrollTo(0,0)}});
 $('zones').onchange=draw;
-$('hint').onclick=()=>{
- if(busy)return;
- // Say so first: on a slow phone the search can take a few seconds.
- busy=true;$('say').textContent=T('Thinking…');
- setTimeout(()=>{
-  busy=false;helped=true;tip=nextWay(S());bad=!tip;
-  if(!tip)note=T('I can’t find a way to win from here. Undo a few moves and try another way.');
-  else{
-   sel=tip.who||null;
-   const p=tip.who&&S().pals.find(p=>p.id==tip.who);
-   const foe=S().enemies.find(e=>tip.to&&same(e.at,tip.to));
-   note=tip.form?T('Become {piece}.',{piece:name(tip.form,0,1)}):tip.kind=='capture'?T('Capture {piece}.',{piece:name(foe.t,'red',1)}):p?T('Move {piece} to the gold tile.',{piece:name(p.t,p.k,1)})
-    :T({move:'Move to the gold tile.',push:'Push the statue.',rescue:'Open the cage.'}[tip.kind])}
-  draw()},30)};
+// A search can take seconds on a slow phone, so think.js does it beside the page. Playing on, or leaving, cancels it.
+const version=document.currentScript?.src?.split('?')[1];
+let helper=null,alone=!window.Worker,asking=null; // alone: this page has to search by itself. asking: the position a hint is being looked for
+function think(list,then){
+ const s=asking=S(),done=r=>{if(asking===s){asking=null;then(r)}};
+ const self=()=>{busy=true;setTimeout(()=>{let r=null;try{r=lastWay(L,list)}catch{}busy=false;done(r)},30)};
+ $('say').textContent=T('Thinking…');
+ if(alone)return self();
+ try{
+  helper??=new Worker('think.js'+(version?'?'+version:''));
+  helper.onmessage=e=>done(e.data);
+  helper.onerror=()=>{alone=true;helper=null;if(asking===s)self()};
+  helper.postMessage([lv,list])}
+ catch{alone=true;helper=null;self()}}
+function forget(){asking=null;helper?.terminate();helper=null}
+function hint(path){
+ helped=true;tip=first(S(),path);bad=!tip;
+ if(!tip)note=T('I can’t find a way to win from here. Undo a few moves and try another way.');
+ else{
+  sel=tip.who||null;
+  const p=tip.who&&S().pals.find(p=>p.id==tip.who);
+  const foe=S().enemies.find(e=>tip.to&&same(e.at,tip.to));
+  note=tip.form?T('Become {piece}.',{piece:name(tip.form,0,1)}):tip.kind=='capture'?T('Capture {piece}.',{piece:name(foe.t,'red',1)}):p?T('Move {piece} to the gold tile.',{piece:name(p.t,p.k,1)})
+   :T({move:'Move to the gold tile.',push:'Push the statue.',rescue:'Open the cage.'}[tip.kind])}
+ draw()}
+$('hint').onclick=()=>{if(busy||asking)return;const path=known(S());path?hint(path):think([S()],r=>hint(r?.path))};
+// After three captures: back to the last position that can still be won, and the next move from there.
+$('help').onclick=()=>{if(busy)return;undo();think([...hist],r=>{hist.length=(r?.at??0)+1;if(guided)step=stepAt[hist.length]||0;hint(r?.path)})};
 addEventListener('keydown',e=>{if($('play').hidden||$('legend').open)return;if(e.ctrlKey&&e.key!='z'||e.metaKey&&e.key!='z'||e.altKey)return;const k=e.key.toLowerCase();if(k=='z'||k=='u')undo();else if('rpnbqk'.includes(k)&&k.length==1&&!e.ctrlKey&&!e.metaKey)become(k.toUpperCase())});
 // Home screen
 function hedgeRow(y,h,fill,hi,n,k){let o=`<rect x="-1400" y="${y}" width="4000" height="${h}" fill="${fill}"/>`;for(let i=0;i<n;i++){const x=-1400+i*4000/n;o+=`<circle cx="${x+(i*k)%17}" cy="${y+(i*k)%13}" r="${4000/n*.72}" fill="${i%3?fill:hi}"/>`}return o}
@@ -562,7 +577,7 @@ function speak(l){
  for(const[e,k]of LABELS)e.setAttribute('aria-label',T(k));
  $('langs').innerHTML=Object.entries(LANGS).map(([k,n])=>`<button data-l="${k}" lang="${k}" class="${k==l?'on':''}" aria-pressed="${k==l}">${n}</button>`).join('');
  $('where').textContent=`${T(WORLDS[L.w].name)}${lang=='fr'?'\u00a0:':':'} ${T(L.name)}`;
- rules();guide();
+ $('rules').innerHTML=$('grown').innerHTML=''; // built again when somebody opens them
 }
 $('langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;write('ca-lang',b.dataset.l);note='';speak(b.dataset.l);draw();home();$('langs').querySelector('.on').focus()};
 
@@ -574,7 +589,7 @@ const told=new Set;
 function tally(what,event){if(told.has(what)||location.hostname!='netognos.github.io'||navigator.webdriver)return;told.add(what);
  new Image().src=`https://guarded-passage.goatcounter.com/count?p=${encodeURIComponent(what)}&e=${!!event}&rnd=${Math.random().toString(36).slice(2)}`}
 tally('/');
-function show(v){shut();if(v=='rules'&&now!='rules')from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v=='play')tally('play',true);if(v=='home'||v=='worlds')home();if(v=='players')lobby();if(v=='scores')scores();scrollTo(0,0)}
+function show(v){shut();if(v=='rules'&&now!='rules')from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home'||v=='worlds')home();if(v=='players')lobby();if(v=='scores')scores();scrollTo(0,0)}
 const title=v=>$(v).querySelector('h1').focus({preventScroll:true});
 function view(v){if(busy)return void setTimeout(view,120,v);show(v);v=now;try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);scrollTo(0,0)}
 const asked=()=>{const v=location.hash.slice(1)||'home';return VIEWS.includes(v)?v:'home'};
@@ -585,7 +600,8 @@ $('toscores').onclick=()=>view('scores');$('sback').onclick=()=>view('home');
 $('togrown').onclick=()=>view('grown');$('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
 // The level in progress survives a refresh. A save only counts if that level hasn't changed since.
 const sign=i=>JSON.stringify([LEVELS[i].id,LEVELS[i].map,LEVELS[i].enemies,LEVELS[i].pals,LEVELS[i].exit,LEVELS[i].gems,LEVELS[i].cages]);
-const state=()=>({player:player?.id,hist,lv,peeked,caught,helped,free,fails,guided,step,stepAt,zones:$('zones').checked,sign:sign(lv)});
+// The save keeps the last hundred positions, so long games of a whole class still fit.
+const state=()=>({player:player?.id,hist:guided?hist:hist.slice(-100),lv,peeked,caught,helped,free,fails,guided,step,stepAt,zones:$('zones').checked,sign:sign(lv)});
 const save=()=>{if(player)write(mine('game'),JSON.stringify(state()))};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...state(),now,from}));
 function resume(d){
