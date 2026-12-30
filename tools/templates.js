@@ -18,7 +18,7 @@ const TEMPLATES = {
   bait: ['R QB gNgB', 'N QR gBgN', 'B QRN gNbNgN', 'R QBN gNgBgN', 'N QRB gBgNpN', 'B QRNB gNgBbNgN', 'R QBNR gNgBpNbN', 'N QRBNB gBgNbBgNpN'],
   block: ['R QB pNpB', 'N QR pBpN', 'B QRN pNbNpB', 'R QBN pBbNpN', 'N QRB pBpNgN', 'B QRNB pNpBbNgN', 'R QBNR pNpBbNpN', 'N QRBQB pBpNbBgNpN'].map(x => x + ' flags=b'),
   hunt: ['N KR gNbB', 'R KQ bNgB', 'B KRN gNbN', 'N KQB bBgN', 'R KQN pNbNgB', 'N KRB gBpNbB', 'R KQBN bNgNpBbB', 'N KQRB bBgNpNgB'],
-  team: ['R QB bNbB', 'N QR bBbN', 'B QRN bNbR', 'R QBN bNbBbN', 'N QRB bBbRgN', 'B QRNB bNbBpNbN', 'R QBNR bNbBbNgN', 'N QRBNB bBbNbRpNbB'],
+  team: ['R QBN bNbBgN', 'N QRB bBbNpN', 'B QRN bNbRgB', 'R QBN bNbBbN', 'N QRB bBbRgN', 'B QRNB bNbBpNbN', 'R QBNR bNbBbNgN', 'N QRBNB bBbNbRpNbB'],
   mate: ['Q KR bNgN', 'R KBN bRbN', 'R KRN bNbB', 'Q KRB bBpNgN', 'R KRB bRgNbN', 'Q KQN bNgBbB', 'R KRBN bBbNgNpN', 'Q KQRN bNgNpNbB'].map(x => x + ' flags=m'),
   mix: ['R QBN bNgNpN flags=s', 'N QRB~ bBgNpB star=2', 'R QBN bNgBpN lamp=B statue=1', 'B QRNB bRgNpNgB cage=N', 'R QBNR bNgBpNbB lamp=N statue=1', 'R QBNRB bNgNpBbBgB lamp=B', 'N QRBN bBgNpBbR > gB > lamp=B > bN', 'R QBNRB bNgNpBbBgB > bB > lamp=N > statue=1 > cage=N > bN'],
 };
