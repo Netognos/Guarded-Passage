@@ -123,7 +123,7 @@ function apply(L, s, m) {
   return settle(L, gate(L, n));
 }
 const promote = (n, t) => typeof n.pick === 'string' ? { ...n, pick: false, pals: n.pals.map(p => p.id === n.pick ? { ...p, t } : p) } : ({ ...n, form: t, pick: false, have: [...new Set([...n.have.filter(x => x !== 'P'), t])] });
-// Golden stars are picked up by landing on them. A locked gate opens when they are all gone.
+// Golden keys (and stars) are picked up by landing on them. A locked gate opens when all keys are gone.
 function gate(L, n) {
   if (n.gems.length) n.gems = n.gems.filter(g => !same(g, n.at) && !n.pals.some(p => p.k === 'blue' && same(p.at, g)));
   if (!L.goal) n.won = !n.pick && same(n.at, L.exit) && !(L.locked && n.gems.length);
@@ -345,8 +345,14 @@ function follow(L, s) {
   const r = home(s) ? { path: [], end: s } : solve(L, s, undefined, home, { cap: 6000 }) || solve(L, s, undefined, home, { cap: 10000, first: n => away(n, along) });
   if (!r) return null;
   const rest = r.end.won ? [] : path.slice(spotOn(P, key, r.end));
-  let e = r.end; for (const m of rest) e = m.form ? transform(L, e, m.form) : play(L, e, moves(L, e).find(x => x.who === m.who && same(x.to, m.to)));
-  return { path: [...r.path, ...rest], end: e };
+  const way = [...r.path];
+  let e = r.end;
+  for (const m of rest) { // with a key that the plan picks up later, the gate can already be open
+    if (e.won) break;
+    e = m.form ? transform(L, e, m.form) : play(L, e, moves(L, e).find(x => x.who === m.who && same(x.to, m.to)));
+    way.push(m);
+  }
+  return { path: way, end: e };
 }
 // How far a position is from the plan: pieces on another tile count 1, things that still have to happen count more.
 // A position that has lost something the plan still needs can't get back to that part of it.

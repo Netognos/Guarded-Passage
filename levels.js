@@ -1,6 +1,7 @@
 // Level data only. # hedge, . floor. Positions are [row, column], row 0 at the top.
 // goal: none (reach the exit), 'king' (stop the enemy with a route), 'hunt' (capture one shy piece), 'mate' (checkmate).
-// pals: k green (bait), purple (blocks, 'left' moves) or blue (second hero). lamps: lanterns, by chess piece.
+// pals: k green (bait), purple (blocks, 'left' moves) or blue (partner). Only the hero can go through the gate. lamps: lanterns, by chess piece.
+// gems: golden keys that open the gate when the level is 'locked', otherwise a golden star that is extra.
 // enemies: patrol walks there and back, shy runs when attacked. pins: red may not leave its own king attacked.
 // intro: the explanation played the first time. A step with a goal waits until it is reached. to: where the arrow points, if not at the shortest way.
 // transform.rule: free | tiles | limited. captured: statue | remove. tips: the first whose conditions hold is shown.
@@ -9515,7 +9516,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 42 moves or fewer","maxMoves":42},
     {"id":"moves","text":"Finish in 37 moves or fewer","maxMoves":37}],
   plan: [[1,6,0],[1,5,1],[1,4,0],[2,0,7],[4,2,6],[1,2,2],[3,5,7],[4,1,4],[4,2,2],[4,0,1],[2,2,6],[2,1,4],[2,2,2],[2,3,0],[2,5,1],[2,6,3],[3,6,5],[3,4,6],[4,2,2],[4,3,0],[4,5,1],[4,6,3],[4,7,5],[4,5,6],[0,3,6],[0,5,7],[0,6,5],[3,2,7],[0,4,6],[0,6,7],[0,7,5],[0,6,3],[0,8,2],[4,6,4],[4,8,5],[4,6,6],[4,4,7]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -9556,7 +9557,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 33 moves or fewer","maxMoves":33},
     {"id":"moves","text":"Finish in 29 moves or fewer","maxMoves":29}],
   plan: [[0,4,6],[1,5,2],[2,7,1],[3,5,5],[3,6,7],[0,5,5],[3,4,6],[3,2,5],[3,1,3],[3,0,1],[3,2,0],[3,4,1],[3,6,0],[3,8,1],[1,6,0],[1,4,1],[2,6,0],[3,7,3],[3,5,2],[3,7,1],[3,8,3],[2,8,2],[1,6,0],[1,8,1],[2,7,3],[1,6,0],[0,7,7],[0,6,6],["N"],[0,4,7]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9602,7 +9603,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[0,7,6],[1,6,6],[1,4,7],[3,3,7],[3,5,6],[3,7,7],[0,5,6],[3,8,5],[3,6,6],[3,7,4],[2,8,3],[2,7,4],[1,6,6],[2,8,5],[1,7,4],[4,1,1],[4,2,0],[4,4,2],[4,5,1],[1,6,2],[1,8,1],[2,6,3],[1,6,2],[1,7,4],[1,8,2],[1,6,1],[4,4,2],[1,4,0],[1,5,2],[1,4,4],[0,5,5],[0,4,5],[1,2,5],[4,3,1],[0,4,0],[0,5,0]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: let the light reach the red rook.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -9644,7 +9645,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
     {"id":"moves","text":"Finish in 31 moves or fewer","maxMoves":31}],
   plan: [[2,3,1],[2,4,2],[2,5,1],[0,3,6],[3,3,5],[3,1,4],[0,3,5],[3,2,2],[3,4,1],[3,6,2],[3,7,4],[3,5,5],[3,3,6],[3,5,7],[2,7,3],[3,6,5],[1,5,7],[0,5,5],[1,3,6],[1,1,5],[1,2,7],[1,3,5],[0,5,6],[0,5,5],[1,5,6],[1,7,5],[1,5,6],[3,7,3],[0,7,5],[3,6,5],[0,7,2]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let red take the green bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -9688,7 +9689,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 39 moves or fewer","maxMoves":39},
     {"id":"moves","text":"Finish in 35 moves or fewer","maxMoves":35}],
   plan: [[2,6,7],[2,4,5],[3,6,7],[1,5,5],[1,7,6],[1,8,4],[2,3,6],[2,2,5],[3,5,5],[3,3,6],[3,4,4],[0,5,3],[4,5,2],[0,7,3],[4,6,3],[3,5,2],[3,6,0],[3,4,1],[4,5,2],[1,6,3],[1,4,2],[0,6,3],[1,2,1],[1,4,0],[3,5,3],[0,6,2],[4,6,3],[1,5,2],[1,7,3],[1,8,5],[1,6,6],[1,4,5],[0,4,2],[0,4,0],[0,3,0]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: let red take the green bishop.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -9730,7 +9731,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
     {"id":"moves","text":"Finish in 31 moves or fewer","maxMoves":31}],
   plan: [[1,1,1],[2,0,3],[0,2,1],[3,2,3],[3,4,4],[3,5,6],[0,3,1],[2,2,1],[1,0,3],[1,2,2],[1,3,4],[1,4,2],[2,0,3],[0,1,1],[0,1,3],[2,2,1],[0,0,3],[0,0,4],[1,2,3],[1,4,4],[1,6,5],[1,4,4],[2,1,2],[3,7,5],[2,5,6],[1,5,6],[0,0,7],[0,3,7],[0,3,6],["N"],[0,4,4],["R"],[0,5,4]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: let the light reach the red queen.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9813,7 +9814,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 37 moves or fewer","maxMoves":37},
     {"id":"moves","text":"Finish in 33 moves or fewer","maxMoves":33}],
   plan: [[0,5,0],[4,2,6],[3,1,5],[1,3,6],[4,4,4],[1,4,7],[4,5,5],[2,5,7],[2,3,6],[3,2,7],[2,1,5],[1,3,6],[3,3,5],[3,4,7],[2,2,7],[2,3,5],[0,4,2],[0,5,0],[1,5,4],[4,4,4],[3,5,5],[3,7,4],[3,5,3],[3,7,4],[4,5,3],[4,3,1],[4,2,2],[0,3,1],[0,4,3],[0,5,5],[0,3,6],[0,5,7],[0,4,5]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let red take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -9856,7 +9857,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
     {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
   plan: [[0,4,6],[0,4,7],[0,2,7],[0,2,6],[0,3,6],[0,4,6],[0,5,6],[1,6,1],[2,7,2],[2,8,0],[1,7,2],[2,6,1],[2,7,3],[1,6,1],[2,5,4],[2,3,5],[3,7,2],[3,8,0],[1,7,2],[3,6,1],[3,7,3],[3,5,4],[3,3,3],[0,5,4],[2,5,6],[2,4,4],[0,4,4],[0,4,3],[3,5,4],[0,2,3],["N"],[0,3,5],[0,5,6],[0,7,7],[0,8,5]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: capture the red knight.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9898,7 +9899,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 36 moves or fewer","maxMoves":36},
     {"id":"moves","text":"Finish in 32 moves or fewer","maxMoves":32}],
   plan: [[1,4,5],[2,2,6],[0,0,7],[3,0,6],[0,2,7],[2,0,7],[0,2,6],[0,3,6],[0,3,5],[1,6,6],[0,5,5],[0,6,5],[2,2,6],[3,1,7],[0,4,5],[0,4,4],[0,4,3],[1,8,5],[2,4,5],[3,4,4],[3,6,6],[2,6,6],[0,4,5],[0,6,5],[2,4,5],[0,6,6],[0,8,6],[1,6,6],[0,8,2],[0,5,2],[0,5,1],[0,1,1]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: capture the red king.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -9941,7 +9942,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 32 moves or fewer","maxMoves":32},
     {"id":"moves","text":"Finish in 28 moves or fewer","maxMoves":28}],
   plan: [[2,7,2],[1,6,3],[3,7,6],[1,8,4],[2,6,3],[1,7,2],[1,8,0],[1,6,1],[0,3,4],[2,7,2],[3,8,4],[0,2,2],[1,7,3],[1,8,1],[1,6,0],[0,3,0],[2,5,0],[3,7,2],[2,6,1],[3,8,0],[3,6,1],[3,4,0],[3,2,1],[3,0,0],[0,1,1],[0,3,0],["R"],[0,4,0],["N"],[0,5,2]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -9981,7 +9982,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 33 moves or fewer","maxMoves":33},
     {"id":"moves","text":"Finish in 29 moves or fewer","maxMoves":29}],
   plan: [[1,2,2],[0,3,4],[1,0,1],[2,4,1],[0,2,3],[1,2,2],[1,3,4],[2,6,2],[2,5,4],[1,5,3],[0,3,4],[1,4,5],[0,4,5],[2,7,3],[2,6,5],[2,5,7],[2,3,6],[2,5,5],[2,6,3],[3,6,2],[3,4,1],[3,5,3],[3,7,2],[3,6,4],[0,5,4],[0,6,5],[0,7,4],["N"],[0,5,5],[0,6,7]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: let red take the green knight.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -10023,7 +10024,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 36 moves or fewer","maxMoves":36},
     {"id":"moves","text":"Finish in 32 moves or fewer","maxMoves":32}],
   plan: [[0,0,6],[0,2,5],[2,2,7],[2,0,6],[3,4,5],[1,1,5],[3,3,3],[3,5,2],[3,3,1],[3,2,3],[0,3,3],[2,2,5],[1,0,6],[2,1,7],[0,2,5],[2,0,5],[3,1,5],[2,2,4],[0,1,7],[0,0,5],[1,1,7],[3,2,7],[3,0,6],[3,2,5],[3,3,3],[3,5,4],[0,2,4],[0,0,5],[1,0,6],[0,1,7],[0,2,5],[0,4,4]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: let the light reach the red bishop.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -10064,7 +10065,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 29 moves or fewer","maxMoves":29},
     {"id":"moves","text":"Finish in 26 moves or fewer","maxMoves":26}],
   plan: [[0,1,0],[1,6,5],[3,5,4],[1,5,6],[0,2,1],[1,6,7],[0,2,2],[2,3,5],[2,5,6],[2,7,7],[1,5,6],[2,6,5],[2,5,3],[3,4,2],[3,2,1],[0,3,2],[0,2,2],[2,6,5],[2,4,6],[2,5,4],[2,3,5],[3,4,0],[3,3,2],[3,4,4],[3,2,5],[1,4,7]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "A good first goal: capture the red rook.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -10108,7 +10109,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 44 moves or fewer","maxMoves":44},
     {"id":"moves","text":"Finish in 39 moves or fewer","maxMoves":39}],
   plan: [[2,3,3],[1,2,3],[3,2,0],[1,1,1],[3,3,1],[4,0,5],[2,2,3],[3,4,0],[4,2,6],[4,4,7],[4,6,6],[4,7,4],[3,8,4],[3,6,6],[4,6,2],[4,8,1],[4,7,3],[4,6,5],[0,6,3],[0,7,4],[4,4,4],[0,4,7],[0,3,6],[0,4,7],[4,3,6],[4,1,5],[2,2,6],[2,1,6],[2,3,6],[4,2,3],[4,4,4],[1,2,3],[4,6,5],[1,4,4],[1,6,3],[1,7,5],[1,8,7],[1,6,6],[0,5,6]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -10152,7 +10153,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 44 moves or fewer","maxMoves":44},
     {"id":"moves","text":"Finish in 39 moves or fewer","maxMoves":39}],
   plan: [[4,7,3],[4,5,2],[1,7,4],[0,6,2],[2,6,4],[1,5,5],[1,3,6],[1,5,7],[1,6,5],[1,7,3],[2,5,5],[3,6,4],[4,3,3],[1,5,2],[4,4,1],[3,5,2],[3,7,3],[0,5,2],[3,6,5],[2,7,3],[3,5,7],[3,3,6],[3,5,5],[3,7,4],[3,6,2],[3,5,0],[3,4,2],[0,5,1],[4,3,3],[3,3,0],[0,5,2],[2,5,1],[2,4,2],[2,3,1],[3,4,2],[4,1,2],[3,2,3],[3,3,1],[0,3,2]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let red take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -10194,7 +10195,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[0,6,7],[4,7,7],[1,8,5],[3,5,3],[2,7,5],[1,6,6],[3,4,4],[4,8,5],[4,6,4],[1,8,5],[2,6,6],[2,7,7],[0,6,6],[0,7,5],[2,6,6],[4,4,3],[4,2,4],[0,4,2],[2,7,5],[3,5,3],[0,4,4],[4,0,5],[0,1,4],[3,4,4],[2,4,2],[0,1,6],[0,1,5],[1,6,4],[1,4,3],[1,2,4],[1,1,6],[1,3,7],[1,2,5],[1,4,6],[1,3,4],[1,5,3]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "A good first goal: capture the red knight.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -10239,7 +10240,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
     {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
   plan: [[4,5,6],[2,4,7],[1,6,6],[0,8,5],[0,6,7],[1,7,4],[1,6,2],[1,7,0],[2,6,6],[2,7,4],[2,6,2],[1,5,1],[2,7,0],[2,5,1],[2,3,0],[2,4,2],[3,5,7],[4,4,7],[0,5,6],[4,1,4],[0,4,7],[0,2,5],[0,1,6],[0,0,5],[3,3,6],[3,1,5],[3,2,3],[2,2,1],[2,1,3],[4,2,5],[0,2,3],[0,1,2],[0,2,3],["R"],[0,2,4]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: let the light reach the red rook.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -10282,7 +10283,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 42 moves or fewer","maxMoves":42},
     {"id":"moves","text":"Finish in 37 moves or fewer","maxMoves":37}],
   plan: [[2,1,0],[1,2,1],[1,0,2],[2,2,1],[3,4,0],[3,3,0],[3,2,0],[2,3,0],[3,1,0],[3,0,0],["R"],[3,2,0],[1,1,0],[3,2,2],[1,2,2],[2,2,1],[1,3,0],[1,5,1],[0,5,0],[0,4,0],[0,3,0],[0,2,0],[0,1,0],[0,0,0],["Q"],[0,2,0],[2,1,0],[0,2,2],[4,2,6],[0,0,4],[4,4,7],[4,3,5],[0,1,5],[0,3,7],[0,5,7],[4,5,6],[0,6,7],[0,8,5],[0,8,4]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
     {"when":{},"text":"A helper’s pawn becomes a new piece at the top too. Which one do you need there?"}]
 },
@@ -10327,7 +10328,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[1,6,6],[1,4,5],[1,5,3],[1,7,2],[1,5,1],[1,3,0],[2,2,1],[0,0,2],[4,2,2],[2,1,3],[2,0,1],[4,1,3],[2,2,2],[0,0,1],[3,0,2],[3,2,1],[4,0,2],[4,1,3],[0,0,2],[4,2,2],[3,1,3],[3,0,1],[4,1,3],[3,2,2],[3,4,3],[1,2,2],[1,0,1],[3,2,4],[3,4,5],[3,2,6],[4,2,2],[1,1,3],[1,2,1],[0,1,3],[1,0,2],[1,2,3]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -10372,7 +10373,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 42 moves or fewer","maxMoves":42},
     {"id":"moves","text":"Finish in 37 moves or fewer","maxMoves":37}],
   plan: [[1,6,3],[2,3,2],[3,1,2],[0,1,4],[3,3,1],[3,5,2],[4,5,3],[3,7,1],[1,5,2],[3,6,3],[3,5,1],[1,6,3],[2,5,2],[3,3,2],[4,6,2],[3,5,3],[2,5,3],[2,5,2],[4,3,5],[2,6,2],[4,4,6],[0,3,5],[0,1,6],[0,0,4],[0,1,2],[0,3,1],[0,5,2],[0,7,1],[1,5,2],[0,6,3],[0,5,5],[0,3,6],[0,5,7],[2,6,5],[2,5,5],[0,6,5],[0,7,7]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -10414,7 +10415,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
     {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
   plan: [[0,2,0],[2,4,5],[1,7,2],[1,8,4],[2,5,3],[2,7,2],[2,8,0],[1,7,2],[1,5,3],[1,4,5],[1,3,7],[2,7,2],[2,5,3],[2,7,4],[3,6,2],[3,5,4],[3,4,6],[3,3,4],[1,1,6],[1,3,5],[3,4,2],[1,4,3],[1,2,2],[1,4,1],[0,4,0],[1,2,0],[3,2,1],[0,4,3],[0,6,3],[0,6,4]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let the light reach the red bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -10456,7 +10457,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 32 moves or fewer","maxMoves":32},
     {"id":"moves","text":"Finish in 28 moves or fewer","maxMoves":28}],
   plan: [[1,4,5],[2,5,7],[0,7,1],[3,6,2],[2,7,6],[3,5,3],[3,4,2],[1,5,3],[1,6,1],[0,6,2],[2,5,7],[2,4,5],[2,5,3],[2,3,4],[2,5,3],[2,4,5],[2,3,3],[2,1,2],[3,3,3],[1,4,2],[2,3,1],[0,5,3],[0,4,2],[0,5,3],[0,4,4],[2,2,3],[2,1,1],[2,0,3]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -10500,7 +10501,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 36 moves or fewer","maxMoves":36},
     {"id":"moves","text":"Finish in 32 moves or fewer","maxMoves":32}],
   plan: [[3,1,0],[3,2,1],[2,2,0],[2,0,1],[3,1,2],[3,2,3],[2,2,2],[2,3,0],[2,5,1],[3,3,4],[4,6,1],[2,7,2],[2,8,0],[4,7,2],[2,6,1],[2,8,2],[2,7,4],[1,5,5],[1,4,3],[0,8,5],[0,8,6],[1,5,1],[4,6,1],[1,7,2],[1,8,0],[4,7,2],[1,6,1],[1,7,3],[0,7,6],[0,7,7],[0,6,7],[0,5,7]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -10540,7 +10541,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
     {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
   plan: [[0,2,4],[1,2,5],[1,3,7],[2,2,3],[2,4,2],[0,4,6],[1,4,5],[1,2,4],[3,3,5],[3,2,3],[3,0,2],[1,0,3],[1,2,4],[1,0,5],[3,2,3],[3,3,1],[2,2,3],[2,0,2],[0,0,2],[1,1,3],[0,0,1],[0,0,2],[3,1,0],[1,0,1],[1,1,3],[0,0,1],[3,0,2],[0,1,0],[1,0,1],[0,2,0]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "A good first goal: let the light reach the red rook.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -10624,7 +10625,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
     {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
   plan: [[2,5,1],[3,0,5],[3,2,4],[3,1,6],[2,4,2],[3,3,5],[3,5,6],[0,4,6],[0,2,7],[0,3,5],[0,1,4],[0,3,5],[1,2,4],[0,4,3],[0,5,1],[0,3,0],[1,4,3],[2,5,1],[0,4,2],[0,6,1],[2,4,2],[1,5,1],[1,3,0],[2,5,1],[1,4,2],[1,2,1],[0,4,2],[0,2,1],["B"],[0,1,0],[0,0,1]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: capture the red rook.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -10671,7 +10672,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 47 moves or fewer","maxMoves":47},
     {"id":"moves","text":"Finish in 42 moves or fewer","maxMoves":42}],
   plan: [[1,5,1],[1,6,0],[5,2,2],[3,0,4],[2,1,5],[2,2,7],[4,1,5],[4,0,7],[2,1,5],[2,0,3],[3,1,5],[5,4,3],[2,2,2],[3,0,4],[4,1,5],[4,0,3],[3,1,5],[2,1,0],[4,2,2],[2,3,1],[2,5,2],[2,7,1],[2,8,3],[0,9,4],[1,9,3],[5,3,1],[5,5,2],[5,4,0],[5,6,1],[5,5,3],[5,6,5],[5,8,6],[0,7,5],[0,5,4],[1,7,5],[5,6,5],[1,8,6],[2,7,5],[2,8,7],[0,7,5],[5,5,7],[0,6,7]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -10714,7 +10715,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[2,5,5],[3,6,7],[3,4,6],[2,6,7],[3,2,7],[3,0,6],[3,1,4],[4,2,0],[1,1,1],[3,0,2],[3,2,1],[3,1,3],[3,3,2],[3,4,4],[4,5,3],[1,2,0],[1,4,2],[1,5,1],[4,3,1],[1,4,2],[1,5,3],[4,4,2],[3,3,2],[1,4,4],[1,5,5],[1,4,6],[2,5,5],[0,5,7],[2,4,7],[3,2,4],[2,3,5],[2,2,7],[0,4,7],[1,3,5],[0,4,6],[0,3,6]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let red take the green bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -10758,7 +10759,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 46 moves or fewer","maxMoves":46},
     {"id":"moves","text":"Finish in 41 moves or fewer","maxMoves":41}],
   plan: [[1,8,5],[0,7,6],[0,6,4],[1,7,6],[3,3,1],[0,8,5],[0,7,3],[1,8,5],[4,7,6],[4,6,4],[1,7,6],[4,8,5],[0,8,1],[0,6,2],[0,4,1],[0,5,3],[3,5,0],[3,6,2],[3,4,1],[3,3,3],[3,2,5],[4,7,3],[4,8,1],[4,6,2],[4,4,1],[4,3,3],[2,1,4],[2,3,5],[0,3,4],[2,1,4],[2,0,6],[3,1,7],[3,0,5],[3,2,4],[3,1,6],[0,1,3],[0,0,5],[0,2,4],[3,3,5],[3,1,4],[0,0,3]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -10806,7 +10807,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 54 moves or fewer","maxMoves":54},
     {"id":"moves","text":"Finish in 48 moves or fewer","maxMoves":48}],
   plan: [[3,7,3],[3,6,4],[3,7,5],[3,6,6],[6,5,6],[5,3,7],[4,2,6],[1,1,6],[1,0,5],[4,1,6],[4,1,5],[1,1,6],[2,0,5],[2,2,6],[1,0,5],[2,0,7],[2,2,8],[5,4,6],[6,3,7],[6,1,6],[6,0,8],[2,1,6],[2,3,7],[2,5,6],[6,1,6],[6,3,7],[3,7,7],[6,5,6],[3,8,6],[6,7,7],[5,5,7],[5,7,5],[5,6,4],[5,7,3],[5,6,2],[0,6,2],[0,8,1],[0,7,3],[0,8,5],[0,6,4],[0,5,6],[0,3,7],[0,1,6],[0,2,8],[0,0,7],[4,1,6],[0,1,5],[0,0,3]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: capture the red rook.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -10893,7 +10894,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[4,1,3],[4,3,2],[0,5,0],[1,5,2],[0,4,0],[1,5,1],[0,4,1],[1,5,3],[0,5,1],[4,4,0],[4,5,2],[4,7,3],[1,5,2],[4,5,4],[4,3,5],[4,2,3],[3,4,1],[3,5,3],[3,3,2],[1,5,3],[3,4,0],[3,5,2],[3,7,3],[3,5,4],[2,5,4],[2,7,3],[1,5,4],[2,5,2],[2,4,0],[2,3,2],[2,5,3],[2,4,1],[2,2,2],[4,0,2],[4,1,0],[2,0,1]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "A good first goal: capture the red bishop.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -10939,7 +10940,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[3,4,3],[4,8,2],[2,6,1],[4,7,0],[4,6,2],[1,7,0],[1,8,2],[2,7,0],[1,6,1],[1,4,0],[3,5,1],[2,4,3],[3,3,2],[3,2,0],[4,7,0],[4,8,2],[4,6,1],[4,4,0],[4,5,2],[3,1,2],[4,3,3],[2,3,2],[4,2,1],[4,0,0],[3,3,3],[3,2,5],[0,3,6],[0,4,6],[3,4,4],[3,2,3],[0,4,3],[0,3,3],[0,3,2],[0,2,2],[0,2,0],[0,1,0]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let red take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -10983,7 +10984,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
     {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
   plan: [[4,2,7],[4,0,6],[4,2,7],[4,4,6],[1,3,6],[1,2,4],[4,2,5],[4,1,7],[1,4,5],[1,5,3],[2,8,4],[0,7,3],[3,6,2],[3,4,3],[0,6,2],[1,3,2],[0,5,3],[3,6,2],[3,8,1],[2,6,2],[4,3,6],[4,1,5],[0,4,2],[2,5,3],[0,1,5],[2,4,2],[2,3,3],[2,2,2],[0,4,2],[2,3,3],[0,5,3],[0,6,2],[0,8,4],[0,7,5]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -11114,7 +11115,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 45 moves or fewer","maxMoves":45},
     {"id":"moves","text":"Finish in 40 moves or fewer","maxMoves":40}],
   plan: [[4,1,5],[2,0,6],[3,1,7],[5,2,3],[5,4,4],[0,0,5],[3,3,6],[2,1,7],[0,0,6],[0,1,6],[0,0,6],[0,0,3],[1,0,5],[2,0,6],[1,1,7],[4,0,4],[2,1,5],[4,1,3],[2,0,4],[3,1,5],[3,2,3],[1,3,6],[1,1,5],[4,0,4],[1,2,3],[0,2,3],[0,2,1],[0,2,2],[0,4,2],[5,2,3],[0,4,4],[5,4,2],[5,5,4],[5,7,5],[0,6,4],[0,6,5],[5,5,4],[0,8,5],[0,8,6],[0,7,6]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -11158,7 +11159,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
     {"id":"moves","text":"Finish in 33 moves or fewer","maxMoves":33}],
   plan: [[0,2,0],[0,1,0],["B"],[0,0,1],["R"],[1,2,4],[0,0,3],[2,0,2],[0,1,3],["B"],[1,0,3],[0,2,4],[0,3,3],[0,2,4],[0,1,3],["R"],[1,2,4],[0,0,3],[2,1,3],[0,0,2],["B"],[1,0,3],[2,2,4],[2,3,3],[0,2,4],[2,4,2],[0,4,2],[0,5,1],["N"],[0,3,0],["B"],[3,4,1],[3,5,3],[3,6,5],[0,7,4],["N"],[0,6,6],[0,4,7],["B"],[3,7,7],[0,6,5],[0,5,6]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: open the cage.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -11204,7 +11205,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 45 moves or fewer","maxMoves":45},
     {"id":"moves","text":"Finish in 40 moves or fewer","maxMoves":40}],
   plan: [[3,1,4],[0,8,3],[2,8,4],[4,0,5],[4,1,3],[5,5,3],[1,7,3],[1,8,1],[2,7,3],[0,8,7],[0,8,3],[2,8,4],[1,7,3],[1,8,5],[1,6,6],[5,3,2],[5,1,1],[2,7,3],[3,3,3],[3,1,4],[3,2,2],[3,0,3],[4,3,2],[5,3,0],[4,1,1],[3,1,1],[3,3,2],[3,1,3],[3,0,5],[3,1,7],[3,3,6],[3,5,7],[3,7,6],[3,8,4],[3,7,2],[3,8,0],[2,8,4],[0,7,3],[0,7,2],[0,6,2]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -11246,7 +11247,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 37 moves or fewer","maxMoves":37},
     {"id":"moves","text":"Finish in 33 moves or fewer","maxMoves":33}],
   plan: [[3,1,4],[2,7,2],[1,5,3],[1,6,2],[1,5,1],[1,6,2],[2,5,3],[2,6,1],[2,4,0],[2,2,1],[2,0,2],[3,0,3],[2,1,4],[2,2,2],[3,1,4],[2,0,3],[2,2,4],[0,1,6],[0,2,4],[0,0,3],[0,2,2],[3,0,3],[0,1,4],[0,0,2],[0,2,1],[0,4,0],[0,6,1],[0,5,3],[0,6,5],[0,4,6],[0,5,4],[0,6,6],[0,4,5]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let the light reach the red bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -11293,7 +11294,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 50 moves or fewer","maxMoves":50},
     {"id":"moves","text":"Finish in 45 moves or fewer","maxMoves":45}],
   plan: [[0,3,5],[4,7,6],[5,8,5],[2,9,4],[1,7,5],[2,8,6],[5,9,6],[4,9,4],[5,8,5],[5,7,6],[4,8,5],[1,9,4],[5,6,5],[4,7,6],[4,6,5],[4,7,6],[2,6,5],[1,8,6],[2,5,7],[1,6,5],[4,9,4],[2,7,6],[1,5,7],[2,9,7],[1,7,6],[2,8,5],[1,9,7],[2,9,3],[2,7,2],[1,8,5],[1,9,3],[3,6,1],[1,7,2],[1,9,1],[1,7,0],[1,6,2],[1,5,0],[1,4,2],[3,5,0],[3,2,3],[3,3,4],[3,1,6],[0,1,5],[0,1,4],[0,0,4]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: push the statue.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -11340,7 +11341,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 45 moves or fewer","maxMoves":45},
     {"id":"moves","text":"Finish in 40 moves or fewer","maxMoves":40}],
   plan: [[2,7,2],[2,6,0],[2,8,1],[2,6,2],[4,1,4],[3,2,2],[1,3,3],[5,2,4],[5,0,3],[1,2,4],[3,3,3],[5,2,2],[5,0,1],[2,7,4],[3,0,0],[1,3,3],[1,1,1],[3,1,1],[4,0,2],[5,2,2],[5,1,4],[5,3,3],[4,1,4],[5,5,2],[4,3,3],[5,7,1],[5,6,3],[4,5,2],[4,7,1],[5,7,5],[4,6,3],[0,6,3],[0,7,1],[0,5,2],[0,6,4],[0,8,5],[0,6,4],[0,7,6],[0,8,4],[0,9,2]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let the light reach the red bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -11385,7 +11386,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 39 moves or fewer","maxMoves":39},
     {"id":"moves","text":"Finish in 35 moves or fewer","maxMoves":35}],
   plan: [[2,5,3],[0,8,3],[1,6,4],[1,8,4],[0,7,4],[1,8,0],[2,6,5],[2,4,6],[4,2,2],[3,3,7],[2,2,7],[2,0,6],[3,1,6],[3,2,4],[2,1,4],[4,1,3],[2,2,2],[2,0,1],[3,1,6],[4,2,2],[2,1,3],[2,2,1],[4,1,3],[4,2,4],[2,3,3],[2,5,2],[1,5,0],[1,6,0],[1,6,2],[1,5,2],[0,6,3],["N"],[0,7,5],[0,8,7],[0,6,6],[0,4,7]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: let the light reach the red queen.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -11470,7 +11471,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 39 moves or fewer","maxMoves":39},
     {"id":"moves","text":"Finish in 35 moves or fewer","maxMoves":35}],
   plan: [[3,5,1],[2,5,0],[1,8,3],[1,6,4],[1,5,2],[3,6,2],[2,7,1],[1,7,3],[1,6,5],[1,4,6],[1,3,4],[4,2,4],[4,0,3],[1,4,2],[1,6,3],[2,8,3],[3,7,3],[3,6,4],[4,1,1],[4,2,3],[4,4,2],[2,7,5],[0,8,6],[2,8,3],[0,7,5],[0,8,4],[0,4,0],[0,7,3],[3,7,5],[0,3,7],[3,6,4],[3,7,3],[1,7,5],[1,5,4],[0,5,5]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let the light reach the red rook.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -11514,7 +11515,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
     {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
   plan: [[1,3,7],[2,6,5],[2,8,6],[3,5,2],[3,7,3],[3,6,5],[3,4,6],[2,6,5],[3,2,7],[4,4,6],[3,3,5],[3,5,6],[4,3,5],[1,4,6],[3,3,7],[3,4,5],[1,3,7],[2,4,6],[2,2,7],[4,4,6],[2,3,5],[2,5,6],[4,3,5],[3,6,6],[1,4,6],[1,3,5],[3,4,5],[0,3,4],[0,2,2],[0,1,4],[0,3,3],[0,5,2],["B"],[0,6,3],["N"],[0,4,2]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -11558,7 +11559,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[0,5,3],[0,3,3],[2,5,4],[4,1,3],[4,3,2],[4,5,3],[2,3,2],[4,4,5],[0,5,3],[4,3,3],[4,5,4],[0,3,3],[4,3,5],[2,5,4],[1,3,2],[1,5,3],[1,4,5],[3,2,0],[3,3,2],[3,5,3],[0,3,2],[1,3,3],[3,4,5],[4,1,6],[1,4,5],[1,2,6],[1,4,5],[1,3,3],[2,4,5],[4,3,5],[4,5,4],[4,4,6],[4,2,5],[4,1,7],[4,0,5],[1,2,5]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "A good first goal: let the light reach the red bishop.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -11601,7 +11602,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 36 moves or fewer","maxMoves":36},
     {"id":"moves","text":"Finish in 32 moves or fewer","maxMoves":32}],
   plan: [[3,0,6],[4,2,5],[1,4,6],[0,3,5],[2,3,4],[4,1,3],[0,2,5],[1,3,5],[2,4,6],[4,3,4],[4,4,2],[2,3,4],[1,4,6],[0,3,5],[3,2,5],[3,1,3],[0,2,5],[4,2,3],[4,3,5],[4,5,6],[1,3,5],[2,4,6],[4,6,4],[4,7,2],[4,6,0],[4,8,1],[3,3,4],[3,4,2],[4,7,3],[2,3,4],[2,4,2],[2,6,3]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "A good first goal: let red take the green knight.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -11644,7 +11645,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 36 moves or fewer","maxMoves":36},
     {"id":"moves","text":"Finish in 32 moves or fewer","maxMoves":32}],
   plan: [[2,0,4],[1,1,2],[3,2,2],[3,3,0],[3,2,2],[0,4,3],[4,3,3],[4,1,4],[0,3,3],[3,0,1],[1,2,2],[1,2,1],[2,1,2],[4,2,2],[4,4,3],[3,2,2],[4,5,1],[0,4,3],[2,3,3],[2,4,1],[0,3,3],[3,1,4],[0,4,3],[3,3,3],[1,2,2],[3,5,2],[4,7,2],[4,6,0],[4,4,1],[3,6,0],[3,7,2],[3,5,1]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "A good first goal: capture the red bishop.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -11686,7 +11687,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 43 moves or fewer","maxMoves":43},
     {"id":"moves","text":"Finish in 38 moves or fewer","maxMoves":38}],
   plan: [[0,8,0],[1,8,3],[2,7,2],[0,6,1],[0,8,2],[2,8,0],[1,7,2],[2,6,1],[3,8,3],[0,7,4],[2,8,2],[0,6,2],[2,7,4],[2,5,5],[3,6,5],[0,8,3],[0,7,5],[0,6,7],[1,8,3],[3,7,6],[1,6,5],[2,3,6],[3,6,5],[0,5,5],[2,4,4],[0,3,6],[2,2,3],[0,4,4],[2,3,1],[2,1,0],[2,2,2],[0,2,3],[2,3,0],[2,1,1],[0,3,1],[0,1,0],[0,2,2],[0,0,3]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -11730,7 +11731,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[1,7,6],[4,3,6],[1,5,7],[1,6,5],[4,5,7],[4,7,6],[4,6,4],[1,5,7],[1,3,6],[1,2,4],[0,2,0],[0,3,0],[0,3,1],[3,2,0],[0,4,1],[2,2,3],[1,3,2],[3,0,1],[1,2,0],[3,1,3],[2,3,2],[0,3,1],[1,4,1],[1,3,3],[2,2,3],[2,0,1],[3,3,2],[1,4,1],[0,3,2],[0,3,4],[1,2,0],[1,3,2],[1,2,4],[0,3,3],[0,1,3],[0,1,2]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let the light reach the red bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -11776,7 +11777,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 49 moves or fewer","maxMoves":49},
     {"id":"moves","text":"Finish in 44 moves or fewer","maxMoves":44}],
   plan: [[0,4,7],[2,3,7],[2,4,6],[3,2,6],[1,3,1],[1,4,3],[1,6,2],[4,7,3],[5,6,1],[5,8,0],[4,6,1],[4,4,0],[4,2,1],[4,0,0],[5,6,1],[5,4,0],[5,2,1],[1,7,4],[1,8,6],[1,6,7],[3,3,4],[2,3,7],[1,4,6],[2,2,6],[0,3,7],[2,1,7],[3,2,6],[3,4,7],[1,3,4],[1,2,6],[1,4,5],[4,1,2],[4,3,1],[4,5,0],[4,7,1],[4,8,3],[4,7,5],[4,6,7],[4,4,6],[3,2,6],[0,3,6],[3,4,7],[0,1,6],[0,1,5]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let red take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -11822,7 +11823,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 47 moves or fewer","maxMoves":47},
     {"id":"moves","text":"Finish in 42 moves or fewer","maxMoves":42}],
   plan: [[2,5,2],[2,4,3],[1,5,2],[4,6,0],[0,6,3],[4,7,2],[1,6,0],[1,8,1],[5,7,7],[5,6,6],[5,5,7],[5,4,6],[3,0,4],[5,3,7],[5,1,5],[5,2,4],[3,2,3],[3,0,2],[3,1,4],[3,2,2],[3,4,1],[3,6,0],[3,5,2],[3,7,1],[2,5,2],[4,6,0],[0,7,2],[2,6,3],[4,5,2],[1,6,0],[0,8,1],[2,7,2],[3,6,3],[3,8,2],[3,7,4],[2,8,3],[0,6,3],[1,7,2],[4,6,0],[0,5,2],[0,4,3],[0,1,0]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: let the light reach the red knight.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -11867,7 +11868,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 43 moves or fewer","maxMoves":43},
     {"id":"moves","text":"Finish in 38 moves or fewer","maxMoves":38}],
   plan: [[1,5,5],[2,7,6],[3,8,7],[3,6,6],[2,8,7],[1,7,6],[3,4,7],[3,5,5],[4,4,7],[1,5,7],[3,7,6],[3,6,4],[2,6,5],[2,5,6],[1,6,5],[1,4,4],[3,5,2],[3,3,1],[3,1,2],[3,0,4],[4,3,7],[4,2,7],[4,1,7],[4,0,7],["R"],[4,0,5],[3,2,3],[0,5,0],[1,3,2],[1,2,0],[1,4,1],[0,4,1],[0,3,1],[0,2,1],[0,1,1],[0,0,2],["Q"],[0,0,1],[0,4,1],[0,7,4]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
     {"when":{},"text":"A helper’s pawn becomes a new piece at the top too. Which one do you need there?"}]
 },
@@ -11908,7 +11909,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
     {"id":"moves","text":"Finish in 31 moves or fewer","maxMoves":31}],
   plan: [[2,3,7],[3,4,6],[3,2,5],[2,4,6],[3,3,7],[0,7,7],[3,5,6],[2,3,7],[3,6,4],[1,5,4],[1,4,6],[1,2,5],[2,4,6],[1,3,7],[1,5,6],[3,5,2],[1,6,4],[0,5,6],[0,3,7],[0,2,5],[2,3,7],[0,4,6],[3,6,0],[1,5,2],[3,4,1],[3,5,3],[0,5,4],[0,4,2],[3,4,1],[0,3,0],[0,5,1]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -11955,7 +11956,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 49 moves or fewer","maxMoves":49},
     {"id":"moves","text":"Finish in 44 moves or fewer","maxMoves":44}],
   plan: [[0,2,4],[2,0,3],[4,1,4],[1,0,2],[4,3,3],[1,1,4],[0,0,2],[4,4,5],[1,3,3],[2,1,4],[4,2,4],[1,4,5],[4,0,3],[1,2,4],[1,3,2],[4,2,4],[4,4,5],[1,2,4],[2,3,2],[4,3,3],[2,2,1],[4,5,4],[4,7,5],[3,7,5],[0,2,4],[3,8,3],[5,5,6],[5,7,5],[5,5,4],[5,6,2],[5,7,0],[5,5,1],[3,6,2],[3,5,0],[3,4,2],[3,2,1],[3,4,0],[5,3,0],[0,5,1],[0,7,3],[0,8,4],[0,6,6],["R"],[0,7,6],[0,7,4]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -12001,7 +12002,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 47 moves or fewer","maxMoves":47},
     {"id":"moves","text":"Finish in 42 moves or fewer","maxMoves":42}],
   plan: [[5,7,5],[5,5,3],[5,6,2],[5,5,1],[1,6,0],[3,7,2],[3,8,4],[1,7,2],[5,6,2],[5,5,3],[1,6,4],[1,8,5],[1,6,6],[1,8,7],[4,7,2],[4,6,4],[3,7,2],[4,8,5],[3,6,4],[4,6,6],[4,7,4],[3,4,3],[3,2,2],[2,2,3],[0,1,3],[2,1,4],[0,4,3],[0,4,2],[0,4,3],[0,1,3],[2,2,3],[0,1,7],[3,1,4],[3,3,3],[2,1,4],[3,2,1],[3,4,2],[3,2,3],[3,1,5],[3,2,7],[3,4,6],[0,4,7]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: capture the red bishop.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -12044,7 +12045,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[0,3,2],[4,7,3],[3,8,4],[1,7,6],[1,6,5],[2,4,5],[1,5,6],[3,6,5],[2,2,4],[4,8,4],[3,7,3],[1,4,5],[3,5,4],[3,3,3],[4,7,3],[1,5,4],[3,4,5],[2,3,6],[2,1,5],[0,2,4],[0,1,6],[0,0,4],[0,2,3],[0,0,4],[0,1,6],[0,3,7],[0,4,5],[0,6,6],[0,8,5],[4,8,4],[0,7,3],[0,6,5],[4,7,3],[0,8,4],[0,6,3],[0,7,1]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: let red take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -12087,7 +12088,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[4,3,5],[4,2,4],[1,2,2],[1,4,4],[4,4,6],[4,2,4],[1,3,3],[3,3,1],[2,1,3],[3,2,3],[3,3,5],[1,4,4],[1,5,3],[2,3,4],[3,1,6],[4,3,5],[3,2,4],[3,4,5],[0,2,5],[0,4,6],[2,1,3],[2,2,5],[2,4,4],[2,5,2],[0,6,5],[0,7,3],[0,6,1],[1,4,2],[0,4,0],[2,4,4],[2,3,2],[0,2,1],[0,0,0],[2,1,1],[2,2,3],[0,1,2]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "A good first goal: capture the red knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -12127,7 +12128,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
     {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
   plan: [[2,2,6],[2,3,7],[0,2,6],[3,3,5],[0,1,6],[2,2,6],[1,2,5],[1,3,7],[3,4,3],[2,5,3],[0,2,6],[3,6,4],[0,2,5],[1,1,6],[0,3,5],[0,3,6],[1,3,5],[1,2,3],[0,3,4],[1,4,4],[1,3,6],[1,5,5],[0,4,4],[1,3,4],[3,4,3],[3,5,5],[3,6,3],[1,5,3],[0,4,3],[1,6,1],[1,7,3],[3,4,4],[0,6,3],[0,6,0]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -12171,7 +12172,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 45 moves or fewer","maxMoves":45},
     {"id":"moves","text":"Finish in 40 moves or fewer","maxMoves":40}],
   plan: [[4,2,5],[1,3,6],[0,2,7],[0,1,5],[2,0,3],[3,3,3],[0,0,7],[1,2,7],[4,3,6],[0,1,5],[3,2,5],[3,4,6],[4,2,5],[0,3,6],[2,1,5],[3,6,7],[3,8,6],[3,7,4],[0,2,4],[1,3,6],[2,2,7],[2,4,6],[1,2,7],[4,3,6],[2,6,7],[0,0,3],[1,3,6],[0,1,5],[0,2,7],[0,4,6],[3,6,6],[0,6,7],[0,8,6],[3,8,5],[3,6,4],[3,7,6],[1,2,5],[0,6,5],[0,8,4],[0,6,3]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "A good first goal: pick up the key.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -12220,7 +12221,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 52 moves or fewer","maxMoves":52},
     {"id":"moves","text":"Finish in 46 moves or fewer","maxMoves":46}],
   plan: [[3,2,5],[1,3,5],[6,7,0],[4,1,1],[4,0,3],[4,2,4],[6,8,2],[4,1,2],[3,2,3],[2,2,5],[2,4,6],[3,2,5],[4,0,0],[4,2,1],[4,4,0],[4,6,1],[4,5,3],[4,6,5],[6,9,0],[6,7,1],[5,6,3],[2,5,4],[1,4,6],[2,3,5],[5,5,4],[4,5,3],[2,2,3],[2,3,1],[1,3,5],[2,1,2],[2,0,0],[2,2,1],[3,2,3],[3,0,3],[4,6,5],[5,6,3],[0,1,7],[0,2,5],[0,4,6],[0,5,4],[1,4,6],[0,3,5],[0,2,3],[5,5,4],[4,5,3],[0,4,2]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  clue: "A good first goal: let the light reach the red bishop.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -12270,7 +12271,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 59 moves or fewer","maxMoves":59},
     {"id":"moves","text":"Finish in 53 moves or fewer","maxMoves":53}],
   plan: [[1,7,8],[1,8,6],[1,9,4],[6,4,1],[4,3,0],[7,2,1],[7,4,2],[4,2,1],[7,3,0],[7,5,1],[6,3,0],[5,4,1],[2,5,2],[2,4,0],[3,5,2],[7,4,3],[7,6,2],[3,4,3],[5,5,2],[6,4,1],[4,3,0],[2,2,1],[2,4,2],[4,2,1],[2,3,0],[2,5,1],[6,3,0],[7,4,1],[7,2,0],[5,4,1],[3,5,2],[2,4,3],[2,6,2],[3,4,3],[5,5,2],[2,4,1],[2,5,3],[2,4,5],[5,4,1],[3,5,2],[1,7,5],[0,8,5],[1,8,7],[0,4,5],[7,0,1],[7,2,2],[0,4,3],[0,1,3],[0,1,4],[0,2,4],["N"],[0,4,3],[0,5,5],[0,4,7]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
+  clue: "A good first goal: let red take the green knight.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 }

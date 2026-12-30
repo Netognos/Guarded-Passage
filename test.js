@@ -60,6 +60,8 @@ A(G.soon(D,s).some(q=>q+''=='5,1')&&!G.watched(D,s).some(q=>q+''=='5,1'));      
 [D,s]=F({goal:'mate',enemies:[{t:'K',at:[0,7]}],start:{type:'N',at:[0,1]},available:['N','R']});s=G.transform(D,s,'R');A(!s.won&&s.enemies[0].at[0]==1&&s.checks==1&&s.moves==0);
 // The red king is never captured in a checkmate level, also when a walking piece uncovers him on your turn
 [D,s]=F({goal:'mate',enemies:[{t:'K',at:[0,7]}],start:{type:'R',at:[0,1]}});A(!G.moves(D,s).some(m=>m.kind=='capture'));
+// A hint follows the stored plan. Somebody who already has the key wins when that plan crosses the gate, and the rest of it is not needed
+[D,s]=F({gems:[[1,4]],locked:true,start:{type:'R',at:[1,0]},exit:[1,2],plan:[[0,1,2],[0,1,4],[0,1,2]]});s=go(D,go(D,s,undefined,'1,4'),undefined,'1,0');{const w=G.bestWay(D,s);A(w.end.won&&w.path.length==1)}
 // Captured on the top row: no new piece to choose any more
 [D,s]=F({promotion:'choose',enemies:[{t:'R',at:[0,7]}],start:{type:'P',at:[1,2]},available:['P']});s=go(D,{...s,pawnMoved:true},undefined,'0,2');A(s.lost&&!s.pick&&!G.canTransform(D,s,'Q'));
 // sees() must always agree with sight(), on random boards
@@ -138,4 +140,9 @@ console.log('all three stars reachable in one run on',routes.length,'levels');
 const{TEXT}=require('./lang.js'),texts=require('./tools/texts.js');
 A.deepEqual(texts.filter(k=>TEXT[k]?.filter(Boolean).length!=2),[],'missing translations');
 A.deepEqual(Object.keys(TEXT).filter(k=>!texts.includes(k)),[],'translations nobody uses');
+for(const k in TEXT){const part=s=>(s.match(/\{\w+\}|#/g)||[]).sort().join(' ');for(const t of TEXT[k])A.equal(part(t),part(k),'a number or {name} is missing in: '+t);
+ A(!/ [:;!?»]|« /.test(TEXT[k][1]),'French needs a no-break space there: '+TEXT[k][1])}
+// Every sentence in game.js goes through T(), and there is nothing in it that older iPads can't read
+{const fs=require('fs'),g=fs.readFileSync(__dirname+'/game.js','utf8');for(const m of g.matchAll(/'((?:[^'\\\n]|\\.)*)'/g))if(/^[A-Z“{][a-z’“{].*[a-z}]/.test(m[1])&&/ /.test(m[1])&&!m[1].includes('<')&&m[1]!='Guarded Passage')A(TEXT[m[1].replace(/\d+/g,'#')],'never translated: '+m[1]);
+ for(const f of['game.js','engine.js','lang.js','levels.js'])A(!/\(\?<[=!]|\.at\(-?\d|\.findLast|replaceAll\(|structuredClone/.test(fs.readFileSync(__dirname+'/'+f,'utf8')),f+': needs a newer Safari than 14')}
 console.log(texts.length,'texts in Dutch and French');

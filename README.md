@@ -2,7 +2,7 @@
 
 <img src="logo.svg" width="260" alt="The logo: a blue pawn in a golden gate, with the name in front">
 
-Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. The pace of the other worlds follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. These three sections have the same twelve themes with eight levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one list of 64 levels that mix everything. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
+Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. The pace of the other worlds follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. These three sections have the same twelve themes with eight levels each: mazes, golden keys, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one list of 64 levels that mix everything. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
 
 ## Play
 
@@ -15,6 +15,7 @@ Each player makes a profile with a name and a piece, and has their own stars and
 | File | What it does |
 |---|---|
 | `index.html` | Page and styles |
+| `old.js` | Tells people with a browser that is too old, instead of showing buttons that do nothing |
 | `game.js` | Screens, players, scoreboard, level list, board, legend, artwork, explanations, hints and saving |
 | `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver |
 | `levels.js` | The levels, as data only, with their texts in English |
@@ -47,12 +48,14 @@ The public site is the `main` branch. Before you push, change the number after `
 
 ## Expert levels
 
-An Expert level starts from a template in `tools/templates.js`: a cast of pieces, not a board. Every template is a mix: green, blue and purple helpers, and at least three other things, such as a promotion, a caged piece, a lantern, a statue, golden stars, a walking piece, a hunter or a checkmate. The puzzle grows in steps. It starts with your piece, the red ones and a few helpers, and then gets one thing more at a time. `tools/forge.c` looks for boards where these rules hold in **every** win there is, not just in the shortest one:
+An Expert level starts from a template in `tools/templates.js`: a cast of pieces, not a board. Every template is a mix: green, blue and purple helpers, and at least three other things, such as a promotion, a caged piece, a lantern, a statue, golden keys, a walking piece, a hunter or a checkmate. The puzzle grows in steps. It starts with your piece, the red ones and a few helpers, and then gets one thing more at a time. `tools/forge.c` looks for boards where these rules hold in **every** win there is, not just in the shortest one:
 
 1. Every piece on your side has to move at least four times.
 2. Green pieces have to be taken as bait, lanterns have to burn, statues have to be pushed, cages have to be used and pawns have to promote.
 3. Purple has to block a red line in the shortest win, and never shows how often it moves.
-4. At most one red piece may be a decoy, and red never has a choice you can't predict.
+4. At most one red piece may be a decoy.
+
+In the shortest win, red never has a choice you can't predict. Elsewhere two equal red pieces can want the same bait; then the red dashes on the board show which one takes it.
 
 To check that, it maps all positions of a board and all moves between them. That map says for every position at once how often each piece has to move from there, so the best position becomes the start. Then it changes a hedge or a piece and tries again, a few hundred times a second. It cuts off shortcuts, rewards order, traps and choice, and punishes walking up and down.
 
