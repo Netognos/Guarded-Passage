@@ -1,7 +1,7 @@
 // Every text in the game: English (as written in the code and the levels): [Dutch, French].
 // # stands for a number, {name} for something filled in. test.js fails when a text is missing here.
 const TEXT = {
-"You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out without being captured.": ["Jij bent een schaakstuk in een tuin vol rode stukken. Bevrijd je vrienden, verander in hen en gebruik hun zetten om te ontsnappen zonder geslagen te worden.", "Tu es une pièce d’échecs dans un jardin plein de pièces rouges. Libère tes amis, transforme-toi et utilise leurs déplacements pour sortir sans te faire capturer."],
+"You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out.": ["Jij bent een schaakstuk in een tuin vol rode stukken. Bevrijd je vrienden, word een van hen en ontsnap met hun zetten.", "Tu es une pièce d’échecs dans un jardin plein de pièces rouges. Libère tes amis, deviens l’un d’eux et sors grâce à leurs coups."],
 "Start": ["Start", "Jouer"],
 "Worlds": ["Werelden", "Mondes"],
 "Scoreboard": ["Scorebord", "Classement"],

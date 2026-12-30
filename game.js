@@ -355,9 +355,9 @@ let tab=0,folds={}; // folds: per world, the themes that are open
 function home(){
  const any=LEVELS.some(l=>did[l.id]),n=LEVELS.findIndex(l=>!did[l.id]);
  $('nosave').hidden=!kept.size&&saves;
- $('who').innerHTML=player?`${face(player)}<span>${T('Hello, {name}!',{name:esc(player.name)})}</span><small>${T('Change player')}</small>`:'';$('who').hidden=!player;
+ $('who').innerHTML=player?`${face(player)}<span class="fit">${fit(()=>T('Hello, {name}!',{name:esc(player.name)}))}</span><small class="fit">${fit(()=>T('Change player'))}</small>`:'';$('who').hidden=!player;
  const going=hist.length>1&&!S().won,to=going?L:any&&LEVELS[n];
- $('start').innerHTML=T(going?'Continue':to?'Next level':any?'Play again':'Start')+(to?`<small>${T('{world}, level {n}',{world:T(WORLDS[to.w].name),n:to.n})}</small>`:'');
+ $('start').innerHTML=`<span class="fit">${fit(()=>T(going?'Continue':to?'Next level':any?'Play again':'Start')+(to?`<small>${T('{world}, level {n}',{world:T(WORLDS[to.w].name),n:to.n})}</small>`:''))}</span>`;
  $('start').onclick=()=>{if(!player){wish=true;return view('players')}if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
  $('tabs').innerHTML=WORLDS.map((w,k)=>`<button data-w="${k}" class="${k==tab?'on':''}" aria-pressed="${k==tab}">${T(w.name)}<small>${T('{a} of {b} stars',{a:LEVELS.reduce((n,l)=>n+(l.w==k?best[l.id].length:0),0),b:w.levels.length*3})}</small></button>`).join('');
  // One fold per theme. The one you are in is open; what you open or close yourself stays that way. A single theme doesn't fold.
@@ -576,12 +576,16 @@ $('legend').onclick=e=>{const b=$('legend').getBoundingClientRect();if(e.target=
 // The fixed texts in index.html, remembered in English so the language can change at any time.
 const FIXED=[];
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(/[a-z]/i.test(k)&&k!='Guarded Passage'&&!n.parentNode.closest('style,script,noscript,svg'))FIXED.push([n,k])}}
+ while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(/[a-z]/i.test(k)&&k!='Guarded Passage'&&!n.parentNode.closest('style,script,noscript,svg,#lead,#toworlds,#toscores,#learn,#togrown'))FIXED.push([n,k])}}
 const LABELS=['levels','board','tabs','langs'].map(i=>[$(i),$(i).getAttribute('aria-label')]);
+// The home screen keeps its shape when the language changes: every text there takes the room that the longest of the three needs.
+const fit=text=>{const now=lang,all=Object.keys(LANGS).map(k=>{lang=k;return`<span ${k==now?'':'class="off" aria-hidden="true"'}>${text()}</span>`}).join('');lang=now;return all};
+const STILL=['lead','toworlds','toscores','learn','togrown'].map(i=>[$(i),$(i).textContent]);
 function speak(l){
  lang=l;document.documentElement.lang=l;
  for(const[n,k]of FIXED)n.data=T(k);
  for(const[e,k]of LABELS)e.setAttribute('aria-label',T(k));
+ for(const[e,k]of STILL)e.innerHTML=`<span class="fit">${fit(()=>T(k))}</span>`;
  $('langs').innerHTML=Object.entries(LANGS).map(([k,n])=>`<button data-l="${k}" lang="${k}" class="${k==l?'on':''}" aria-pressed="${k==l}">${n}</button>`).join('');
  $('where').textContent=`${T(WORLDS[L.w].name)}${lang=='fr'?'\u00a0:':':'} ${T(L.name)}`;
  $('rules').innerHTML=$('grown').innerHTML=''; // built again when somebody opens them
