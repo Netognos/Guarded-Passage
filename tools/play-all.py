@@ -68,10 +68,10 @@ async def main():
             await g.goto(URL); return g
 
         # Every level: its explanation if it has one, then a win for three stars by hand, with the watched tiles hidden
-        async def solo(g, i):
-            path = await g.evaluate("""i => { const L = WORLDS.flatMap(w => w.levels)[i]; let s = newGame(L); return bestWay(L, s).path.map(m => {
+        async def solo(g, i, on=False):  # on: go on from where the player is now
+            path = await g.evaluate("""([i, on]) => { const L = WORLDS.flatMap(w => w.levels)[i]; let s = on ? JSON.parse(localStorage['ca-p-t1-game']).hist.at(-1) : newGame(L); return bestWay(L, s).path.map(m => {
                 const now = s.form; s = m.kind == 'transform' ? transform(s, m.form) : play(L, s, moves(L, s).find(x => x.who === m.who && x.to + '' == m.to + ''));
-                return { form: m.form, to: m.to + '', who: m.who || '', now, team: L.pals?.length > 0 }; }); }""", i)
+                return { form: m.form, to: m.to + '', who: m.who || '', now, team: L.pals?.length > 0 }; }); }""", [i, on])
             for m in path:
                 await settle(g)
                 if m.get('form'): await g.click(f'#forms [data-t="{m["form"]}"]'); continue
@@ -124,6 +124,23 @@ async def main():
         check('refresh keeps the level', await g.is_visible('#board') and await g.evaluate(POS) == before)
         await g.go_back(); check('Back goes to Worlds', await g.is_visible('#list'))
         await g.go_back(); check('Back again goes Home', await g.is_visible('#start') and 'Continue' in await g.inner_text('#start'))
+
+        # The switch for danger tiles is only there when there is red, and following an explanation doesn't cost the first star
+        g = await page(); cost = []
+        intros = await g.evaluate("WORLDS.flatMap(w => w.levels).map((x, i) => x.intro || x.id == 'guarded-passage' ? [i, x.id, x.enemies.length] : 0).filter(Boolean)")
+        for i, name, red in ([next(x for x in intros if not x[2]), next(x for x in intros if x[2]), next(x for x in intros if x[1] == 'guarded-passage')] if QUICK else intros):
+            await level(g, i); await settle(g)
+            if name == 'guarded-passage': await g.click('#explain')
+            for _ in range(80):
+                if not await g.is_visible('#coach') or not await g.evaluate(PLAYING): break
+                if await g.query_selector('#cnext'): await g.click('#cnext'); await settle(g)
+                else: await follow(g)
+            if await g.evaluate(PLAYING):
+                if await g.is_visible('label[for=zones]') != (red > 0): cost.append(name + ': danger tiles switch')
+                if red: await g.uncheck('#zones')
+                await solo(g, i, True)
+            if 'clean' not in await g.evaluate("id => localStorage['ca-p-t1-stars-' + id] || ''", name): cost.append(name + ': no first star after the explanation')
+        check('explanations cost no star, danger tiles only with red', not cost, cost)
 
         # Captured, then try again; third failure offers a move
         g = await page(); await level(g, await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => !l.intro && !l.pals?.length && moves(l, newGame(l)).some(m => m.watchers.length))"))

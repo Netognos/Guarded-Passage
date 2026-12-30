@@ -98,6 +98,8 @@ for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l
 {const L=SETS[1].levels.find(l=>l.id=='tower-climber'),win=f=>G.solve(L,G.newGame(L),(m,n,p)=>!p.pick||m.form===f);A(win('N'));for(const f of'QRB')A(!win(f),'Tower Climber can be won with '+f)}
 {const seen=new Map;for(const l of SETS.flatMap(w=>w.levels)){const k=l.map.join()+l.start.at+l.exit;A(!seen.has(k),l.id+' is the same board as '+seen.get(k));seen.set(k,l.id)}}
 const routes=[];
+// Without red pieces there are no danger tiles, so the first star doesn't mention them
+for(const w of SETS)for(const l of w.levels){const c=l.stars[0],red=l.enemies.length>0;A(c.solo&&!!c.blind===red&&c.text===(red?'No hints, hidden danger tiles, never captured':'No hints'),l.id+': first star')}
 for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,s);console.log('  '+L.name,r.end.moves+' moves',G.earned(L,r.end,{blind:true,solo:true}).length+' stars',Date.now()-t0+'ms');
  A.equal(G.earned(L,r.end,{blind:true,solo:true}).length,3,L.name);
  let k=s;for(const m of r.path)k=m.kind=='transform'?(A(G.canTransform(L,k,m.form)),G.transform(k,m.form)):G.play(L,k,G.moves(L,k).find(x=>x.who===m.who&&x.to+''==m.to+''));A(k.won&&!k.lost);
