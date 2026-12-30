@@ -260,7 +260,7 @@ async def main():
           WORLDS.flatMap(w => w.levels).forEach((l, i) => { location.hash = 'worlds'; document.querySelector('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click(); q('#tolegend').click(); const t = [...document.querySelectorAll('#lines li span')].map(x => x.innerText); q('#lclose').click();
             for (const k in has) if (t.some(x => x.startsWith(k)) != !!has[k](l)) bad.push(l.id + ' ' + k) }); return bad }""")
         check(f'legend shows what is in the level on all {n} levels', not wrong, (len(wrong), wrong[:6]))
-        names = await g.evaluate("document.title + '|' + [...document.querySelectorAll('h1')].map(x => x.textContent).join()"); check('the name is Guarded Passage everywhere', names.count('Guarded Passage') == 3 and 'Chess Adventure' not in await g.content(), names)
+        names = await g.evaluate("document.title + '|' + [...document.querySelectorAll('h1')].map(x => x.textContent || x.querySelector('img').alt).join()"); check('the name is Guarded Passage everywhere', names.count('Guarded Passage') == 3 and 'Chess Adventure' not in await g.content(), names)
         # The visit counter: one visit and one play, only on the public site
         c = await browser.new_context(); g = await c.new_page(); told = []
         async def site(r):
