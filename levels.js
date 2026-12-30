@@ -2046,7 +2046,7 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}],
   teaches: ["hunter"],
   intro: [
-    {"t":"The hunter","x":"This red king hunts you. After each of your moves he takes one step. The arrow shows where he wants to go.","lit":["next"]},
+    {"t":"The hunter","x":"This red king hunts you. After each of your moves he takes one step. An arrow shows his next step.","lit":["next"]},
     {"t":"Stay away from him","x":"All tiles around him are dangerous, and he can’t jump over hedges.","lit":["round"]},
     {"t":"Keep him away","x":"He never steps onto a tile you attack. That is how you stop him!","lit":["moves"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
