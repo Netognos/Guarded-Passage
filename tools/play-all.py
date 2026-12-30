@@ -168,6 +168,7 @@ async def main():
         await level(g, at['i']); await settle(g); await g.click(f'#forms [data-own="{at["who"]}"]'); await g.locator(f'.dest[data-to="{at["to"]}"] .pad').click(force=True); await settle(g)
         if not await g.query_selector('.nogate'): await g.click(f'#forms [data-own="{at["who"]}"]')
         before = await g.inner_text('#moves'); await g.locator('.nogate').click(force=True)
+        await g.click('#tolegend'); there = 'Grey tile with a key' in await g.inner_text('#lines'); await g.click('#lclose'); check('and the legend explains the grey tile', there)
         check('a partner at the gate is told who has the key', 'with the key' in await g.inner_text('#say') and await g.inner_text('#moves') == before, await g.inner_text('#say'))
 
         # Which red piece takes a green one is always visible, also with hidden danger tiles: dashes from that red piece to the place where it happens

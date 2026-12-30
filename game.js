@@ -663,7 +663,8 @@ function legend(){
   [goes,floor('<path d="M18 50H64" stroke="#7a1a10" stroke-width="11" stroke-linecap="round" marker-end="url(#ar2)"/>'),T('Arrow: its next step.')],
   [goes&&on,floor(DOTS),T('Frame of dots: danger after that step.')],
   [pal('green'),floor('<path d="M16 78L84 24" stroke="#d8352a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>'),T('Red dashes: this guard will take the bait.')],
-  [$('pads').querySelector('.snatch'),pad('#5b95ff',SNATCH(red[0]||{t:'R'})),T('Small guard in a circle: after this move it takes a green piece.')]
+  [$('pads').querySelector('.snatch'),pad('#5b95ff',SNATCH(red[0]||{t:'R'})),T('Small guard in a circle: after this move it takes a green piece.')],
+  [$('pads').querySelector('.nogate'),NOKEY,T('Grey tile with a key: only the piece with the key can go through the gate.')]
  ].filter(x=>x[0]).map(([x,art,t])=>`<li><svg viewBox="-4 -16 108 118" aria-hidden="true">${typeof art=='function'?art(x):art}</svg><span>${t.replace(/^[^:]+:/,'<b>$&</b>')}</span></li>`).join('')}
 $('tolegend').onclick=()=>{if(busy)return;legend();const d=$('legend');d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0};
 const shut=()=>{const d=$('legend');if(d.open)d.close?d.close():d.removeAttribute('open')};

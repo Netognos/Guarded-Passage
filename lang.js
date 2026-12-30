@@ -953,6 +953,7 @@ const TEXT = {
 "Frame of dots: danger after that step.": ["Rand van stippen: gevaar na die stap.", "Cadre de points : danger après ce pas."],
 "Red dashes: this guard will take the bait.": ["Rode streepjes: deze bewaker pakt het lokaas.", "Traits rouges : ce garde va prendre l’appât."],
 "Small guard in a circle: after this move it takes a green piece.": ["Kleine bewaker in een cirkel: na deze zet pakt hij een groen stuk.", "Petit garde dans un cercle : après ce coup, il prend une pièce verte."],
+"Grey tile with a key: only the piece with the key can go through the gate.": ["Grijs vakje met een sleutel: alleen het stuk met de sleutel kan door de poort.", "Case grise avec une clé : seule la pièce qui a la clé peut passer la porte."],
 "{piece} takes the bait": ["{piece} pakt het lokaas", "{piece} prend l’appât"],
 };
 // Names of the pieces. Dutch: [name, is a 'het' word]. French: [name, is feminine].
