@@ -233,6 +233,8 @@ async def main():
             for to in way: await g.locator(f'.dest[data-to="{to}"] .pad').click(force=True); await settle(g)
             await hint(g); said.append(await g.inner_text('#say')); await g.click('#undo'); await g.click('#undo')
         check('a hint fits the position, whatever way you took', said == ['Become the rook.', 'Open the cage.'], said)
+        g = await page(); await level(g, await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => l.id == 'stop-queen')")); await settle(g); await hint(g); mine = await g.locator('.dest .tip').count()
+        await g.click('#forms [data-own]'); check('a gold tile is only for the piece that has to move', mine == 1 and await g.locator('.dest .tip').count() == 0, mine)
         g = await page()
         async def silence(r): pass
         await g.context.route('**/think.js*', silence); await level(g, 60); await settle(g); await hint(g)
