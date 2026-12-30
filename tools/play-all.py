@@ -4,6 +4,7 @@ players do by accident. Needs Python with playwright (pip install playwright, pl
     python3 tools/play-all.py            everything, about ten minutes
     python3 tools/play-all.py --quick    without playing every level
     python3 tools/play-all.py --world=4  only the levels of one world
+    python3 tools/play-all.py --browser=webkit   in the browser of iPhones and iPads (or firefox)
 """
 import asyncio, functools, http.server, pathlib, sys, threading
 from playwright.async_api import async_playwright
@@ -23,6 +24,7 @@ URL = f'http://127.0.0.1:{server.server_port}/index.html'
 failed = []
 QUICK = '--quick' in sys.argv  # skips playing every level
 WORLD = next((int(a[8:]) for a in sys.argv if a.startswith('--world=')), 0)  # --world=4 plays only the levels of the fourth world
+BROWSER = next((a[10:] for a in sys.argv if a.startswith('--browser=')), 'chromium')
 
 def check(name, ok, info=''):
     print('ok  ' if ok else 'FAIL', name, info if not ok else '')
@@ -59,7 +61,7 @@ async def hint(g):
 
 async def main():
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser = await getattr(p, BROWSER).launch()
         errors, outside = [], []
         async def page(w=900, h=780, init=None, locale='en-GB', player=True):
             c = await browser.new_context(viewport={'width': w, 'height': h}, locale=locale); g = await c.new_page()
@@ -145,6 +147,32 @@ async def main():
             if 'clean' not in await g.evaluate("id => localStorage['ca-p-t1-stars-' + id] || ''", name): cost.append(name + ': no first star after the explanation')
         check('explanations cost no star, danger tiles only with red', not cost, cost)
 
+        # Who can leave: with helpers, the piece that may go through the gate carries a key from the start, on the board and on its button.
+        # A locked gate counts the keys that are still needed. Without helpers there is nothing to tell apart, and no key.
+        g = await page(); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), all = s => document.querySelectorAll(s).length;
+          WORLDS.flatMap(w => w.levels).forEach((l, i) => { localStorage.setItem('ca-p-t1-seen-' + l.id, '1'); location.hash = 'worlds'; q('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click();
+            const key = !l.goal && l.pals?.length ? 1 : 0, lock = !l.goal && l.locked ? l.gems.length : 0, is = [all('#pcs .held'), all('#forms .held'), all('#board .keyhole'), +(q('#board .need')?.textContent || 0)];
+            if (is + '' != [key, key, key && !lock ? 1 : 0, lock] + '') bad.push(l.id + ' ' + is); }); return bad }""")
+        check(f'a key on the piece that can leave, a number on the lock, on all {n} levels', not wrong, (len(wrong), wrong[:6]))
+        at = await g.evaluate("""() => { const all = WORLDS.flatMap(w => w.levels); for (let i = 0; i < all.length; i++) { const L = all[i]; if (L.goal || L.locked || !L.pals?.some(p => p.k == 'blue')) continue;
+          for (const m of moves(L, newGame(L))) { if (!m.who || m.watchers.length) continue; const s = play(L, newGame(L), m); if (!s.pals.find(p => p.id == m.who)) continue;
+            if (moves({ ...L, exit: [-9, -9] }, s).some(x => x.who == m.who && x.to + '' == L.exit + '')) return { i, who: m.who, to: m.to + '' }; } } }""")
+        await level(g, at['i']); await settle(g); await g.click(f'#forms [data-own="{at["who"]}"]'); await g.locator(f'.dest[data-to="{at["to"]}"] .pad').click(force=True); await settle(g)
+        if not await g.query_selector('.nogate'): await g.click(f'#forms [data-own="{at["who"]}"]')
+        before = await g.inner_text('#moves'); await g.locator('.nogate').click(force=True)
+        check('a partner at the gate is told who has the key', 'with the key' in await g.inner_text('#say') and await g.inner_text('#moves') == before, await g.inner_text('#say'))
+
+        # Danger tiles that are switched off stay off after a refresh, and tapping the number of the level you are in changes nothing
+        g = await page(); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-p-t1-seen-' + l.id, '1'))"); e = await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => l.enemies.length && !l.pals?.length && !l.goal)")
+        await level(g, e); await settle(g); await g.uncheck('#zones'); await hint(g); await follow(g); before = await g.inner_text('#moves'); await g.reload(); await settle(g)
+        check('danger tiles stay off after a refresh', not await g.is_checked('#zones') and await g.inner_text('#moves') == before)
+        await level(g, e); await settle(g); check('the number of the level you are in goes back to where you were', await g.inner_text('#moves') == before, await g.inner_text('#moves'))
+
+        # A browser that can't read the scripts says so
+        c = await browser.new_context(); g = await c.new_page()
+        async def broken(r): await r.fulfill(status=200, content_type='text/javascript', body='let a = ;')
+        await c.route('**/game.js*', broken); await g.goto(URL); await g.wait_for_timeout(300); check('a browser that is too old says so', await g.is_visible('#old'))
+
         # Captured, then try again; third failure offers a move
         g = await page(); await level(g, await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => !l.intro && !l.pals?.length && moves(l, newGame(l)).some(m => m.watchers.length))"))
         for i in range(3):
@@ -169,6 +197,8 @@ async def main():
                            'blocked storage': "Object.defineProperty(window,'localStorage',{get(){throw new Error('no')}})"}.items():
             g = await page(init=init, player=False); await g.click('#start'); await join(g, 'Mia'); await g.click('#start'); await settle(g)
             check(name, await g.is_visible('#coach'))
+            if name == 'blocked storage': await g.click('#tohome'); check('and the player is told that nothing is saved', await g.is_visible('#nosave'))
+        g = await page(); check('no such warning when saving works', not await g.is_visible('#nosave'))
 
         # Players: the first one inherits what was played before there were players
         g = await page(player=False)
@@ -194,8 +224,8 @@ async def main():
         await g.click('#toworlds'); check('back to the first player with her stars', await g.evaluate("document.querySelectorAll('.lvls .star[style]').length") == rows[0][2])
         await g.click('#wback'); await g.click('#who'); await g.locator('#plist .ed').first.click(); await join(g, 'Mila', 3)
         check('rename keeps the stars', 'Mila' in await g.inner_text('#plist') and f'{rows[0][2]} stars' in await g.inner_text('#plist'))
-        await g.locator('#plist .ed').first.click(); await g.click('#pgone'); still = await g.is_visible('#pname'); await g.click('#pgone')
-        check('remove asks first, then forgets everything', still and await g.locator('#plist .ed').count() == 1 and not await g.evaluate("Object.keys(localStorage).some(k => k.includes('first-light'))"))
+        await g.locator('#plist .ed').first.click(); await g.dblclick('#pgone'); still = await g.is_visible('#pname'); await g.wait_for_timeout(800); await g.click('#pgone')
+        check('remove asks first, also after a double tap, then forgets everything', still and await g.locator('#plist .ed').count() == 1 and not await g.evaluate("Object.keys(localStorage).some(k => k.includes('first-light'))"))
 
         # Phones: board and piece buttons on one screen, nothing wider than the screen
         for w, h, lang in ((360, 740, 'en'), (360, 740, 'nl'), (360, 740, 'fr'), (390, 844, 'nl')):
@@ -272,8 +302,8 @@ async def main():
             m = await g.evaluate("(() => { const d = document.querySelector('#legend'), b = d.getBoundingClientRect(); return [d.open, b.left >= 0 && b.right <= innerWidth + 1 && b.top >= 0 && b.bottom <= innerHeight + 1, d.scrollWidth <= d.clientWidth + 1, document.querySelectorAll('#lines li').length, document.querySelector('#lclose').offsetHeight] })()")
             await g.click('#lclose'); shut = not await g.is_visible('#legend'); await g.click('#tolegend'); await g.keyboard.press('Escape'); shut = shut and not await g.is_visible('#legend')
             await g.click('#tolegend'); await g.mouse.click(w / 2, 4); check(f'legend {w}x{h} {lang}', m[0] and m[1] and m[2] and m[3] > 12 and m[4] >= 44 and shut and not await g.is_visible('#legend'), (m, shut))
-        g = await page(); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), has = { Green: l => l.pals?.some(p => p.k == 'green'), Purple: l => l.pals?.some(p => p.k == 'purple'), Second: l => l.pals?.filter(p => p.k == 'blue').length == 1, Heroes: l => l.pals?.filter(p => p.k == 'blue').length > 1, Cage: l => l.cages?.length, Lantern: l => l.lamps?.length, Golden: l => l.gems?.length,
-            'Gate:': l => !l.goal && !l.locked, 'Barred': l => !l.goal && l.locked, Tower: l => l.goal == 'king', Striped: l => l.enemies.length, Number: l => l.pals?.some(p => p.left !== undefined), Dotted: l => l.enemies.some(e => e.patrol || e.route), 'Gold ring': l => l.pals?.length, 'Red king: follows': l => l.enemies.some(e => e.hunt), 'Red with': l => l.enemies.some(e => e.shy), 'Blue tile': () => 1, 'You:': () => 1 };
+        g = await page(); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), has = { Green: l => l.pals?.some(p => p.k == 'green'), Purple: l => l.pals?.some(p => p.k == 'purple'), 'Partner:': l => l.pals?.filter(p => p.k == 'blue').length == 1, 'Partners:': l => l.pals?.filter(p => p.k == 'blue').length > 1, Cage: l => l.cages?.length, Lantern: l => l.lamps?.length, 'Golden star': l => l.gems?.length && !l.locked, 'Golden key': l => l.locked, 'You: only you have the key': l => !l.goal && l.pals?.length,
+            'Gate:': l => !l.goal && !l.locked, 'Locked gate': l => !l.goal && l.locked, Tower: l => l.goal == 'king', Striped: l => l.enemies.length, Number: l => l.pals?.some(p => p.left !== undefined), Dotted: l => l.enemies.some(e => e.patrol || e.route), 'Gold ring': l => l.pals?.length, 'Red king: follows': l => l.enemies.some(e => e.hunt), 'Red with': l => l.enemies.some(e => e.shy), 'Blue tile': () => 1, 'You:': () => 1 };
           WORLDS.flatMap(w => w.levels).forEach((l, i) => { location.hash = 'worlds'; document.querySelector('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click(); q('#tolegend').click(); const t = [...document.querySelectorAll('#lines li span')].map(x => x.innerText); q('#lclose').click();
             for (const k in has) if (t.some(x => x.startsWith(k)) != !!has[k](l)) bad.push(l.id + ' ' + k) }); return bad }""")
         check(f'legend shows what is in the level on all {n} levels', not wrong, (len(wrong), wrong[:6]))
