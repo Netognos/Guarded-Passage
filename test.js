@@ -108,10 +108,15 @@ A(SETS[3].levels[0].rating>Math.max(...OPEN.map(l=>l.rating)),'the easiest Exper
 {const fs=require('fs'),file=__dirname+'/tools/boards.json',print=l=>require('crypto').createHash('sha1').update(JSON.stringify([l.map,l.start,l.exit,l.goal,l.enemies,l.pals,l.cages,l.lamps,l.statues,l.gems,l.locked,l.captured,l.promotion,l.pins,l.stars.map(({text,...x})=>x)])).digest('hex').slice(0,10);
  const now=Object.fromEntries(SETS.flatMap(w=>w.levels).map(l=>[l.id,print(l)]));if(process.argv.includes('--boards'))fs.writeFileSync(file,JSON.stringify(now,null,1)+'\n');
  const old=JSON.parse(fs.readFileSync(file));for(const id in{...old,...now})A.equal(now[id],old[id],'the board or a star of '+id+' has changed')}
-// Whatever is new is explained in the first level that has it, and explanations are at the start of a theme
-{const all=SETS.flatMap(w=>w.levels),pal=k=>l=>l.pals?.some(p=>p.k==k),NEW={cages:l=>l.cages?.length,green:pal('green'),purple:pal('purple'),blue:pal('blue'),lanterns:l=>l.lamps?.length,'golden keys':l=>l.locked,'orange pieces':l=>l.captured=='statue'&&l.enemies.length,hunter:l=>l.enemies.some(e=>e.hunt),'walking pieces':l=>l.enemies.some(e=>e.patrol),'running king':l=>l.goal=='king',checkmate:l=>l.goal=='mate','capture them all':l=>l.goal=='clear','choosing a promotion':l=>l.promotion=='choose'};
- for(const k in NEW){const l=all.find(NEW[k]);A(l.intro,k+': new in '+l.id+' but not explained there')}
- for(const w of SETS)w.levels.forEach((l,i)=>A(!l.intro||i%8==0||w==SETS[0]&&i<8||['night-watch','over-the-hedge'].includes(l.id),l.id+': explanation in the middle of a theme'))}
+// Whatever is new is explained in the first level that has it, and explanations are at the start of a theme. A level that teaches
+// something also has it: otherwise the game would never learn that the player knows it, and explain it again and again.
+{const known=new Set;for(const w of SETS)w.levels.forEach((l,i)=>{const has=G.topics(l),teaches=l.teaches||[];
+  for(const t of has)if(!known.has(t)){A(teaches.includes(t),t+': new in '+l.id+' but not explained there');known.add(t)}
+  A.equal(!!l.intro,!!l.teaches,l.id+': an explanation needs teaches, and the other way round');for(const t of teaches)A(has.includes(t),l.id+' teaches '+t+' but does not have it');
+  A(!l.intro||i%8==0||w==SETS[0]&&i<8||['night-watch','over-the-hedge'].includes(l.id),l.id+': explanation in the middle of a theme')})
+ // The lines that other levels borrow, for players who start there, are about the same things
+ const g=require('fs').readFileSync(__dirname+'/game.js','utf8'),a=g.indexOf('const NEW={'),names=[...g.slice(a,g.indexOf('\n// The steps',a)).matchAll(/^ (\w+):/gm)].map(m=>m[1]);
+ A(names.length>12&&names.every(t=>known.has(t)),'game.js explains something no level has: '+names.filter(t=>!known.has(t)))}
 // Expert mixes everything: helpers of all three colours and at least three other things in every level
 for(const l of SETS[3].levels){A.equal(new Set(l.pals.map(p=>p.k)).size,3,l.id+': not every colour');
  A([l.lamps,l.statues,l.cages,l.gems,l.promotion,l.goal,l.captured=='statue',l.enemies.some(e=>e.patrol),l.enemies.some(e=>e.hunt)].filter(Boolean).length>2,l.id+': too little in it')}

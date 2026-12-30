@@ -10,6 +10,10 @@ Open `index.html` in a browser. There is nothing to install or build, and it wor
 
 Each player makes a profile with a name and a piece, and has their own stars and progress. The scoreboard compares everyone who plays on the same device. It is for fun, not for marks: everything runs in the browser, so somebody who knows how can give himself stars.
 
+On the Worlds page every theme is a card with a picture of what happens in it (`SCENE` in `game.js`), and a tap on it opens its eight levels.
+
+A player gets every explanation once: in the first level that needs it, whatever world that is in. `topics` in `engine.js` says what somebody has to know for a level. What a player knows follows from the levels that were won, or whose explanation was seen or skipped, so there is nothing extra to save. “Explain this level” shows the explanation again.
+
 In levels with helpers, only the piece with the golden key can go through the gate. The other golden keys lie on the board and open a locked gate. A golden star on the board opens nothing: it is extra, for the second star.
 
 The pieces that can capture you are the guards. A red guard disappears when you capture it. In ten levels captured guards turn into statues, because the solution needs them or has to work around them. There they are orange, with feet of stone (`captured: "statue"` in `levels.js`). `test.js` checks that this rule is only used where it makes a difference.
@@ -21,13 +25,13 @@ The pieces that can capture you are the guards. A red guard disappears when you 
 | `index.html` | Page and styles |
 | `old.js` | Tells people with a browser that is too old, instead of showing buttons that do nothing |
 | `think.js` | Looks for hints beside the page, so that nothing freezes while it searches. In a loose file `game.js` does it itself |
-| `game.js` | Screens, players, scoreboard, level list, board, legend, artwork, explanations, hints and saving |
-| `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver |
+| `game.js` | Screens, players, scoreboard, worlds with their pictures, board, legend, artwork, explanations, hints and saving |
+| `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver, and what a level asks you to know |
 | `levels.js` | The levels, as data only, with their texts in English |
 | `lang.js` | Every text in Dutch and French |
 | `logo.svg`, `icon.svg`, `icon.png` | The logo on the title screen, and the picture on the browser tab and the phone’s home screen |
 | `test.js` | Checks the rules and the level data, and that all three stars can be earned in one run on every level |
-| `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, the level list, the legend, refresh, Back, keyboard, phones, languages, and old and damaged saves |
+| `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, the worlds, the explanations, the legend, refresh, Back, keyboard, phones, languages, and old and damaged saves |
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |
 | `tools/rank.js` | Rates the levels outside Expert and puts the eight levels of every theme in order, from easier to harder |
@@ -110,7 +114,7 @@ node tools/rank.js                            # rates and sorts the levels of th
 
 ## Add a level
 
-Add an entry to `levels.js` in place of another one of the same theme, with an `id` that was never used before: the stars of players are kept by that `id`. Give it a name, stars, a clue and a tip like the others, and translate those texts in `lang.js`. Run `node tools/rank.js` (needs `gcc`) to rate it and put the theme in order again, then `node test.js --boards`. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation; that belongs in the first level of a theme.
+Add an entry to `levels.js` in place of another one of the same theme, with an `id` that was never used before: the stars of players are kept by that `id`. Give it a name, stars, a clue and a tip like the others, and translate those texts in `lang.js`. Run `node tools/rank.js` (needs `gcc`) to rate it and put the theme in order again, then `node test.js --boards`. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation, and `teaches` says which topics it is about; that belongs in the first level of a theme. Something new for the whole game also needs a line in `topics` in `engine.js`, and a few words in `NEW` in `game.js` for players who meet it in another level first.
 
 To make a layout, pass a theme, a section (1 to 3) and a number, then a seed and a number of seconds. The result is saved as a JSON file:
 

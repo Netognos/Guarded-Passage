@@ -431,4 +431,16 @@ function solve(L, s0, allow = () => true, goal = s => s.won, { extra = () => '',
   }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = { planned, lastWay, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };
+// What a player has to know for a level. The game explains each of these once, in the first level that needs it.
+const topics = (() => {
+  const own = t => l => l.start.type == t || (l.cages || []).some(c => c.t == t), helper = k => l => (l.pals || []).some(p => p.k == k);
+  const stone = l => l.captured == 'statue' && l.enemies.length > 0, all = {
+    rook: own('R'), knight: own('N'), bishop: own('B'), pawn: own('P'),
+    gate: l => !l.goal, guards: l => l.enemies.length > 0, cage: l => !!l.cages?.length, capture: l => l.goal == 'clear' || l.id == 'got-you',
+    keys: l => !!l.locked && !l.goal, promotion: l => l.promotion == 'choose', clear: l => l.goal == 'clear',
+    green: helper('green'), purple: helper('purple'), blue: helper('blue'), holder: l => !l.goal && !!l.pals?.length,
+    hunter: l => l.enemies.some(e => e.hunt), run: l => l.goal == 'king', mate: l => l.goal == 'mate',
+    lantern: l => !!l.lamps?.length, orange: stone, statue: l => !!l.statues?.length || stone(l), walking: l => l.enemies.some(e => e.patrol) };
+  return l => Object.keys(all).filter(t => all[t](l));
+})();
+if (typeof module !== 'undefined') module.exports = { topics, planned, lastWay, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };

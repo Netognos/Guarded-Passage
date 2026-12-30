@@ -3,7 +3,8 @@
 // pals: k green (bait), purple (blocks, 'left' moves) or blue (partner). Only the hero can go through the gate. lamps: lanterns, by chess piece.
 // gems: golden keys that open the gate when the level is 'locked', otherwise a golden star that is extra.
 // enemies: patrol walks there and back, shy runs when attacked. pins: red may not leave its own king attacked.
-// intro: the explanation played the first time. A step with a goal waits until it is reached. to: where the arrow points, if not at the shortest way.
+// intro: the explanation for players who don't know yet what it teaches (see topics in engine.js). A step with a goal waits until it is reached.
+//   to: where the arrow points, if not at the shortest way. Other levels borrow a few lines for whatever a player hasn't met before: see NEW in game.js.
 // transform.rule: free | tiles | limited. captured: gone, or statue: then the red pieces are drawn orange, except a king. tips: the first whose conditions hold is shown.
 // plan: the shortest win of an Expert level, for hints: [who, row, column], or [piece] for a change.
 // parts: the themes, eight levels each; Expert is one theme of 64. rating: how hard, from tools/rank.js (Expert: tools/forge.c).
@@ -35,6 +36,7 @@ const WORLDS = [
   clue: "Go all the way up, then all the way to the right.",
   tips: [
     {"when":{},"text":"Slide in straight lines to the golden gate."}],
+  teaches: ["gate", "rook"],
   intro: [
     {"t":"This is you","x":"You are a rook. It looks like a little tower.","lit":["me"]},
     {"t":"Go to the gate","x":"You win when you reach the golden gate.","lit":["goal","me"]},
@@ -68,6 +70,7 @@ const WORLDS = [
   clue: "Jump from island to island. Every jump is two tiles and one to the side.",
   tips: [
     {"when":{},"text":"The knight jumps over hedges: two tiles and one to the side."}],
+  teaches: ["knight"],
   intro: [
     {"t":"You are a knight","x":"A knight looks like a horse, and it can jump!","lit":["me"]},
     {"t":"A funny jump","x":"It jumps two tiles straight and then one to the side. Hedges can’t stop it.","lit":["me","moves"]},
@@ -100,6 +103,7 @@ const WORLDS = [
   clue: "Slide up to the right first. Then one step up to the left.",
   tips: [
     {"when":{},"text":"The bishop slides diagonally, from corner to corner."}],
+  teaches: ["bishop"],
   intro: [
     {"t":"You are a bishop","x":"A bishop slides diagonally, from corner to corner. Never straight.","lit":["me","moves"]},
     {"t":"Try it","x":"Tap the gold tile.","goal":{"next":1}},
@@ -131,6 +135,7 @@ const WORLDS = [
   clue: "Don’t stop in the middle column. Slide all the way to the other side.",
   tips: [
     {"when":{},"text":"Slide past the striped tiles, but never stop on them."}],
+  teaches: ["guards"],
   intro: [
     {"t":"A guard","x":"Guards want to capture you. This red rook looks down the middle.","lit":["foes"]},
     {"t":"Striped tiles","x":"If you stop on a striped tile, it captures you. Sliding past is fine!","lit":["foes","watched"]},
@@ -165,6 +170,7 @@ const WORLDS = [
   clue: "Free the knight, then become the knight.",
   tips: [
     {"when":{},"text":"Free the knight. Then press its button to become it."}],
+  teaches: ["cage"],
   intro: [
     {"t":"A friend in a cage","x":"Hedges stand in your way. This knight can jump over them.","lit":["cage","goal"]},
     {"t":"Free the knight","x":"Slide onto the cage.","goal":{"has":"N"}},
@@ -198,6 +204,7 @@ const WORLDS = [
   clue: "Stand below the red bishop and slide up.",
   tips: [
     {"when":{},"text":"Move onto a guard to capture it."}],
+  teaches: ["capture"],
   intro: [
     {"t":"It is in the way","x":"This red bishop stands in front of the gate. You can capture it too!","lit":["foes","goal"]},
     {"t":"Get in line","x":"Go to the tile below the red bishop.","goal":{"next":1}},
@@ -232,6 +239,7 @@ const WORLDS = [
   clue: "Take two steps, capture the red knight and walk to the top row. Then the queen goes down, down to the left, and right to the gate.",
   tips: [
     {"when":{},"text":"The pawn walks up. At the top it becomes a queen."}],
+  teaches: ["pawn"],
   intro: [
     {"t":"You are a pawn","x":"A pawn is small. It walks up, one step at a time. Its first move may be two steps.","lit":["me","moves"]},
     {"t":"Two steps","x":"One step is not safe here. Take two.","goal":{"next":1}},
@@ -267,6 +275,7 @@ const WORLDS = [
   clue: "Go to the column with the opening, then up. The king walks right up to you.",
   tips: [
     {"when":{},"text":"The red king runs to his tower. Capture him before he gets there."}],
+  teaches: ["run"],
   intro: [
     {"t":"The red king","x":"No gate this time! The red king runs to his tower, one step each time you move.","lit":["route"]},
     {"t":"Catch him","x":"Capture him before he gets there.","lit":["K","me"]},
@@ -543,6 +552,7 @@ const WORLDS = [
   clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}],
+  teaches: ["keys"],
   intro: [
     {"t":"Golden keys","x":"The gate is locked. It opens when you have all the golden keys. The number shows how many you still need.","lit":["gems","goal"]},
     {"t":"Stop on a key","x":"Land on a key to pick it up. Sliding over it is not enough.","lit":["gems"]},
@@ -792,6 +802,7 @@ const WORLDS = [
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}],
+  teaches: ["promotion"],
   intro: [
     {"t":"Capture diagonally","x":"A pawn walks straight up, but it captures diagonally. That is how it gets around hedges.","lit":["me","foes"]},
     {"t":"Choose your piece","x":"At the top row your pawn becomes a new piece, and you choose which one. Think about the way to the gate first.","lit":["row0","goal"]},
@@ -1042,6 +1053,7 @@ const WORLDS = [
   clue: "Look for a short way from one guard to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every guard to win."}],
+  teaches: ["clear"],
   intro: [
     {"t":"Capture them all","x":"This garden has no gate. You win when every guard is gone.","lit":["foes"]},
     {"t":"Watch out for pawns","x":"A red pawn captures diagonally downwards. Come from the side or from above.","lit":["watched"]},
@@ -1542,6 +1554,7 @@ const WORLDS = [
   clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
     {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}],
+  teaches: ["green", "holder"],
   intro: [
     {"t":"Green is bait","x":"You move the green piece too. It can’t capture, but a guard always takes it when it can. Red dashes show which guard does.","lit":["green"]},
     {"t":"Lure the guard away","x":"When the guard takes the bait, it leaves its place. Then the way is free.","lit":["foes","goal"]},
@@ -1787,6 +1800,7 @@ const WORLDS = [
   clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}],
+  teaches: ["purple"],
   intro: [
     {"t":"Purple blocks","x":"Guards can’t capture the purple piece and can’t see through it.","lit":["purple"]},
     {"t":"Close the line","x":"You move purple as well. The number shows how many moves it has.","lit":["purple","watched"]},
@@ -2030,6 +2044,7 @@ const WORLDS = [
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}],
+  teaches: ["hunter"],
   intro: [
     {"t":"The hunter","x":"This red king hunts you. After each of your moves he takes one step. The arrow shows where he wants to go.","lit":["next"]},
     {"t":"Stay away from him","x":"All tiles around him are dangerous, and he can’t jump over hedges.","lit":["round"]},
@@ -2271,6 +2286,7 @@ const WORLDS = [
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
     {"when":{},"text":"You have a partner. Each turn you move one of the two."}],
+  teaches: ["blue", "holder"],
   intro: [
     {"t":"Your partner","x":"The second blue piece helps you. It can capture too. Tap it to move it.","lit":["blue"]},
     {"t":"Keep both safe","x":"If a guard captures one of them, you lose. Only the piece with the key can go through the gate: that is you.","lit":["me","goal"]},
@@ -2766,6 +2782,7 @@ const WORLDS = [
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}],
+  teaches: ["mate"],
   intro: [
     {"t":"Checkmate","x":"Attack the red king so that he can’t get away. He may step to any tile that is not attacked.","lit":["K"]},
     {"t":"Look around him","x":"His own pieces are in his way. Which tiles are left for him?","lit":["round"]},
@@ -3022,6 +3039,7 @@ const WORLDS = [
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
     {"when":{},"text":"Light removes guards. See what is standing in its way."}],
+  teaches: ["lantern", "statue"],
   intro: [
     {"t":"A lantern","x":"A lantern sees like the piece inside it, here a bishop. Every guard in its light disappears.","lit":["lamp","light"]},
     {"t":"Something is in the way","x":"This statue blocks the light. Behind it stands the rook that guards your gate.","lit":["statue","foes"]},
@@ -4419,6 +4437,7 @@ const WORLDS = [
   clue: "The knight ignores hedges. Look for the tiles it can land on, not the way in between.",
   tips: [
     {"when":{},"text":"The knight jumps two tiles and one to the side, over anything in between. Change between knight and rook as often as you like."}],
+  teaches: ["orange", "statue"],
   intro: [
     {"t":"Orange guards","x":"Orange guards move and watch like red ones. But when you capture one, it turns into a statue on the tile you came from.","lit":["foes"]},
     {"t":"Statues","x":"A statue blocks the way and every view. A rook can push it, one tile at a time.","lit":["foes"]},
@@ -4454,6 +4473,7 @@ const WORLDS = [
   clue: "The patrol takes one step for every move you make. If the timing is wrong, spend a move somewhere safe.",
   tips: [
     {"when":{},"text":"Rook and bishop together reach every tile. Watch the patrol and pick your moment."}],
+  teaches: ["walking"],
   intro: [
     {"t":"Walking pieces","x":"This guard walks up and down the dotted line, one step after each of your moves. The arrow shows its next step.","lit":["patrol"]},
     {"t":"A frame of dots","x":"A frame of dots marks tiles that are safe now but watched after its next step.","lit":["patrol"]},
