@@ -57,6 +57,8 @@ function check(L, steps) { let s = G.newGame(L), n = 0;
   return !s.won ? 'no win' : n !== steps ? 'length ' + n : ''; }
 const done = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F)) : {}, save = () => { fs.writeFileSync(F + '.new', JSON.stringify(done)); fs.renameSync(F + '.new', F); };
 const want = key => 3.6 + .35 * key.slice(-1) + (key.startsWith('mix') ? .8 : 0); // the difficulty a level aims for
+// Which of two good levels is better: harder, more order and choice, less walking up and down (the same wishes as worth() in forge.c).
+const score = r => 9 * r.D + 2 * Math.min(r.chain, 10) + Math.min(r.tempt, 10) + 2 * Math.min(r.traps, 6) + 7 * r.choice - 4 * Math.max(0, r.again - 4) - 8 * (r.narrow || 0) + 1.5 * Math.min(18, Math.max(0, r.handovers - Math.max(0, r.again - 4) / 2)) - .8 * Math.max(0, r.steps - 2 * r.handovers - 6) - 5 * Math.max(0, Math.log2(r.positions / 60000));
 const make = (args, from) => new Promise(ok => { const p = cp.execFile(EXE, ['make', ...args, 'seed=' + Math.floor(Math.random() * 1e9), ...(from ? ['from=1'] : [])], { maxBuffer: 1e8 }, (e, out) => { try { ok(JSON.parse(out)); } catch { ok({ r: { ok: 0, crash: 1 } }); } }); p.stdin.on('error', () => {}); p.stdin.end(from ? text(from) : ''); });
 // Three rounds: the first one that works, then up to two more tries when it isn't hard enough yet. The best one stays. Smaller
 // puzzles on the way to a big one are kept as parts, so that a big cast can go on from the last one that was good.
@@ -68,6 +70,6 @@ async function work() { for (let j; (j = todo.shift());) { const [key, spec, rou
       const have = from?.L.enemies.map(e => e.t + (e.patrol ? '~' : '')) || [], args = list[i].args.map(a => a.startsWith('red=') && from ? 'red=' + [...have, ...a.slice(4).match(/.~?/g).slice(have.length)].join('') : a);
       const o = await make([...args, 'secs=' + list[i].secs], from?.L), r = o.r, last = i === list.length - 1; let bad = '', L; if (r.ok) { L = level(spec, o); bad = check(L, r.steps); }
       console.log(`${((Date.now() - START) / 60000).toFixed(0)}m ${key} ${i + 1}/${list.length} ${bad ? 'REJECTED ' + bad : r.ok ? 'ok ' : 'NOT'} D ${r.D} S ${r.steps} least ${r.least} jobs ${r.jobs}${r.jobs ? ' lazy ' + r.lazy.toString(2) : ''} idle ${r.idle} hand ${r.handovers} split ${r.split} again ${r.again} choice ${r.choice} chain ${r.chain} tempt ${r.tempt} traps ${r.traps} positions ${r.positions}`);
-      if (!r.ok || bad) { if (from) from.fails++; else if (list.length === 1 && go > 3) break; } else if (!last) (d.parts[i] ||= []).push({ L, v: r.v, D: r.D, fails: 0 }); else { won = true; if (from) from.fails++; if (!d.L || r.v > d.r.v) Object.assign(d, { r, L }); } save(); }
+      if (!r.ok || bad) { if (from) from.fails++; else if (list.length === 1 && go > 3) break; } else if (!last) (d.parts[i] ||= []).push({ L, v: r.v, D: r.D, fails: 0 }); else { won = true; if (from) from.fails++; if (!d.L || score(r) > score(d.r)) Object.assign(d, { r, L }); } save(); }
     if (won || round === 3) d.rounds = round; else todo.push(j[3] ? [key, spec, 3, 1] : [key, spec, round, 1]); save(); } }
 for (let i = 0; i < (+process.env.JOBS || os.cpus().length || 2); i++) work();
