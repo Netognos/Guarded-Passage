@@ -801,7 +801,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}],
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}],
   teaches: ["promotion"],
   intro: [
     {"t":"Capture diagonally","x":"A pawn walks straight up, but it captures diagonally. That is how it gets around hedges.","lit":["me","foes"]},
@@ -837,7 +837,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "a-small-step",
@@ -866,7 +866,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "zigzag-pawn",
@@ -896,7 +896,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "pawn-on-tour",
@@ -928,7 +928,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-hungry-pawn",
@@ -959,7 +959,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-pawn-who-could",
@@ -990,7 +990,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "left-bite-right-bite",
@@ -1020,7 +1020,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "bishops-lunch",
@@ -3815,7 +3815,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "three-in-a-row",
@@ -3848,7 +3848,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "tower-climber",
@@ -3881,7 +3881,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Hedges close in the gate on every side. Which piece can jump over them?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "which-way-up",
@@ -3914,7 +3914,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-slalom",
@@ -3947,7 +3947,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "a-friend-for-the-pawn",
@@ -3980,7 +3980,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-busy-pawn",
@@ -4014,7 +4014,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-brave-climb",
@@ -4048,7 +4048,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "clear-the-table",
@@ -6913,7 +6913,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-crown-is-waiting",
@@ -6948,7 +6948,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-last-step",
@@ -6983,7 +6983,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-long-march",
@@ -7018,7 +7018,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "pawn-and-horse",
@@ -7053,7 +7053,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-tower-thief",
@@ -7088,7 +7088,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "from-small-to-queen",
@@ -7123,7 +7123,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "pawn-and-bishop",
@@ -7158,7 +7158,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 17 moves or fewer","maxMoves":17}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "the-protected-four",
@@ -9797,7 +9797,7 @@ const WORLDS = [
   plan: [[2,0,3],[2,1,1],[2,0,3],[2,1,1],[3,3,3],[2,3,0],[2,4,2],[2,2,1],[3,2,4],[2,3,3],[3,3,5],[1,3,7],[3,2,6],[1,4,6],[1,5,7],[3,1,5],[1,2,4],[1,4,2],[1,2,0],[0,4,1],[0,3,1],[0,2,1],[0,1,1],[0,0,1],["Q"],[0,3,1],[0,3,7],[0,5,7],[0,6,6],[0,7,6]],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "x-a-small-price",
@@ -10610,7 +10610,7 @@ const WORLDS = [
   plan: [[0,6,3],[1,0,4],[2,2,5],[3,0,6],[3,1,4],[3,2,2],[1,1,2],[2,0,4],[2,1,6],[2,2,4],[2,4,5],[1,2,4],[2,6,4],[3,1,4],[3,3,3],[3,5,4],[3,4,2],[2,5,2],[0,5,2],[1,3,2],[1,1,3],[3,5,4],[0,4,2],[0,3,2],[0,2,2],[0,1,2],[0,0,2],["N"],[0,1,4],[0,3,3],[0,5,2],[0,7,1]],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "x-the-queens-net",
@@ -10876,7 +10876,7 @@ const WORLDS = [
   plan: [[1,1,7],[3,3,4],[1,2,5],[3,4,5],[1,4,4],[1,6,5],[2,4,4],[1,8,6],[0,6,6],[1,6,7],[1,5,5],[0,5,5],[2,3,5],[2,2,4],[2,1,5],[2,2,4],[3,3,6],[0,4,5],[0,3,5],[0,2,5],[0,1,5],[3,2,5],[3,1,6],[0,0,5],["Q"],[0,6,5],[0,3,2],[0,4,1],[0,6,1],[0,7,2],[0,7,1]],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "x-the-kings-last-tile",
@@ -11050,7 +11050,7 @@ const WORLDS = [
   plan: [[0,4,2],[1,5,5],[3,1,4],[3,2,6],[3,4,5],[3,2,4],[2,3,5],[2,1,4],[2,2,2],[2,1,4],[3,3,2],[2,3,3],[2,5,2],[2,3,1],[3,1,3],[0,3,2],[1,4,6],[1,2,4],[1,3,3],[3,0,1],[1,0,0],[0,2,2],[1,1,1],[0,1,1],[3,1,3],[0,0,1],["N"],[0,2,2],[0,1,4],[0,3,3],[0,5,2],[0,6,0]],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "x-the-narrow-ladder",
@@ -11095,7 +11095,7 @@ const WORLDS = [
   plan: [[2,7,6],[0,6,5],[4,0,4],[3,1,5],[1,0,3],[3,3,4],[4,1,5],[4,2,4],[4,4,6],[4,3,7],[1,2,4],[1,4,5],[1,6,6],[1,5,4],[0,5,5],[1,3,5],[1,1,4],[2,5,4],[2,4,5],[3,4,6],[3,5,4],[3,3,3],[2,3,4],[0,4,5],[3,5,4],[0,3,4],[1,2,2],[0,2,4],[0,1,4],[0,0,4],["Q"],[0,2,4],[0,3,3],[0,3,5],[0,8,5]],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "x-first-one-then-the-other",
@@ -11453,7 +11453,7 @@ const WORLDS = [
   plan: [[0,5,7],[0,4,7],[2,1,6],[3,2,3],[3,3,2],[1,3,1],[1,1,2],[3,1,4],[1,0,4],[1,2,5],[2,0,4],[2,1,2],[3,3,2],[2,3,1],[2,1,0],[2,0,2],[3,2,3],[3,3,4],[0,3,7],[2,1,4],[2,2,6],[0,2,6],[1,3,3],[0,1,6],[0,0,6],["N"],[0,2,7],[0,3,5],[0,4,3],[0,6,2],[0,7,4]],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+    {"when":{"form":"P"},"text":"Walk straight, capture diagonally. At the top you choose a new piece."},{"when":{},"text":"Now find the way to the gate with your new piece."}]
 },
 {
   id: "x-two-bolts",

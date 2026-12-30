@@ -25,6 +25,9 @@ x=B(E8,{enemies:[{t:'R',at:[0,3]}]});q=G.play(x,G.newGame(x),G.moves(x,G.newGame
 const F=(o)=>{const D=B(E8,o);return[D,G.newGame(D)]},go=(D,s,who,to)=>G.play(D,s,G.moves(D,s).find(m=>m.who===who&&m.to+''==to));
 let [D,s]=F({pals:[{k:'green',t:'R',at:[7,0]}],enemies:[{t:'R',at:[0,1]},{t:'B',at:[0,3]}]});
 s=go(D,s,'p0','6,0');A(s.pals.length==1);s=go(D,s,'p0','6,1');A(!s.pals.length&&s.baits==1&&s.enemies[0].at+''=='6,1');       // bait lures
+{const l=W.levels.find(l=>l.id=='to-the-top'),h=[G.newGame(l)];for(const q of['4,3','3,3','2,3','1,2','0,1'])h.push(G.play(l,h.at(-1),G.moves(l,h.at(-1)).find(m=>m.to+''==q)));h.push(G.transform(l,h.at(-1),'N'));A.equal(G.lastWay(l,h).at,5,'Help goes back too far')}
+for(const l of W.levels)if(!l.plan&&!l.goal&&!l.pals&&!l.lamps&&l.captured!='statue'){const s=G.newGame(l),w=G.watched(l,s).map(String);for(const m of G.moves(l,s))if(/move|capture/.test(m.kind))A.equal(!!m.watchers.length,w.includes(m.to+''),l.id+': wrong stripe at '+m.to)}
+{const[M,t]=F({goal:'mate',enemies:[{t:'K',at:[3,3]}],start:{type:'P',at:[4,4]},available:['P']});A(!G.moves(M,t).some(m=>m.kind=='capture'),'a pawn captures the king')}
 [D,s]=F({pals:[{k:'purple',t:'R',at:[7,2],left:1}],enemies:[{t:'R',at:[1,0]}]});
 A(G.attackers(D,s,[1,5]).length);s=go(D,s,'p0','1,2');A(!G.attackers(D,s,[1,5]).length&&!G.moves(D,s).some(m=>m.who));       // purple blocks, then is out of moves
 [D,s]=F({lamps:[{t:'R',at:[0,0]}],statues:[{t:'P',at:[0,3]}],enemies:[{t:'N',at:[0,6]}],start:{type:'R',at:[1,3]}});
