@@ -63,20 +63,27 @@ const seen=new Set;
 for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+L.id);seen.add(L.id);A.equal(new Set(L.map.map(r=>r.length)).size,1);
  const at=[s.at,...[s.enemies,s.pals,s.lamps,s.statues,s.cages].flat().map(x=>x.at),...(L.gems||[])];A.equal(new Set(at.map(String)).size,at.length,'overlap in '+L.id);
  for(const[r,c]of at)A.equal(L.map[r][c],'.',L.id);if(!L.goal)A.equal(L.map[L.exit[0]][L.exit[1]],'.',L.id);A(L.tips.at(-1).text&&L.clue&&L.idea&&L.stars.length==3,L.id);
- // The second star has to be missable, or it means nothing
+ // The second star has to be missable, or it means nothing: going back and forth a few times (until walking red pieces are back in place too) costs it
  const x=L.stars[1],k=Object.keys(x).find(k=>/^(max|min)/.test(k));
- if(L.plan){const D=L;{const key=G.keyOf(D);let p=s,hit=false;const steps=[...G.planned(D).path];for(let i=0;i<steps.length&&!hit;i++){let q=p;for(let r=0;r<8&&!hit;r++){const b=G.nexts(D,q).flatMap(([,n])=>n.moves>q.moves&&!n.won?G.nexts(D,n).map(x=>x[1]).filter(z=>key(z)==key(q)&&z.moves>q.moves+1):[])[0];if(!b)break;q=b;const w=G.bestWay(D,q);hit=!!w&&w.end.moves>x.maxMoves}
+ if(L.plan){const D=L;{const key=G.keyOf(D),still=z=>key({...z,enemies:z.enemies.filter(e=>!e.patrol)});let p=s,hit=false;const steps=[...G.planned(D).path];for(let i=0;i<steps.length&&!hit;i++){let q=p;for(let r=0;r<12&&!hit;r++){const b=G.nexts(D,q).flatMap(([,n])=>n.moves>q.moves&&!n.won?G.nexts(D,n).map(x=>x[1]).filter(z=>still(z)==still(q)&&z.moves>q.moves+1):[])[0];if(!b)break;q=b;if(key(q)!=key(p))continue;const w=G.bestWay(D,q);hit=!!w&&w.end.moves>x.maxMoves}
   const m=steps[i];p=m.form?G.transform(p,m.form):G.play(D,p,G.moves(D,p).find(y=>y.who===m.who&&y.to+''==m.to+''))}
  for(let i=0,seed=5;i<60&&!hit;i++){const rnd=n=>(seed=seed*48271%2147483647)%n;let q=s;for(let j=1+rnd(3);j--;){const n=G.nexts(D,q);if(n.length)q=n[rnd(n.length)][1]}const r=!q.won&&G.bestWay(D,q);hit=!!r&&r.end.moves>x.maxMoves}
  A(hit,'second star always earned in '+L.id)}}
  else if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(L.goal!='king'||L.enemies.some(e=>e.route));A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
-// Every theme has eight levels that get harder, and the stored ratings are what the tool still measures
-const hard=require('./tools/difficulty.js'),SETS=require('./levels.js');
-for(const w of SETS){A.equal(w.levels.length,w.parts.length*8,w.name);w.levels.forEach((l,i)=>{A(l.rating>0,l.id);
-  if(i%8&&w.parts[i>>3]!='First steps')A(l.rating>=w.levels[i-1].rating,l.id+' is easier than the level before');
-  if(!l.plan&&l.rating<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-l.rating)<.06,'rating of '+l.id)});
- console.log('  '+w.name,w.levels.map(l=>l.rating.toFixed(0)).join(' '))}
+// Within a theme every level is at least as hard as the one before it, and every theme gets harder from world to world. The easiest
+// Expert level is harder than anything else. Further down the ratings themselves are measured again.
+const hard=require('./tools/difficulty.js'),SETS=require('./levels.js'),OPEN=SETS.slice(0,3).flatMap(w=>w.levels);
+for(const w of SETS){const n=w.levels.length/w.parts.length;A.equal(n,w==SETS[3]?64:8,w.name);w.levels.forEach((l,i)=>{A(l.rating>0,l.id);if(i%n)A(l.rating>=w.levels[i-1].rating,l.id+' is easier than the level before')});
+ console.log('  '+w.name,w.levels.map(l=>l.rating).join(' '))}
 for(const p of SETS[1].parts){const at=w=>w.levels.slice(w.parts.indexOf(p)*8,w.parts.indexOf(p)*8+8).reduce((n,l)=>n+l.rating,0);A(at(SETS[0])<at(SETS[1])&&at(SETS[1])<at(SETS[2]),p+' does not get harder from section to section')}
+A(SETS[3].levels[0].rating>Math.max(...OPEN.map(l=>l.rating)),'the easiest Expert level is not hard enough');
+// Whatever is new is explained in the first level that has it, and explanations are at the start of a theme
+{const all=SETS.flatMap(w=>w.levels),pal=k=>l=>l.pals?.some(p=>p.k==k),NEW={cages:l=>l.cages?.length,green:pal('green'),purple:pal('purple'),blue:pal('blue'),lanterns:l=>l.lamps?.length,'golden stars':l=>l.locked,hunter:l=>l.enemies.some(e=>e.hunt),'walking pieces':l=>l.enemies.some(e=>e.patrol),'running king':l=>l.goal=='king',checkmate:l=>l.goal=='mate','capture them all':l=>l.goal=='clear','choosing a promotion':l=>l.promotion=='choose'};
+ for(const k in NEW){const l=all.find(NEW[k]);A(l.intro,k+': new in '+l.id+' but not explained there')}
+ for(const w of SETS)w.levels.forEach((l,i)=>A(!l.intro||i%8==0||w==SETS[0]&&i<8||l.id=='night-watch',l.id+': explanation in the middle of a theme'))}
+// Expert mixes everything: helpers of all three colours and at least three other things in every level
+for(const l of SETS[3].levels){A.equal(new Set(l.pals.map(p=>p.k)).size,3,l.id+': not every colour');
+ A([l.lamps,l.statues,l.cages,l.gems,l.promotion,l.goal,l.captured=='statue',l.enemies.some(e=>e.patrol),l.enemies.some(e=>e.hunt)].filter(Boolean).length>2,l.id+': too little in it')}
 // Every special piece does its job: without it there is no win, or only a longer one. See tools/jobs.js.
 const jobs=require('./tools/jobs.js');for(const w of SETS)for(const l of w.levels)if(!l.plan)for(const x of jobs(l,200000))A(x.extra>=2,l.id+': '+x.what+' is not needed');
 // Red is never a guess on the way to three stars: one reply to a check, and no two equal pieces that want the same bait
@@ -94,7 +101,11 @@ for(const w of SETS)for(const l of w.levels)A(l.limit===undefined,l.id+' has a m
  A(SETS[3].levels.every(l=>(l.pals||[]).every(p=>p.left===undefined)),'a limit on a blocker gives away how often it moves');
  const rules=ls=>cp.execFileSync(exe,['rules'],{input:ls.map(text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse),steps=e=>e.moves+e.swaps;
  if(ok){const out=rules(SETS[3].levels);SETS[3].levels.forEach((l,i)=>{const r=out[i];A.equal(r.steps,steps(G.planned(l).end),l.id+' has a shorter win');A(r.least.every(n=>n>=LEAST),l.id+': a piece needs fewer than four moves: '+r.least);
-   A(!(r.lazy&~r.nice),l.id+': a helper does not do its job');if(l.idea=='Blockers')l.pals.forEach((p,k)=>A(p.k!='purple'||!(r.lazy>>k&1),l.id+': purple is not always needed'))});
+   A(!(r.lazy&~r.nice),l.id+': a helper does not do its job')});
+  // The ratings are still what the two tools measure (see tools/rank.js), and on the scale of forge.c nothing outside Expert comes near it
+  const{scores}=require('./tools/rank.js'),D=scores(OPEN,exe),X=scores(SETS[3].levels,exe);A(Math.min(...X)>Math.max(...D),'Expert starts too easy');SETS[3].levels.forEach((l,i)=>A(Math.abs(X[i]-l.rating)<.02,'rating of '+l.id));
+  OPEN.forEach((l,i)=>{const old=(2*l.rating-D[i])*100;A(old>15,'rating of '+l.id);if(old<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-old)<1.7,'rating of '+l.id)});console.log('hardest level outside Expert',Math.max(...D),'easiest Expert level',Math.min(...X));
+
   const ls=SETS.slice(0,3).flatMap(w=>w.levels).filter(L=>(!L.gems?.length||L.locked)&&(!L.goal||L.goal=='mate')&&!L.enemies.some(e=>e.route||e.shy)&&L.promotion!==true&&L.enemies.length<9&&L.transform.rule=='free'&&!L.pins);
   rules(ls).forEach((r,i)=>A.equal(r.steps,steps(G.solve(ls[i],G.newGame(ls[i])).end),ls[i].id+': rules.c and engine.js differ'));console.log('rules.c agrees with engine.js on',ls.length,'levels')}}
 {const l=SETS[3].levels.find(l=>!l.goal&&l.start.type=='R');let s=G.newGame(l);for(let i=0;i<300;i++){const m=G.moves(l,s).filter(m=>!m.watchers.length&&m.kind=='move'&&!m.bait);s=G.play(l,s,m[i*7%m.length]);A(!s.lost);if(s.won||s.pick)break}A(s.moves==300,'wandering ended after '+s.moves+' moves')}

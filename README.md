@@ -2,7 +2,7 @@
 
 <img src="logo.svg" width="260" alt="The logo: a blue pawn in a golden gate, with the name in front">
 
-Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. The pace of the other worlds follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. Every section has the same twelve themes with eight levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
+Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. The pace of the other worlds follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. These three sections have the same twelve themes with eight levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one list of 64 levels that mix everything. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
 
 ## Play
 
@@ -24,11 +24,12 @@ Each player makes a profile with a name and a piece, and has their own stars and
 | `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, the level list, the legend, refresh, Back, keyboard, phones, languages, and old and damaged saves |
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |
-| `tools/difficulty.js` | Measures how hard a level is and how much freedom it gives, by letting a careful beginner wander through it. Within a theme the eight levels get harder |
+| `tools/rank.js` | Rates the levels outside Expert and puts the eight levels of every theme in order, from easier to harder |
+| `tools/difficulty.js` | Half of that rating: a careful beginner wanders through the level. Also shows how much freedom a level gives |
 | `tools/jobs.js` | Checks that every friend, lantern, statue and cage is needed: it switches one job off and solves the level again |
-| `tools/templates.js` | The templates for Expert, and the program that turns each one into a level |
+| `tools/templates.js` | The 64 templates for Expert, and the program that turns each one into a level |
 | `tools/forge.c`, `tools/rules.c` | The search behind it, and the rules of the game in C because it has to be fast |
-| `tools/build-expert.js` | Puts the finished Expert levels into `levels.js` |
+| `tools/build-expert.js` | Puts the finished Expert levels into `levels.js`, from easier to harder |
 | `tools/make-levels.js` | Makes levels for a theme: its idea has to be needed, it aims for a difficulty, and it prefers many routes and few dead ends |
 
 ## Test
@@ -46,18 +47,20 @@ The public site is the `main` branch. Before you push, change the number after `
 
 ## Expert levels
 
-An Expert level starts from a template in `tools/templates.js`: a cast of pieces, not a board. `tools/forge.c` then looks for a board where these rules hold in **every** win there is, not just in the shortest one:
+An Expert level starts from a template in `tools/templates.js`: a cast of pieces, not a board. Every template is a mix: green, blue and purple helpers, and at least three other things, such as a promotion, a caged piece, a lantern, a statue, golden stars, a walking piece, a hunter or a checkmate. The puzzle grows in steps. It starts with your piece, the red ones and a few helpers, and then gets one thing more at a time. `tools/forge.c` looks for boards where these rules hold in **every** win there is, not just in the shortest one:
 
 1. Every piece on your side has to move at least four times.
 2. Green pieces have to be taken as bait, lanterns have to burn, statues have to be pushed, cages have to be used and pawns have to promote.
-3. Purple has to block a red line, and never shows how often it moves.
+3. Purple has to block a red line in the shortest win, and never shows how often it moves.
 4. At most one red piece may be a decoy, and red never has a choice you can't predict.
 
 To check that, it maps all positions of a board and all moves between them. That map says for every position at once how often each piece has to move from there, so the best position becomes the start. Then it changes a hedge or a piece and tries again, a few hundred times a second. It cuts off shortcuts, rewards order, traps and choice, and punishes walking up and down.
 
+A new lantern or statue comes with its own lock: first a red piece that leaves no way to win, then the lantern or statue that opens it again. A caged piece moves the gate to a tile that only this piece can reach.
+
 ### How hard is a level?
 
-The number is an estimate for somebody who knows every rule and pattern, from 0 to about 10. It is an average of seven parts. The weights are how well each part ranked puzzles by the time people needed for them (Spearman's rank correlation in Jarušek and Pelánek, 2010, about Sokoban):
+The number is an estimate for somebody who knows every rule and pattern, from 0 to about 10. The hardest level outside Expert gets 2.6 and the easiest Expert level EASIEST. It is an average of seven parts. The weights are how well each part ranked puzzles by the time people needed for them (Spearman's rank correlation in Jarušek and Pelánek, 2010, about Sokoban):
 
 | Part | Weight |
 |---|---|
@@ -71,14 +74,17 @@ The number is an estimate for somebody who knows every rule and pattern, from 0 
 
 Sources: P. Jarušek and R. Pelánek, [Difficulty Rating of Sokoban Puzzle](https://www.fi.muni.cz/~xpelanek/publications/stairs2010-final.pdf) (2010), and for the last two parts D. Hristova, M. Guid and I. Bratko, [Assessing the Difficulty of Chess Tactical Problems](https://scispace.com/pdf/assessing-the-difficulty-of-chess-tactical-problems-546epdscxz.pdf) (2014). Nobody has measured it for this game yet, so it ranks the levels; it doesn't predict minutes.
 
+That score says little about very easy levels. So the `rating` of a level outside Expert is the average of this score and a second measurement: a careful beginner who wanders through the level a few hundred times (`tools/difficulty.js`, divided by 100). `tools/rank.js` writes these ratings and sorts every theme by them.
+
 ```
 node tools/templates.js results.json          # all templates, a few hours with gcc; stop and start whenever you like
-node tools/build-expert.js results.json       # puts them in levels.js, easiest first within each theme
+node tools/build-expert.js results.json       # puts them in levels.js, easiest first
+node tools/rank.js                            # rates and sorts the levels of the other three worlds
 ```
 
 ## Add a level
 
-Add an entry to `levels.js`, translate its texts in `lang.js`, then run the tests. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation.
+Add an entry to `levels.js` in place of another one of the same theme, translate its texts in `lang.js`, run `node tools/rank.js` to put the theme in order again, then run the tests. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation; that belongs in the first level of a theme.
 
 To make a layout, pass a theme, a section (4 is Expert) and a number, then a seed and a number of seconds. The result is saved as a JSON file:
 

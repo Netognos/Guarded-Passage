@@ -52,7 +52,7 @@ aside{display:grid;gap:14px}
 #forms button{padding:6px 6px 10px;line-height:1.25;border:3px solid transparent}
 #forms button.on{background:var(--blue);border-color:var(--ink);opacity:1}
 #forms svg{display:block;height:74px;margin:auto}#forms small{display:block;font-weight:400;font-size:13px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));gap:10px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 li{display:grid;grid-template-columns:24px 1fr;gap:8px;line-height:1.35;font-size:15px}
 .star{width:24px;fill:none;stroke:var(--soft);stroke-width:2}.got .star{fill:var(--gold);stroke:var(--gold)}
@@ -84,13 +84,13 @@ label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}in
 #langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#langs button{min-width:104px}#langs .on{background:var(--ink);color:#173b31}
 h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 /* Level list: every theme folds. The tiles show only the number and the stars. */
-#list{display:grid;gap:8px;margin-top:16px}#list details{background:var(--deep);border-radius:16px}
-#list summary{display:grid;grid-template-columns:14px 260px 1fr auto;gap:0 14px;align-items:center;min-height:54px;padding:8px 18px 8px 16px;border-radius:16px;cursor:pointer;list-style:none}#list summary::-webkit-details-marker{display:none}#list summary:hover{background:#08271f}
+#list{display:grid;gap:8px;margin-top:16px}#list details,#list section{background:var(--deep);border-radius:16px}
+#list summary,#list .head{display:grid;grid-template-columns:14px 260px 1fr auto;gap:0 14px;align-items:center;min-height:54px;padding:8px 18px 8px 16px;border-radius:16px}#list summary{cursor:pointer;list-style:none}#list .head{grid-template-columns:auto 1fr auto}#list summary::-webkit-details-marker{display:none}#list summary:hover{background:#08271f}
 #list summary::before{content:"";width:10px;height:10px;border:solid var(--gold);border-width:0 3px 3px 0;transform:rotate(-45deg);transition:transform .15s}#list [open]>summary::before{transform:translateY(-3px) rotate(45deg)}
-#list h2{font:400 24px/1.15 "Berkshire Swash",Georgia,serif;margin:0}#list summary p{margin:0;color:var(--soft);line-height:1.3}#list summary span{font-weight:700;white-space:nowrap}#list summary .star{width:18px;vertical-align:-3px;margin-right:4px}
+#list h2{font:400 24px/1.15 "Berkshire Swash",Georgia,serif;margin:0}#list p{margin:0;color:var(--soft);line-height:1.3}#list summary span,.head span{font-weight:700;white-space:nowrap}#list summary .star,.head .star{width:18px;vertical-align:-3px;margin-right:4px}
 .lvls{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:4px 14px 14px}.lvls button{padding:4px 2px 6px;min-height:58px;background:var(--bg);border:2px solid transparent;line-height:1}.lvls button:hover{background:#1a5a4b}.lvls .done{border-color:#7fd69a}
 .lvls b{display:block;font-size:21px;font-weight:800;line-height:1.3;color:var(--gold)}.lvls .star{width:14px;margin:0 1px}
-@media(max-width:640px){#list summary{grid-template-columns:14px 1fr auto;padding:10px 14px}#list summary p{grid-column:2/-1;font-size:15px}#list summary span{grid-area:1/3}#list h2{font-size:22px}.lvls{grid-template-columns:repeat(4,1fr);padding:4px 10px 12px}}
+@media(max-width:640px){#list summary{grid-template-columns:14px 1fr auto;padding:10px 14px}#list .head{grid-template-columns:1fr auto;padding:10px 14px}#list p{grid-column:2/-1;font-size:15px}#list .head p{grid-column:1/-1}#list summary span{grid-area:1/3}#list .head span{grid-area:1/2}#list h2{font-size:22px}.lvls{grid-template-columns:repeat(4,1fr);padding:4px 10px 12px}}
 #tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#tabs button{font-size:19px;padding:10px 6px}#tabs small{display:block;font-weight:400;font-size:14px;color:var(--soft)}#tabs .on{background:var(--ink);color:#173b31}#tabs .on small{color:#2c5a4b}@media(max-width:640px){#tabs{grid-template-columns:1fr 1fr;gap:6px}#tabs button{font-size:15px}}
 #grown p{max-width:70ch}#grown .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}#grown section{background:var(--card,#0d3a2e);border-radius:14px;padding:14px 18px}#grown h2{margin:0 0 6px;font-size:24px}#grown h3{margin:12px 0 2px;font-size:15px;color:var(--gold)}#grown section p{margin:0}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
@@ -118,7 +118,7 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .row button{padding:8px 4px}@media(min-width:900px) and (max-width:1200px){.row button{font-size:13.5px}.row{gap:6px}}#coach button{flex:0 0 auto}#coach #cnext{flex:1 0 auto}
 /* Phones: the board comes first, then Undo; the list of levels goes to the bottom. */
-@media(max-width:640px){#play h1{position:absolute;opacity:0;pointer-events:none}#play #wrap{width:max(88%,min(100%,(100vh - 330px)*var(--a)));justify-self:center}.head{margin:0}#play header{gap:4px}#acts .row{order:1!important}#forms{order:2!important}#say,#hint,#explain{order:3!important}#levels{order:9}#levels button{min-height:44px}.picking #forms{order:1!important}.picking #say{order:0!important}}
+@media(max-width:350px){.head button{font-size:14px}}@media(max-width:640px){#play h1{position:absolute;opacity:0;pointer-events:none}#play #wrap{width:max(88%,min(100%,(100vh - 330px)*var(--a)));justify-self:center}.head{margin:0}#play header{gap:4px}#acts .row{order:1!important}#forms{order:2!important}#say,#hint,#explain{order:3!important}#levels{order:9}#levels button{min-height:44px}.picking #forms{order:1!important}.picking #say{order:0!important}}
 /* A phone held sideways: the board on the left at full height, everything else next to it. */
 @media(min-width:560px) and (max-height:480px){main{grid-template-columns:auto minmax(190px,1fr);grid-template-rows:none;justify-content:stretch;gap:0 12px;padding:8px}#play h1{position:absolute;opacity:0;pointer-events:none}
  #play #wrap{grid-column:1;grid-row:1/20;width:min((100vh - 16px)*var(--a),62vw);width:min((100dvh - 16px)*var(--a),62vw);position:sticky;top:8px;justify-self:center}#play aside{display:contents}

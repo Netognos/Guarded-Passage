@@ -134,8 +134,8 @@ function stars(got){const gone=S().won?[]:missed(L,S(),run());return L.stars.map
 const left=s=>{const k=s.enemies.find(e=>e.route);return k.route.length-1-(k.step||0)};
 // The Guarded Passage has its own coach, for players who press “Explain this level”. A step either explains (info) or waits until its goal is reached.
 // The marked tile is solved from wherever the player stands, so leaving the suggested route is fine.
-// Longer worlds show their levels eight at a time, one theme per page.
-let page=0;
+// Longer worlds show their levels eight at a time. A theme has eight levels; Expert is one long theme.
+let page=0;const per=w=>WORLDS[w].levels.length/WORLDS[w].parts.length;
 let guided=false,step=0,stepAt=[],ready=false;
 // Every level that brings something new has its own explanation, shown the first time it is played.
 const DEMO=LEVELS.findIndex(l=>l.id=='guarded-passage'),key=i=>mine('seen-'+LEVELS[i].id),explained=i=>i==DEMO||!!LEVELS[i].intro;
@@ -180,7 +180,7 @@ function coach(s){
  began[step]=Math.min(began[step]??1e9,hist.length);
  while(step<STEPS.length-1&&STEPS[step].goal?.(s)){step++;began[step]=hist.length}
  stepAt[hist.length]??=step;
- const c=STEPS[step],way=c.info||s.won||s.lost?null:lv!=DEMO?(m=>m&&{path:[m]})(nextWay(s)):bestWay(L,s)&&(solve(L,s,undefined,c.goal,{cap:60000})||bestWay(L,s)),stuck=!c.info&&!s.won&&!s.lost&&!way;
+ const c=STEPS[step],way=c.info||s.won||s.lost?null:lv!=DEMO?(m=>m&&{path:[m]})(c.to&&moves(L,s).find(m=>!m.who&&m.to+''==c.to)||nextWay(s)):bestWay(L,s)&&(solve(L,s,undefined,c.goal,{cap:60000})||bestWay(L,s)),stuck=!c.info&&!s.won&&!s.lost&&!way;
  $('coach').hidden=s.won;$('coach').className=stuck?'stop':'';
  const say=stuck?(lv!=DEMO?['No way through','You can’t win from here any more. Take back your last move.']:['The statue is stuck','It can’t get to the queen’s row from here. Take back your last move.']):s.lost?['You were seen','You stopped on a striped tile. Take back that move and try another way.']:[c.t,c.x];
  $('coach').innerHTML=`<progress max="${STEPS.length}" value="${step+1}" aria-label="${T('Progress')}"></progress><h2>${T(say[0])}</h2><p>${T(say[1])}</p><div>${c.info&&!s.lost?`<button id="cnext">${T(step==STEPS.length-1?'Play':'Next')}</button>`:stuck?`<button id="cundo">${T('Take back')}</button>`:''}<button id="cskip">${T('Skip')}</button></div>`;
@@ -230,7 +230,7 @@ function draw(){
  $('undo').disabled=hist.length<2;$('restart').disabled=hist.length<2;$('hint').disabled=s.won||!!s.lost;$('explain').hidden=!explained(lv);
  $('moves').innerHTML=T('Your moves: {n}',{n:`<b>${s.moves}</b>`});
  $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
- const size=WORLDS[L.w].levels.length,part=WORLDS[L.w].parts[page];
+ const size=WORLDS[L.w].levels.length,part=WORLDS[L.w].parts[Math.floor(page*8/per(L.w))];
  $('levels').innerHTML=`<div id="page"><button data-p="-1" aria-label="${T('Earlier levels')}" ${page?'':'disabled'}>‹</button><span>${T(part)}<small>${T('Levels {a} to {b} of {c}',{a:page*8+1,b:page*8+8,c:size})}</small></span><button data-p="1" aria-label="${T('Later levels')}" ${page*8+8<size?'':'disabled'}>›</button></div>`+LEVELS.map((l,i)=>l.w!=L.w||l.n-1>>3!=page?'':`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s:best[l.id].length})}" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
  $('win').hidden=!s.won;$('next').hidden=lv==LEVELS.length-1;$('next').textContent=LEVELS[lv+1]?.n==1?T('To {name}',{name:T(WORLDS[L.w+1].name)}):T('Next level');$('over').hidden=!s.lost;
  if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
@@ -319,10 +319,10 @@ function home(){
  $('start').textContent=hist.length>1&&!S().won?T('Continue {name}',{name:T(L.name)}):any?T(n<0?'Play again':'Next level'):T('Start');
  $('start').onclick=()=>{if(!player){wish=true;return view('players')}if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
  $('tabs').innerHTML=WORLDS.map((w,k)=>`<button data-w="${k}" class="${k==tab?'on':''}" aria-pressed="${k==tab}">${T(w.name)}<small>${T('{a} of {b} stars',{a:LEVELS.reduce((n,l)=>n+(l.w==k?best[l.id].length:0),0),b:w.levels.length*3})}</small></button>`).join('');
- // One fold per theme. The one you are in is open; what you open or close yourself stays that way.
- const w=WORLDS[tab],all=LEVELS.filter(l=>l.w==tab);folds[tab]??=new Set([Math.max(0,L.w==tab&&hist.length>1?L.n-1:all.findIndex(l=>!did[l.id]))>>3]);
- $('list').innerHTML=w.parts.map((p,k)=>{const ls=all.slice(k*8,k*8+8),got=ls.reduce((n,l)=>n+best[l.id].length,0);
-  return`<details data-k="${k}" ${folds[tab].has(k)?'open':''}><summary><h2>${T(p)}</h2><p>${T(PRACTISE[p])}</p><span role="img" aria-label="${T('{a} of {b} stars',{a:got,b:ls.length*3})}">${starSvg(got)}${got}/${ls.length*3}</span></summary><div class="lvls">${ls.map(l=>`<button data-i="${LEVELS.indexOf(l)}" class="${did[l.id]?'done':''}" aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s:best[l.id].length})}${did[l.id]?', '+T('done'):''}"><b>${l.n}</b>${l.stars.map((x,z)=>starSvg(best[l.id].length>z)).join('')}</button>`).join('')}</div></details>`}).join('');
+ // One fold per theme. The one you are in is open; what you open or close yourself stays that way. A single theme doesn't fold.
+ const w=WORLDS[tab],all=LEVELS.filter(l=>l.w==tab),m=per(tab);folds[tab]??=new Set([Math.floor(Math.max(0,L.w==tab&&hist.length>1?L.n-1:all.findIndex(l=>!did[l.id]))/m)]);
+ $('list').innerHTML=w.parts.map((p,k)=>{const ls=all.slice(k*m,k*m+m),got=ls.reduce((n,l)=>n+best[l.id].length,0),one=w.parts.length<2;
+  return`${one?'<section><div class="head">':`<details data-k="${k}" ${folds[tab].has(k)?'open':''}><summary>`}<h2>${T(p)}</h2><p>${T(PRACTISE[p])}</p><span role="img" aria-label="${T('{a} of {b} stars',{a:got,b:ls.length*3})}">${starSvg(got)}${got}/${ls.length*3}</span>${one?'</div>':'</summary>'}<div class="lvls">${ls.map(l=>`<button data-i="${LEVELS.indexOf(l)}" class="${did[l.id]?'done':''}" aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s:best[l.id].length})}${did[l.id]?', '+T('done'):''}"><b>${l.n}</b>${l.stars.map((x,z)=>starSvg(best[l.id].length>z)).join('')}</button>`).join('')}</div>${one?'</section>':'</details>'}`}).join('');
 }
 // What you practise in each theme, in one line.
 const PRACTISE={
@@ -441,7 +441,7 @@ const RULES=[
  ()=>frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[2,2]],arrow:[[0,0],[1,1]]},'He comes closer.')+frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[1,3]]},'He can’t cross the row your rook attacks.')],
 ['golden','Golden stars and gates','<p>Land on a golden star to pick it up. Sliding over it is not enough.</p><p>A gate with bars opens when you have all the golden stars. If there is no gate, the level tells you what to do: capture every red piece, catch the king or give checkmate.</p>',
  ()=>frame({map:OPEN(3,2),me:['R',[1,0]],gems:[[1,2],[0,2]],arrow:[[1,.3],[1,1.6]]},'Stop on the star.')],
-['expert','Expert levels','<p>The last world is for players who like to think ahead. There are always many moves to choose from, but few of them help, and their order matters.</p><p>In every solution, each piece on your side moves at least four times. A long level is a row of smaller jobs: find out which one comes last, and what has to happen before it.</p><p>Take as many moves as you need: they never run out. Two of the stars are for a short solution. The line “Your moves” counts for you, and changing piece doesn’t count.</p>',
+['expert','Expert levels','<p>The last world is for players who like to think ahead. Its 64 levels mix everything you know, and they go from hard to very hard. There are always many moves to choose from, but few of them help, and their order matters.</p><p>In every solution, each piece on your side moves at least four times. A long level is a row of smaller jobs: find out which one comes last, and what has to happen before it.</p><p>Take as many moves as you need: they never run out. Two of the stars are for a short solution. The line “Your moves” counts for you, and changing piece doesn’t count.</p>',
  ()=>frame({look:4,map:['.....','.#.#.','.....'],me:['Q',[2,2]],foes:[{t:'N',at:[0,0]}],exit:[0,4],show:1},'Many moves, but only a few help.')],
 ['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does.</p>',
  ()=>frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1},'The rook guards the top row.')+frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[2,0]}],zone:1},'It took the bait, and the top row is free.')],
@@ -467,13 +467,13 @@ const GUIDE=[
 ['Working together','Two pieces that help and protect each other.','Step 1, lessons 5 and 11: protecting, and attacking with two pieces.','“What can your other piece do?”'],
 ['The running king','Thinking ahead: being in the right place at the right time.','Step 1, lesson 6: attacking the king. The race against time is our own idea.','“Where will the king be in two moves?”'],
 ['Checkmate','The easy patterns: the back row, two rooks, and a queen with a helper.','Step 1, lessons 7, 8 and 13: mate, and mate with the queen. Step 1 plus, lessons 3 and 7.','“Which tiles can the king still go to?”'],
-['Everything together','Several ideas in one puzzle: bait, blockers, lanterns and changing piece. You have to find out in which order they help.','Our own idea, for children who have finished Step 1 plus.','“What has to happen last, and what must come before it?”'],
+['Everything together','The Expert levels: bait, blockers, partners, promotion, lanterns and more in one puzzle. You have to find out in which order they help.','Our own idea, for players who have finished Step 1 plus.','“What has to happen last, and what must come before it?”'],
 ['Lanterns and statues','Seeing lines, and what happens when something moves out of the way.','Our own idea. It prepares for the discovered attack, which comes in a later step.','“What is standing in the light?”']];
 const ABOUT=['This page is for parents, teachers and anyone who helps. It shows which chess idea each theme trains and where you find that idea in the Steps Method, the chess books by Rob Brunia and Cor van Wijgerden.',
-'Beginner has the pace of the pre-step book, Intermediate of Step 1, and Advanced of Step 1 plus. The same themes come back in every section, a little harder each time. Expert goes further: there are many moves to choose from and few of them help, so you have to work out the whole plan before you start.',
+'Beginner has the pace of the pre-step book, Intermediate of Step 1, and Advanced of Step 1 plus. The same themes come back in these three sections, a little harder each time. Expert mixes them all in 64 big puzzles: there are many moves to choose from and few of them help, so you have to work out the whole plan before you start.',
 'All levels are our own. None are copied from the books, and this game is not connected to their authors or publisher. The match between themes and lessons is our own too.',
 'Most levels have many solutions on purpose. Let a child try things out: Undo is free, and being captured only means trying again. A question often helps more than the answer.',
-'Within a theme the levels get harder. We measure that by letting a careful computer beginner try each level hundreds of times and counting how many moves it needs.'];
+'Within a theme the levels get harder. We measure that in two ways: with a score based on research into puzzles, and by letting a careful computer beginner try each level hundreds of times.'];
 function guide(){
  $('grown').innerHTML=`<div class="bar"><h1 tabindex="-1">${T('Chess concepts used in the game')}</h1><button id="gback">${T('Back')}</button></div>${ABOUT.map(x=>`<p>${T(x)}</p>`).join('')}<div class="cards">`
   +GUIDE.map(([t,learn,book,ask])=>`<section><h2>${T(t)}</h2><p>${T(learn)}</p><h3>${T('In the books')}</h3><p>${T(book)}</p><h3>${T('A question that helps')}</h3><p>${T(ask)}</p></section>`).join('')+'</div>';

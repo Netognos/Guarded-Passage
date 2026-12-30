@@ -2,17 +2,17 @@
 // goal: none (reach the exit), 'king' (stop the enemy with a route), 'hunt' (capture one shy piece), 'mate' (checkmate).
 // pals: k green (bait), purple (blocks, 'left' moves) or blue (second hero). lamps: lanterns, by chess piece.
 // enemies: patrol walks there and back, shy runs when attacked. pins: red may not leave its own king attacked.
-// intro: the explanation played the first time. A step with a goal waits until it is reached.
+// intro: the explanation played the first time. A step with a goal waits until it is reached. to: where the arrow points, if not at the shortest way.
 // transform.rule: free | tiles | limited. captured: statue | remove. tips: the first whose conditions hold is shown.
 // plan: the shortest win of an Expert level, for hints: [who, row, column], or [piece] for a change.
-// parts: a theme for every eight levels. rating: how hard, measured by tools/difficulty.js (Expert: tools/forge.c).
+// parts: the themes, eight levels each; Expert is one theme of 64. rating: how hard, from tools/rank.js (Expert: tools/forge.c).
 const WORLDS = [
 { name: "Beginner", look: 0, parts: ["First steps","Mazes","Golden stars","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
 {
   id: "hello-rook",
   name: "Hello, Rook!",
   idea: "The rook",
-  rating: 19.3,
+  rating: 0.19,
   map: [
     "#####",
     "#...#",
@@ -45,7 +45,7 @@ const WORLDS = [
   id: "hello-knight",
   name: "Hello, Knight!",
   idea: "The knight",
-  rating: 29.3,
+  rating: 0.25,
   map: [
     "##.##",
     "####.",
@@ -77,7 +77,7 @@ const WORLDS = [
   id: "hello-bishop",
   name: "Hello, Bishop!",
   idea: "The bishop",
-  rating: 32.9,
+  rating: 0.26,
   map: [
     ".....",
     "..#..",
@@ -108,7 +108,7 @@ const WORLDS = [
   id: "watch-out",
   name: "Watch Out!",
   idea: "Danger tiles",
-  rating: 31.3,
+  rating: 0.26,
   map: [
     "##.##",
     "##.##",
@@ -141,7 +141,7 @@ const WORLDS = [
   id: "a-new-friend",
   name: "A New Friend",
   idea: "Changing piece",
-  rating: 32.3,
+  rating: 0.3,
   map: [
     "..###",
     "...#.",
@@ -175,7 +175,7 @@ const WORLDS = [
   id: "got-you",
   name: "Got You!",
   idea: "Capturing",
-  rating: 54.5,
+  rating: 0.41,
   map: [
     "##..#",
     "##.##",
@@ -208,7 +208,7 @@ const WORLDS = [
   id: "brave-pawn",
   name: "The Brave Pawn",
   idea: "The pawn becomes a queen",
-  rating: 46.7,
+  rating: 0.44,
   map: [
     "##...",
     ".#.#.",
@@ -243,7 +243,7 @@ const WORLDS = [
   id: "catch-the-king",
   name: "Catch the King!",
   idea: "The red king runs",
-  rating: 65.9,
+  rating: 0.47,
   map: [
     "######",
     "......",
@@ -276,7 +276,7 @@ const WORLDS = [
   id: "garden-paths",
   name: "Garden Paths",
   idea: "Mazes",
-  rating: 38.7,
+  rating: 0.34,
   map: [
     "#..#...",
     "##.#...",
@@ -306,7 +306,7 @@ const WORLDS = [
   id: "left-right-up",
   name: "Left, Right, Up",
   idea: "Mazes",
-  rating: 40.2,
+  rating: 0.38,
   map: [
     "#.#....",
     "#.#.##.",
@@ -336,7 +336,7 @@ const WORLDS = [
   id: "slanted-street",
   name: "Slanted Street",
   idea: "Mazes",
-  rating: 40.3,
+  rating: 0.38,
   map: [
     "##.#...",
     "#...#.#",
@@ -363,61 +363,31 @@ const WORLDS = [
     {"when":{},"text":"Find your own way to the gate. There is more than one."}]
 },
 {
-  id: "the-knights-playground",
-  name: "The Knight’s Playground",
+  id: "a-royal-stroll",
+  name: "A Royal Stroll",
   idea: "Mazes",
-  rating: 48,
+  rating: 0.45,
   map: [
-    "#...#..",
-    "..#..#.",
-    "..#....",
+    "...#..#",
+    ".....#.",
+    "...##.#",
+    "..#..##",
     ".......",
-    ".......",
-    ".......",
-    "..#...."],
-  start: {"type":"N","at":[0,1]},
-  available: ["N"],
-  gems: [[0,3]],
+    "....#..",
+    "#.##..#"],
+  start: {"type":"Q","at":[4,4]},
+  available: ["Q"],
+  gems: [[3,3]],
   enemies: [
 ],
-  exit: [3,5],
+  exit: [0,5],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "hop-hop-hop",
-  name: "Hop, Hop, Hop",
-  idea: "Mazes",
-  rating: 49.3,
-  map: [
-    "#.....#",
-    ".......",
-    ".......",
-    ".......",
-    ".......",
-    ".......",
-    "#......"],
-  start: {"type":"N","at":[4,6]},
-  available: ["N"],
-  gems: [[6,6]],
-  enemies: [
-],
-  exit: [3,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints","solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
   tips: [
     {"when":{},"text":"Find your own way to the gate. There is more than one."}]
@@ -426,7 +396,7 @@ const WORLDS = [
   id: "slide-and-turn",
   name: "Slide and Turn",
   idea: "Mazes",
-  rating: 54.5,
+  rating: 0.46,
   map: [
     "##.....",
     "....#.#",
@@ -456,7 +426,7 @@ const WORLDS = [
   id: "mind-the-bishop",
   name: "Mind the Bishop",
   idea: "Mazes",
-  rating: 60.4,
+  rating: 0.49,
   map: [
     "#......",
     ".....#.",
@@ -483,31 +453,61 @@ const WORLDS = [
     {"when":{},"text":"Find your own way to the gate. There is more than one."}]
 },
 {
-  id: "a-royal-stroll",
-  name: "A Royal Stroll",
+  id: "hop-hop-hop",
+  name: "Hop, Hop, Hop",
   idea: "Mazes",
-  rating: 61.9,
+  rating: 0.49,
   map: [
-    "...#..#",
-    ".....#.",
-    "...##.#",
-    "..#..##",
+    "#.....#",
     ".......",
-    "....#..",
-    "#.##..#"],
-  start: {"type":"Q","at":[4,4]},
-  available: ["Q"],
-  gems: [[3,3]],
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "#......"],
+  start: {"type":"N","at":[4,6]},
+  available: ["N"],
+  gems: [[6,6]],
   enemies: [
 ],
-  exit: [0,5],
+  exit: [3,1],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
+  id: "the-knights-playground",
+  name: "The Knight’s Playground",
+  idea: "Mazes",
+  rating: 0.51,
+  map: [
+    "#...#..",
+    "..#..#.",
+    "..#....",
+    ".......",
+    ".......",
+    ".......",
+    "..#...."],
+  start: {"type":"N","at":[0,1]},
+  available: ["N"],
+  gems: [[0,3]],
+  enemies: [
+],
+  exit: [3,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints","solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
   tips: [
     {"when":{},"text":"Find your own way to the gate. There is more than one."}]
@@ -516,7 +516,7 @@ const WORLDS = [
   id: "three-little-stars",
   name: "Three Little Stars",
   idea: "Golden stars",
-  rating: 41.4,
+  rating: 0.37,
   map: [
     "..#.#..",
     "..#.#..",
@@ -551,7 +551,7 @@ const WORLDS = [
   id: "diagonal-stars",
   name: "Diagonal Stars",
   idea: "Golden stars",
-  rating: 45.7,
+  rating: 0.4,
   map: [
     ".#.##.#",
     "..#..#.",
@@ -582,7 +582,7 @@ const WORLDS = [
   id: "star-street",
   name: "Star Street",
   idea: "Golden stars",
-  rating: 50.4,
+  rating: 0.47,
   map: [
     ".......",
     "......#",
@@ -613,7 +613,7 @@ const WORLDS = [
   id: "star-jumper",
   name: "Star Jumper",
   idea: "Golden stars",
-  rating: 52.5,
+  rating: 0.56,
   map: [
     "...###.",
     "##.#..#",
@@ -644,7 +644,7 @@ const WORLDS = [
   id: "twinkle-twinkle",
   name: "Twinkle, Twinkle",
   idea: "Golden stars",
-  rating: 56.1,
+  rating: 0.56,
   map: [
     "..##.#.",
     "..#....",
@@ -672,10 +672,41 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
+  id: "shiny-treasures",
+  name: "Shiny Treasures",
+  idea: "Golden stars",
+  rating: 0.59,
+  map: [
+    ".......",
+    "###....",
+    "...#..#",
+    "..#.#..",
+    "#..##.#",
+    ".###..#",
+    "##....."],
+  start: {"type":"Q","at":[3,0]},
+  available: ["Q"],
+  gems: [[2,0],[0,4],[1,5]],
+  enemies: [
+    {"t":"N","at":[3,3]}],
+  exit: [0,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  locked: true,
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  tips: [
+    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+},
+{
   id: "the-star-queen",
   name: "The Star Queen",
   idea: "Golden stars",
-  rating: 59.6,
+  rating: 0.6,
   map: [
     "..##...",
     "#..#...",
@@ -706,7 +737,7 @@ const WORLDS = [
   id: "four-little-hops",
   name: "Four Little Hops",
   idea: "Golden stars",
-  rating: 60.6,
+  rating: 0.69,
   map: [
     "#......",
     "....##.",
@@ -734,41 +765,73 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
-  id: "shiny-treasures",
-  name: "Shiny Treasures",
-  idea: "Golden stars",
-  rating: 63.3,
+  id: "the-first-bite",
+  name: "The First Bite",
+  idea: "Pawn adventures",
+  rating: 0.55,
   map: [
-    ".......",
-    "###....",
-    "...#..#",
-    "..#.#..",
-    "#..##.#",
-    ".###..#",
-    "##....."],
-  start: {"type":"Q","at":[3,0]},
-  available: ["Q"],
-  gems: [[2,0],[0,4],[1,5]],
+    ".####.",
+    ".###..",
+    "....#.",
+    ".....#",
+    ".....#"],
+  start: {"type":"P","at":[4,1]},
+  available: ["P"],
   enemies: [
-    {"t":"N","at":[3,3]}],
-  exit: [0,3],
+    {"t":"N","at":[1,0]}],
+  exit: [0,5],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  locked: true,
+  promotion: "choose",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}],
+  intro: [
+    {"t":"Capture diagonally","x":"A pawn walks straight up, but it captures diagonally. That is how it gets around hedges.","lit":["me","foes"]},
+    {"t":"Choose your piece","x":"At the top row your pawn becomes a new piece, and you choose which one. Think about the way to the gate first.","lit":["row0","goal"]},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+},
+{
+  id: "to-the-top",
+  name: "To the Top!",
+  idea: "Pawn adventures",
+  rating: 0.59,
+  map: [
+    "..#...",
+    ".#.#..",
+    "###...",
+    "#.#...",
+    ".#....",
+    "#.#.#.",
+    ".#...."],
+  start: {"type":"P","at":[6,3]},
+  available: ["P"],
+  enemies: [
+    {"t":"R","at":[1,2]},
+    {"t":"N","at":[0,1]}],
+  exit: [1,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
   id: "a-small-step",
   name: "A Small Step",
   idea: "Pawn adventures",
-  rating: 62.2,
+  rating: 0.6,
   map: [
     "..###.",
     "...##.",
@@ -791,17 +854,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}],
-  intro: [
-    {"t":"Capture diagonally","x":"A pawn walks straight up, but it captures diagonally. That is how it gets around hedges.","lit":["me","foes"]},
-    {"t":"Choose your piece","x":"At the top row your pawn becomes a new piece, and you choose which one. Think about the way to the gate first.","lit":["row0","goal"]},
-    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
   id: "zigzag-pawn",
   name: "Zigzag Pawn",
   idea: "Pawn adventures",
-  rating: 62.3,
+  rating: 0.6,
   map: [
     "..#..#",
     ".###.#",
@@ -828,41 +887,10 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
-  id: "the-hungry-pawn",
-  name: "The Hungry Pawn",
-  idea: "Pawn adventures",
-  rating: 62.6,
-  map: [
-    "..#...",
-    "...##.",
-    "#...#.",
-    "#...#.",
-    "....#.",
-    ".###..",
-    "#.###."],
-  start: {"type":"P","at":[6,5]},
-  available: ["P"],
-  enemies: [
-    {"t":"N","at":[4,5]},
-    {"t":"R","at":[5,4]}],
-  exit: [1,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
   id: "pawn-on-tour",
   name: "Pawn on Tour",
   idea: "Pawn adventures",
-  rating: 63.5,
+  rating: 0.62,
   map: [
     "#.#...",
     "...##.",
@@ -891,82 +919,24 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
-  id: "to-the-top",
-  name: "To the Top!",
+  id: "the-hungry-pawn",
+  name: "The Hungry Pawn",
   idea: "Pawn adventures",
-  rating: 65.1,
+  rating: 0.63,
   map: [
     "..#...",
-    ".#.#..",
-    "###...",
-    "#.#...",
-    ".#....",
-    "#.#.#.",
-    ".#...."],
-  start: {"type":"P","at":[6,3]},
-  available: ["P"],
-  enemies: [
-    {"t":"R","at":[1,2]},
-    {"t":"N","at":[0,1]}],
-  exit: [1,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "the-first-bite",
-  name: "The First Bite",
-  idea: "Pawn adventures",
-  rating: 65.4,
-  map: [
-    ".####.",
-    ".###..",
-    "....#.",
-    ".....#",
-    ".....#"],
-  start: {"type":"P","at":[4,1]},
-  available: ["P"],
-  enemies: [
-    {"t":"N","at":[1,0]}],
-  exit: [0,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "left-bite-right-bite",
-  name: "Left Bite, Right Bite",
-  idea: "Pawn adventures",
-  rating: 67.3,
-  map: [
-    "#.##.#",
-    "..###.",
     "...##.",
-    "...#..",
-    "..#.#.",
-    "......"],
-  start: {"type":"P","at":[5,4]},
+    "#...#.",
+    "#...#.",
+    "....#.",
+    ".###..",
+    "#.###."],
+  start: {"type":"P","at":[6,5]},
   available: ["P"],
   enemies: [
-    {"t":"R","at":[0,4]},
-    {"t":"N","at":[4,5]}],
-  exit: [2,1],
+    {"t":"N","at":[4,5]},
+    {"t":"R","at":[5,4]}],
+  exit: [1,1],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
@@ -983,7 +953,7 @@ const WORLDS = [
   id: "the-pawn-who-could",
   name: "The Pawn Who Could",
   idea: "Pawn adventures",
-  rating: 70,
+  rating: 0.64,
   map: [
     "....#.",
     "...#..",
@@ -1011,10 +981,76 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
+  id: "left-bite-right-bite",
+  name: "Left Bite, Right Bite",
+  idea: "Pawn adventures",
+  rating: 0.64,
+  map: [
+    "#.##.#",
+    "..###.",
+    "...##.",
+    "...#..",
+    "..#.#.",
+    "......"],
+  start: {"type":"P","at":[5,4]},
+  available: ["P"],
+  enemies: [
+    {"t":"R","at":[0,4]},
+    {"t":"N","at":[4,5]}],
+  exit: [2,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "bishops-lunch",
+  name: "Bishop’s Lunch",
+  idea: "Capture them all",
+  rating: 0.39,
+  map: [
+    ".##..#.",
+    "###.#..",
+    "#......",
+    "#......",
+    "......#",
+    "#....##",
+    "......."],
+  start: {"type":"B","at":[6,0]},
+  available: ["B"],
+  enemies: [
+    {"t":"P","at":[4,0]},
+    {"t":"P","at":[4,2]},
+    {"t":"P","at":[0,6]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "clear",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Start with a piece that no other red piece protects.",
+  tips: [
+    {"when":{},"text":"There is no gate here. Capture every red piece to win."}],
+  intro: [
+    {"t":"Capture them all","x":"This garden has no gate. You win when every red piece is gone.","lit":["foes"]},
+    {"t":"Watch out for pawns","x":"A red pawn captures diagonally downwards. Come from the side or from above.","lit":["watched"]},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+},
+{
   id: "pawn-snacks",
   name: "Pawn Snacks",
   idea: "Capture them all",
-  rating: 37.9,
+  rating: 0.4,
   map: [
     "#......",
     ".#....#",
@@ -1040,17 +1076,13 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Start with a piece that no other red piece protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}],
-  intro: [
-    {"t":"Capture them all","x":"This garden has no gate. You win when every red piece is gone.","lit":["foes"]},
-    {"t":"Watch out for pawns","x":"A red pawn captures diagonally downwards. Come from the side or from above.","lit":["watched"]},
-    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
   id: "three-on-a-plate",
   name: "Three on a Plate",
   idea: "Capture them all",
-  rating: 43.3,
+  rating: 0.43,
   map: [
     ".......",
     "......#",
@@ -1079,106 +1111,10 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
-  id: "bishops-lunch",
-  name: "Bishop’s Lunch",
-  idea: "Capture them all",
-  rating: 44.2,
-  map: [
-    ".##..#.",
-    "###.#..",
-    "#......",
-    "#......",
-    "......#",
-    "#....##",
-    "......."],
-  start: {"type":"B","at":[6,0]},
-  available: ["B"],
-  enemies: [
-    {"t":"P","at":[4,0]},
-    {"t":"P","at":[4,2]},
-    {"t":"P","at":[0,6]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "clear",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
-  tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
-},
-{
-  id: "snack-time",
-  name: "Snack Time",
-  idea: "Capture them all",
-  rating: 48.2,
-  map: [
-    "..#.###",
-    "...##.#",
-    ".......",
-    ".....#.",
-    ".....#.",
-    "......#",
-    "#..##.#"],
-  start: {"type":"N","at":[2,2]},
-  available: ["N"],
-  enemies: [
-    {"t":"P","at":[4,3]},
-    {"t":"P","at":[4,1]},
-    {"t":"B","at":[1,2]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "clear",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
-  tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
-},
-{
-  id: "horse-feast",
-  name: "Horse Feast",
-  idea: "Capture them all",
-  rating: 52.2,
-  map: [
-    "#.#....",
-    "#...##.",
-    ".....#.",
-    "##.....",
-    "#.....#",
-    "##....#",
-    "#..#..#"],
-  start: {"type":"N","at":[2,2]},
-  available: ["N"],
-  enemies: [
-    {"t":"P","at":[3,3]},
-    {"t":"P","at":[5,3]},
-    {"t":"P","at":[4,3]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "clear",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Start with a piece that no other red piece protects.",
-  tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
-},
-{
   id: "the-rook-on-the-menu",
   name: "The Rook on the Menu",
   idea: "Capture them all",
-  rating: 55.4,
+  rating: 0.43,
   map: [
     ".#.#...",
     "..#.#..",
@@ -1207,25 +1143,24 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
-  id: "the-queen-is-hungry",
-  name: "The Queen Is Hungry",
+  id: "snack-time",
+  name: "Snack Time",
   idea: "Capture them all",
-  rating: 58.7,
+  rating: 0.47,
   map: [
-    "..##...",
+    "..#.###",
     "...##.#",
-    ".#.#..#",
-    "#......",
-    "....#..",
-    "....#..",
-    "###...#"],
-  start: {"type":"Q","at":[1,2]},
-  available: ["Q"],
+    ".......",
+    ".....#.",
+    ".....#.",
+    "......#",
+    "#..##.#"],
+  start: {"type":"N","at":[2,2]},
+  available: ["N"],
   enemies: [
-    {"t":"P","at":[3,1]},
-    {"t":"N","at":[5,2]},
-    {"t":"P","at":[2,2]},
-    {"t":"P","at":[1,0]}],
+    {"t":"P","at":[4,3]},
+    {"t":"P","at":[4,1]},
+    {"t":"B","at":[1,2]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -1233,8 +1168,8 @@ const WORLDS = [
   goal: "clear",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
@@ -1243,7 +1178,7 @@ const WORLDS = [
   id: "four-pawns-please",
   name: "Four Pawns Please",
   idea: "Capture them all",
-  rating: 63.5,
+  rating: 0.49,
   map: [
     "##....#",
     "#....##",
@@ -1273,10 +1208,75 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
+  id: "the-queen-is-hungry",
+  name: "The Queen Is Hungry",
+  idea: "Capture them all",
+  rating: 0.56,
+  map: [
+    "..##...",
+    "...##.#",
+    ".#.#..#",
+    "#......",
+    "....#..",
+    "....#..",
+    "###...#"],
+  start: {"type":"Q","at":[1,2]},
+  available: ["Q"],
+  enemies: [
+    {"t":"P","at":[3,1]},
+    {"t":"N","at":[5,2]},
+    {"t":"P","at":[2,2]},
+    {"t":"P","at":[1,0]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "clear",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Start with a piece that no other red piece protects.",
+  tips: [
+    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+},
+{
+  id: "horse-feast",
+  name: "Horse Feast",
+  idea: "Capture them all",
+  rating: 0.59,
+  map: [
+    "#.#....",
+    "#...##.",
+    ".....#.",
+    "##.....",
+    "#.....#",
+    "##....#",
+    "#..#..#"],
+  start: {"type":"N","at":[2,2]},
+  available: ["N"],
+  enemies: [
+    {"t":"P","at":[3,3]},
+    {"t":"P","at":[5,3]},
+    {"t":"P","at":[4,3]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "clear",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Start with a piece that no other red piece protects.",
+  tips: [
+    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+},
+{
   id: "the-swap",
   name: "The Swap",
   idea: "Changing piece",
-  rating: 44,
+  rating: 0.36,
   map: [
     ".....#.",
     ".....##",
@@ -1306,7 +1306,7 @@ const WORLDS = [
   id: "rook-or-knight",
   name: "Rook or Knight?",
   idea: "Changing piece",
-  rating: 45.6,
+  rating: 0.38,
   map: [
     "##....#",
     "..#...#",
@@ -1333,40 +1333,10 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
-  id: "horse-or-tower-today",
-  name: "Horse or Tower Today?",
-  idea: "Changing piece",
-  rating: 46.1,
-  map: [
-    ".###..#",
-    "#.##..#",
-    "#.##...",
-    ".##...#",
-    "#......",
-    "..#...#",
-    "......."],
-  start: {"type":"R","at":[2,1]},
-  available: ["R"],
-  cages: [{"t":"N","at":[1,1]}],
-  enemies: [
-    {"t":"B","at":[2,5]}],
-  exit: [6,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
   id: "the-knight-becomes-a-tower",
   name: "The Knight Becomes a Tower",
   idea: "Changing piece",
-  rating: 49.9,
+  rating: 0.39,
   map: [
     "...###.",
     "..##.##",
@@ -1396,7 +1366,7 @@ const WORLDS = [
   id: "bishop-to-the-rescue",
   name: "Bishop to the Rescue",
   idea: "Changing piece",
-  rating: 53.6,
+  rating: 0.42,
   map: [
     ".....#.",
     "..#...#",
@@ -1426,7 +1396,7 @@ const WORLDS = [
   id: "two-in-one",
   name: "Two in One",
   idea: "Changing piece",
-  rating: 55.5,
+  rating: 0.42,
   map: [
     ".....##",
     ".....##",
@@ -1453,10 +1423,40 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
+  id: "horse-or-tower-today",
+  name: "Horse or Tower Today?",
+  idea: "Changing piece",
+  rating: 0.44,
+  map: [
+    ".###..#",
+    "#.##..#",
+    "#.##...",
+    ".##...#",
+    "#......",
+    "..#...#",
+    "......."],
+  start: {"type":"R","at":[2,1]},
+  available: ["R"],
+  cages: [{"t":"N","at":[1,1]}],
+  enemies: [
+    {"t":"B","at":[2,5]}],
+  exit: [6,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
   id: "straight-and-slanted",
   name: "Straight and Slanted",
   idea: "Changing piece",
-  rating: 60.2,
+  rating: 0.44,
   map: [
     ".#...#.",
     "#...#.#",
@@ -1486,7 +1486,7 @@ const WORLDS = [
   id: "free-the-queen",
   name: "Free the Queen",
   idea: "Changing piece",
-  rating: 62.1,
+  rating: 0.46,
   map: [
     ".......",
     ".#.....",
@@ -1513,44 +1513,10 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
-  id: "come-and-get-it",
-  name: "Come and Get It",
-  idea: "Bait",
-  rating: 36.7,
-  map: [
-    ".#.....",
-    ".#...#.",
-    "..#....",
-    "...#...",
-    ".....##",
-    ".......",
-    "....###"],
-  start: {"type":"R","at":[1,3]},
-  available: ["R"],
-  pals: [{"k":"green","t":"N","at":[2,5]}],
-  enemies: [
-    {"t":"R","at":[3,4]}],
-  exit: [3,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}],
-  intro: [
-    {"t":"Green is bait","x":"You move the green piece too. It can’t capture, but red always takes it when it can.","lit":["green"]},
-    {"t":"Lure the guard away","x":"When red takes the bait, it leaves its place. Then the way is free.","lit":["foes","goal"]},
-    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
-},
-{
   id: "a-tasty-bishop",
   name: "A Tasty Bishop",
   idea: "Bait",
-  rating: 42.3,
+  rating: 0.34,
   map: [
     "#.#.#.#",
     "#...#..",
@@ -1574,13 +1540,47 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Find the red piece that guards your way and put the green one where it can take it.",
   tips: [
+    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}],
+  intro: [
+    {"t":"Green is bait","x":"You move the green piece too. It can’t capture, but red always takes it when it can.","lit":["green"]},
+    {"t":"Lure the guard away","x":"When red takes the bait, it leaves its place. Then the way is free.","lit":["foes","goal"]},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+},
+{
+  id: "come-and-get-it",
+  name: "Come and Get It",
+  idea: "Bait",
+  rating: 0.41,
+  map: [
+    ".#.....",
+    ".#...#.",
+    "..#....",
+    "...#...",
+    ".....##",
+    ".......",
+    "....###"],
+  start: {"type":"R","at":[1,3]},
+  available: ["R"],
+  pals: [{"k":"green","t":"N","at":[2,5]}],
+  enemies: [
+    {"t":"R","at":[3,4]}],
+  exit: [3,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  tips: [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
   id: "here-bishop",
   name: "Here, Bishop!",
   idea: "Bait",
-  rating: 42.5,
+  rating: 0.43,
   map: [
     "...#...",
     "#..###.",
@@ -1607,40 +1607,10 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
-  id: "horse-for-a-tower",
-  name: "Horse for a Tower",
-  idea: "Bait",
-  rating: 48.1,
-  map: [
-    ".....#.",
-    "#...#.#",
-    "...#.##",
-    "...#.#.",
-    "#..##.#",
-    ".....##",
-    "....#.."],
-  start: {"type":"N","at":[6,6]},
-  available: ["N"],
-  pals: [{"k":"green","t":"N","at":[0,1]}],
-  enemies: [
-    {"t":"R","at":[5,2]}],
-  exit: [4,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
   id: "the-greedy-queen",
   name: "The Greedy Queen",
   idea: "Bait",
-  rating: 49.3,
+  rating: 0.48,
   map: [
     "##..#..",
     "..#.#.#",
@@ -1670,7 +1640,7 @@ const WORLDS = [
   id: "the-green-present",
   name: "The Green Present",
   idea: "Bait",
-  rating: 53.6,
+  rating: 0.5,
   map: [
     ".......",
     "....#..",
@@ -1700,7 +1670,7 @@ const WORLDS = [
   id: "follow-me",
   name: "Follow Me",
   idea: "Bait",
-  rating: 61.9,
+  rating: 0.54,
   map: [
     ".....##",
     ".....##",
@@ -1730,7 +1700,7 @@ const WORLDS = [
   id: "look-over-there",
   name: "Look Over There",
   idea: "Bait",
-  rating: 63.8,
+  rating: 0.6,
   map: [
     ".#.#...",
     "##.#...",
@@ -1757,44 +1727,40 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
-  id: "stand-right-there",
-  name: "Stand Right There",
-  idea: "Blockers",
-  rating: 46.6,
+  id: "horse-for-a-tower",
+  name: "Horse for a Tower",
+  idea: "Bait",
+  rating: 0.68,
   map: [
-    "#.##.##",
-    "....#.#",
-    ".......",
-    "..##...",
-    ".......",
-    "#.#.#..",
-    "##...##"],
-  start: {"type":"B","at":[1,1]},
-  available: ["B"],
-  pals: [{"k":"purple","t":"N","at":[4,3],"left":2}],
+    ".....#.",
+    "#...#.#",
+    "...#.##",
+    "...#.#.",
+    "#..##.#",
+    ".....##",
+    "....#.."],
+  start: {"type":"N","at":[6,6]},
+  available: ["N"],
+  pals: [{"k":"green","t":"N","at":[0,1]}],
   enemies: [
-    {"t":"R","at":[2,6]}],
-  exit: [6,2],
+    {"t":"R","at":[5,2]}],
+  exit: [4,2],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+  clue: "Find the red piece that guards your way and put the green one where it can take it.",
   tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}],
-  intro: [
-    {"t":"Purple blocks","x":"Red can’t capture the purple piece and can’t see through it.","lit":["purple"]},
-    {"t":"Close the line","x":"You move purple as well. The number shows how many moves it has.","lit":["purple","watched"]},
-    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
   id: "stop-queen",
   name: "Stop, Queen!",
   idea: "Blockers",
-  rating: 48.6,
+  rating: 0.37,
   map: [
     "..##.##",
     "...####",
@@ -1818,73 +1784,17 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "the-purple-wall",
-  name: "The Purple Wall",
-  idea: "Blockers",
-  rating: 50.7,
-  map: [
-    "....#.#",
-    ".#....#",
-    "....#..",
-    "..#...#",
-    "#....##",
-    "..#....",
-    "###...#"],
-  start: {"type":"N","at":[5,6]},
-  available: ["N"],
-  pals: [{"k":"purple","t":"R","at":[6,5],"left":2}],
-  enemies: [
-    {"t":"R","at":[3,4]}],
-  exit: [1,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "a-purple-friend",
-  name: "A Purple Friend",
-  idea: "Blockers",
-  rating: 55.4,
-  map: [
-    "##...#.",
-    ".#....#",
-    "...##..",
-    "#..#...",
-    "#..#..#",
-    ".....#.",
-    "...##.."],
-  start: {"type":"R","at":[1,4]},
-  available: ["R"],
-  pals: [{"k":"purple","t":"N","at":[6,6],"left":2}],
-  enemies: [
-    {"t":"B","at":[2,6]}],
-  exit: [6,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}],
+  intro: [
+    {"t":"Purple blocks","x":"Red can’t capture the purple piece and can’t see through it.","lit":["purple"]},
+    {"t":"Close the line","x":"You move purple as well. The number shows how many moves it has.","lit":["purple","watched"]},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
   id: "the-slanted-door",
   name: "The Slanted Door",
   idea: "Blockers",
-  rating: 55.5,
+  rating: 0.4,
   map: [
     ".....#.",
     ".......",
@@ -1911,31 +1821,31 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
-  id: "close-the-curtain",
-  name: "Close the Curtain",
+  id: "a-purple-friend",
+  name: "A Purple Friend",
   idea: "Blockers",
-  rating: 56.7,
+  rating: 0.42,
   map: [
-    ".....##",
-    "..#....",
-    "#.#.#.#",
-    ".......",
-    "#.#.#.#",
-    "#...#..",
-    "#.#.#.."],
-  start: {"type":"R","at":[1,0]},
+    "##...#.",
+    ".#....#",
+    "...##..",
+    "#..#...",
+    "#..#..#",
+    ".....#.",
+    "...##.."],
+  start: {"type":"R","at":[1,4]},
   available: ["R"],
-  pals: [{"k":"purple","t":"B","at":[1,5],"left":2}],
+  pals: [{"k":"purple","t":"N","at":[6,6],"left":2}],
   enemies: [
-    {"t":"R","at":[0,3]}],
-  exit: [3,3],
+    {"t":"B","at":[2,6]}],
+  exit: [6,2],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -1944,7 +1854,7 @@ const WORLDS = [
   id: "close-the-road",
   name: "Close the Road",
   idea: "Blockers",
-  rating: 61.8,
+  rating: 0.44,
   map: [
     "#......",
     "#.####.",
@@ -1971,10 +1881,70 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
+  id: "stand-right-there",
+  name: "Stand Right There",
+  idea: "Blockers",
+  rating: 0.46,
+  map: [
+    "#.##.##",
+    "....#.#",
+    ".......",
+    "..##...",
+    ".......",
+    "#.#.#..",
+    "##...##"],
+  start: {"type":"B","at":[1,1]},
+  available: ["B"],
+  pals: [{"k":"purple","t":"N","at":[4,3],"left":2}],
+  enemies: [
+    {"t":"R","at":[2,6]}],
+  exit: [6,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "close-the-curtain",
+  name: "Close the Curtain",
+  idea: "Blockers",
+  rating: 0.53,
+  map: [
+    ".....##",
+    "..#....",
+    "#.#.#.#",
+    ".......",
+    "#.#.#.#",
+    "#...#..",
+    "#.#.#.."],
+  start: {"type":"R","at":[1,0]},
+  available: ["R"],
+  pals: [{"k":"purple","t":"B","at":[1,5],"left":2}],
+  enemies: [
+    {"t":"R","at":[0,3]}],
+  exit: [3,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
   id: "behind-the-tower",
   name: "Behind the Tower",
   idea: "Blockers",
-  rating: 63.7,
+  rating: 0.66,
   map: [
     ".##....",
     ".####..",
@@ -2001,10 +1971,40 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
+  id: "the-purple-wall",
+  name: "The Purple Wall",
+  idea: "Blockers",
+  rating: 0.7,
+  map: [
+    "....#.#",
+    ".#....#",
+    "....#..",
+    "..#...#",
+    "#....##",
+    "..#....",
+    "###...#"],
+  start: {"type":"N","at":[5,6]},
+  available: ["N"],
+  pals: [{"k":"purple","t":"R","at":[6,5],"left":2}],
+  enemies: [
+    {"t":"R","at":[3,4]}],
+  exit: [1,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
   id: "queen-on-the-run",
   name: "Queen on the Run",
   idea: "Escape the hunter",
-  rating: 45.4,
+  rating: 0.36,
   map: [
     "..#..#.",
     "..#....",
@@ -2035,68 +2035,10 @@ const WORLDS = [
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
-  id: "the-slippery-bishop",
-  name: "The Slippery Bishop",
-  idea: "Escape the hunter",
-  rating: 48.4,
-  map: [
-    "..##..#",
-    "...#...",
-    "#...#.#",
-    "...#...",
-    "#.#....",
-    ".#.#..#",
-    "#......"],
-  start: {"type":"B","at":[3,2]},
-  available: ["B"],
-  enemies: [
-    {"t":"K","at":[4,6],"hunt":true}],
-  exit: [2,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
-  id: "jump-away",
-  name: "Jump Away",
-  idea: "Escape the hunter",
-  rating: 52.4,
-  map: [
-    "..##..#",
-    "....#..",
-    "....#..",
-    "......#",
-    "##....#",
-    ".......",
-    "..#...."],
-  start: {"type":"N","at":[0,4]},
-  available: ["N"],
-  enemies: [
-    {"t":"K","at":[1,2],"hunt":true}],
-  exit: [3,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
   id: "the-hunter-wakes-up",
   name: "The Hunter Wakes Up",
   idea: "Escape the hunter",
-  rating: 53.3,
+  rating: 0.37,
   map: [
     "##......",
     "#.#.###.",
@@ -2123,10 +2065,39 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
+  id: "the-slippery-bishop",
+  name: "The Slippery Bishop",
+  idea: "Escape the hunter",
+  rating: 0.37,
+  map: [
+    "..##..#",
+    "...#...",
+    "#...#.#",
+    "...#...",
+    "#.#....",
+    ".#.#..#",
+    "#......"],
+  start: {"type":"B","at":[3,2]},
+  available: ["B"],
+  enemies: [
+    {"t":"K","at":[4,6],"hunt":true}],
+  exit: [2,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
   id: "quick-bishop",
   name: "Quick, Bishop!",
   idea: "Escape the hunter",
-  rating: 54.3,
+  rating: 0.4,
   map: [
     "#......",
     ".....#.",
@@ -2153,30 +2124,59 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "gallop-away",
-  name: "Gallop Away",
+  id: "run-rook-run",
+  name: "Run, Rook, Run",
   idea: "Escape the hunter",
-  rating: 58.1,
+  rating: 0.42,
   map: [
-    "#.#....",
-    "##...#.",
-    "#.##...",
-    "..#...#",
-    ".##.#..",
-    ".#.#...",
-    "#......"],
-  start: {"type":"N","at":[6,4]},
-  available: ["N"],
+    "##.#.#.",
+    ".......",
+    "....#.#",
+    "#...#.#",
+    ".#.....",
+    ".......",
+    "....#.."],
+  start: {"type":"R","at":[5,5]},
+  available: ["R"],
   enemies: [
-    {"t":"K","at":[3,0],"hunt":true}],
-  exit: [5,0],
+    {"t":"K","at":[4,3],"hunt":true}],
+  exit: [2,3],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "jump-away",
+  name: "Jump Away",
+  idea: "Escape the hunter",
+  rating: 0.47,
+  map: [
+    "..##..#",
+    "....#..",
+    "....#..",
+    "......#",
+    "##....#",
+    ".......",
+    "..#...."],
+  start: {"type":"N","at":[0,4]},
+  available: ["N"],
+  enemies: [
+    {"t":"K","at":[1,2],"hunt":true}],
+  exit: [3,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
@@ -2185,7 +2185,7 @@ const WORLDS = [
   id: "over-the-hedge-and-gone",
   name: "Over the Hedge and Gone",
   idea: "Escape the hunter",
-  rating: 59.4,
+  rating: 0.49,
   map: [
     ".#..##.",
     ".......",
@@ -2212,30 +2212,30 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "run-rook-run",
-  name: "Run, Rook, Run",
+  id: "gallop-away",
+  name: "Gallop Away",
   idea: "Escape the hunter",
-  rating: 62.5,
+  rating: 0.61,
   map: [
-    "##.#.#.",
-    ".......",
-    "....#.#",
-    "#...#.#",
-    ".#.....",
-    ".......",
-    "....#.."],
-  start: {"type":"R","at":[5,5]},
-  available: ["R"],
+    "#.#....",
+    "##...#.",
+    "#.##...",
+    "..#...#",
+    ".##.#..",
+    ".#.#...",
+    "#......"],
+  start: {"type":"N","at":[6,4]},
+  available: ["N"],
   enemies: [
-    {"t":"K","at":[4,3],"hunt":true}],
-  exit: [2,3],
+    {"t":"K","at":[3,0],"hunt":true}],
+  exit: [5,0],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+    {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
@@ -2244,7 +2244,7 @@ const WORLDS = [
   id: "best-friends",
   name: "Best Friends",
   idea: "Working together",
-  rating: 39.1,
+  rating: 0.42,
   map: [
     "...#...",
     "##.#.##",
@@ -2278,7 +2278,7 @@ const WORLDS = [
   id: "tower-and-friend",
   name: "Tower and Friend",
   idea: "Working together",
-  rating: 40.7,
+  rating: 0.42,
   map: [
     "....#..",
     "#.##...",
@@ -2308,7 +2308,7 @@ const WORLDS = [
   id: "help-from-a-horse",
   name: "Help from a Horse",
   idea: "Working together",
-  rating: 44.2,
+  rating: 0.44,
   map: [
     ".......",
     "###...#",
@@ -2335,10 +2335,40 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
+  id: "twin-towers-in-the-garden",
+  name: "Twin Towers in the Garden",
+  idea: "Working together",
+  rating: 0.45,
+  map: [
+    "..#..#.",
+    "..#....",
+    "....#..",
+    ".#.#.##",
+    "##.....",
+    ".....##",
+    "#....#."],
+  start: {"type":"R","at":[5,1]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"R","at":[0,6]}],
+  enemies: [
+    {"t":"N","at":[2,6]}],
+  exit: [4,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+},
+{
   id: "hand-in-hand",
   name: "Hand in Hand",
   idea: "Working together",
-  rating: 55.3,
+  rating: 0.49,
   map: [
     ".#..###",
     "#.....#",
@@ -2368,7 +2398,7 @@ const WORLDS = [
   id: "you-go-i-follow",
   name: "You Go, I Follow",
   idea: "Working together",
-  rating: 55.7,
+  rating: 0.49,
   map: [
     ".....#.",
     ".##....",
@@ -2398,7 +2428,7 @@ const WORLDS = [
   id: "a-little-teamwork",
   name: "A Little Teamwork",
   idea: "Working together",
-  rating: 56.8,
+  rating: 0.55,
   map: [
     ".#.#.#.",
     ".......",
@@ -2428,7 +2458,7 @@ const WORLDS = [
   id: "two-by-two",
   name: "Two by Two",
   idea: "Working together",
-  rating: 60.1,
+  rating: 0.6,
   map: [
     ".......",
     "#...##.",
@@ -2455,40 +2485,10 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
-  id: "twin-towers-in-the-garden",
-  name: "Twin Towers in the Garden",
-  idea: "Working together",
-  rating: 61.8,
-  map: [
-    "..#..#.",
-    "..#....",
-    "....#..",
-    ".#.#.##",
-    "##.....",
-    ".....##",
-    "#....#."],
-  start: {"type":"R","at":[5,1]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"R","at":[0,6]}],
-  enemies: [
-    {"t":"N","at":[2,6]}],
-  exit: [4,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
-},
-{
   id: "stop-king",
   name: "Stop, King!",
   idea: "The running king",
-  rating: 34.1,
+  rating: 0.32,
   map: [
     "...#...#",
     "####....",
@@ -2519,7 +2519,7 @@ const WORLDS = [
   id: "the-kings-errand",
   name: "The King’s Errand",
   idea: "The running king",
-  rating: 37.6,
+  rating: 0.33,
   map: [
     "#...#..#",
     "....####",
@@ -2550,7 +2550,7 @@ const WORLDS = [
   id: "a-bishop-in-ambush",
   name: "A Bishop in Ambush",
   idea: "The running king",
-  rating: 40.8,
+  rating: 0.37,
   map: [
     "..#.#...",
     "#..#..#.",
@@ -2581,7 +2581,7 @@ const WORLDS = [
   id: "horse-against-king",
   name: "Horse Against King",
   idea: "The running king",
-  rating: 42.3,
+  rating: 0.38,
   map: [
     ".#....#.",
     "#...#..#",
@@ -2612,7 +2612,7 @@ const WORLDS = [
   id: "jump-in-front",
   name: "Jump in Front",
   idea: "The running king",
-  rating: 42.9,
+  rating: 0.38,
   map: [
     "#...####",
     "...#...#",
@@ -2643,7 +2643,7 @@ const WORLDS = [
   id: "the-queen-is-faster",
   name: "The Queen Is Faster",
   idea: "The running king",
-  rating: 47.4,
+  rating: 0.38,
   map: [
     "..#...#.",
     "#.#.....",
@@ -2674,7 +2674,7 @@ const WORLDS = [
   id: "wait-in-the-corner",
   name: "Wait in the Corner",
   idea: "The running king",
-  rating: 53.3,
+  rating: 0.43,
   map: [
     "...####.",
     "..##.#..",
@@ -2705,7 +2705,7 @@ const WORLDS = [
   id: "the-queen-catches",
   name: "The Queen Catches",
   idea: "The running king",
-  rating: 58.5,
+  rating: 0.46,
   map: [
     "##.....#",
     ".##...#.",
@@ -2736,7 +2736,7 @@ const WORLDS = [
   id: "the-back-row",
   name: "The Back Row",
   idea: "Checkmate",
-  rating: 25.9,
+  rating: 0.22,
   map: [
     "#......",
     ".......",
@@ -2773,7 +2773,7 @@ const WORLDS = [
   id: "locked-in",
   name: "Locked In",
   idea: "Checkmate",
-  rating: 27.6,
+  rating: 0.23,
   map: [
     "#......",
     ".......",
@@ -2806,7 +2806,7 @@ const WORLDS = [
   id: "two-rooks",
   name: "Two Rooks",
   idea: "Checkmate",
-  rating: 36.4,
+  rating: 0.28,
   map: [
     "......",
     ".##...",
@@ -2836,7 +2836,7 @@ const WORLDS = [
   id: "queen-and-bishop",
   name: "Queen and Bishop",
   idea: "Checkmate",
-  rating: 41,
+  rating: 0.3,
   map: [
     ".###.#.",
     "..#.#..",
@@ -2864,72 +2864,10 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "queen-and-rook",
-  name: "Queen and Rook",
-  idea: "Checkmate",
-  rating: 45.2,
-  map: [
-    ".#.#.#.",
-    "###.#..",
-    ".....##",
-    "....#..",
-    ".....#.",
-    "....###",
-    "..#.##."],
-  start: {"type":"Q","at":[2,4]},
-  available: ["Q"],
-  pals: [{"k":"blue","t":"R","at":[1,5]}],
-  enemies: [
-    {"t":"K","at":[0,4]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win with only one check","maxChecks":1},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "queen-and-king",
-  name: "Queen and King",
-  idea: "Checkmate",
-  rating: 45.7,
-  map: [
-    "#..#.#.",
-    "...#..#",
-    "....#..",
-    "....#..",
-    "....#..",
-    ".....#.",
-    "#...###"],
-  start: {"type":"Q","at":[0,6]},
-  available: ["Q"],
-  pals: [{"k":"blue","t":"K","at":[4,5]}],
-  enemies: [
-    {"t":"K","at":[0,4]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
   id: "two-at-the-back",
   name: "Two at the Back",
   idea: "Checkmate",
-  rating: 48.7,
+  rating: 0.34,
   map: [
     ".#...##",
     ".......",
@@ -2960,10 +2898,72 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
+  id: "queen-and-rook",
+  name: "Queen and Rook",
+  idea: "Checkmate",
+  rating: 0.41,
+  map: [
+    ".#.#.#.",
+    "###.#..",
+    ".....##",
+    "....#..",
+    ".....#.",
+    "....###",
+    "..#.##."],
+  start: {"type":"Q","at":[2,4]},
+  available: ["Q"],
+  pals: [{"k":"blue","t":"R","at":[1,5]}],
+  enemies: [
+    {"t":"K","at":[0,4]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win with only one check","maxChecks":1},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "queen-and-king",
+  name: "Queen and King",
+  idea: "Checkmate",
+  rating: 0.42,
+  map: [
+    "#..#.#.",
+    "...#..#",
+    "....#..",
+    "....#..",
+    "....#..",
+    ".....#.",
+    "#...###"],
+  start: {"type":"Q","at":[0,6]},
+  available: ["Q"],
+  pals: [{"k":"blue","t":"K","at":[4,5]}],
+  enemies: [
+    {"t":"K","at":[0,4]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
   id: "queen-and-knight",
   name: "Queen and Knight",
   idea: "Checkmate",
-  rating: 55.4,
+  rating: 0.46,
   map: [
     ".#..#.#",
     "###.###",
@@ -2994,7 +2994,7 @@ const WORLDS = [
   id: "the-sleeping-lamp",
   name: "The Sleeping Lamp",
   idea: "Lanterns and statues",
-  rating: 42,
+  rating: 0.36,
   map: [
     "..#....",
     "###....",
@@ -3021,15 +3021,49 @@ const WORLDS = [
   tips: [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}],
   intro: [
-    {"t":"Lanterns","x":"A lantern shines along the lines its piece moves on. A red piece in the light disappears.","lit":["lamp","light"]},
-    {"t":"Clear the light","x":"Statues and other pieces block the light. Move or push the one that is in the way.","lit":["lamp","statue"]},
+    {"t":"A lantern","x":"A lantern sees like the piece inside it, here a bishop. Every red piece in its light disappears.","lit":["lamp","light"]},
+    {"t":"Something is in the way","x":"This statue blocks the light. Behind it stands the rook that guards your gate.","lit":["statue","foes"]},
+    {"t":"Push the statue","x":"Follow the arrows and slide into the statue.","goal":{"pushes":1}},
+    {"t":"Step aside","x":"Now you are standing in the light yourself. Move out of the way.","goal":{"foes":0},"to":[1,5]},
+    {"t":"Gone","x":"The light reached the rook, and it disappeared.","lit":["lamp","light"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
+},
+{
+  id: "a-little-light",
+  name: "A Little Light",
+  idea: "Lanterns and statues",
+  rating: 0.37,
+  map: [
+    ".....##",
+    ".#.#.##",
+    "#.#...#",
+    ".#.#.#.",
+    "..##..#",
+    "####.##",
+    "......."],
+  start: {"type":"R","at":[6,1]},
+  available: ["R"],
+  lamps: [{"t":"R","at":[2,5]}],
+  statues: [{"t":"P","at":[2,4]}],
+  enemies: [
+    {"t":"N","at":[2,3]}],
+  exit: [4,4],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Follow the light until it stops. Move that piece out of the way.",
+  tips: [
+    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
 {
   id: "night-light",
   name: "Night Light",
   idea: "Lanterns and statues",
-  rating: 46.1,
+  rating: 0.4,
   map: [
     ".#.#.##",
     "#...##.",
@@ -3058,78 +3092,10 @@ const WORLDS = [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
 {
-  id: "first-light",
-  name: "First Light",
-  idea: "Lanterns and statues",
-  rating: 46.7,
-  map: [
-    "....#.",
-    ".#...#",
-    "##.#.#",
-    "###...",
-    "...#..",
-    ".##..#"],
-  start: {"type":"R","at":[2,2]},
-  available: ["R"],
-  lamps: [{"t":"R","at":[3,3]}],
-  statues: [{"t":"N","at":[3,4]}],
-  enemies: [
-    {"t":"B","at":[3,5]}],
-  exit: [1,3],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Get above the statue and push it down.",
-  tips: [
-    {"when":{},"text":"You block the light too. After pushing the statue away, step aside so the lantern can shine."}],
-  intro: [
-    {"t":"A lantern","x":"A lantern sees like the piece inside it, here a rook. Every red piece in its light disappears.","lit":["lamp","light"]},
-    {"t":"Something is in the way","x":"This statue blocks the light. Behind it stands the bishop that guards your gate.","lit":["statue","foes"]},
-    {"t":"Push the statue","x":"Follow the arrows and slide into the statue.","goal":{"pushes":1}},
-    {"t":"Step aside","x":"Now you are standing in the light yourself. Move out of the way.","goal":{"foes":0}},
-    {"t":"Gone","x":"The light reached the bishop, and it disappeared.","lit":["lamp","light"]},
-    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
-},
-{
-  id: "a-little-light",
-  name: "A Little Light",
-  idea: "Lanterns and statues",
-  rating: 47.6,
-  map: [
-    ".....##",
-    ".#.#.##",
-    "#.#...#",
-    ".#.#.#.",
-    "..##..#",
-    "####.##",
-    "......."],
-  start: {"type":"R","at":[6,1]},
-  available: ["R"],
-  lamps: [{"t":"R","at":[2,5]}],
-  statues: [{"t":"P","at":[2,4]}],
-  enemies: [
-    {"t":"N","at":[2,3]}],
-  exit: [4,4],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
-  tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
-},
-{
   id: "push-for-light",
   name: "Push for Light",
   idea: "Lanterns and statues",
-  rating: 49.1,
+  rating: 0.45,
   map: [
     "...#.#.",
     "......#",
@@ -3157,10 +3123,72 @@ const WORLDS = [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
 {
+  id: "first-light",
+  name: "First Light",
+  idea: "Lanterns and statues",
+  rating: 0.46,
+  map: [
+    "....#.",
+    ".#...#",
+    "##.#.#",
+    "###...",
+    "...#..",
+    ".##..#"],
+  start: {"type":"R","at":[2,2]},
+  available: ["R"],
+  lamps: [{"t":"R","at":[3,3]}],
+  statues: [{"t":"N","at":[3,4]}],
+  enemies: [
+    {"t":"B","at":[3,5]}],
+  exit: [1,3],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Get above the statue and push it down.",
+  tips: [
+    {"when":{},"text":"You block the light too. After pushing the statue away, step aside so the lantern can shine."}]
+},
+{
+  id: "who-turned-on-the-light",
+  name: "Who Turned On the Light?",
+  idea: "Lanterns and statues",
+  rating: 0.47,
+  map: [
+    "#..#...",
+    ".......",
+    ".......",
+    "#..#...",
+    ".###...",
+    "##.....",
+    "#......"],
+  start: {"type":"R","at":[4,4]},
+  available: ["R"],
+  lamps: [{"t":"B","at":[5,6]}],
+  statues: [{"t":"P","at":[3,4]}],
+  enemies: [
+    {"t":"R","at":[0,1]},
+    {"t":"N","at":[4,0]}],
+  exit: [1,1],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Follow the light until it stops. Move that piece out of the way.",
+  tips: [
+    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+},
+{
   id: "the-towers-lantern",
   name: "The Tower’s Lantern",
   idea: "Lanterns and statues",
-  rating: 57.8,
+  rating: 0.47,
   map: [
     ".#.###.",
     ".#..#.#",
@@ -3191,7 +3219,7 @@ const WORLDS = [
   id: "into-the-glow",
   name: "Into the Glow",
   idea: "Lanterns and statues",
-  rating: 58.7,
+  rating: 0.7,
   map: [
     "..##..",
     "...##.",
@@ -3218,240 +3246,14 @@ const WORLDS = [
   clue: "Bring the green rook to a glowing tile that the red knight can jump to.",
   tips: [
     {"when":{},"text":"A red piece that takes bait on a glowing tile walks straight into the light."}]
-},
-{
-  id: "who-turned-on-the-light",
-  name: "Who Turned On the Light?",
-  idea: "Lanterns and statues",
-  rating: 63.1,
-  map: [
-    "#..#...",
-    ".......",
-    ".......",
-    "#..#...",
-    ".###...",
-    "##.....",
-    "#......"],
-  start: {"type":"R","at":[4,4]},
-  available: ["R"],
-  lamps: [{"t":"B","at":[5,6]}],
-  statues: [{"t":"P","at":[3,4]}],
-  enemies: [
-    {"t":"R","at":[0,1]},
-    {"t":"N","at":[4,0]}],
-  exit: [1,1],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
-  tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 }
 ]},
 { name: "Intermediate", look: 1, parts: ["Mazes","Golden stars","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
 {
-  id: "the-big-hedge-maze",
-  name: "The Big Hedge Maze",
-  idea: "Mazes",
-  rating: 66.2,
-  map: [
-    ".#.......",
-    "...##.#..",
-    "...#...#.",
-    "..##.#.#.",
-    "...#.#.#.",
-    "##...#.#.",
-    "...#.....",
-    ".#.###.#.",
-    ".......#."],
-  start: {"type":"R","at":[8,4]},
-  available: ["R"],
-  gems: [[5,6]],
-  enemies: [
-    {"t":"N","at":[7,8]},
-    {"t":"B","at":[8,3]}],
-  exit: [0,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "the-hedge-labyrinth",
-  name: "The Hedge Labyrinth",
-  idea: "Mazes",
-  rating: 66.9,
-  map: [
-    ".##...#..",
-    "...#.#.#.",
-    ".#..###..",
-    "##.#...#.",
-    "#...#....",
-    "##.#.....",
-    ".#.....#.",
-    "##.......",
-    "##......."],
-  start: {"type":"R","at":[1,1]},
-  available: ["R"],
-  gems: [[4,3]],
-  enemies: [
-    {"t":"B","at":[3,2]},
-    {"t":"N","at":[2,0]}],
-  exit: [5,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "crooked-lanes",
-  name: "Crooked Lanes",
-  idea: "Mazes",
-  rating: 73.7,
-  map: [
-    "..#.....",
-    "....#..#",
-    "#.#.#.#.",
-    "........",
-    "..#....#",
-    "#.#.....",
-    ".##.#.#.",
-    "#..###.."],
-  start: {"type":"B","at":[6,3]},
-  available: ["B"],
-  gems: [[4,1]],
-  enemies: [
-    {"t":"R","at":[0,7]}],
-  exit: [0,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "hoofprints",
-  name: "Hoofprints",
-  idea: "Mazes",
-  rating: 76.9,
-  map: [
-    "#...#..#",
-    ".#......",
-    "##......",
-    ".......#",
-    "#....#..",
-    "......#.",
-    ".......#",
-    "##.....#"],
-  start: {"type":"N","at":[7,6]},
-  available: ["N"],
-  gems: [[6,4]],
-  enemies: [
-    {"t":"R","at":[2,6]},
-    {"t":"N","at":[1,3]}],
-  exit: [2,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "stepping-stones",
-  name: "Stepping Stones",
-  idea: "Mazes",
-  rating: 78,
-  map: [
-    "##..##..",
-    ".#....#.",
-    "#....#..",
-    "..#.....",
-    ".#......",
-    "........",
-    "#.#.....",
-    "......#."],
-  start: {"type":"N","at":[6,4]},
-  available: ["N"],
-  gems: [[3,7]],
-  enemies: [
-    {"t":"R","at":[3,0]},
-    {"t":"B","at":[1,2]}],
-  exit: [2,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "the-slanted-labyrinth",
-  name: "The Slanted Labyrinth",
-  idea: "Mazes",
-  rating: 84.2,
-  map: [
-    "#.##..#..",
-    "...#.#.#.",
-    "........#",
-    ".#.#...#.",
-    "..##..###",
-    ".#.....#.",
-    "........#",
-    "...#.#.#.",
-    "....#.#.#"],
-  start: {"type":"B","at":[3,4]},
-  available: ["B"],
-  gems: [[5,8]],
-  enemies: [
-    {"t":"N","at":[1,4]},
-    {"t":"R","at":[2,6]}],
-  exit: [3,8],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
   id: "the-queens-detour",
   name: "The Queen’s Detour",
   idea: "Mazes",
-  rating: 86.6,
+  rating: 0.65,
   map: [
     "#.....##",
     "#.#..##.",
@@ -3480,10 +3282,41 @@ const WORLDS = [
     {"when":{},"text":"Find your own way to the gate. There is more than one."}]
 },
 {
+  id: "crooked-lanes",
+  name: "Crooked Lanes",
+  idea: "Mazes",
+  rating: 0.7,
+  map: [
+    "..#.....",
+    "....#..#",
+    "#.#.#.#.",
+    "........",
+    "..#....#",
+    "#.#.....",
+    ".##.#.#.",
+    "#..###.."],
+  start: {"type":"B","at":[6,3]},
+  available: ["B"],
+  gems: [[4,1]],
+  enemies: [
+    {"t":"R","at":[0,7]}],
+  exit: [0,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
   id: "the-queens-shortcut",
   name: "The Queen’s Shortcut",
   idea: "Mazes",
-  rating: 89.4,
+  rating: 0.77,
   map: [
     "##.#.....",
     "...##...#",
@@ -3513,10 +3346,173 @@ const WORLDS = [
     {"when":{},"text":"Find your own way to the gate. There is more than one."}]
 },
 {
+  id: "the-big-hedge-maze",
+  name: "The Big Hedge Maze",
+  idea: "Mazes",
+  rating: 0.78,
+  map: [
+    ".#.......",
+    "...##.#..",
+    "...#...#.",
+    "..##.#.#.",
+    "...#.#.#.",
+    "##...#.#.",
+    "...#.....",
+    ".#.###.#.",
+    ".......#."],
+  start: {"type":"R","at":[8,4]},
+  available: ["R"],
+  gems: [[5,6]],
+  enemies: [
+    {"t":"N","at":[7,8]},
+    {"t":"B","at":[8,3]}],
+  exit: [0,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
+  id: "the-slanted-labyrinth",
+  name: "The Slanted Labyrinth",
+  idea: "Mazes",
+  rating: 0.78,
+  map: [
+    "#.##..#..",
+    "...#.#.#.",
+    "........#",
+    ".#.#...#.",
+    "..##..###",
+    ".#.....#.",
+    "........#",
+    "...#.#.#.",
+    "....#.#.#"],
+  start: {"type":"B","at":[3,4]},
+  available: ["B"],
+  gems: [[5,8]],
+  enemies: [
+    {"t":"N","at":[1,4]},
+    {"t":"R","at":[2,6]}],
+  exit: [3,8],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
+  id: "the-hedge-labyrinth",
+  name: "The Hedge Labyrinth",
+  idea: "Mazes",
+  rating: 0.8,
+  map: [
+    ".##...#..",
+    "...#.#.#.",
+    ".#..###..",
+    "##.#...#.",
+    "#...#....",
+    "##.#.....",
+    ".#.....#.",
+    "##.......",
+    "##......."],
+  start: {"type":"R","at":[1,1]},
+  available: ["R"],
+  gems: [[4,3]],
+  enemies: [
+    {"t":"B","at":[3,2]},
+    {"t":"N","at":[2,0]}],
+  exit: [5,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
+  id: "stepping-stones",
+  name: "Stepping Stones",
+  idea: "Mazes",
+  rating: 0.87,
+  map: [
+    "##..##..",
+    ".#....#.",
+    "#....#..",
+    "..#.....",
+    ".#......",
+    "........",
+    "#.#.....",
+    "......#."],
+  start: {"type":"N","at":[6,4]},
+  available: ["N"],
+  gems: [[3,7]],
+  enemies: [
+    {"t":"R","at":[3,0]},
+    {"t":"B","at":[1,2]}],
+  exit: [2,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
+  id: "hoofprints",
+  name: "Hoofprints",
+  idea: "Mazes",
+  rating: 0.89,
+  map: [
+    "#...#..#",
+    ".#......",
+    "##......",
+    ".......#",
+    "#....#..",
+    "......#.",
+    ".......#",
+    "##.....#"],
+  start: {"type":"N","at":[7,6]},
+  available: ["N"],
+  gems: [[6,4]],
+  enemies: [
+    {"t":"R","at":[2,6]},
+    {"t":"N","at":[1,3]}],
+  exit: [2,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
   id: "stars-in-the-hedges",
   name: "Stars in the Hedges",
   idea: "Golden stars",
-  rating: 68.7,
+  rating: 0.57,
   map: [
     "........",
     "....####",
@@ -3545,42 +3541,10 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
-  id: "the-star-path",
-  name: "The Star Path",
-  idea: "Golden stars",
-  rating: 69.1,
-  map: [
-    "..#.##..",
-    "...#....",
-    "......##",
-    "#..#....",
-    "#....#.#",
-    ".#..##..",
-    "...##.#.",
-    "..##..##"],
-  start: {"type":"B","at":[1,2]},
-  available: ["B"],
-  gems: [[3,2],[4,3],[5,0],[2,5]],
-  enemies: [
-    {"t":"R","at":[2,1]}],
-  exit: [0,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  locked: true,
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
-  tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
-},
-{
   id: "star-shopping",
   name: "Star Shopping",
   idea: "Golden stars",
-  rating: 70.7,
+  rating: 0.59,
   map: [
     ".#######",
     "........",
@@ -3609,64 +3573,33 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
-  id: "the-star-round",
-  name: "The Star Round",
+  id: "the-star-path",
+  name: "The Star Path",
   idea: "Golden stars",
-  rating: 74.6,
+  rating: 0.61,
   map: [
-    ".#..#..#",
-    "....#.#.",
-    "#.....#.",
-    "....##.#",
-    ".#...###",
-    "#..#...#",
-    ".#......",
-    "..#.#..#"],
-  start: {"type":"N","at":[7,1]},
-  available: ["N"],
-  gems: [[4,3],[1,1],[1,7],[5,2],[6,3]],
+    "..#.##..",
+    "...#....",
+    "......##",
+    "#..#....",
+    "#....#.#",
+    ".#..##..",
+    "...##.#.",
+    "..##..##"],
+  start: {"type":"B","at":[1,2]},
+  available: ["B"],
+  gems: [[3,2],[4,3],[5,0],[2,5]],
   enemies: [
-    {"t":"R","at":[5,4]}],
-  exit: [4,4],
+    {"t":"R","at":[2,1]}],
+  exit: [0,7],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   locked: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 20 moves or fewer","maxMoves":20},
-    {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
-  tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
-},
-{
-  id: "five-jumps-for-five",
-  name: "Five Jumps for Five",
-  idea: "Golden stars",
-  rating: 80.2,
-  map: [
-    "#......",
-    "#..#...",
-    "#...#.#",
-    ".......",
-    ".......",
-    "....#..",
-    "..#...."],
-  start: {"type":"N","at":[5,6]},
-  available: ["N"],
-  gems: [[4,5],[1,4],[3,1],[3,6],[5,3]],
-  enemies: [
-    {"t":"B","at":[6,0]}],
-  exit: [2,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  locked: true,
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
-    {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
+    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
   tips: [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
@@ -3675,7 +3608,7 @@ const WORLDS = [
   id: "a-handful-of-stars",
   name: "A Handful of Stars",
   idea: "Golden stars",
-  rating: 84.9,
+  rating: 0.82,
   map: [
     "#....#..",
     "...##.#.",
@@ -3707,7 +3640,7 @@ const WORLDS = [
   id: "a-crown-of-stars",
   name: "A Crown of Stars",
   idea: "Golden stars",
-  rating: 91.7,
+  rating: 0.83,
   map: [
     "..#...##",
     "#.......",
@@ -3740,7 +3673,7 @@ const WORLDS = [
   id: "the-royal-collection",
   name: "The Royal Collection",
   idea: "Golden stars",
-  rating: 93.2,
+  rating: 1.04,
   map: [
     ".#....#.",
     ".....##.",
@@ -3770,10 +3703,73 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
+  id: "five-jumps-for-five",
+  name: "Five Jumps for Five",
+  idea: "Golden stars",
+  rating: 1.16,
+  map: [
+    "#......",
+    "#..#...",
+    "#...#.#",
+    ".......",
+    ".......",
+    "....#..",
+    "..#...."],
+  start: {"type":"N","at":[5,6]},
+  available: ["N"],
+  gems: [[4,5],[1,4],[3,1],[3,6],[5,3]],
+  enemies: [
+    {"t":"B","at":[6,0]}],
+  exit: [2,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  locked: true,
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
+  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  tips: [
+    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+},
+{
+  id: "the-star-round",
+  name: "The Star Round",
+  idea: "Golden stars",
+  rating: 1.22,
+  map: [
+    ".#..#..#",
+    "....#.#.",
+    "#.....#.",
+    "....##.#",
+    ".#...###",
+    "#..#...#",
+    ".#......",
+    "..#.#..#"],
+  start: {"type":"N","at":[7,1]},
+  available: ["N"],
+  gems: [[4,3],[1,1],[1,7],[5,2],[6,3]],
+  enemies: [
+    {"t":"R","at":[5,4]}],
+  exit: [4,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  locked: true,
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 20 moves or fewer","maxMoves":20},
+    {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
+  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  tips: [
+    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+},
+{
   id: "up-the-stairs",
   name: "Up the Stairs",
   idea: "Pawn adventures",
-  rating: 68.4,
+  rating: 0.66,
   map: [
     "....#.",
     ".#..#.",
@@ -3802,43 +3798,10 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
-  id: "the-slalom",
-  name: "The Slalom",
-  idea: "Pawn adventures",
-  rating: 71,
-  map: [
-    ".#...#",
-    "#.##.#",
-    ".#.#.#",
-    "......",
-    "#.....",
-    ".##.#.",
-    "......",
-    "#..###"],
-  start: {"type":"P","at":[7,1]},
-  available: ["P"],
-  enemies: [
-    {"t":"N","at":[4,4]},
-    {"t":"R","at":[6,2]},
-    {"t":"N","at":[5,3]}],
-  exit: [1,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
   id: "three-in-a-row",
   name: "Three in a Row",
   idea: "Pawn adventures",
-  rating: 71.1,
+  rating: 0.71,
   map: [
     "..#..#",
     "#.....",
@@ -3871,7 +3834,7 @@ const WORLDS = [
   id: "tower-climber",
   name: "Tower Climber",
   idea: "Pawn adventures",
-  rating: 77.1,
+  rating: 0.72,
   map: [
     ".#.##.",
     "...#.#",
@@ -3901,10 +3864,43 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
+  id: "the-slalom",
+  name: "The Slalom",
+  idea: "Pawn adventures",
+  rating: 0.75,
+  map: [
+    ".#...#",
+    "#.##.#",
+    ".#.#.#",
+    "......",
+    "#.....",
+    ".##.#.",
+    "......",
+    "#..###"],
+  start: {"type":"P","at":[7,1]},
+  available: ["P"],
+  enemies: [
+    {"t":"N","at":[4,4]},
+    {"t":"R","at":[6,2]},
+    {"t":"N","at":[5,3]}],
+  exit: [1,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
   id: "which-way-up",
   name: "Which Way Up?",
   idea: "Pawn adventures",
-  rating: 77.2,
+  rating: 0.77,
   map: [
     "......",
     ".#..#.",
@@ -3937,7 +3933,7 @@ const WORLDS = [
   id: "a-friend-for-the-pawn",
   name: "A Friend for the Pawn",
   idea: "Pawn adventures",
-  rating: 81.2,
+  rating: 0.77,
   map: [
     "#....#",
     "#..###",
@@ -3967,44 +3963,10 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
-  id: "the-brave-climb",
-  name: "The Brave Climb",
-  idea: "Pawn adventures",
-  rating: 87.4,
-  map: [
-    ".#..##",
-    ".#..#.",
-    ".#....",
-    ".#....",
-    ".###.#",
-    "..#...",
-    "..#...",
-    ".#...."],
-  start: {"type":"P","at":[7,5]},
-  available: ["P"],
-  enemies: [
-    {"t":"R","at":[3,3]},
-    {"t":"N","at":[6,4]},
-    {"t":"N","at":[2,4]},
-    {"t":"N","at":[1,3]}],
-  exit: [5,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
   id: "the-busy-pawn",
   name: "The Busy Pawn",
   idea: "Pawn adventures",
-  rating: 102,
+  rating: 0.83,
   map: [
     "##....",
     ".....#",
@@ -4035,10 +3997,44 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
+  id: "the-brave-climb",
+  name: "The Brave Climb",
+  idea: "Pawn adventures",
+  rating: 0.87,
+  map: [
+    ".#..##",
+    ".#..#.",
+    ".#....",
+    ".#....",
+    ".###.#",
+    "..#...",
+    "..#...",
+    ".#...."],
+  start: {"type":"P","at":[7,5]},
+  available: ["P"],
+  enemies: [
+    {"t":"R","at":[3,3]},
+    {"t":"N","at":[6,4]},
+    {"t":"N","at":[2,4]},
+    {"t":"N","at":[1,3]}],
+  exit: [5,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
   id: "clear-the-table",
   name: "Clear the Table",
   idea: "Capture them all",
-  rating: 58.7,
+  rating: 0.5,
   map: [
     ".#####.",
     ".##....",
@@ -4071,7 +4067,7 @@ const WORLDS = [
   id: "the-buffet",
   name: "The Buffet",
   idea: "Capture them all",
-  rating: 66.8,
+  rating: 0.51,
   map: [
     "#####..",
     "##...##",
@@ -4101,76 +4097,10 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
-  id: "who-goes-first",
-  name: "Who Goes First?",
-  idea: "Capture them all",
-  rating: 72.9,
-  map: [
-    ".#...#.",
-    ".#.....",
-    ".....#.",
-    "#......",
-    ".......",
-    "...#...",
-    ".#...##"],
-  start: {"type":"N","at":[6,3]},
-  available: ["N"],
-  enemies: [
-    {"t":"R","at":[2,4]},
-    {"t":"B","at":[2,0]},
-    {"t":"P","at":[4,4]},
-    {"t":"P","at":[1,4]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "clear",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Start with a piece that no other red piece protects.",
-  tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
-},
-{
-  id: "pawns-with-a-tower",
-  name: "Pawns with a Tower",
-  idea: "Capture them all",
-  rating: 74.8,
-  map: [
-    "...#.#.",
-    "#......",
-    ".......",
-    "#......",
-    "...#...",
-    "..#...#",
-    "...#.#."],
-  start: {"type":"B","at":[5,3]},
-  available: ["B"],
-  enemies: [
-    {"t":"R","at":[0,6]},
-    {"t":"P","at":[2,6]},
-    {"t":"P","at":[5,1]},
-    {"t":"P","at":[0,2]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "clear",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Start with a piece that no other red piece protects.",
-  tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
-},
-{
   id: "no-leftovers",
   name: "No Leftovers",
   idea: "Capture them all",
-  rating: 79.4,
+  rating: 0.62,
   map: [
     "#.#....",
     ".#.#.#.",
@@ -4200,24 +4130,25 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
-  id: "the-bishop-brothers",
-  name: "The Bishop Brothers",
+  id: "pawns-with-a-tower",
+  name: "Pawns with a Tower",
   idea: "Capture them all",
-  rating: 84,
+  rating: 0.63,
   map: [
+    "...#.#.",
     "#......",
-    "##.....",
     ".......",
-    "..#....",
     "#......",
-    "###...#",
-    "#...#.."],
-  start: {"type":"N","at":[5,5]},
-  available: ["N"],
+    "...#...",
+    "..#...#",
+    "...#.#."],
+  start: {"type":"B","at":[5,3]},
+  available: ["B"],
   enemies: [
-    {"t":"R","at":[6,6]},
-    {"t":"B","at":[4,1]},
-    {"t":"B","at":[6,1]}],
+    {"t":"R","at":[0,6]},
+    {"t":"P","at":[2,6]},
+    {"t":"P","at":[5,1]},
+    {"t":"P","at":[0,2]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -4225,8 +4156,40 @@ const WORLDS = [
   goal: "clear",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Start with a piece that no other red piece protects.",
+  tips: [
+    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+},
+{
+  id: "two-towers-down",
+  name: "Two Towers Down",
+  idea: "Capture them all",
+  rating: 0.67,
+  map: [
+    "..#..#.",
+    "......#",
+    "..#..##",
+    "...##.#",
+    "...#...",
+    ".#.##..",
+    "..##..."],
+  start: {"type":"Q","at":[6,0]},
+  available: ["Q"],
+  enemies: [
+    {"t":"R","at":[4,4]},
+    {"t":"R","at":[0,3]},
+    {"t":"N","at":[5,5]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "clear",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start with a piece that no other red piece protects.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
@@ -4235,7 +4198,7 @@ const WORLDS = [
   id: "dinner-for-one",
   name: "Dinner for One",
   idea: "Capture them all",
-  rating: 85.7,
+  rating: 0.71,
   map: [
     "..##...",
     "#..##..",
@@ -4265,24 +4228,24 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
-  id: "two-towers-down",
-  name: "Two Towers Down",
+  id: "the-bishop-brothers",
+  name: "The Bishop Brothers",
   idea: "Capture them all",
-  rating: 89.1,
+  rating: 0.81,
   map: [
-    "..#..#.",
-    "......#",
-    "..#..##",
-    "...##.#",
-    "...#...",
-    ".#.##..",
-    "..##..."],
-  start: {"type":"Q","at":[6,0]},
-  available: ["Q"],
+    "#......",
+    "##.....",
+    ".......",
+    "..#....",
+    "#......",
+    "###...#",
+    "#...#.."],
+  start: {"type":"N","at":[5,5]},
+  available: ["N"],
   enemies: [
-    {"t":"R","at":[4,4]},
-    {"t":"R","at":[0,3]},
-    {"t":"N","at":[5,5]}],
+    {"t":"R","at":[6,6]},
+    {"t":"B","at":[4,1]},
+    {"t":"B","at":[6,1]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -4290,8 +4253,41 @@ const WORLDS = [
   goal: "clear",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+    {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Start with a piece that no other red piece protects.",
+  tips: [
+    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+},
+{
+  id: "who-goes-first",
+  name: "Who Goes First?",
+  idea: "Capture them all",
+  rating: 0.86,
+  map: [
+    ".#...#.",
+    ".#.....",
+    ".....#.",
+    "#......",
+    ".......",
+    "...#...",
+    ".#...##"],
+  start: {"type":"N","at":[6,3]},
+  available: ["N"],
+  enemies: [
+    {"t":"R","at":[2,4]},
+    {"t":"B","at":[2,0]},
+    {"t":"P","at":[4,4]},
+    {"t":"P","at":[1,4]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "clear",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Start with a piece that no other red piece protects.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
@@ -4300,7 +4296,7 @@ const WORLDS = [
   id: "quick-change",
   name: "Quick Change",
   idea: "Changing piece",
-  rating: 64.2,
+  rating: 0.5,
   map: [
     ".......#",
     ".....##.",
@@ -4331,7 +4327,7 @@ const WORLDS = [
   id: "a-tower-in-the-pocket",
   name: "A Tower in the Pocket",
   idea: "Changing piece",
-  rating: 75.9,
+  rating: 0.53,
   map: [
     "#.#.....",
     "#...#..#",
@@ -4360,10 +4356,42 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
+  id: "two-ways-to-move",
+  name: "Two Ways to Move",
+  idea: "Changing piece",
+  rating: 0.69,
+  map: [
+    "#.......",
+    "#...#..#",
+    ".#......",
+    "#.#....#",
+    "..#....#",
+    "###.....",
+    "###.....",
+    "..#....."],
+  start: {"type":"R","at":[5,7]},
+  available: ["R"],
+  cages: [{"t":"B","at":[2,4]}],
+  enemies: [
+    {"t":"N","at":[6,7]},
+    {"t":"B","at":[0,1]}],
+  exit: [4,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
   id: "over-the-hedge",
   name: "Over the Hedge",
   idea: "Changing piece",
-  rating: 80.1,
+  rating: 0.79,
   map: [
     "#......",
     ".#.....",
@@ -4391,42 +4419,10 @@ const WORLDS = [
     {"when":{},"text":"The knight jumps two tiles and one to the side, over anything in between. Change between knight and rook as often as you like."}]
 },
 {
-  id: "the-jumping-bishop",
-  name: "The Jumping Bishop",
-  idea: "Changing piece",
-  rating: 81.5,
-  map: [
-    ".#.##.##",
-    "#.#..###",
-    "....#.#.",
-    "#......#",
-    "#..#....",
-    "#.#...##",
-    "...#....",
-    "#..#...."],
-  start: {"type":"N","at":[0,5]},
-  available: ["N"],
-  cages: [{"t":"B","at":[5,5]}],
-  enemies: [
-    {"t":"R","at":[7,1]},
-    {"t":"N","at":[4,6]}],
-  exit: [4,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
   id: "night-watch",
   name: "The Night Watch",
   idea: "Changing piece",
-  rating: 87.5,
+  rating: 0.83,
   map: [
     ".......",
     ".#.####",
@@ -4461,7 +4457,7 @@ const WORLDS = [
   id: "two-colours",
   name: "Two Colours",
   idea: "Changing piece",
-  rating: 90.5,
+  rating: 0.88,
   map: [
     "..#....",
     "##..#..",
@@ -4490,33 +4486,33 @@ const WORLDS = [
     {"when":{},"text":"Each knight jump switches you to the other colour. Pick the right moment to become the bishop again."}]
 },
 {
-  id: "two-ways-to-move",
-  name: "Two Ways to Move",
+  id: "the-jumping-bishop",
+  name: "The Jumping Bishop",
   idea: "Changing piece",
-  rating: 90.5,
+  rating: 0.88,
   map: [
-    "#.......",
-    "#...#..#",
-    ".#......",
-    "#.#....#",
-    "..#....#",
-    "###.....",
-    "###.....",
-    "..#....."],
-  start: {"type":"R","at":[5,7]},
-  available: ["R"],
-  cages: [{"t":"B","at":[2,4]}],
+    ".#.##.##",
+    "#.#..###",
+    "....#.#.",
+    "#......#",
+    "#..#....",
+    "#.#...##",
+    "...#....",
+    "#..#...."],
+  start: {"type":"N","at":[0,5]},
+  available: ["N"],
+  cages: [{"t":"B","at":[5,5]}],
   enemies: [
-    {"t":"N","at":[6,7]},
-    {"t":"B","at":[0,1]}],
+    {"t":"R","at":[7,1]},
+    {"t":"N","at":[4,6]}],
   exit: [4,1],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
@@ -4525,7 +4521,7 @@ const WORLDS = [
   id: "long-walk",
   name: "The Long Walk",
   idea: "Changing piece",
-  rating: 136.6,
+  rating: 1.48,
   map: [
     "##.....",
     "###..##",
@@ -4559,7 +4555,7 @@ const WORLDS = [
   id: "the-open-door",
   name: "The Open Door",
   idea: "Bait",
-  rating: 59.1,
+  rating: 0.53,
   map: [
     "#.####.#",
     "...#....",
@@ -4587,10 +4583,40 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
+  id: "the-wrong-way",
+  name: "The Wrong Way",
+  idea: "Bait",
+  rating: 0.62,
+  map: [
+    ".#...#.",
+    "...##..",
+    "##.#...",
+    ".#.....",
+    ".##..#.",
+    "#..#...",
+    ".#....."],
+  start: {"type":"N","at":[1,5]},
+  available: ["N"],
+  pals: [{"k":"green","t":"B","at":[2,4]}],
+  enemies: [
+    {"t":"Q","at":[0,2]}],
+  exit: [1,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  tips: [
+    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+},
+{
   id: "the-sneaky-plan",
   name: "The Sneaky Plan",
   idea: "Bait",
-  rating: 67.5,
+  rating: 0.63,
   map: [
     "#.###..",
     ".#.....",
@@ -4618,104 +4644,10 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
-  id: "a-tower-for-a-tower",
-  name: "A Tower for a Tower",
-  idea: "Bait",
-  rating: 71.7,
-  map: [
-    "....#.#.",
-    "##.....#",
-    "..#.##..",
-    ".#.###.#",
-    "#......#",
-    "..#.....",
-    "#..#.##.",
-    "#.#....."],
-  start: {"type":"B","at":[0,3]},
-  available: ["B"],
-  pals: [{"k":"green","t":"R","at":[4,5]}],
-  enemies: [
-    {"t":"R","at":[1,2]},
-    {"t":"N","at":[7,3]}],
-  exit: [5,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "the-green-trap",
-  name: "The Green Trap",
-  idea: "Bait",
-  rating: 74.8,
-  map: [
-    ".#......",
-    ".....##.",
-    ".......#",
-    "#.#.##..",
-    "#.#..#..",
-    "...#..#.",
-    "##......",
-    "##....#."],
-  start: {"type":"N","at":[7,2]},
-  available: ["N"],
-  pals: [{"k":"green","t":"R","at":[5,1]}],
-  enemies: [
-    {"t":"R","at":[2,6]},
-    {"t":"B","at":[4,6]}],
-  exit: [2,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "the-wrong-way",
-  name: "The Wrong Way",
-  idea: "Bait",
-  rating: 77,
-  map: [
-    ".#...#.",
-    "...##..",
-    "##.#...",
-    ".#.....",
-    ".##..#.",
-    "#..#...",
-    ".#....."],
-  start: {"type":"N","at":[1,5]},
-  available: ["N"],
-  pals: [{"k":"green","t":"B","at":[2,4]}],
-  enemies: [
-    {"t":"Q","at":[0,2]}],
-  exit: [1,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
   id: "wake-the-queen",
   name: "Wake the Queen",
   idea: "Bait",
-  rating: 83.9,
+  rating: 0.64,
   map: [
     ".#....#.",
     "##..##..",
@@ -4746,7 +4678,7 @@ const WORLDS = [
   id: "royal-bait",
   name: "Royal Bait",
   idea: "Bait",
-  rating: 84.2,
+  rating: 0.66,
   map: [
     "..##..#.",
     "#.##..##",
@@ -4775,10 +4707,42 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
+  id: "a-tower-for-a-tower",
+  name: "A Tower for a Tower",
+  idea: "Bait",
+  rating: 0.74,
+  map: [
+    "....#.#.",
+    "##.....#",
+    "..#.##..",
+    ".#.###.#",
+    "#......#",
+    "..#.....",
+    "#..#.##.",
+    "#.#....."],
+  start: {"type":"B","at":[0,3]},
+  available: ["B"],
+  pals: [{"k":"green","t":"R","at":[4,5]}],
+  enemies: [
+    {"t":"R","at":[1,2]},
+    {"t":"N","at":[7,3]}],
+  exit: [5,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  tips: [
+    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+},
+{
   id: "the-empty-corner",
   name: "The Empty Corner",
   idea: "Bait",
-  rating: 88.5,
+  rating: 0.76,
   map: [
     "#.......",
     "....####",
@@ -4807,10 +4771,42 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
+  id: "the-green-trap",
+  name: "The Green Trap",
+  idea: "Bait",
+  rating: 0.8,
+  map: [
+    ".#......",
+    ".....##.",
+    ".......#",
+    "#.#.##..",
+    "#.#..#..",
+    "...#..#.",
+    "##......",
+    "##....#."],
+  start: {"type":"N","at":[7,2]},
+  available: ["N"],
+  pals: [{"k":"green","t":"R","at":[5,1]}],
+  enemies: [
+    {"t":"R","at":[2,6]},
+    {"t":"B","at":[4,6]}],
+  exit: [2,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  tips: [
+    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+},
+{
   id: "the-purple-shield",
   name: "The Purple Shield",
   idea: "Blockers",
-  rating: 54.6,
+  rating: 0.51,
   map: [
     ".......",
     ".......",
@@ -4837,195 +4833,10 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
-  id: "door-by-door",
-  name: "Door by Door",
-  idea: "Blockers",
-  rating: 65.7,
-  map: [
-    "#.....#",
-    ".......",
-    "#......",
-    "...#...",
-    "##..###",
-    "...#.##",
-    "......#"],
-  start: {"type":"B","at":[0,5]},
-  available: ["B"],
-  pals: [{"k":"purple","t":"R","at":[5,4],"left":2}],
-  enemies: [
-    {"t":"R","at":[6,0]}],
-  exit: [6,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "the-tower-wall",
-  name: "The Tower Wall",
-  idea: "Blockers",
-  rating: 69.7,
-  map: [
-    "..###...",
-    ".#.#....",
-    "........",
-    ".#......",
-    "#.....#.",
-    "#.#.....",
-    "#..#....",
-    "...#..##"],
-  start: {"type":"N","at":[1,0]},
-  available: ["N"],
-  pals: [{"k":"purple","t":"R","at":[3,4],"left":2}],
-  enemies: [
-    {"t":"Q","at":[4,4]}],
-  exit: [2,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "two-bishops-looking",
-  name: "Two Bishops Looking",
-  idea: "Blockers",
-  rating: 76.2,
-  map: [
-    "#..##..",
-    "#......",
-    ".....##",
-    "......#",
-    "#......",
-    "...#..#",
-    "##....."],
-  start: {"type":"R","at":[0,5]},
-  available: ["R"],
-  pals: [{"k":"purple","t":"N","at":[1,2],"left":2}],
-  enemies: [
-    {"t":"B","at":[4,2]},
-    {"t":"B","at":[6,4]}],
-  exit: [5,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "three-purple-steps",
-  name: "Three Purple Steps",
-  idea: "Blockers",
-  rating: 78.9,
-  map: [
-    "....##.",
-    "...##..",
-    "#.#.##.",
-    "......#",
-    "....#..",
-    "#...#..",
-    "......."],
-  start: {"type":"N","at":[2,6]},
-  available: ["N"],
-  pals: [{"k":"purple","t":"B","at":[4,5],"left":3}],
-  enemies: [
-    {"t":"Q","at":[3,4]},
-    {"t":"R","at":[6,6]}],
-  exit: [6,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "step-in-between",
-  name: "Step in Between",
-  idea: "Blockers",
-  rating: 79,
-  map: [
-    "#.#.#.#",
-    ".###...",
-    "....#..",
-    "##...#.",
-    "#.#....",
-    ".....##",
-    "...#..#"],
-  start: {"type":"B","at":[6,1]},
-  available: ["B"],
-  pals: [{"k":"purple","t":"N","at":[0,3],"left":3}],
-  enemies: [
-    {"t":"R","at":[6,4]},
-    {"t":"N","at":[3,6]}],
-  exit: [3,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "stop-that-line",
-  name: "Stop That Line",
-  idea: "Blockers",
-  rating: 83.9,
-  map: [
-    ".#.#.#.",
-    "..#...#",
-    "...#...",
-    ".##..#.",
-    ".#..#..",
-    ".......",
-    ".##.###"],
-  start: {"type":"R","at":[4,6]},
-  available: ["R"],
-  pals: [{"k":"purple","t":"N","at":[2,6],"left":3}],
-  enemies: [
-    {"t":"R","at":[6,3]},
-    {"t":"B","at":[6,0]}],
-  exit: [1,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
   id: "the-royal-umbrella",
   name: "The Royal Umbrella",
   idea: "Blockers",
-  rating: 87.3,
+  rating: 0.59,
   map: [
     "#....#..",
     ".....#.#",
@@ -5054,10 +4865,195 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
+  id: "door-by-door",
+  name: "Door by Door",
+  idea: "Blockers",
+  rating: 0.63,
+  map: [
+    "#.....#",
+    ".......",
+    "#......",
+    "...#...",
+    "##..###",
+    "...#.##",
+    "......#"],
+  start: {"type":"B","at":[0,5]},
+  available: ["B"],
+  pals: [{"k":"purple","t":"R","at":[5,4],"left":2}],
+  enemies: [
+    {"t":"R","at":[6,0]}],
+  exit: [6,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "three-purple-steps",
+  name: "Three Purple Steps",
+  idea: "Blockers",
+  rating: 0.66,
+  map: [
+    "....##.",
+    "...##..",
+    "#.#.##.",
+    "......#",
+    "....#..",
+    "#...#..",
+    "......."],
+  start: {"type":"N","at":[2,6]},
+  available: ["N"],
+  pals: [{"k":"purple","t":"B","at":[4,5],"left":3}],
+  enemies: [
+    {"t":"Q","at":[3,4]},
+    {"t":"R","at":[6,6]}],
+  exit: [6,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "stop-that-line",
+  name: "Stop That Line",
+  idea: "Blockers",
+  rating: 0.67,
+  map: [
+    ".#.#.#.",
+    "..#...#",
+    "...#...",
+    ".##..#.",
+    ".#..#..",
+    ".......",
+    ".##.###"],
+  start: {"type":"R","at":[4,6]},
+  available: ["R"],
+  pals: [{"k":"purple","t":"N","at":[2,6],"left":3}],
+  enemies: [
+    {"t":"R","at":[6,3]},
+    {"t":"B","at":[6,0]}],
+  exit: [1,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "two-bishops-looking",
+  name: "Two Bishops Looking",
+  idea: "Blockers",
+  rating: 0.7,
+  map: [
+    "#..##..",
+    "#......",
+    ".....##",
+    "......#",
+    "#......",
+    "...#..#",
+    "##....."],
+  start: {"type":"R","at":[0,5]},
+  available: ["R"],
+  pals: [{"k":"purple","t":"N","at":[1,2],"left":2}],
+  enemies: [
+    {"t":"B","at":[4,2]},
+    {"t":"B","at":[6,4]}],
+  exit: [5,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "step-in-between",
+  name: "Step in Between",
+  idea: "Blockers",
+  rating: 0.79,
+  map: [
+    "#.#.#.#",
+    ".###...",
+    "....#..",
+    "##...#.",
+    "#.#....",
+    ".....##",
+    "...#..#"],
+  start: {"type":"B","at":[6,1]},
+  available: ["B"],
+  pals: [{"k":"purple","t":"N","at":[0,3],"left":3}],
+  enemies: [
+    {"t":"R","at":[6,4]},
+    {"t":"N","at":[3,6]}],
+  exit: [3,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "the-tower-wall",
+  name: "The Tower Wall",
+  idea: "Blockers",
+  rating: 0.85,
+  map: [
+    "..###...",
+    ".#.#....",
+    "........",
+    ".#......",
+    "#.....#.",
+    "#.#.....",
+    "#..#....",
+    "...#..##"],
+  start: {"type":"N","at":[1,0]},
+  available: ["N"],
+  pals: [{"k":"purple","t":"R","at":[3,4],"left":2}],
+  enemies: [
+    {"t":"Q","at":[4,4]}],
+  exit: [2,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
   id: "hide-and-seek",
   name: "Hide and Seek",
   idea: "Escape the hunter",
-  rating: 62.8,
+  rating: 0.48,
   map: [
     "..##.##.",
     "#.##....",
@@ -5085,41 +5081,10 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "tag-youre-it",
-  name: "Tag, You’re It!",
-  idea: "Escape the hunter",
-  rating: 68.9,
-  map: [
-    "......##",
-    ".....#..",
-    "...#...#",
-    "#.#...#.",
-    "..#.##..",
-    "........",
-    "#..#...#",
-    "#....#.."],
-  start: {"type":"N","at":[4,0]},
-  available: ["N"],
-  enemies: [
-    {"t":"K","at":[2,6],"hunt":true},
-    {"t":"R","at":[4,6]}],
-  exit: [2,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
   id: "around-the-corner",
   name: "Around the Corner",
   idea: "Escape the hunter",
-  rating: 71.1,
+  rating: 0.54,
   map: [
     "..#.....",
     "...####.",
@@ -5147,26 +5112,25 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "catch-me-if-you-can",
-  name: "Catch Me If You Can",
+  id: "tag-youre-it",
+  name: "Tag, You’re It!",
   idea: "Escape the hunter",
-  rating: 76.3,
+  rating: 0.58,
   map: [
-    ".##...#.",
-    ".#.#....",
-    ".###.#.#",
-    ".##.....",
-    "...#..#.",
-    "...#.#..",
-    "#.#..#..",
-    "#.#.#..."],
+    "......##",
+    ".....#..",
+    "...#...#",
+    "#.#...#.",
+    "..#.##..",
+    "........",
+    "#..#...#",
+    "#....#.."],
   start: {"type":"N","at":[4,0]},
   available: ["N"],
-  cages: [{"t":"B","at":[6,4]}],
   enemies: [
-    {"t":"K","at":[2,4],"hunt":true},
-    {"t":"B","at":[5,4]}],
-  exit: [0,3],
+    {"t":"K","at":[2,6],"hunt":true},
+    {"t":"R","at":[4,6]}],
+  exit: [2,4],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
@@ -5182,7 +5146,7 @@ const WORLDS = [
   id: "stars-on-the-run",
   name: "Stars on the Run",
   idea: "Escape the hunter",
-  rating: 93,
+  rating: 0.69,
   map: [
     "..##..#.",
     "#.###...",
@@ -5211,33 +5175,33 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "stars-and-a-hunter",
-  name: "Stars and a Hunter",
+  id: "catch-me-if-you-can",
+  name: "Catch Me If You Can",
   idea: "Escape the hunter",
-  rating: 96.7,
+  rating: 0.72,
   map: [
-    "..##.#.#",
-    "........",
-    "..#....#",
-    ".#..#..#",
-    "...####.",
-    ".#..###.",
-    ".#....#.",
-    "...#.#.."],
-  start: {"type":"B","at":[7,4]},
-  available: ["B"],
-  gems: [[5,0],[2,5],[3,0]],
+    ".##...#.",
+    ".#.#....",
+    ".###.#.#",
+    ".##.....",
+    "...#..#.",
+    "...#.#..",
+    "#.#..#..",
+    "#.#.#..."],
+  start: {"type":"N","at":[4,0]},
+  available: ["N"],
+  cages: [{"t":"B","at":[6,4]}],
   enemies: [
-    {"t":"K","at":[4,0],"hunt":true}],
-  exit: [2,3],
+    {"t":"K","at":[2,4],"hunt":true},
+    {"t":"B","at":[5,4]}],
+  exit: [0,3],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  locked: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
@@ -5246,7 +5210,7 @@ const WORLDS = [
   id: "the-brave-queen",
   name: "The Brave Queen",
   idea: "Escape the hunter",
-  rating: 96.9,
+  rating: 0.79,
   map: [
     "#.#....",
     "#.....#",
@@ -5275,10 +5239,42 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
+  id: "stars-and-a-hunter",
+  name: "Stars and a Hunter",
+  idea: "Escape the hunter",
+  rating: 0.99,
+  map: [
+    "..##.#.#",
+    "........",
+    "..#....#",
+    ".#..#..#",
+    "...####.",
+    ".#..###.",
+    ".#....#.",
+    "...#.#.."],
+  start: {"type":"B","at":[7,4]},
+  available: ["B"],
+  gems: [[5,0],[2,5],[3,0]],
+  enemies: [
+    {"t":"K","at":[4,0],"hunt":true}],
+  exit: [2,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  locked: true,
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
   id: "the-long-chase",
   name: "The Long Chase",
   idea: "Escape the hunter",
-  rating: 111.9,
+  rating: 1.18,
   map: [
     "..#...#.",
     "#.##....",
@@ -5307,133 +5303,10 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "side-by-side",
-  name: "Side by Side",
-  idea: "Working together",
-  rating: 62.5,
-  map: [
-    "##.#.#.",
-    "...#...",
-    "....#..",
-    "..#####",
-    "..#...#",
-    "..#...#",
-    ".....##"],
-  start: {"type":"R","at":[4,5]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"N","at":[4,0]}],
-  enemies: [
-    {"t":"R","at":[6,1]}],
-  exit: [2,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
-},
-{
-  id: "the-helpful-bishop",
-  name: "The Helpful Bishop",
-  idea: "Working together",
-  rating: 68.7,
-  map: [
-    "#......",
-    "..#.###",
-    "#.##...",
-    "...##.#",
-    "..#....",
-    ".....##",
-    "#.#..#."],
-  start: {"type":"R","at":[6,4]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"B","at":[4,4]}],
-  enemies: [
-    {"t":"B","at":[1,3]},
-    {"t":"N","at":[2,6]}],
-  exit: [0,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
-},
-{
-  id: "your-turn-my-turn",
-  name: "Your Turn, My Turn",
-  idea: "Working together",
-  rating: 71.6,
-  map: [
-    "...#.#.",
-    "....#..",
-    "..###.#",
-    "#....##",
-    "..#.###",
-    ".......",
-    "#...#.#"],
-  start: {"type":"N","at":[6,2]},
-  available: ["N"],
-  pals: [{"k":"blue","t":"R","at":[6,3]}],
-  enemies: [
-    {"t":"R","at":[3,1]},
-    {"t":"N","at":[5,2]}],
-  exit: [2,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
-},
-{
-  id: "the-perfect-pair",
-  name: "The Perfect Pair",
-  idea: "Working together",
-  rating: 76.8,
-  map: [
-    ".....##",
-    "..#...#",
-    ".....#.",
-    "..#..##",
-    "...#...",
-    "..###..",
-    "....#.#"],
-  start: {"type":"B","at":[4,6]},
-  available: ["B"],
-  pals: [{"k":"blue","t":"R","at":[2,3]}],
-  enemies: [
-    {"t":"R","at":[3,1]},
-    {"t":"B","at":[0,0]}],
-  exit: [2,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
-},
-{
   id: "tower-protects-horse",
   name: "Tower Protects Horse",
   idea: "Working together",
-  rating: 79.2,
+  rating: 0.55,
   map: [
     "#.#....",
     ".#.#.##",
@@ -5461,10 +5334,71 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
+  id: "the-helpful-bishop",
+  name: "The Helpful Bishop",
+  idea: "Working together",
+  rating: 0.58,
+  map: [
+    "#......",
+    "..#.###",
+    "#.##...",
+    "...##.#",
+    "..#....",
+    ".....##",
+    "#.#..#."],
+  start: {"type":"R","at":[6,4]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"B","at":[4,4]}],
+  enemies: [
+    {"t":"B","at":[1,3]},
+    {"t":"N","at":[2,6]}],
+  exit: [0,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+},
+{
+  id: "side-by-side",
+  name: "Side by Side",
+  idea: "Working together",
+  rating: 0.58,
+  map: [
+    "##.#.#.",
+    "...#...",
+    "....#..",
+    "..#####",
+    "..#...#",
+    "..#...#",
+    ".....##"],
+  start: {"type":"R","at":[4,5]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"N","at":[4,0]}],
+  enemies: [
+    {"t":"R","at":[6,1]}],
+  exit: [2,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+},
+{
   id: "partners-on-a-mission",
   name: "Partners on a Mission",
   idea: "Working together",
-  rating: 83.7,
+  rating: 0.65,
   map: [
     "##..#..",
     "##...##",
@@ -5492,31 +5426,32 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
-  id: "together-against-the-queen",
-  name: "Together Against the Queen",
+  id: "the-perfect-pair",
+  name: "The Perfect Pair",
   idea: "Working together",
-  rating: 87.3,
+  rating: 0.67,
   map: [
-    "..###.#",
-    "......#",
-    "..##...",
-    "#...#.#",
-    ".#..#..",
-    "..##.#.",
-    ".#....."],
-  start: {"type":"R","at":[4,2]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"N","at":[5,6]}],
+    ".....##",
+    "..#...#",
+    ".....#.",
+    "..#..##",
+    "...#...",
+    "..###..",
+    "....#.#"],
+  start: {"type":"B","at":[4,6]},
+  available: ["B"],
+  pals: [{"k":"blue","t":"R","at":[2,3]}],
   enemies: [
-    {"t":"Q","at":[2,1]}],
-  exit: [2,6],
+    {"t":"R","at":[3,1]},
+    {"t":"B","at":[0,0]}],
+  exit: [2,0],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
-    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
@@ -5525,7 +5460,7 @@ const WORLDS = [
   id: "one-clears-one-goes",
   name: "One Clears, One Goes",
   idea: "Working together",
-  rating: 89.5,
+  rating: 0.73,
   map: [
     ".#.....",
     ".....##",
@@ -5553,10 +5488,71 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
+  id: "your-turn-my-turn",
+  name: "Your Turn, My Turn",
+  idea: "Working together",
+  rating: 0.76,
+  map: [
+    "...#.#.",
+    "....#..",
+    "..###.#",
+    "#....##",
+    "..#.###",
+    ".......",
+    "#...#.#"],
+  start: {"type":"N","at":[6,2]},
+  available: ["N"],
+  pals: [{"k":"blue","t":"R","at":[6,3]}],
+  enemies: [
+    {"t":"R","at":[3,1]},
+    {"t":"N","at":[5,2]}],
+  exit: [2,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+},
+{
+  id: "together-against-the-queen",
+  name: "Together Against the Queen",
+  idea: "Working together",
+  rating: 0.83,
+  map: [
+    "..###.#",
+    "......#",
+    "..##...",
+    "#...#.#",
+    ".#..#..",
+    "..##.#.",
+    ".#....."],
+  start: {"type":"R","at":[4,2]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"N","at":[5,6]}],
+  enemies: [
+    {"t":"Q","at":[2,1]}],
+  exit: [2,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
+    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+},
+{
   id: "cut-him-off",
   name: "Cut Him Off",
   idea: "The running king",
-  rating: 57.7,
+  rating: 0.43,
   map: [
     "###...#.",
     "#....#..",
@@ -5587,7 +5583,7 @@ const WORLDS = [
   id: "royal-race",
   name: "Royal Race",
   idea: "The running king",
-  rating: 62.6,
+  rating: 0.46,
   map: [
     "##..##.#",
     "...#.#.#",
@@ -5615,42 +5611,10 @@ const WORLDS = [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
 },
 {
-  id: "two-horses-one-king",
-  name: "Two Horses, One King",
-  idea: "The running king",
-  rating: 66.2,
-  map: [
-    "#....#..",
-    ".###.#..",
-    "..#...#.",
-    ".#..#...",
-    "...#.##.",
-    "..#.#...",
-    "......##",
-    ".##.#.##"],
-  start: {"type":"N","at":[2,5]},
-  available: ["N"],
-  enemies: [
-    {"t":"K","at":[5,1],"route":[[5,1],[6,1],[6,0],[5,0],[4,0],[3,0],[2,0],[1,0]]},
-    {"t":"N","at":[2,1]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "king",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Pick a tile further along his path and wait where you can reach it.",
-  tips: [
-    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
-},
-{
   id: "jump-on-the-road",
   name: "Jump on the Road",
   idea: "The running king",
-  rating: 67.1,
+  rating: 0.5,
   map: [
     "..###.#.",
     "..##....",
@@ -5679,41 +5643,10 @@ const WORLDS = [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
 },
 {
-  id: "the-slanted-ambush",
-  name: "The Slanted Ambush",
-  idea: "The running king",
-  rating: 71.2,
-  map: [
-    "#..#..#.",
-    "#....#.#",
-    ".##.#...",
-    ".#.#....",
-    ".#......",
-    "#..#....",
-    "..#.####",
-    "........"],
-  start: {"type":"B","at":[3,4]},
-  available: ["B"],
-  enemies: [
-    {"t":"K","at":[7,7],"route":[[7,7],[7,6],[7,5],[7,4],[7,3],[7,2],[7,1],[7,0]]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "king",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Pick a tile further along his path and wait where you can reach it.",
-  tips: [
-    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
-},
-{
   id: "change-and-catch",
   name: "Change and Catch",
   idea: "The running king",
-  rating: 76.1,
+  rating: 0.56,
   map: [
     "..#....#",
     "#.#..##.",
@@ -5743,10 +5676,73 @@ const WORLDS = [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
 },
 {
+  id: "two-horses-one-king",
+  name: "Two Horses, One King",
+  idea: "The running king",
+  rating: 0.58,
+  map: [
+    "#....#..",
+    ".###.#..",
+    "..#...#.",
+    ".#..#...",
+    "...#.##.",
+    "..#.#...",
+    "......##",
+    ".##.#.##"],
+  start: {"type":"N","at":[2,5]},
+  available: ["N"],
+  enemies: [
+    {"t":"K","at":[5,1],"route":[[5,1],[6,1],[6,0],[5,0],[4,0],[3,0],[2,0],[1,0]]},
+    {"t":"N","at":[2,1]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "king",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Pick a tile further along his path and wait where you can reach it.",
+  tips: [
+    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
+},
+{
+  id: "the-slanted-ambush",
+  name: "The Slanted Ambush",
+  idea: "The running king",
+  rating: 0.58,
+  map: [
+    "#..#..#.",
+    "#....#.#",
+    ".##.#...",
+    ".#.#....",
+    ".#......",
+    "#..#....",
+    "..#.####",
+    "........"],
+  start: {"type":"B","at":[3,4]},
+  available: ["B"],
+  enemies: [
+    {"t":"K","at":[7,7],"route":[[7,7],[7,6],[7,5],[7,4],[7,3],[7,2],[7,1],[7,0]]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "king",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Pick a tile further along his path and wait where you can reach it.",
+  tips: [
+    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
+},
+{
   id: "the-surprise-tower",
   name: "The Surprise Tower",
   idea: "The running king",
-  rating: 84.5,
+  rating: 0.6,
   map: [
     "........",
     "...#....",
@@ -5778,7 +5774,7 @@ const WORLDS = [
   id: "the-closed-road",
   name: "The Closed Road",
   idea: "The running king",
-  rating: 86.5,
+  rating: 0.62,
   map: [
     "........",
     "..##.##.",
@@ -5810,7 +5806,7 @@ const WORLDS = [
   id: "the-back-door",
   name: "The Back Door",
   idea: "Checkmate",
-  rating: 50,
+  rating: 0.35,
   map: [
     "....##.",
     "....##.",
@@ -5843,7 +5839,7 @@ const WORLDS = [
   id: "no-way-out",
   name: "No Way Out",
   idea: "Checkmate",
-  rating: 52.4,
+  rating: 0.37,
   map: [
     "###...#",
     "..#....",
@@ -5873,105 +5869,10 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "the-big-pieces",
-  name: "The Big Pieces",
-  idea: "Checkmate",
-  rating: 60.6,
-  map: [
-    ".#....#",
-    "..#..#.",
-    ".#.#...",
-    "#..#...",
-    "..#####",
-    ".#.....",
-    "#..##.."],
-  start: {"type":"Q","at":[1,1]},
-  available: ["Q"],
-  pals: [{"k":"blue","t":"R","at":[3,6]}],
-  enemies: [
-    {"t":"K","at":[0,3]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
-    {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "the-rook-ladder",
-  name: "The Rook Ladder",
-  idea: "Checkmate",
-  rating: 65.5,
-  map: [
-    "..#....",
-    "#.#..#.",
-    "#.##.##",
-    "..#....",
-    "#..#.##",
-    ".....#.",
-    "...#.#."],
-  start: {"type":"R","at":[5,4]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"R","at":[1,6]}],
-  enemies: [
-    {"t":"K","at":[0,3]},
-    {"t":"B","at":[6,2]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "protected-queen",
-  name: "Protected Queen",
-  idea: "Checkmate",
-  rating: 66.5,
-  map: [
-    "#......",
-    "#..##..",
-    "..#..#.",
-    ".#..##.",
-    "....##.",
-    "##.....",
-    ".....##"],
-  start: {"type":"Q","at":[5,2]},
-  available: ["Q"],
-  pals: [{"k":"blue","t":"B","at":[6,4]}],
-  enemies: [
-    {"t":"K","at":[0,5]},
-    {"t":"P","at":[5,6]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win with only one check","maxChecks":1},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
   id: "row-by-row",
   name: "Row by Row",
   idea: "Checkmate",
-  rating: 75.8,
+  rating: 0.48,
   map: [
     "#....##",
     "..##..#",
@@ -6000,10 +5901,105 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
+  id: "the-big-pieces",
+  name: "The Big Pieces",
+  idea: "Checkmate",
+  rating: 0.5,
+  map: [
+    ".#....#",
+    "..#..#.",
+    ".#.#...",
+    "#..#...",
+    "..#####",
+    ".#.....",
+    "#..##.."],
+  start: {"type":"Q","at":[1,1]},
+  available: ["Q"],
+  pals: [{"k":"blue","t":"R","at":[3,6]}],
+  enemies: [
+    {"t":"K","at":[0,3]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
+    {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "protected-queen",
+  name: "Protected Queen",
+  idea: "Checkmate",
+  rating: 0.53,
+  map: [
+    "#......",
+    "#..##..",
+    "..#..#.",
+    ".#..##.",
+    "....##.",
+    "##.....",
+    ".....##"],
+  start: {"type":"Q","at":[5,2]},
+  available: ["Q"],
+  pals: [{"k":"blue","t":"B","at":[6,4]}],
+  enemies: [
+    {"t":"K","at":[0,5]},
+    {"t":"P","at":[5,6]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win with only one check","maxChecks":1},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "the-rook-ladder",
+  name: "The Rook Ladder",
+  idea: "Checkmate",
+  rating: 0.54,
+  map: [
+    "..#....",
+    "#.#..#.",
+    "#.##.##",
+    "..#....",
+    "#..#.##",
+    ".....#.",
+    "...#.#."],
+  start: {"type":"R","at":[5,4]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"R","at":[1,6]}],
+  enemies: [
+    {"t":"K","at":[0,3]},
+    {"t":"B","at":[6,2]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
   id: "the-king-helps",
   name: "The King Helps",
   idea: "Checkmate",
-  rating: 77.6,
+  rating: 0.58,
   map: [
     "..##..#",
     "...##..",
@@ -6035,7 +6031,7 @@ const WORLDS = [
   id: "the-knight-points-the-way",
   name: "The Knight Points the Way",
   idea: "Checkmate",
-  rating: 85.2,
+  rating: 0.62,
   map: [
     "...##.#",
     "#.#####",
@@ -6064,10 +6060,43 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
+  id: "a-spark-in-the-dark",
+  name: "A Spark in the Dark",
+  idea: "Lanterns and statues",
+  rating: 0.55,
+  map: [
+    "#......#",
+    ".#.#...#",
+    "......##",
+    "...#....",
+    ".#.#.#..",
+    ".#.##...",
+    ".#....##",
+    "..###..."],
+  start: {"type":"Q","at":[1,0]},
+  available: ["Q"],
+  lamps: [{"t":"B","at":[0,3]}],
+  statues: [{"t":"P","at":[3,6]}],
+  enemies: [
+    {"t":"R","at":[4,7]},
+    {"t":"R","at":[5,7]}],
+  exit: [4,6],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Follow the light until it stops. Move that piece out of the way.",
+  tips: [
+    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+},
+{
   id: "the-knights-glow",
   name: "The Knight’s Glow",
   idea: "Lanterns and statues",
-  rating: 61.9,
+  rating: 0.55,
   map: [
     ".......#",
     "##....##",
@@ -6099,7 +6128,7 @@ const WORLDS = [
   id: "the-long-corridor",
   name: "The Long Corridor",
   idea: "Lanterns and statues",
-  rating: 69.1,
+  rating: 0.61,
   map: [
     "....###.",
     "....##.#",
@@ -6132,7 +6161,7 @@ const WORLDS = [
   id: "the-knight-shines",
   name: "The Knight Shines",
   idea: "Lanterns and statues",
-  rating: 74.7,
+  rating: 0.69,
   map: [
     "##...#.",
     ".#...#.",
@@ -6165,7 +6194,7 @@ const WORLDS = [
   id: "the-shadow-gate",
   name: "The Shadow Gate",
   idea: "Lanterns and statues",
-  rating: 77.8,
+  rating: 0.73,
   map: [
     "....##..",
     "##.#.#.#",
@@ -6196,10 +6225,42 @@ const WORLDS = [
     {"when":{},"text":"Follow the light. What is standing in it, and who should step into it?"}]
 },
 {
+  id: "the-knight-lamp",
+  name: "The Knight Lamp",
+  idea: "Lanterns and statues",
+  rating: 0.83,
+  map: [
+    ".#..#...",
+    "....#.#.",
+    "###..##.",
+    ".##..#..",
+    "....#...",
+    ".##..#..",
+    ".##.....",
+    "..###..#"],
+  start: {"type":"R","at":[4,2]},
+  available: ["R"],
+  pals: [{"k":"green","t":"B","at":[0,3]}],
+  lamps: [{"t":"N","at":[4,6]}],
+  enemies: [
+    {"t":"Q","at":[5,7]}],
+  exit: [1,5],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Which red piece can you lure into the light?",
+  tips: [
+    {"when":{},"text":"Red always takes the bait, even in the light."}]
+},
+{
   id: "long-beam",
   name: "Long Beam",
   idea: "Lanterns and statues",
-  rating: 80.4,
+  rating: 0.87,
   map: [
     ".......",
     "...##..",
@@ -6228,43 +6289,10 @@ const WORLDS = [
     {"when":{},"text":"This lantern sees like a bishop, along the diagonals. Which statue is blocking it?"}]
 },
 {
-  id: "a-spark-in-the-dark",
-  name: "A Spark in the Dark",
-  idea: "Lanterns and statues",
-  rating: 82,
-  map: [
-    "#......#",
-    ".#.#...#",
-    "......##",
-    "...#....",
-    ".#.#.#..",
-    ".#.##...",
-    ".#....##",
-    "..###..."],
-  start: {"type":"Q","at":[1,0]},
-  available: ["Q"],
-  lamps: [{"t":"B","at":[0,3]}],
-  statues: [{"t":"P","at":[3,6]}],
-  enemies: [
-    {"t":"R","at":[4,7]},
-    {"t":"R","at":[5,7]}],
-  exit: [4,6],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
-  tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
-},
-{
   id: "bait-by-lamplight",
   name: "Bait by Lamplight",
   idea: "Lanterns and statues",
-  rating: 90,
+  rating: 0.89,
   map: [
     "..#....",
     ".####.#",
@@ -6292,46 +6320,149 @@ const WORLDS = [
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
-},
-{
-  id: "the-knight-lamp",
-  name: "The Knight Lamp",
-  idea: "Lanterns and statues",
-  rating: 93.5,
-  map: [
-    ".#..#...",
-    "....#.#.",
-    "###..##.",
-    ".##..#..",
-    "....#...",
-    ".##..#..",
-    ".##.....",
-    "..###..#"],
-  start: {"type":"R","at":[4,2]},
-  available: ["R"],
-  pals: [{"k":"green","t":"B","at":[0,3]}],
-  lamps: [{"t":"N","at":[4,6]}],
-  enemies: [
-    {"t":"Q","at":[5,7]}],
-  exit: [1,5],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Which red piece can you lure into the light?",
-  tips: [
-    {"when":{},"text":"Red always takes the bait, even in the light."}]
 }
 ]},
 { name: "Advanced", look: 5, parts: ["Mazes","Golden stars","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
 {
+  id: "wait-for-the-rook",
+  name: "Wait for the Rook",
+  idea: "Mazes",
+  rating: 0.88,
+  map: [
+    "..##..###",
+    ".........",
+    "...#.#...",
+    "#.#..###.",
+    ".###.#...",
+    ".#.#.....",
+    ".....#.#.",
+    "#...#.#..",
+    "...#.#..."],
+  start: {"type":"B","at":[1,3]},
+  available: ["B"],
+  gems: [[8,4]],
+  enemies: [
+    {"t":"R","at":[8,2],"patrol":[[8,2],[7,2],[6,2],[5,2]]},
+    {"t":"N","at":[1,4]}],
+  exit: [6,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
+  id: "three-pairs-of-eyes",
+  name: "Three Pairs of Eyes",
+  idea: "Mazes",
+  rating: 0.89,
+  map: [
+    "..##....#",
+    "......###",
+    "#..#.#...",
+    ".....#...",
+    "##..#.#..",
+    "...#..#.#",
+    "..#..##.#",
+    "..#...#..",
+    "#.....##."],
+  start: {"type":"Q","at":[4,7]},
+  available: ["Q"],
+  gems: [[4,3]],
+  enemies: [
+    {"t":"R","at":[1,1]},
+    {"t":"B","at":[1,2]},
+    {"t":"N","at":[3,2]}],
+  exit: [2,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
+  id: "eyes-everywhere",
+  name: "Eyes Everywhere",
+  idea: "Mazes",
+  rating: 0.9,
+  map: [
+    "##.......",
+    ".......##",
+    ".....#..#",
+    ".#....##.",
+    "#.###....",
+    ".##...#..",
+    ".........",
+    "#.#......",
+    "...#..#.#"],
+  start: {"type":"Q","at":[1,4]},
+  available: ["Q"],
+  gems: [[2,2]],
+  enemies: [
+    {"t":"R","at":[7,3],"patrol":[[7,3],[6,3],[5,3]]},
+    {"t":"B","at":[5,8]},
+    {"t":"N","at":[7,7]}],
+  exit: [6,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
+  id: "between-the-guards",
+  name: "Between the Guards",
+  idea: "Mazes",
+  rating: 0.91,
+  map: [
+    ".......##",
+    "..#.###.#",
+    ".#.#.....",
+    "#........",
+    ".#.#.#...",
+    "####.....",
+    ".#...#.##",
+    "....##..#",
+    "..#...#.."],
+  start: {"type":"B","at":[8,8]},
+  available: ["B"],
+  gems: [[4,0]],
+  enemies: [
+    {"t":"R","at":[8,0]},
+    {"t":"N","at":[6,4]},
+    {"t":"N","at":[6,6]}],
+  exit: [6,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "Start at the gate and look back: from which tiles can you reach it?",
+  tips: [
+    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
+},
+{
   id: "the-watchmans-maze",
   name: "The Watchman’s Maze",
   idea: "Mazes",
-  rating: 89.9,
+  rating: 0.91,
   map: [
     ".#.####..",
     ".###...##",
@@ -6364,7 +6495,7 @@ const WORLDS = [
   id: "the-walking-bishop",
   name: "The Walking Bishop",
   idea: "Mazes",
-  rating: 95.6,
+  rating: 0.92,
   map: [
     "###.#.##.",
     "...#.#.#.",
@@ -6394,77 +6525,10 @@ const WORLDS = [
     {"when":{},"text":"Find your own way to the gate. There is more than one."}]
 },
 {
-  id: "between-the-guards",
-  name: "Between the Guards",
-  idea: "Mazes",
-  rating: 98.1,
-  map: [
-    ".......##",
-    "..#.###.#",
-    ".#.#.....",
-    "#........",
-    ".#.#.#...",
-    "####.....",
-    ".#...#.##",
-    "....##..#",
-    "..#...#.."],
-  start: {"type":"B","at":[8,8]},
-  available: ["B"],
-  gems: [[4,0]],
-  enemies: [
-    {"t":"R","at":[8,0]},
-    {"t":"N","at":[6,4]},
-    {"t":"N","at":[6,6]}],
-  exit: [6,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "wait-for-the-rook",
-  name: "Wait for the Rook",
-  idea: "Mazes",
-  rating: 104.6,
-  map: [
-    "..##..###",
-    ".........",
-    "...#.#...",
-    "#.#..###.",
-    ".###.#...",
-    ".#.#.....",
-    ".....#.#.",
-    "#...#.#..",
-    "...#.#..."],
-  start: {"type":"B","at":[1,3]},
-  available: ["B"],
-  gems: [[8,4]],
-  enemies: [
-    {"t":"R","at":[8,2],"patrol":[[8,2],[7,2],[6,2],[5,2]]},
-    {"t":"N","at":[1,4]}],
-  exit: [6,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
   id: "the-long-gallop",
   name: "The Long Gallop",
   idea: "Mazes",
-  rating: 105.9,
+  rating: 1.16,
   map: [
     ".#....#.#",
     "..#..##..",
@@ -6498,7 +6562,7 @@ const WORLDS = [
   id: "the-secret-trail",
   name: "The Secret Trail",
   idea: "Mazes",
-  rating: 113.1,
+  rating: 1.3,
   map: [
     "##.......",
     ".#.#..##.",
@@ -6528,111 +6592,10 @@ const WORLDS = [
     {"when":{},"text":"Find your own way to the gate. There is more than one."}]
 },
 {
-  id: "eyes-everywhere",
-  name: "Eyes Everywhere",
-  idea: "Mazes",
-  rating: 122.2,
-  map: [
-    "##.......",
-    ".......##",
-    ".....#..#",
-    ".#....##.",
-    "#.###....",
-    ".##...#..",
-    ".........",
-    "#.#......",
-    "...#..#.#"],
-  start: {"type":"Q","at":[1,4]},
-  available: ["Q"],
-  gems: [[2,2]],
-  enemies: [
-    {"t":"R","at":[7,3],"patrol":[[7,3],[6,3],[5,3]]},
-    {"t":"B","at":[5,8]},
-    {"t":"N","at":[7,7]}],
-  exit: [6,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "three-pairs-of-eyes",
-  name: "Three Pairs of Eyes",
-  idea: "Mazes",
-  rating: 122.7,
-  map: [
-    "..##....#",
-    "......###",
-    "#..#.#...",
-    ".....#...",
-    "##..#.#..",
-    "...#..#.#",
-    "..#..##.#",
-    "..#...#..",
-    "#.....##."],
-  start: {"type":"Q","at":[4,7]},
-  available: ["Q"],
-  gems: [[4,3]],
-  enemies: [
-    {"t":"R","at":[1,1]},
-    {"t":"B","at":[1,2]},
-    {"t":"N","at":[3,2]}],
-  exit: [2,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Pick up the golden star on the way","allGems":true},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Start at the gate and look back: from which tiles can you reach it?",
-  tips: [
-    {"when":{},"text":"Find your own way to the gate. There is more than one."}]
-},
-{
-  id: "falling-stars",
-  name: "Falling Stars",
-  idea: "Golden stars",
-  rating: 95.8,
-  map: [
-    ".##...#.",
-    "#.##....",
-    "#....##.",
-    "#..#....",
-    "....###.",
-    "....###.",
-    "#.#.#.#.",
-    "#.#....."],
-  start: {"type":"R","at":[6,1]},
-  available: ["R"],
-  gems: [[0,7],[2,2],[7,7],[3,1],[5,2]],
-  enemies: [
-    {"t":"B","at":[7,6]},
-    {"t":"N","at":[4,3]}],
-  exit: [1,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  locked: true,
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
-  tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
-},
-{
   id: "the-milky-way",
   name: "The Milky Way",
   idea: "Golden stars",
-  rating: 98.6,
+  rating: 0.83,
   map: [
     "##.....#",
     "...#.##.",
@@ -6662,26 +6625,26 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
-  id: "stars-and-sentries",
-  name: "Stars and Sentries",
+  id: "falling-stars",
+  name: "Falling Stars",
   idea: "Golden stars",
-  rating: 102.7,
+  rating: 1.02,
   map: [
-    ".#...#..",
-    "...#...#",
-    "##....##",
-    "....#..#",
-    "..#....#",
-    "......##",
-    "........",
-    "........"],
-  start: {"type":"N","at":[0,0]},
-  available: ["N"],
-  gems: [[6,2],[1,5],[6,3],[1,6]],
+    ".##...#.",
+    "#.##....",
+    "#....##.",
+    "#..#....",
+    "....###.",
+    "....###.",
+    "#.#.#.#.",
+    "#.#....."],
+  start: {"type":"R","at":[6,1]},
+  available: ["R"],
+  gems: [[0,7],[2,2],[7,7],[3,1],[5,2]],
   enemies: [
-    {"t":"B","at":[1,4]},
-    {"t":"R","at":[5,2],"patrol":[[5,2],[5,3],[5,4]]}],
-  exit: [4,1],
+    {"t":"B","at":[7,6]},
+    {"t":"N","at":[4,3]}],
+  exit: [1,7],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
@@ -6689,73 +6652,7 @@ const WORLDS = [
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
-  tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
-},
-{
-  id: "six-for-the-queen",
-  name: "Six for the Queen",
-  idea: "Golden stars",
-  rating: 109.1,
-  map: [
-    "##....#.",
-    "#.#.##..",
-    "#..####.",
-    "....#...",
-    ".#...#.#",
-    "..#.#...",
-    ".#.#....",
-    "....#.##"],
-  start: {"type":"Q","at":[5,1]},
-  available: ["Q"],
-  gems: [[5,7],[1,7],[5,0],[0,4],[5,6],[4,0]],
-  enemies: [
-    {"t":"R","at":[7,2]},
-    {"t":"N","at":[3,1]}],
-  exit: [0,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  locked: true,
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 19 moves or fewer","maxMoves":19},
-    {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
-  tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
-},
-{
-  id: "the-night-rider",
-  name: "The Night Rider",
-  idea: "Golden stars",
-  rating: 110.1,
-  map: [
-    ".#....#.",
-    "...#.###",
-    "......#.",
-    ".#......",
-    ".##.....",
-    "........",
-    ".#......",
-    "#.....#."],
-  start: {"type":"N","at":[4,7]},
-  available: ["N"],
-  gems: [[3,2],[7,1],[0,2],[6,7],[4,5],[2,2]],
-  enemies: [
-    {"t":"R","at":[5,4]},
-    {"t":"B","at":[3,4]}],
-  exit: [0,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  locked: true,
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
-    {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
+    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
   tips: [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
@@ -6764,7 +6661,7 @@ const WORLDS = [
   id: "light-and-dark-stars",
   name: "Light and Dark Stars",
   idea: "Golden stars",
-  rating: 116.4,
+  rating: 1.05,
   map: [
     ".#......",
     "#...##.#",
@@ -6794,10 +6691,43 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
+  id: "six-for-the-queen",
+  name: "Six for the Queen",
+  idea: "Golden stars",
+  rating: 1.23,
+  map: [
+    "##....#.",
+    "#.#.##..",
+    "#..####.",
+    "....#...",
+    ".#...#.#",
+    "..#.#...",
+    ".#.#....",
+    "....#.##"],
+  start: {"type":"Q","at":[5,1]},
+  available: ["Q"],
+  gems: [[5,7],[1,7],[5,0],[0,4],[5,6],[4,0]],
+  enemies: [
+    {"t":"R","at":[7,2]},
+    {"t":"N","at":[3,1]}],
+  exit: [0,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  locked: true,
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 19 moves or fewer","maxMoves":19},
+    {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
+  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  tips: [
+    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+},
+{
   id: "stars-for-two",
   name: "Stars for Two",
   idea: "Golden stars",
-  rating: 122.2,
+  rating: 1.37,
   map: [
     "#.#...#.",
     "...#....",
@@ -6827,10 +6757,43 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
+  id: "stars-and-sentries",
+  name: "Stars and Sentries",
+  idea: "Golden stars",
+  rating: 1.41,
+  map: [
+    ".#...#..",
+    "...#...#",
+    "##....##",
+    "....#..#",
+    "..#....#",
+    "......##",
+    "........",
+    "........"],
+  start: {"type":"N","at":[0,0]},
+  available: ["N"],
+  gems: [[6,2],[1,5],[6,3],[1,6]],
+  enemies: [
+    {"t":"B","at":[1,4]},
+    {"t":"R","at":[5,2],"patrol":[[5,2],[5,3],[5,4]]}],
+  exit: [4,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  locked: true,
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
+  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  tips: [
+    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+},
+{
   id: "the-last-star",
   name: "The Last Star",
   idea: "Golden stars",
-  rating: 124.3,
+  rating: 1.43,
   map: [
     "##....#.",
     "....#...",
@@ -6860,10 +6823,43 @@ const WORLDS = [
     {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
 },
 {
+  id: "the-night-rider",
+  name: "The Night Rider",
+  idea: "Golden stars",
+  rating: 1.6,
+  map: [
+    ".#....#.",
+    "...#.###",
+    "......#.",
+    ".#......",
+    ".##.....",
+    "........",
+    ".#......",
+    "#.....#."],
+  start: {"type":"N","at":[4,7]},
+  available: ["N"],
+  gems: [[3,2],[7,1],[0,2],[6,7],[4,5],[2,2]],
+  enemies: [
+    {"t":"R","at":[5,4]},
+    {"t":"B","at":[3,4]}],
+  exit: [0,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  locked: true,
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
+    {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
+  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  tips: [
+    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+},
+{
   id: "a-lift-from-the-knight",
   name: "A Lift from the Knight",
   idea: "Pawn adventures",
-  rating: 90.4,
+  rating: 0.72,
   map: [
     "###..#",
     ".##..#",
@@ -6894,185 +6890,10 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
-  id: "pawn-and-horse",
-  name: "Pawn and Horse",
-  idea: "Pawn adventures",
-  rating: 90.5,
-  map: [
-    "#.....",
-    "......",
-    "##.#..",
-    "......",
-    "#.#...",
-    "..#...",
-    "#.#...",
-    "##....",
-    "##...."],
-  start: {"type":"P","at":[8,5]},
-  available: ["P"],
-  cages: [{"t":"N","at":[8,2]}],
-  enemies: [
-    {"t":"N","at":[5,4]},
-    {"t":"R","at":[5,1]},
-    {"t":"N","at":[4,5]}],
-  exit: [4,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without changing piece","maxSwaps":0},
-    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "the-long-march",
-  name: "The Long March",
-  idea: "Pawn adventures",
-  rating: 95.8,
-  map: [
-    "....#.",
-    "...#..",
-    "...###",
-    "...#..",
-    "#..#.#",
-    "#...##",
-    "#.....",
-    "...#.#",
-    "......"],
-  start: {"type":"P","at":[8,1]},
-  available: ["P"],
-  enemies: [
-    {"t":"N","at":[2,2]},
-    {"t":"N","at":[4,4]},
-    {"t":"N","at":[3,1]},
-    {"t":"R","at":[4,2]}],
-  exit: [3,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
-    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "the-last-step",
-  name: "The Last Step",
-  idea: "Pawn adventures",
-  rating: 96.7,
-  map: [
-    "###...",
-    "##.#..",
-    "......",
-    "......",
-    ".#....",
-    "....#.",
-    "...#.#",
-    "..#..#",
-    ".#.#.."],
-  start: {"type":"P","at":[8,0]},
-  available: ["P"],
-  cages: [{"t":"R","at":[4,3]}],
-  enemies: [
-    {"t":"N","at":[5,3]},
-    {"t":"N","at":[6,2]},
-    {"t":"R","at":[7,1]}],
-  exit: [7,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "the-tower-thief",
-  name: "The Tower Thief",
-  idea: "Pawn adventures",
-  rating: 102.3,
-  map: [
-    "......",
-    ".....#",
-    "......",
-    "#..###",
-    "#.#.##",
-    "..#.#.",
-    ".#.#.#",
-    "....##",
-    "..#.##"],
-  start: {"type":"P","at":[8,1]},
-  available: ["P"],
-  enemies: [
-    {"t":"N","at":[6,4]},
-    {"t":"N","at":[7,0]},
-    {"t":"R","at":[1,0]},
-    {"t":"R","at":[4,1]}],
-  exit: [4,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 18 moves or fewer","maxMoves":18},
-    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "pawn-and-bishop",
-  name: "Pawn and Bishop",
-  idea: "Pawn adventures",
-  rating: 108.1,
-  map: [
-    "...###",
-    "......",
-    "#.....",
-    "....#.",
-    "......",
-    "#..#..",
-    "..#..#",
-    "..###.",
-    "#..#.#"],
-  start: {"type":"P","at":[8,1]},
-  available: ["P"],
-  cages: [{"t":"B","at":[3,3]}],
-  enemies: [
-    {"t":"N","at":[5,2]},
-    {"t":"N","at":[4,1]},
-    {"t":"B","at":[7,5]}],
-  exit: [6,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without changing piece","maxSwaps":0},
-    {"id":"moves","text":"Finish in 17 moves or fewer","maxMoves":17}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
   id: "the-crown-is-waiting",
   name: "The Crown Is Waiting",
   idea: "Pawn adventures",
-  rating: 114.1,
+  rating: 0.93,
   map: [
     "......",
     "#...#.",
@@ -7104,10 +6925,150 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
+  id: "the-last-step",
+  name: "The Last Step",
+  idea: "Pawn adventures",
+  rating: 0.95,
+  map: [
+    "###...",
+    "##.#..",
+    "......",
+    "......",
+    ".#....",
+    "....#.",
+    "...#.#",
+    "..#..#",
+    ".#.#.."],
+  start: {"type":"P","at":[8,0]},
+  available: ["P"],
+  cages: [{"t":"R","at":[4,3]}],
+  enemies: [
+    {"t":"N","at":[5,3]},
+    {"t":"N","at":[6,2]},
+    {"t":"R","at":[7,1]}],
+  exit: [7,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "the-long-march",
+  name: "The Long March",
+  idea: "Pawn adventures",
+  rating: 0.98,
+  map: [
+    "....#.",
+    "...#..",
+    "...###",
+    "...#..",
+    "#..#.#",
+    "#...##",
+    "#.....",
+    "...#.#",
+    "......"],
+  start: {"type":"P","at":[8,1]},
+  available: ["P"],
+  enemies: [
+    {"t":"N","at":[2,2]},
+    {"t":"N","at":[4,4]},
+    {"t":"N","at":[3,1]},
+    {"t":"R","at":[4,2]}],
+  exit: [3,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
+    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "pawn-and-horse",
+  name: "Pawn and Horse",
+  idea: "Pawn adventures",
+  rating: 1.02,
+  map: [
+    "#.....",
+    "......",
+    "##.#..",
+    "......",
+    "#.#...",
+    "..#...",
+    "#.#...",
+    "##....",
+    "##...."],
+  start: {"type":"P","at":[8,5]},
+  available: ["P"],
+  cages: [{"t":"N","at":[8,2]}],
+  enemies: [
+    {"t":"N","at":[5,4]},
+    {"t":"R","at":[5,1]},
+    {"t":"N","at":[4,5]}],
+  exit: [4,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without changing piece","maxSwaps":0},
+    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "the-tower-thief",
+  name: "The Tower Thief",
+  idea: "Pawn adventures",
+  rating: 1.02,
+  map: [
+    "......",
+    ".....#",
+    "......",
+    "#..###",
+    "#.#.##",
+    "..#.#.",
+    ".#.#.#",
+    "....##",
+    "..#.##"],
+  start: {"type":"P","at":[8,1]},
+  available: ["P"],
+  enemies: [
+    {"t":"N","at":[6,4]},
+    {"t":"N","at":[7,0]},
+    {"t":"R","at":[1,0]},
+    {"t":"R","at":[4,1]}],
+  exit: [4,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 18 moves or fewer","maxMoves":18},
+    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
   id: "from-small-to-queen",
   name: "From Small to Queen",
   idea: "Pawn adventures",
-  rating: 123.6,
+  rating: 1.03,
   map: [
     "..#..#",
     ".....#",
@@ -7139,10 +7100,45 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
+  id: "pawn-and-bishop",
+  name: "Pawn and Bishop",
+  idea: "Pawn adventures",
+  rating: 1.29,
+  map: [
+    "...###",
+    "......",
+    "#.....",
+    "....#.",
+    "......",
+    "#..#..",
+    "..#..#",
+    "..###.",
+    "#..#.#"],
+  start: {"type":"P","at":[8,1]},
+  available: ["P"],
+  cages: [{"t":"B","at":[3,3]}],
+  enemies: [
+    {"t":"N","at":[5,2]},
+    {"t":"N","at":[4,1]},
+    {"t":"B","at":[7,5]}],
+  exit: [6,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without changing piece","maxSwaps":0},
+    {"id":"moves","text":"Finish in 17 moves or fewer","maxMoves":17}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
   id: "the-protected-four",
   name: "Find All Four",
   idea: "Capture them all",
-  rating: 88.9,
+  rating: 0.77,
   map: [
     "........",
     "#.#.....",
@@ -7173,78 +7169,10 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
-  id: "the-knight-beats-all",
-  name: "The Knight Beats All",
-  idea: "Capture them all",
-  rating: 96.1,
-  map: [
-    ".#...#..",
-    "#..##..#",
-    "#.....#.",
-    ".......#",
-    ".#.....#",
-    "..#...#.",
-    "#...#...",
-    ".#.....#"],
-  start: {"type":"N","at":[1,6]},
-  available: ["N"],
-  enemies: [
-    {"t":"Q","at":[0,3]},
-    {"t":"R","at":[0,0]},
-    {"t":"B","at":[1,1]},
-    {"t":"B","at":[7,5]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "clear",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
-    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Start with a piece that no other red piece protects.",
-  tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
-},
-{
-  id: "one-by-one",
-  name: "One by One",
-  idea: "Capture them all",
-  rating: 96.9,
-  map: [
-    "#.##..##",
-    "#......#",
-    ".....#.#",
-    ".#.#...#",
-    "#..#.#..",
-    "......#.",
-    "........",
-    "##.#..#."],
-  start: {"type":"N","at":[2,0]},
-  available: ["N"],
-  enemies: [
-    {"t":"Q","at":[4,7]},
-    {"t":"B","at":[6,1]},
-    {"t":"R","at":[6,0]},
-    {"t":"P","at":[0,1]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "clear",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
-    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Start with a piece that no other red piece protects.",
-  tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
-},
-{
   id: "pairs",
   name: "Pairs",
   idea: "Capture them all",
-  rating: 104,
+  rating: 0.8,
   map: [
     "#.#.....",
     ".....#..",
@@ -7278,7 +7206,7 @@ const WORLDS = [
   id: "the-big-clean-up",
   name: "The Big Clean-Up",
   idea: "Capture them all",
-  rating: 106.7,
+  rating: 0.86,
   map: [
     ".#..#.#.",
     ".......#",
@@ -7312,7 +7240,7 @@ const WORLDS = [
   id: "the-feast-of-the-queen",
   name: "The Feast of the Queen",
   idea: "Capture them all",
-  rating: 114.4,
+  rating: 0.92,
   map: [
     ".#.....#",
     "....##..",
@@ -7343,10 +7271,44 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
+  id: "one-by-one",
+  name: "One by One",
+  idea: "Capture them all",
+  rating: 1.01,
+  map: [
+    "#.##..##",
+    "#......#",
+    ".....#.#",
+    ".#.#...#",
+    "#..#.#..",
+    "......#.",
+    "........",
+    "##.#..#."],
+  start: {"type":"N","at":[2,0]},
+  available: ["N"],
+  enemies: [
+    {"t":"Q","at":[4,7]},
+    {"t":"B","at":[6,1]},
+    {"t":"R","at":[6,0]},
+    {"t":"P","at":[0,1]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "clear",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
+    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+  clue: "Start with a piece that no other red piece protects.",
+  tips: [
+    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+},
+{
   id: "two-hunters-in-one",
   name: "Two Hunters in One",
   idea: "Capture them all",
-  rating: 123,
+  rating: 1.03,
   map: [
     "..##.##.",
     "#.###..#",
@@ -7378,10 +7340,44 @@ const WORLDS = [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
 {
+  id: "the-knight-beats-all",
+  name: "The Knight Beats All",
+  idea: "Capture them all",
+  rating: 1.08,
+  map: [
+    ".#...#..",
+    "#..##..#",
+    "#.....#.",
+    ".......#",
+    ".#.....#",
+    "..#...#.",
+    "#...#...",
+    ".#.....#"],
+  start: {"type":"N","at":[1,6]},
+  available: ["N"],
+  enemies: [
+    {"t":"Q","at":[0,3]},
+    {"t":"R","at":[0,0]},
+    {"t":"B","at":[1,1]},
+    {"t":"B","at":[7,5]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "clear",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
+    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+  clue: "Start with a piece that no other red piece protects.",
+  tips: [
+    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+},
+{
   id: "straight-bites-slanted-bites",
   name: "Straight Bites, Slanted Bites",
   idea: "Capture them all",
-  rating: 124.6,
+  rating: 1.21,
   map: [
     "#.....##",
     ".....#.#",
@@ -7416,7 +7412,7 @@ const WORLDS = [
   id: "horse-in-the-tower-garden",
   name: "Horse in the Tower Garden",
   idea: "Changing piece",
-  rating: 87.2,
+  rating: 0.65,
   map: [
     ".#.....#",
     "........",
@@ -7445,10 +7441,42 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
+  id: "between-two-towers",
+  name: "Between Two Towers",
+  idea: "Changing piece",
+  rating: 0.86,
+  map: [
+    "......##",
+    ".....###",
+    "#......#",
+    "........",
+    ".#......",
+    "#.......",
+    ".......#",
+    ".#..#..."],
+  start: {"type":"B","at":[2,4]},
+  available: ["B"],
+  cages: [{"t":"N","at":[1,1]}],
+  enemies: [
+    {"t":"R","at":[3,1]},
+    {"t":"R","at":[0,0]}],
+  exit: [1,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
   id: "three-friends-in-the-garden",
   name: "Three Friends in the Garden",
   idea: "Changing piece",
-  rating: 98.7,
+  rating: 1.01,
   map: [
     ".#..#.#.",
     "..#.#...",
@@ -7477,42 +7505,10 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
-  id: "the-queens-guard",
-  name: "The Queen’s Guard",
-  idea: "Changing piece",
-  rating: 106.6,
-  map: [
-    "##......",
-    "#.#....#",
-    "#.....#.",
-    ".......#",
-    "..#.....",
-    "..#....#",
-    "..##....",
-    "...#..#."],
-  start: {"type":"N","at":[7,7]},
-  available: ["N"],
-  cages: [{"t":"R","at":[5,5]}],
-  enemies: [
-    {"t":"Q","at":[7,1]},
-    {"t":"B","at":[3,1]}],
-  exit: [4,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
   id: "close-protection",
   name: "Close Protection",
   idea: "Changing piece",
-  rating: 111.3,
+  rating: 1.2,
   map: [
     ".##.#..",
     "#....#.",
@@ -7542,42 +7538,10 @@ const WORLDS = [
     {"when":{},"text":"Take the pieces nobody protects first. Every capture leaves another one alone."}]
 },
 {
-  id: "between-two-towers",
-  name: "Between Two Towers",
-  idea: "Changing piece",
-  rating: 112.9,
-  map: [
-    "......##",
-    ".....###",
-    "#......#",
-    "........",
-    ".#......",
-    "#.......",
-    ".......#",
-    ".#..#..."],
-  start: {"type":"B","at":[2,4]},
-  available: ["B"],
-  cages: [{"t":"N","at":[1,1]}],
-  enemies: [
-    {"t":"R","at":[3,1]},
-    {"t":"R","at":[0,0]}],
-  exit: [1,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
   id: "three-costumes",
   name: "Three Costumes",
   idea: "Changing piece",
-  rating: 130.7,
+  rating: 1.24,
   map: [
     "####....",
     ".#......",
@@ -7606,10 +7570,42 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
+  id: "the-queens-guard",
+  name: "The Queen’s Guard",
+  idea: "Changing piece",
+  rating: 1.32,
+  map: [
+    "##......",
+    "#.#....#",
+    "#.....#.",
+    ".......#",
+    "..#.....",
+    "..#....#",
+    "..##....",
+    "...#..#."],
+  start: {"type":"N","at":[7,7]},
+  available: ["N"],
+  cages: [{"t":"R","at":[5,5]}],
+  enemies: [
+    {"t":"Q","at":[7,1]},
+    {"t":"B","at":[3,1]}],
+  exit: [4,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
+  clue: "Changing is free. On a tile where one piece is stuck, try the other.",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
   id: "guarded-passage",
   name: "The Guarded Passage",
   idea: "Changing piece",
-  rating: 171.9,
+  rating: 1.7,
   map: [
     "#######.",
     "#######.",
@@ -7641,7 +7637,7 @@ const WORLDS = [
   id: "the-court",
   name: "The Court",
   idea: "Changing piece",
-  rating: 219.3,
+  rating: 2.28,
   map: [
     ".#....##",
     "##.#.###",
@@ -7672,41 +7668,10 @@ const WORLDS = [
     {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
 },
 {
-  id: "two-presents",
-  name: "Two Presents",
-  idea: "Bait",
-  rating: 88.5,
-  map: [
-    ".##.#..",
-    ".......",
-    "..#.#..",
-    ".###.#.",
-    "......#",
-    "....##.",
-    ".####.."],
-  start: {"type":"R","at":[3,6]},
-  available: ["R"],
-  pals: [{"k":"green","t":"N","at":[0,5]},{"k":"green","t":"B","at":[4,1]}],
-  enemies: [
-    {"t":"Q","at":[1,0]},
-    {"t":"B","at":[4,3]}],
-  exit: [5,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
   id: "first-this-then-that",
   name: "First This, Then That",
   idea: "Bait",
-  rating: 98.8,
+  rating: 0.82,
   map: [
     "#......",
     "#..#...",
@@ -7737,7 +7702,7 @@ const WORLDS = [
   id: "the-clever-trade",
   name: "The Clever Trade",
   idea: "Bait",
-  rating: 105.3,
+  rating: 0.92,
   map: [
     "#..#...",
     "...#...",
@@ -7769,7 +7734,7 @@ const WORLDS = [
   id: "two-tricks",
   name: "Two Tricks",
   idea: "Bait",
-  rating: 106.3,
+  rating: 0.99,
   map: [
     ".#..##.",
     "..##...",
@@ -7798,10 +7763,72 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
+  id: "two-presents",
+  name: "Two Presents",
+  idea: "Bait",
+  rating: 1.01,
+  map: [
+    ".##.#..",
+    ".......",
+    "..#.#..",
+    ".###.#.",
+    "......#",
+    "....##.",
+    ".####.."],
+  start: {"type":"R","at":[3,6]},
+  available: ["R"],
+  pals: [{"k":"green","t":"N","at":[0,5]},{"k":"green","t":"B","at":[4,1]}],
+  enemies: [
+    {"t":"Q","at":[1,0]},
+    {"t":"B","at":[4,3]}],
+  exit: [5,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  tips: [
+    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+},
+{
+  id: "the-magician",
+  name: "The Magician",
+  idea: "Bait",
+  rating: 1.06,
+  map: [
+    "..#.#..",
+    "....###",
+    ".#....#",
+    "......#",
+    "#.##..#",
+    "..#.#.#",
+    "....#.."],
+  start: {"type":"N","at":[0,6]},
+  available: ["N"],
+  pals: [{"k":"green","t":"R","at":[6,3]},{"k":"green","t":"B","at":[3,2]}],
+  enemies: [
+    {"t":"Q","at":[5,5]},
+    {"t":"B","at":[0,0]}],
+  exit: [6,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
+  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  tips: [
+    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+},
+{
   id: "bait-and-switch",
   name: "Bait and Switch",
   idea: "Bait",
-  rating: 107,
+  rating: 1.07,
   map: [
     "#....#.",
     "...#..#",
@@ -7830,41 +7857,10 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
-  id: "the-magician",
-  name: "The Magician",
-  idea: "Bait",
-  rating: 115.3,
-  map: [
-    "..#.#..",
-    "....###",
-    ".#....#",
-    "......#",
-    "#.##..#",
-    "..#.#.#",
-    "....#.."],
-  start: {"type":"N","at":[0,6]},
-  available: ["N"],
-  pals: [{"k":"green","t":"R","at":[6,3]},{"k":"green","t":"B","at":[3,2]}],
-  enemies: [
-    {"t":"Q","at":[5,5]},
-    {"t":"B","at":[0,0]}],
-  exit: [6,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
   id: "the-great-distraction",
   name: "The Great Distraction",
   idea: "Bait",
-  rating: 120.4,
+  rating: 1.1,
   map: [
     "....#.#",
     ".###.##",
@@ -7896,7 +7892,7 @@ const WORLDS = [
   id: "twice-fooled",
   name: "Twice Fooled",
   idea: "Bait",
-  rating: 126.6,
+  rating: 1.21,
   map: [
     ".....##",
     ".#...#.",
@@ -7924,72 +7920,10 @@ const WORLDS = [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
 },
 {
-  id: "two-purple-helpers",
-  name: "Two Purple Helpers",
-  idea: "Blockers",
-  rating: 92.1,
-  map: [
-    ".#....#",
-    "...#...",
-    "###....",
-    "#.#####",
-    ".......",
-    ".#...#.",
-    "..#..##"],
-  start: {"type":"N","at":[1,6]},
-  available: ["N"],
-  pals: [{"k":"purple","t":"N","at":[4,4],"left":2},{"k":"purple","t":"B","at":[3,1],"left":2}],
-  enemies: [
-    {"t":"R","at":[4,0]},
-    {"t":"R","at":[0,4]},
-    {"t":"B","at":[2,6]}],
-  exit: [4,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":3},
-    {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "two-walls",
-  name: "Two Walls",
-  idea: "Blockers",
-  rating: 92.5,
-  map: [
-    ".##....",
-    ".....#.",
-    ".#.#.#.",
-    "##...#.",
-    "#....#.",
-    "...#.#.",
-    "#.##..."],
-  start: {"type":"R","at":[0,3]},
-  available: ["R"],
-  pals: [{"k":"purple","t":"N","at":[6,1],"left":2},{"k":"purple","t":"B","at":[4,2],"left":1}],
-  enemies: [
-    {"t":"Q","at":[2,4]}],
-  exit: [5,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
   id: "the-purple-team",
   name: "The Purple Team",
   idea: "Blockers",
-  rating: 94.1,
+  rating: 0.85,
   map: [
     "..#####",
     "#......",
@@ -8020,7 +7954,7 @@ const WORLDS = [
   id: "behind-the-purple-tower",
   name: "Behind the Purple Tower",
   idea: "Blockers",
-  rating: 107,
+  rating: 0.89,
   map: [
     "#..#...",
     "...#.#.",
@@ -8049,10 +7983,73 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
+  id: "three-careful-moves",
+  name: "Three Careful Moves",
+  idea: "Blockers",
+  rating: 0.98,
+  map: [
+    "......#",
+    "##.....",
+    "..#..##",
+    ".##..#.",
+    "#.....#",
+    "#.#...#",
+    "#.#...#"],
+  start: {"type":"B","at":[3,0]},
+  available: ["B"],
+  pals: [{"k":"purple","t":"N","at":[5,5],"left":3}],
+  enemies: [
+    {"t":"R","at":[1,6]},
+    {"t":"R","at":[3,6]}],
+  exit: [6,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
+  id: "two-purple-helpers",
+  name: "Two Purple Helpers",
+  idea: "Blockers",
+  rating: 1.08,
+  map: [
+    ".#....#",
+    "...#...",
+    "###....",
+    "#.#####",
+    ".......",
+    ".#...#.",
+    "..#..##"],
+  start: {"type":"N","at":[1,6]},
+  available: ["N"],
+  pals: [{"k":"purple","t":"N","at":[4,4],"left":2},{"k":"purple","t":"B","at":[3,1],"left":2}],
+  enemies: [
+    {"t":"R","at":[4,0]},
+    {"t":"R","at":[0,4]},
+    {"t":"B","at":[2,6]}],
+  exit: [4,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture every red piece","minCaptures":3},
+    {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
   id: "shut-every-door",
   name: "Shut Every Door",
   idea: "Blockers",
-  rating: 109.7,
+  rating: 1.12,
   map: [
     "..#....",
     ".###.##",
@@ -8081,63 +8078,31 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
-  id: "the-double-door",
-  name: "The Double Door",
+  id: "two-walls",
+  name: "Two Walls",
   idea: "Blockers",
-  rating: 112.4,
+  rating: 1.13,
   map: [
-    "..##...",
-    ".#.....",
-    "#..#...",
-    "....#.#",
-    ".#.....",
-    "....###",
-    "#..##.#"],
-  start: {"type":"Q","at":[1,0]},
-  available: ["Q"],
-  pals: [{"k":"purple","t":"N","at":[0,4],"left":2},{"k":"purple","t":"B","at":[2,5],"left":2}],
+    ".##....",
+    ".....#.",
+    ".#.#.#.",
+    "##...#.",
+    "#....#.",
+    "...#.#.",
+    "#.##..."],
+  start: {"type":"R","at":[0,3]},
+  available: ["R"],
+  pals: [{"k":"purple","t":"N","at":[6,1],"left":2},{"k":"purple","t":"B","at":[4,2],"left":1}],
   enemies: [
-    {"t":"Q","at":[4,5]},
-    {"t":"R","at":[2,2]}],
-  exit: [0,5],
+    {"t":"Q","at":[2,4]}],
+  exit: [5,0],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "three-careful-moves",
-  name: "Three Careful Moves",
-  idea: "Blockers",
-  rating: 112.7,
-  map: [
-    "......#",
-    "##.....",
-    "..#..##",
-    ".##..#.",
-    "#.....#",
-    "#.#...#",
-    "#.#...#"],
-  start: {"type":"B","at":[3,0]},
-  available: ["B"],
-  pals: [{"k":"purple","t":"N","at":[5,5],"left":3}],
-  enemies: [
-    {"t":"R","at":[1,6]},
-    {"t":"R","at":[3,6]}],
-  exit: [6,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win without capturing","maxCaptures":0},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+    {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
@@ -8146,7 +8111,7 @@ const WORLDS = [
   id: "block-and-bait",
   name: "Block and Bait",
   idea: "Blockers",
-  rating: 120.6,
+  rating: 1.2,
   map: [
     "##.....",
     "#..#.#.",
@@ -8174,10 +8139,41 @@ const WORLDS = [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
 {
+  id: "the-double-door",
+  name: "The Double Door",
+  idea: "Blockers",
+  rating: 1.33,
+  map: [
+    "..##...",
+    ".#.....",
+    "#..#...",
+    "....#.#",
+    ".#.....",
+    "....###",
+    "#..##.#"],
+  start: {"type":"Q","at":[1,0]},
+  available: ["Q"],
+  pals: [{"k":"purple","t":"N","at":[0,4],"left":2},{"k":"purple","t":"B","at":[2,5],"left":2}],
+  enemies: [
+    {"t":"Q","at":[4,5]},
+    {"t":"R","at":[2,2]}],
+  exit: [0,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win without capturing","maxCaptures":0},
+    {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
+  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  tips: [
+    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+},
+{
   id: "lose-him-in-the-maze",
   name: "Lose Him in the Maze",
   idea: "Escape the hunter",
-  rating: 74.2,
+  rating: 0.68,
   map: [
     ".........",
     ".#.....#.",
@@ -8209,7 +8205,7 @@ const WORLDS = [
   id: "a-king-behind-you",
   name: "A King Behind You",
   idea: "Escape the hunter",
-  rating: 89.6,
+  rating: 0.74,
   map: [
     "...#.##.",
     ".#.###.#",
@@ -8240,7 +8236,7 @@ const WORLDS = [
   id: "change-and-run",
   name: "Change and Run",
   idea: "Escape the hunter",
-  rating: 105.1,
+  rating: 0.85,
   map: [
     ".#..##..",
     "..#.#.##",
@@ -8270,42 +8266,10 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "the-tower-hides",
-  name: "The Tower Hides",
-  idea: "Escape the hunter",
-  rating: 108.3,
-  map: [
-    "##......",
-    "...####.",
-    "##....#.",
-    "....#..#",
-    "..#.....",
-    "..#...##",
-    "...#....",
-    "...#..##"],
-  start: {"type":"R","at":[2,4]},
-  available: ["R"],
-  cages: [{"t":"N","at":[1,1]}],
-  enemies: [
-    {"t":"K","at":[1,2],"hunt":true},
-    {"t":"R","at":[3,1]}],
-  exit: [4,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
   id: "the-great-escape-route",
   name: "The Great Escape Route",
   idea: "Escape the hunter",
-  rating: 112,
+  rating: 0.97,
   map: [
     "..##..#.#",
     ".##...##.",
@@ -8338,7 +8302,7 @@ const WORLDS = [
   id: "the-hunters-garden",
   name: "The Hunter’s Garden",
   idea: "Escape the hunter",
-  rating: 118.4,
+  rating: 1.08,
   map: [
     "...#.#..",
     "......##",
@@ -8368,10 +8332,42 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
+  id: "the-tower-hides",
+  name: "The Tower Hides",
+  idea: "Escape the hunter",
+  rating: 1.12,
+  map: [
+    "##......",
+    "...####.",
+    "##....#.",
+    "....#..#",
+    "..#.....",
+    "..#...##",
+    "...#....",
+    "...#..##"],
+  start: {"type":"R","at":[2,4]},
+  available: ["R"],
+  cages: [{"t":"N","at":[1,1]}],
+  enemies: [
+    {"t":"K","at":[1,2],"hunt":true},
+    {"t":"R","at":[3,1]}],
+  exit: [4,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
   id: "no-time-to-rest",
   name: "No Time to Rest",
   idea: "Escape the hunter",
-  rating: 123.8,
+  rating: 1.15,
   map: [
     ".##....#",
     "..#...##",
@@ -8405,7 +8401,7 @@ const WORLDS = [
   id: "starlight-escape",
   name: "Starlight Escape",
   idea: "Escape the hunter",
-  rating: 131.4,
+  rating: 1.71,
   map: [
     "........",
     "....####",
@@ -8435,41 +8431,10 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "queen-and-rook-watch",
-  name: "Queen and Rook Watch",
-  idea: "Working together",
-  rating: 88.2,
-  map: [
-    "...#...",
-    ".......",
-    "..###..",
-    "#..#..#",
-    "###....",
-    "......#",
-    "...##.."],
-  start: {"type":"R","at":[2,1]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"N","at":[1,0]}],
-  enemies: [
-    {"t":"Q","at":[6,2]},
-    {"t":"R","at":[3,4]}],
-  exit: [2,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
-    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
-},
-{
   id: "the-great-duo",
   name: "The Great Duo",
   idea: "Working together",
-  rating: 94.4,
+  rating: 0.71,
   map: [
     ".#.....",
     ".#...#.",
@@ -8497,32 +8462,32 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
-  id: "the-clever-duo",
-  name: "The Clever Duo",
+  id: "queen-and-rook-watch",
+  name: "Queen and Rook Watch",
   idea: "Working together",
-  rating: 99.7,
+  rating: 0.73,
   map: [
-    "#......",
-    "#...#.#",
+    "...#...",
+    ".......",
+    "..###..",
+    "#..#..#",
     "###....",
-    "....#..",
     "......#",
-    ".###..#",
-    "#....#."],
-  start: {"type":"N","at":[0,2]},
-  available: ["N"],
-  pals: [{"k":"blue","t":"R","at":[3,6]}],
+    "...##.."],
+  start: {"type":"R","at":[2,1]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"N","at":[1,0]}],
   enemies: [
     {"t":"Q","at":[6,2]},
-    {"t":"B","at":[1,2]}],
-  exit: [4,1],
+    {"t":"R","at":[3,4]}],
+  exit: [2,6],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
-    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
@@ -8531,7 +8496,7 @@ const WORLDS = [
   id: "blue-and-purple",
   name: "Blue and Purple",
   idea: "Working together",
-  rating: 111.3,
+  rating: 0.77,
   map: [
     "..###..",
     "#...#..",
@@ -8559,10 +8524,41 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
+  id: "the-clever-duo",
+  name: "The Clever Duo",
+  idea: "Working together",
+  rating: 0.93,
+  map: [
+    "#......",
+    "#...#.#",
+    "###....",
+    "....#..",
+    "......#",
+    ".###..#",
+    "#....#."],
+  start: {"type":"N","at":[0,2]},
+  available: ["N"],
+  pals: [{"k":"blue","t":"R","at":[3,6]}],
+  enemies: [
+    {"t":"Q","at":[6,2]},
+    {"t":"B","at":[1,2]}],
+  exit: [4,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
+    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+},
+{
   id: "leave-no-one-behind",
   name: "Leave No One Behind",
   idea: "Working together",
-  rating: 114.2,
+  rating: 1.09,
   map: [
     "##....#",
     ".#...#.",
@@ -8590,41 +8586,10 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
-  id: "three-is-a-team",
-  name: "Three Is a Team",
-  idea: "Working together",
-  rating: 114.8,
-  map: [
-    "#.#..#.",
-    "....#..",
-    ".###.#.",
-    "#...##.",
-    "..#..#.",
-    ".......",
-    "##...#."],
-  start: {"type":"B","at":[1,1]},
-  available: ["B"],
-  pals: [{"k":"blue","t":"N","at":[4,6]},{"k":"green","t":"R","at":[6,4]}],
-  enemies: [
-    {"t":"R","at":[5,2]},
-    {"t":"B","at":[5,1]}],
-  exit: [2,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 20 moves or fewer","maxMoves":20},
-    {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
-  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
-},
-{
   id: "the-dream-team",
   name: "The Dream Team",
   idea: "Working together",
-  rating: 122.6,
+  rating: 1.1,
   map: [
     "..#....",
     "###....",
@@ -8655,7 +8620,7 @@ const WORLDS = [
   id: "all-colours",
   name: "Three Colours",
   idea: "Working together",
-  rating: 129,
+  rating: 1.22,
   map: [
     ".###...",
     "...#...",
@@ -8683,75 +8648,41 @@ const WORLDS = [
     {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
-  id: "two-against-one",
-  name: "Two Against One",
-  idea: "The running king",
-  rating: 74.4,
+  id: "three-is-a-team",
+  name: "Three Is a Team",
+  idea: "Working together",
+  rating: 1.27,
   map: [
-    "...#..##",
-    "..####.#",
-    "#.#.#.##",
-    "#.##....",
-    ".....#..",
-    "#...#..#",
-    "......#.",
-    "...#.#.."],
-  start: {"type":"R","at":[7,4]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"N","at":[5,6]}],
+    "#.#..#.",
+    "....#..",
+    ".###.#.",
+    "#...##.",
+    "..#..#.",
+    ".......",
+    "##...#."],
+  start: {"type":"B","at":[1,1]},
+  available: ["B"],
+  pals: [{"k":"blue","t":"N","at":[4,6]},{"k":"green","t":"R","at":[6,4]}],
   enemies: [
-    {"t":"K","at":[0,1],"route":[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1]]},
-    {"t":"R","at":[6,3]}],
-  exit: [-9,-9],
+    {"t":"R","at":[5,2]},
+    {"t":"B","at":[5,1]}],
+  exit: [2,6],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  goal: "king",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Pick a tile further along his path and wait where you can reach it.",
+    {"id":"special","text":"Finish in 20 moves or fewer","maxMoves":20},
+    {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
+  clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
-},
-{
-  id: "towers-and-bishops",
-  name: "Towers and Bishops",
-  idea: "The running king",
-  rating: 90.9,
-  map: [
-    "...#.##.",
-    "..#.#...",
-    "......#.",
-    "..#..##.",
-    "#..#.#..",
-    "...##.#.",
-    "..#..#..",
-    "#.##..#."],
-  start: {"type":"R","at":[0,4]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"B","at":[6,0]}],
-  enemies: [
-    {"t":"K","at":[0,7],"route":[[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[6,6]]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "king",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Pick a tile further along his path and wait where you can reach it.",
-  tips: [
-    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
+    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
 },
 {
   id: "the-net",
   name: "The Net",
   idea: "The running king",
-  rating: 91.3,
+  rating: 0.71,
   map: [
     ".#.#....",
     ".#.#.###",
@@ -8781,58 +8712,24 @@ const WORLDS = [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
 },
 {
-  id: "the-kings-guards",
-  name: "The King’s Guards",
+  id: "towers-and-bishops",
+  name: "Towers and Bishops",
   idea: "The running king",
-  rating: 96,
+  rating: 0.75,
   map: [
-    "........",
-    "#.#...#.",
-    "#.#.####",
-    "#..#..#.",
-    "..##..##",
-    "#..##...",
-    "#.......",
-    "#..##..."],
-  start: {"type":"N","at":[5,6]},
-  available: ["N"],
-  pals: [{"k":"blue","t":"R","at":[7,5]}],
-  enemies: [
-    {"t":"K","at":[0,7],"route":[[0,7],[0,6],[0,5],[0,4],[0,3],[0,2],[0,1],[0,0]]},
-    {"t":"B","at":[4,1]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "king",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Pick a tile further along his path and wait where you can reach it.",
-  tips: [
-    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
-},
-{
-  id: "the-final-ambush",
-  name: "The Final Ambush",
-  idea: "The running king",
-  rating: 102.2,
-  map: [
-    "..####..",
-    "#.#.#...",
-    "##..#...",
-    ".#....#.",
+    "...#.##.",
+    "..#.#...",
+    "......#.",
+    "..#..##.",
+    "#..#.#..",
+    "...##.#.",
     "..#..#..",
-    ".#...##.",
-    "#..#.##.",
-    "..##...."],
-  start: {"type":"B","at":[5,4]},
-  available: ["B"],
-  pals: [{"k":"blue","t":"N","at":[5,0]}],
+    "#.##..#."],
+  start: {"type":"R","at":[0,4]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"B","at":[6,0]}],
   enemies: [
-    {"t":"K","at":[2,5],"route":[[2,5],[2,6],[2,7],[3,7],[4,7],[5,7],[6,7],[7,7]]},
-    {"t":"R","at":[6,2]}],
+    {"t":"K","at":[0,7],"route":[[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[6,6]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
@@ -8840,8 +8737,8 @@ const WORLDS = [
   goal: "king",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
-    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+    {"id":"special","text":"Finish in 5 moves or fewer","maxMoves":5},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Pick a tile further along his path and wait where you can reach it.",
   tips: [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
@@ -8850,7 +8747,7 @@ const WORLDS = [
   id: "faster-than-the-guards",
   name: "Faster Than the Guards",
   idea: "The running king",
-  rating: 109.7,
+  rating: 0.78,
   map: [
     "##..#...",
     "...###..",
@@ -8880,10 +8777,43 @@ const WORLDS = [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
 },
 {
+  id: "two-against-one",
+  name: "Two Against One",
+  idea: "The running king",
+  rating: 0.8,
+  map: [
+    "...#..##",
+    "..####.#",
+    "#.#.#.##",
+    "#.##....",
+    ".....#..",
+    "#...#..#",
+    "......#.",
+    "...#.#.."],
+  start: {"type":"R","at":[7,4]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"N","at":[5,6]}],
+  enemies: [
+    {"t":"K","at":[0,1],"route":[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1]]},
+    {"t":"R","at":[6,3]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "king",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Pick a tile further along his path and wait where you can reach it.",
+  tips: [
+    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
+},
+{
   id: "a-knight-up-your-sleeve",
   name: "A Knight Up Your Sleeve",
   idea: "The running king",
-  rating: 117.8,
+  rating: 0.9,
   map: [
     "#..#..#.",
     ".......#",
@@ -8913,10 +8843,76 @@ const WORLDS = [
     {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
 },
 {
+  id: "the-final-ambush",
+  name: "The Final Ambush",
+  idea: "The running king",
+  rating: 1.02,
+  map: [
+    "..####..",
+    "#.#.#...",
+    "##..#...",
+    ".#....#.",
+    "..#..#..",
+    ".#...##.",
+    "#..#.##.",
+    "..##...."],
+  start: {"type":"B","at":[5,4]},
+  available: ["B"],
+  pals: [{"k":"blue","t":"N","at":[5,0]}],
+  enemies: [
+    {"t":"K","at":[2,5],"route":[[2,5],[2,6],[2,7],[3,7],[4,7],[5,7],[6,7],[7,7]]},
+    {"t":"R","at":[6,2]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "king",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Pick a tile further along his path and wait where you can reach it.",
+  tips: [
+    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
+},
+{
+  id: "the-kings-guards",
+  name: "The King’s Guards",
+  idea: "The running king",
+  rating: 1.07,
+  map: [
+    "........",
+    "#.#...#.",
+    "#.#.####",
+    "#..#..#.",
+    "..##..##",
+    "#..##...",
+    "#.......",
+    "#..##..."],
+  start: {"type":"N","at":[5,6]},
+  available: ["N"],
+  pals: [{"k":"blue","t":"R","at":[7,5]}],
+  enemies: [
+    {"t":"K","at":[0,7],"route":[[0,7],[0,6],[0,5],[0,4],[0,3],[0,2],[0,1],[0,0]]},
+    {"t":"B","at":[4,1]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "king",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 6 moves or fewer","maxMoves":6},
+    {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
+  clue: "Pick a tile further along his path and wait where you can reach it.",
+  tips: [
+    {"when":{},"text":"The king follows the dotted line to his tower. Be there before him."}]
+},
+{
   id: "kings-run",
   name: "The King’s Run",
   idea: "The running king",
-  rating: 164.6,
+  rating: 2.1,
   map: [
     "........",
     "..#####.",
@@ -8946,45 +8942,10 @@ const WORLDS = [
     {"when":{},"text":"Follow the dotted line and plan ahead. Strike where he will be, not where he was."}]
 },
 {
-  id: "a-guard-at-the-back",
-  name: "A Guard at the Back",
-  idea: "Checkmate",
-  rating: 77.3,
-  map: [
-    ".......",
-    ".......",
-    "....#..",
-    "....###",
-    ".....##",
-    ".#...##",
-    "#....##"],
-  start: {"type":"R","at":[4,3]},
-  available: ["R"],
-  cages: [{"t":"N","at":[1,3]}],
-  enemies: [
-    {"t":"K","at":[0,5]},
-    {"t":"R","at":[0,1]},
-    {"t":"P","at":[1,4]},
-    {"t":"P","at":[1,5]},
-    {"t":"P","at":[1,6]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win with only one check","maxChecks":1},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
   id: "the-royal-couple",
   name: "The Royal Couple",
   idea: "Checkmate",
-  rating: 82.8,
+  rating: 0.62,
   map: [
     "....#..",
     "#..#.##",
@@ -9016,7 +8977,7 @@ const WORLDS = [
   id: "the-long-ladder",
   name: "The Long Ladder",
   idea: "Checkmate",
-  rating: 83.9,
+  rating: 0.62,
   map: [
     "...#.#.",
     "##.#...",
@@ -9046,42 +9007,10 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "the-guarded-row",
-  name: "The Guarded Row",
-  idea: "Checkmate",
-  rating: 85.8,
-  map: [
-    "#...#..",
-    "#..##.#",
-    "...#...",
-    ".......",
-    "...#...",
-    ".#.#..#",
-    "....#.#"],
-  start: {"type":"R","at":[5,0]},
-  available: ["R"],
-  pals: [{"k":"blue","t":"R","at":[5,4]}],
-  enemies: [
-    {"t":"K","at":[0,5]},
-    {"t":"R","at":[4,1]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
   id: "the-final-attack",
   name: "The Final Attack",
   idea: "Checkmate",
-  rating: 88.1,
+  rating: 0.65,
   map: [
     "##..#..",
     "....#..",
@@ -9111,10 +9040,77 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
+  id: "the-guarded-row",
+  name: "The Guarded Row",
+  idea: "Checkmate",
+  rating: 0.65,
+  map: [
+    "#...#..",
+    "#..##.#",
+    "...#...",
+    ".......",
+    "...#...",
+    ".#.#..#",
+    "....#.#"],
+  start: {"type":"R","at":[5,0]},
+  available: ["R"],
+  pals: [{"k":"blue","t":"R","at":[5,4]}],
+  enemies: [
+    {"t":"K","at":[0,5]},
+    {"t":"R","at":[4,1]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "a-guard-at-the-back",
+  name: "A Guard at the Back",
+  idea: "Checkmate",
+  rating: 0.71,
+  map: [
+    ".......",
+    ".......",
+    "....#..",
+    "....###",
+    ".....##",
+    ".#...##",
+    "#....##"],
+  start: {"type":"R","at":[4,3]},
+  available: ["R"],
+  cages: [{"t":"N","at":[1,3]}],
+  enemies: [
+    {"t":"K","at":[0,5]},
+    {"t":"R","at":[0,1]},
+    {"t":"P","at":[1,4]},
+    {"t":"P","at":[1,5]},
+    {"t":"P","at":[1,6]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win with only one check","maxChecks":1},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
   id: "break-through-the-back",
   name: "Break Through the Back",
   idea: "Checkmate",
-  rating: 91.1,
+  rating: 0.72,
   map: [
     "#......",
     "....###",
@@ -9148,7 +9144,7 @@ const WORLDS = [
   id: "close-the-net",
   name: "Close the Net",
   idea: "Checkmate",
-  rating: 101.7,
+  rating: 0.72,
   map: [
     ".#...#.",
     ".#.###.",
@@ -9180,7 +9176,7 @@ const WORLDS = [
   id: "queen-and-horse",
   name: "Queen and Horse",
   idea: "Checkmate",
-  rating: 102.2,
+  rating: 0.74,
   map: [
     "...#...",
     "#.##..#",
@@ -9212,7 +9208,7 @@ const WORLDS = [
   id: "the-purple-shade",
   name: "The Purple Shade",
   idea: "Lanterns and statues",
-  rating: 95.6,
+  rating: 0.91,
   map: [
     "....##.",
     "####..#",
@@ -9242,43 +9238,10 @@ const WORLDS = [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
 {
-  id: "come-into-the-light",
-  name: "Come into the Light",
-  idea: "Lanterns and statues",
-  rating: 105.8,
-  map: [
-    "#.##...",
-    ".##....",
-    ".....#.",
-    "..####.",
-    ".......",
-    ".#..#..",
-    "....###"],
-  start: {"type":"R","at":[3,1]},
-  available: ["R"],
-  pals: [{"k":"green","t":"B","at":[4,2]}],
-  lamps: [{"t":"N","at":[0,5]}],
-  statues: [{"t":"P","at":[2,2]}],
-  enemies: [
-    {"t":"Q","at":[1,5]},
-    {"t":"B","at":[0,1]}],
-  exit: [1,4],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
-    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
-  tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
-},
-{
   id: "the-lighthouse",
   name: "The Lighthouse",
   idea: "Lanterns and statues",
-  rating: 111,
+  rating: 1,
   map: [
     ".......",
     "....#.#",
@@ -9308,44 +9271,43 @@ const WORLDS = [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
 {
-  id: "lamp-lighter",
-  name: "The Lamp Lighter",
+  id: "come-into-the-light",
+  name: "Come into the Light",
   idea: "Lanterns and statues",
-  rating: 113.5,
+  rating: 1.05,
   map: [
+    "#.##...",
     ".##....",
-    "##...##",
-    "...#..#",
-    "..#....",
-    "#......",
-    "#..#.#.",
-    "..#...."],
-  start: {"type":"R","at":[2,1]},
+    ".....#.",
+    "..####.",
+    ".......",
+    ".#..#..",
+    "....###"],
+  start: {"type":"R","at":[3,1]},
   available: ["R"],
-  pals: [{"k":"green","t":"N","at":[2,5]}],
-  lamps: [{"t":"R","at":[0,4]}],
-  statues: [{"t":"P","at":[5,4]}],
+  pals: [{"k":"green","t":"B","at":[4,2]}],
+  lamps: [{"t":"N","at":[0,5]}],
+  statues: [{"t":"P","at":[2,2]}],
   enemies: [
-    {"t":"Q","at":[4,2]},
-    {"t":"B","at":[6,0]},
-    {"t":"R","at":[1,2]}],
-  exit: [2,4],
+    {"t":"Q","at":[1,5]},
+    {"t":"B","at":[0,1]}],
+  exit: [1,4],
   transform: {"rule":"free"},
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
-    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Use the bait first. Then push the statue twice, go around, and push it once more.",
+    {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
+    {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
+  clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"The lantern’s light is cut off. Statues can block for you as well, so watch where you leave this one."}]
+    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
 {
   id: "three-red-shadows",
   name: "Three Red Shadows",
   idea: "Lanterns and statues",
-  rating: 122.3,
+  rating: 1.19,
   map: [
     "#......",
     ".##.###",
@@ -9376,10 +9338,44 @@ const WORLDS = [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
 {
+  id: "lamp-lighter",
+  name: "The Lamp Lighter",
+  idea: "Lanterns and statues",
+  rating: 1.34,
+  map: [
+    ".##....",
+    "##...##",
+    "...#..#",
+    "..#....",
+    "#......",
+    "#..#.#.",
+    "..#...."],
+  start: {"type":"R","at":[2,1]},
+  available: ["R"],
+  pals: [{"k":"green","t":"N","at":[2,5]}],
+  lamps: [{"t":"R","at":[0,4]}],
+  statues: [{"t":"P","at":[5,4]}],
+  enemies: [
+    {"t":"Q","at":[4,2]},
+    {"t":"B","at":[6,0]},
+    {"t":"R","at":[1,2]}],
+  exit: [2,4],
+  transform: {"rule":"free"},
+  captured: "statue",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
+    {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
+  clue: "Use the bait first. Then push the statue twice, go around, and push it once more.",
+  tips: [
+    {"when":{},"text":"The lantern’s light is cut off. Statues can block for you as well, so watch where you leave this one."}]
+},
+{
   id: "lights-on",
   name: "Lights On",
   idea: "Lanterns and statues",
-  rating: 125.2,
+  rating: 1.36,
   map: [
     "..#.#..",
     ".#..#..",
@@ -9412,7 +9408,7 @@ const WORLDS = [
   id: "into-the-trap",
   name: "Into the Trap",
   idea: "Lanterns and statues",
-  rating: 150.2,
+  rating: 1.46,
   map: [
     "#..#..#",
     "..#.#..",
@@ -9445,7 +9441,7 @@ const WORLDS = [
   id: "the-long-night",
   name: "The Long Night",
   idea: "Lanterns and statues",
-  rating: 187.8,
+  rating: 1.78,
   map: [
     "........",
     "####..##",
@@ -9477,933 +9473,48 @@ const WORLDS = [
     {"when":{},"text":"Follow the light. What is standing in it, and who should step into it?"}]
 }
 ]},
-{ name: "Expert", look: 4, parts: ["Pawn adventures","Changing piece","Bait","Blockers","Escape the hunter","Working together","Checkmate","Everything together"], levels: [
+{ name: "Expert", look: 4, parts: ["Everything together"], levels: [
 {
-  id: "e-one-road-up",
-  name: "One Road Up",
-  idea: "Pawn adventures",
-  rating: 4.67,
+  id: "x-the-narrow-net",
+  name: "The Narrow Net",
+  idea: "Everything together",
+  rating: 4.14,
   map: [
-    ".....#..",
-    ".#.....#",
-    ".....#..",
-    "......#.",
-    "..#..#..",
-    ".....#..",
-    ".#.#....",
-    "......#."],
-  start: {"type":"P","at":[7,7]},
-  available: ["P"],
-  pals: [
-    {"k":"blue","t":"N","at":[5,2]},
-    {"k":"green","t":"N","at":[6,5]}],
-  enemies: [
-    {"t":"Q","at":[4,4]},
-    {"t":"R","at":[5,6]}],
-  exit: [7,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
-    {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
-  plan: [[0,6,7],[1,6,0],[2,7,3],[2,5,2],[2,3,1],[1,5,2],[1,7,3],[1,6,5],[1,7,7],[1,5,6],[0,5,7],[0,4,7],[0,3,7],[2,2,3],[2,1,5],[2,0,7],[2,2,6],[0,2,6],[0,1,6],[0,0,6],["Q"],[0,2,4],[0,7,4]],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "e-the-horse-at-the-top",
-  name: "The Horse at the Top",
-  idea: "Pawn adventures",
-  rating: 5.1,
-  map: [
-    "...#..#.",
-    "..#..#..",
-    "......#.",
-    "#.......",
-    ".#....#.",
-    "...##..#",
-    "##.#....",
-    ".#...#.."],
-  start: {"type":"P","at":[6,2]},
-  available: ["P"],
-  pals: [
-    {"k":"green","t":"B","at":[7,3]},
-    {"k":"blue","t":"N","at":[6,5]}],
-  enemies: [
-    {"t":"Q","at":[0,2]},
-    {"t":"B","at":[2,2]}],
-  exit: [7,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 28 moves or fewer","maxMoves":28},
-    {"id":"moves","text":"Finish in 25 moves or fewer","maxMoves":25}],
-  plan: [[1,6,4],[2,7,3],[2,5,2],[1,7,3],[2,6,4],[0,5,2],[1,5,1],[2,4,3],[2,6,2],[2,5,0],[2,4,2],[2,2,1],[2,0,2],[1,4,2],[1,2,0],[0,4,2],[1,3,1],[0,3,1],[0,2,1],[0,1,1],[0,0,1],["N"],[0,1,3],[0,3,2],[0,5,1],[0,7,0]],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "e-think-before-you-climb",
-  name: "Think Before You Climb",
-  idea: "Pawn adventures",
-  rating: 5.22,
-  map: [
-    "##.#....",
-    "........",
-    "#.......",
-    "..#..#.#",
-    "...##...",
-    "...#.#..",
-    "....#...",
-    "...#.#.."],
-  start: {"type":"P","at":[7,2]},
-  available: ["P"],
-  pals: [
-    {"k":"blue","t":"B","at":[1,3]},
-    {"k":"green","t":"N","at":[3,4]}],
-  enemies: [
-    {"t":"Q","at":[0,6]},
-    {"t":"R","at":[0,2]},
-    {"t":"N","at":[1,1]}],
-  exit: [7,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
-    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
-  plan: [[1,3,1],[2,1,3],[2,2,1],[1,1,3],[2,4,0],[2,5,2],[2,3,1],[2,5,0],[2,6,2],[2,7,0],[0,6,2],[2,5,1],[0,5,1],[0,4,1],[0,3,1],[0,2,1],[1,2,4],[1,3,3],[1,1,1],[1,3,3],[0,1,1],[0,0,2],["Q"],[0,1,1],[0,7,1]],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "e-the-narrow-ladder",
-  name: "The Narrow Ladder",
-  idea: "Pawn adventures",
-  rating: 5.46,
-  map: [
-    "#.#..###",
-    "####..#.",
-    "##.#.###",
-    "##....#.",
-    "###.#..#",
-    ".###..#.",
-    ".###..#.",
-    "#####...",
-    "...##..#"],
-  start: {"type":"P","at":[7,5]},
-  available: ["P"],
-  pals: [
-    {"k":"blue","t":"N","at":[2,4]},
-    {"k":"green","t":"B","at":[6,7]},
-    {"k":"purple","t":"N","at":[0,3]},
-    {"k":"blue","t":"B","at":[1,5]}],
-  enemies: [
-    {"t":"Q","at":[3,2]},
-    {"t":"R","at":[5,4]},
-    {"t":"B","at":[2,2]},
-    {"t":"N","at":[3,7]}],
-  exit: [8,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
-    {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
-  plan: [[2,7,6],[4,0,4],[3,1,5],[1,0,3],[3,3,4],[3,5,5],[3,4,3],[4,1,5],[4,2,4],[4,4,6],[4,3,7],[1,2,4],[1,4,5],[1,5,7],[1,6,5],[1,4,6],[1,5,4],[0,5,5],[1,4,6],[2,5,4],[2,4,5],[3,3,5],[3,1,4],[3,3,3],[2,3,4],[0,4,5],[3,5,4],[0,3,4],[0,2,4],[0,1,4],[0,0,4],["Q"],[0,2,4],[0,3,5],[0,8,5]],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "e-the-pawns-master-plan",
-  name: "The Pawn’s Master Plan",
-  idea: "Pawn adventures",
-  rating: 5.61,
-  map: [
-    "....#...",
-    "#.##....",
-    "###.#...",
-    "#..#....",
-    "..##....",
-    ".###...#",
-    "...#...#",
-    "#..###.#",
-    "#.#....."],
-  start: {"type":"P","at":[7,6]},
-  available: ["P"],
-  pals: [
-    {"k":"green","t":"N","at":[4,5]},
-    {"k":"blue","t":"B","at":[6,6]},
-    {"k":"purple","t":"B","at":[5,4]}],
-  enemies: [
-    {"t":"Q","at":[3,7]},
-    {"t":"N","at":[1,5]},
-    {"t":"B","at":[4,7]}],
-  exit: [7,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
-    {"id":"moves","text":"Finish in 31 moves or fewer","maxMoves":31}],
-  plan: [[2,4,4],[1,6,6],[3,3,6],[1,5,4],[1,3,5],[1,1,4],[1,0,6],[1,2,5],[2,6,6],[1,4,4],[3,4,5],[3,5,6],[1,6,5],[1,8,4],[2,4,4],[0,6,6],[1,7,6],[1,5,5],[0,5,5],[0,4,5],[0,3,5],[3,4,5],[3,3,6],[0,2,5],[2,2,6],[2,1,5],[2,0,6],[0,1,5],[0,0,5],["Q"],[0,5,0],[0,7,2]],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "e-a-costly-crown",
-  name: "A Costly Crown",
-  idea: "Pawn adventures",
-  rating: 5.82,
-  map: [
-    ".#...#.#",
-    ".##.#...",
-    "...##...",
-    ".###....",
-    ".##.....",
-    "..#...#.",
-    "..#####.",
-    "...#....",
-    "..##..#."],
-  start: {"type":"P","at":[7,0]},
-  available: ["P"],
-  pals: [
-    {"k":"blue","t":"N","at":[4,0]},
-    {"k":"blue","t":"B","at":[2,1]},
-    {"k":"green","t":"P","at":[6,0]}],
-  enemies: [
-    {"t":"Q","at":[4,5]},
-    {"t":"R","at":[5,1]},
-    {"t":"N","at":[0,3]}],
-  exit: [8,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[2,1,0],[1,2,1],[1,0,2],[2,2,1],[3,4,0],[3,3,0],[3,2,0],[2,3,0],[3,1,0],[3,0,0],["R"],[3,2,0],[1,1,0],[3,2,2],[1,2,2],[2,2,1],[1,3,0],[1,5,1],[0,5,0],[0,4,0],[0,3,0],[0,2,0],[0,1,0],[0,0,0],["Q"],[0,2,0],[2,1,0],[0,2,2],[0,0,4],[0,3,7],[0,6,7],[0,8,5]],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"A helper’s pawn becomes a new piece at the top too. Which one do you need there?"}]
-},
-{
-  id: "e-not-a-queen-this-time",
-  name: "Not a Queen This Time",
-  idea: "Pawn adventures",
-  rating: 6.58,
-  map: [
-    "........",
-    ".#...###",
-    "##.#..#.",
-    "#...####",
-    "....#.#.",
-    "......#.",
-    "###..##.",
-    "..#.#.##",
-    "#.##...."],
-  start: {"type":"P","at":[7,3]},
-  available: ["P"],
-  pals: [
-    {"k":"blue","t":"N","at":[0,6]},
-    {"k":"green","t":"N","at":[2,5]},
-    {"k":"purple","t":"N","at":[0,4]}],
-  enemies: [
-    {"t":"Q","at":[3,2]},
-    {"t":"R","at":[1,2]},
-    {"t":"B","at":[4,3]}],
-  exit: [7,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 43 moves or fewer","maxMoves":43},
-    {"id":"moves","text":"Finish in 38 moves or fewer","maxMoves":38}],
-  plan: [[0,6,3],[1,2,7],[2,0,6],[3,2,5],[3,1,3],[2,1,4],[1,0,6],[1,2,5],[1,0,4],[2,0,6],[2,2,5],[3,0,1],[3,2,2],[1,1,2],[2,1,3],[2,0,5],[2,2,4],[2,4,5],[1,2,4],[2,6,4],[3,1,4],[3,3,3],[3,5,4],[3,4,2],[2,5,2],[0,5,2],[1,3,2],[1,1,3],[3,5,4],[0,4,2],[0,3,2],[0,2,2],[0,1,2],[0,0,2],["N"],[0,1,4],[0,3,3],[0,5,2],[0,7,1]],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "e-the-smallest-hero",
-  name: "The Smallest Hero",
-  idea: "Pawn adventures",
-  rating: 6.94,
-  map: [
-    "#.......",
-    "...#.##.",
-    "..#..##.",
-    "#..####.",
-    "...#.##.",
-    "...##...",
-    "..#....#",
-    ".#.#....",
-    "...###.."],
-  start: {"type":"P","at":[7,0]},
-  available: ["P"],
-  pals: [
-    {"k":"green","t":"N","at":[7,6]},
-    {"k":"blue","t":"B","at":[8,7]},
-    {"k":"purple","t":"N","at":[7,5]},
-    {"k":"green","t":"P","at":[5,7]}],
-  enemies: [
-    {"t":"Q","at":[6,3]},
-    {"t":"R","at":[0,2]},
-    {"t":"N","at":[5,6]},
-    {"t":"B","at":[3,2]}],
-  exit: [7,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 43 moves or fewer","maxMoves":43},
-    {"id":"moves","text":"Finish in 38 moves or fewer","maxMoves":38}],
-  plan: [[1,5,5],[2,7,6],[3,8,7],[3,6,6],[2,8,7],[1,7,6],[3,4,7],[3,5,5],[4,4,7],[1,5,7],[3,7,6],[3,6,4],[2,6,5],[2,5,6],[1,6,5],[1,4,4],[3,5,2],[3,3,1],[3,1,2],[3,0,4],[4,3,7],[4,2,7],[4,1,7],[4,0,7],["R"],[4,0,5],[3,2,3],[0,5,0],[1,3,2],[1,2,0],[1,4,1],[0,4,1],[0,3,1],[0,2,1],[0,1,1],[0,0,2],["Q"],[0,0,1],[0,4,1],[0,7,4]],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"A helper’s pawn becomes a new piece at the top too. Which one do you need there?"}]
-},
-{
-  id: "e-the-right-moment",
-  name: "The Right Moment",
-  idea: "Changing piece",
-  rating: 4.6,
-  map: [
-    "...#....",
-    ".#......",
-    "..#.....",
-    ".#.#....",
-    "#.###..#",
-    "##.####.",
-    "..####.#",
-    "..#...#.",
-    ".......#"],
-  start: {"type":"B","at":[8,6]},
-  available: ["B"],
-  cages: [{"t":"N","at":[6,6]}],
-  pals: [
-    {"k":"blue","t":"N","at":[4,1]},
-    {"k":"green","t":"B","at":[6,0]},
-    {"k":"purple","t":"N","at":[2,0]}],
-  enemies: [
-    {"t":"Q","at":[8,4]},
-    {"t":"R","at":[5,2]},
-    {"t":"N","at":[8,5]}],
-  exit: [8,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 30 moves or fewer","maxMoves":30},
-    {"id":"moves","text":"Finish in 26 moves or fewer","maxMoves":26}],
-  plan: [[2,7,1],[1,6,0],[1,5,2],[3,4,1],[3,6,0],[3,8,1],[1,6,0],[1,4,1],[1,2,0],[2,6,0],[3,7,3],[3,5,2],[3,7,1],[3,8,3],[2,8,2],[2,7,3],[0,7,7],[3,7,5],[0,6,6],["N"],[0,4,5],[3,8,3],["B"],[0,2,3],[0,4,1],["N"],[0,6,0],["B"],[0,7,1],[0,8,0]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
-  id: "e-no-step-to-waste",
-  name: "No Step to Waste",
-  idea: "Changing piece",
-  rating: 4.73,
-  map: [
-    "..#.....",
-    "#...###.",
-    "....###.",
-    "#.##.#..",
-    "...#....",
-    "..####.#",
-    "...##.#.",
-    "......#."],
-  start: {"type":"R","at":[2,2]},
-  available: ["R"],
-  cages: [{"t":"N","at":[3,6]}],
-  pals: [
-    {"k":"blue","t":"N","at":[0,3]},
-    {"k":"green","t":"B","at":[2,1]}],
-  enemies: [
-    {"t":"Q","at":[4,7]},
-    {"t":"N","at":[0,4]}],
-  exit: [6,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 29 moves or fewer","maxMoves":29},
-    {"id":"moves","text":"Finish in 26 moves or fewer","maxMoves":26}],
-  plan: [[1,1,1],[2,0,3],[0,2,1],[0,3,1],[2,2,1],[1,0,3],[1,2,2],[1,3,4],[1,4,2],[2,0,3],[0,1,1],[0,1,3],[2,2,1],[0,0,3],[0,0,4],[2,1,2],[2,3,4],[1,2,3],[2,5,6],[1,4,4],[1,5,6],[0,0,7],[0,3,7],[0,3,6],[0,4,6],["N"],[0,6,7]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
-  id: "e-two-minds",
-  name: "Two Minds",
-  idea: "Changing piece",
-  rating: 4.8,
-  map: [
-    ".##.....",
-    "...#..#.",
-    "...#####",
-    ".###.##.",
-    ".##..#..",
-    ".#.###..",
-    "..#.##.#",
-    ".#..#...",
-    "..##.#.."],
-  start: {"type":"N","at":[4,6]},
-  available: ["N"],
-  cages: [{"t":"R","at":[1,1]}],
-  pals: [
-    {"k":"purple","t":"N","at":[4,4]},
-    {"k":"green","t":"B","at":[6,3]},
-    {"k":"blue","t":"N","at":[8,4]}],
-  enemies: [
-    {"t":"Q","at":[7,0]},
-    {"t":"R","at":[3,0]},
-    {"t":"B","at":[0,0]}],
-  exit: [5,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 32 moves or fewer","maxMoves":32},
-    {"id":"moves","text":"Finish in 28 moves or fewer","maxMoves":28}],
-  plan: [[2,7,2],[1,6,3],[3,7,6],[1,8,4],[2,6,3],[1,7,2],[1,8,0],[1,6,1],[0,3,4],[0,2,2],[1,7,3],[1,8,1],[1,6,0],[0,3,0],[2,7,2],[2,5,0],[3,8,4],[3,7,2],[2,6,1],[3,8,0],[3,6,1],[3,4,0],[3,2,1],[3,0,0],[0,1,1],["R"],[0,2,1],["N"],[0,4,0],[0,5,2]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
-  id: "e-the-quick-costume",
-  name: "The Quick Costume",
-  idea: "Changing piece",
-  rating: 4.87,
-  map: [
-    "#.....#.",
-    "#..#.##.",
-    "#..##.##",
-    "####..##",
-    ".###....",
-    "..#...##",
-    "#....#.#",
-    ".#.#...."],
-  start: {"type":"B","at":[1,4]},
-  available: ["B"],
-  cages: [{"t":"N","at":[7,4]}],
-  pals: [
-    {"k":"green","t":"N","at":[4,7]},
-    {"k":"purple","t":"N","at":[5,3]}],
-  enemies: [
-    {"t":"Q","at":[5,5]},
-    {"t":"R","at":[5,0]}],
-  exit: [6,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 26 moves or fewer","maxMoves":26},
-    {"id":"moves","text":"Finish in 23 moves or fewer","maxMoves":23}],
-  plan: [[0,0,3],[2,4,5],[1,3,5],[1,1,4],[1,2,2],[2,5,3],[2,3,4],[2,4,6],[1,3,4],[2,5,4],[1,5,3],[1,7,2],[2,3,5],[0,2,5],[0,3,4],[2,5,4],[1,5,3],[1,4,5],[0,4,5],[2,3,5],[0,6,3],[0,7,4],["N"],[0,6,6]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
-  id: "e-now-or-never",
-  name: "Now or Never",
-  idea: "Changing piece",
-  rating: 4.91,
-  map: [
-    "..##....",
-    "..#.##..",
-    ".#..##..",
-    "###.#...",
     "##...#.#",
-    "####....",
-    "...###.#",
-    "#...#.##",
-    ".#.#...#"],
-  start: {"type":"R","at":[2,6]},
-  available: ["R"],
-  cages: [{"t":"N","at":[2,3]}],
-  pals: [
-    {"k":"blue","t":"B","at":[7,2]},
-    {"k":"green","t":"N","at":[8,4]},
-    {"k":"purple","t":"N","at":[6,0]}],
-  enemies: [
-    {"t":"Q","at":[4,2]},
-    {"t":"B","at":[2,2]},
-    {"t":"N","at":[4,6]}],
-  exit: [8,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 33 moves or fewer","maxMoves":33},
-    {"id":"moves","text":"Finish in 29 moves or fewer","maxMoves":29}],
-  plan: [[0,4,6],[0,5,6],[1,6,1],[2,7,2],[2,8,0],[1,7,2],[2,6,1],[2,7,3],[1,6,1],[2,5,4],[2,3,5],[3,7,2],[3,8,0],[1,7,2],[3,6,1],[3,7,3],[3,5,4],[3,3,3],[0,5,4],[2,5,6],[2,4,4],[0,4,4],[0,4,3],[3,5,4],[0,2,3],["N"],[0,4,2],[0,6,1],[0,7,3],[0,8,5]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
-  id: "e-the-queens-net",
-  name: "The Queen’s Net",
-  idea: "Changing piece",
-  rating: 5.19,
-  map: [
-    "..##....",
-    ".###..#.",
-    "..###.#.",
-    ".##.#..#",
-    "#....#.#",
-    "..###...",
-    "###.....",
-    "#.###..."],
-  start: {"type":"N","at":[2,5]},
-  available: ["N"],
-  cages: [{"t":"B","at":[5,0]}],
-  pals: [
-    {"k":"green","t":"N","at":[3,5]},
-    {"k":"blue","t":"B","at":[5,1]}],
-  enemies: [
-    {"t":"Q","at":[6,6]},
-    {"t":"R","at":[4,2]},
-    {"t":"B","at":[1,0]}],
-  exit: [0,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
-    {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
-  plan: [[2,4,2],[1,1,4],[0,0,6],[0,2,7],[0,3,5],[0,4,3],[1,3,5],[0,5,1],[0,3,0],[1,4,3],[2,5,1],[0,4,2],[0,5,0],["B"],[0,4,1],["N"],[0,2,0],[2,4,2],[1,5,1],[1,3,0],[2,5,1],[1,4,2],[1,2,1],[0,0,1]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
-  id: "e-the-perfect-switch",
-  name: "The Perfect Switch",
-  idea: "Changing piece",
-  rating: 5.36,
-  map: [
-    "#.#.....",
-    ".#..###.",
-    "##.####.",
-    ".##.....",
-    "..###...",
-    "##.###.#",
-    ".####.##",
-    "##....#.",
-    "..#....#"],
-  start: {"type":"N","at":[1,3]},
-  available: ["N"],
-  cages: [{"t":"B","at":[7,7]}],
-  pals: [
-    {"k":"blue","t":"B","at":[4,6]},
-    {"k":"green","t":"N","at":[5,2]},
-    {"k":"purple","t":"N","at":[6,5]},
-    {"k":"green","t":"B","at":[3,5]}],
-  enemies: [
-    {"t":"Q","at":[3,3]},
-    {"t":"R","at":[2,2]},
-    {"t":"B","at":[3,4]},
-    {"t":"N","at":[7,2]}],
-  exit: [6,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
-    {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
-  plan: [[1,3,7],[2,7,3],[3,4,6],[2,6,5],[3,2,7],[4,4,6],[3,3,5],[3,5,6],[4,3,5],[1,4,6],[3,3,7],[3,4,5],[1,3,7],[2,4,6],[2,2,7],[4,4,6],[2,3,5],[2,5,6],[4,3,5],[1,4,6],[3,3,7],[0,0,1],[1,3,5],[0,2,2],[0,4,1],[0,3,3],[0,5,2],[0,7,3],[0,8,5],[0,7,7],[0,5,6],["B"],[0,8,3],[0,7,2],["N"],[0,6,0]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
-  id: "e-the-third-face",
-  name: "The Third Face",
-  idea: "Changing piece",
-  rating: 5.68,
-  map: [
-    "....##..",
-    ".##.###.",
-    ".###.#..",
-    "###.###.",
-    "#..#.#..",
-    "##..##..",
-    ".#..#...",
-    "#.##.##.",
-    "##.###.."],
-  start: {"type":"R","at":[1,0]},
-  available: ["R"],
-  cages: [{"t":"N","at":[5,2]},{"t":"B","at":[2,0]}],
-  pals: [
-    {"k":"blue","t":"N","at":[0,3]},
-    {"k":"green","t":"B","at":[1,3]},
-    {"k":"purple","t":"N","at":[0,1]}],
-  enemies: [
-    {"t":"Q","at":[4,1]},
-    {"t":"B","at":[4,7]},
-    {"t":"N","at":[7,4]},
-    {"t":"R","at":[3,3]}],
-  exit: [5,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[0,2,0],[0,0,0],[1,2,4],[3,2,0],[0,0,3],[2,0,2],[0,1,3],["B"],[1,0,3],[0,2,4],[0,3,3],[0,2,4],[0,1,3],["R"],[1,2,4],[0,0,3],[2,1,3],[0,0,2],["B"],[1,0,3],[2,2,4],[2,3,3],[0,2,4],[2,4,2],[0,4,2],["R"],[0,5,2],["B"],[3,4,1],[3,5,3],[3,6,5],[0,7,4],["N"],[0,6,6],[0,4,7],["B"],[0,5,6]],
-  clue: "Each piece is good at something else. Change where it saves you a detour.",
-  tips: [
-    {"when":{},"text":"Free your friend and use what each piece is good at."}]
-},
-{
-  id: "e-the-poisoned-gift",
-  name: "The Poisoned Gift",
-  idea: "Bait",
-  rating: 4.57,
-  map: [
-    "..#.##..",
-    "#..##...",
-    "#...#..#",
-    ".#.##...",
-    "#.......",
-    ".#....#.",
-    "...#.#..",
-    "....####"],
-  start: {"type":"N","at":[1,2]},
-  available: ["N"],
-  pals: [
-    {"k":"green","t":"B","at":[0,7]},
-    {"k":"green","t":"N","at":[2,6]}],
-  enemies: [
-    {"t":"Q","at":[4,1]},
-    {"t":"R","at":[4,3]}],
-  exit: [5,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
-    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
-  plan: [[0,0,0],[1,2,5],[2,0,7],[2,1,5],[2,3,6],[2,1,7],[1,3,6],[2,2,5],[2,3,7],[2,1,6],[2,3,5],[2,5,4],[2,7,3],[1,5,4],[2,6,1],[2,5,3],[1,2,1],[1,1,2],[0,2,1],[1,2,3],[0,4,2],[0,2,3],[0,4,2],[0,5,0]],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "e-a-small-price",
-  name: "A Small Price",
-  idea: "Bait",
-  rating: 4.6,
-  map: [
-    "#...##..",
-    "#...#...",
-    "#..#....",
-    ".....#..",
-    "##.####.",
-    "#..#.##.",
-    ".....##.",
-    ".#..#..."],
-  start: {"type":"R","at":[6,4]},
-  available: ["R"],
-  pals: [
-    {"k":"green","t":"N","at":[6,3]},
-    {"k":"green","t":"B","at":[7,5]}],
-  enemies: [
-    {"t":"Q","at":[0,6]},
-    {"t":"B","at":[2,4]}],
-  exit: [1,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
-    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
-  plan: [[0,5,4],[2,6,4],[1,7,5],[2,7,3],[0,6,4],[0,6,2],[0,3,2],[0,3,4],[1,5,4],[2,6,2],[1,7,3],[1,5,2],[1,6,4],[1,7,6],[1,5,7],[1,3,6],[0,2,4],[2,5,1],[0,3,4],[2,1,5],[0,2,4],[2,2,6],[0,2,6],[0,1,6]],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "e-the-hungry-crown",
-  name: "The Hungry Crown",
-  idea: "Bait",
-  rating: 4.75,
-  map: [
-    ".##.#.##",
-    "........",
-    "....#.#.",
-    ".#..##..",
-    ".##.....",
-    "##.####.",
-    "...###..",
-    ".#######",
-    "##...###"],
-  start: {"type":"R","at":[3,7]},
-  available: ["R"],
-  pals: [
-    {"k":"green","t":"N","at":[8,3]},
-    {"k":"green","t":"B","at":[6,1]},
-    {"k":"purple","t":"N","at":[7,0]},
-    {"k":"blue","t":"N","at":[6,2]}],
-  enemies: [
-    {"t":"Q","at":[1,4]},
-    {"t":"B","at":[0,3]},
-    {"t":"N","at":[5,2]},
-    {"t":"R","at":[2,1]}],
-  exit: [1,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
-    {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
-  plan: [[3,8,2],[2,7,0],[3,6,1],[3,4,0],[2,6,1],[3,3,2],[3,2,0],[3,1,2],[4,4,3],[1,6,2],[1,7,0],[1,8,2],[2,7,0],[1,6,1],[1,4,0],[4,6,2],[2,4,3],[4,7,0],[4,8,2],[2,6,1],[4,6,1],[4,4,0],[4,2,1],[4,0,0],[3,3,3],[3,2,5],[0,4,7],[0,4,3],[0,3,3],[3,4,4],[3,2,3],[0,3,2],[0,2,2],[0,2,0],[3,1,1],[0,1,0]],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "e-who-bites-first",
-  name: "Who Bites First?",
-  idea: "Bait",
-  rating: 5.26,
-  map: [
-    ".#.###.#",
-    "..#.####",
-    "###....#",
-    "..#.#...",
-    "....##.#",
-    ".....##.",
-    "........",
-    "..#.#.#.",
-    "#.#....#"],
-  start: {"type":"N","at":[3,6]},
-  available: ["N"],
-  pals: [
-    {"k":"green","t":"B","at":[8,4]},
-    {"k":"green","t":"N","at":[7,5]},
-    {"k":"purple","t":"N","at":[5,7]}],
-  enemies: [
-    {"t":"Q","at":[6,1]},
-    {"t":"R","at":[6,4]},
-    {"t":"B","at":[6,5]}],
-  exit: [5,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[0,2,4],[2,6,7],[2,4,6],[2,2,5],[3,3,6],[1,5,7],[1,4,6],[3,5,7],[0,3,6],[1,2,4],[1,4,2],[2,3,3],[1,6,0],[2,5,2],[2,3,1],[2,4,3],[3,6,5],[3,4,6],[3,5,4],[3,4,2],[0,2,4],[0,4,3],[3,6,3],[0,6,4],[0,5,2],[0,6,0],[0,4,1],[0,6,2],[0,4,3],[0,5,1]],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "e-the-double-trick",
-  name: "The Double Trick",
-  idea: "Bait",
-  rating: 5.27,
-  map: [
-    "....####",
-    "........",
-    ".##..#..",
-    ".....#.#",
-    ".##.#.#.",
-    "..####..",
-    ".#..###.",
-    "#......#",
-    "#..##..."],
-  start: {"type":"B","at":[7,2]},
-  available: ["B"],
-  pals: [
-    {"k":"green","t":"N","at":[1,4]},
-    {"k":"blue","t":"N","at":[5,1]},
-    {"k":"green","t":"N","at":[8,1]}],
-  enemies: [
-    {"t":"Q","at":[5,6]},
-    {"t":"R","at":[6,3]},
-    {"t":"N","at":[7,5]}],
-  exit: [4,3],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[1,0,2],[1,1,0],[1,3,1],[1,5,0],[2,3,0],[3,6,0],[0,8,1],[3,7,2],[3,5,1],[3,3,2],[2,5,1],[2,7,2],[2,6,0],[0,7,2],[2,8,1],[1,6,2],[2,6,2],[2,7,4],[2,8,2],[3,5,1],[3,6,3],[0,6,3],[0,8,5],[2,6,3],[2,7,5],[2,5,6],[0,6,7],[2,7,5],[0,3,4],[0,4,3]],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "e-first-one-then-the-other",
-  name: "First One, Then the Other",
-  idea: "Bait",
-  rating: 5.72,
-  map: [
-    ".#......",
-    ".##.###.",
-    "....##..",
-    ".#.#.##.",
-    ".##....#",
-    ".#...#..",
-    ".#.#.#..",
     "..#...##",
-    "#...#.#."],
-  start: {"type":"R","at":[3,7]},
+    "#...##..",
+    ".#.##.#.",
+    "....##.#",
+    ".#.#.#.#",
+    ".#...#..",
+    "..##..#."],
+  start: {"type":"R","at":[6,2]},
   available: ["R"],
   pals: [
-    {"k":"green","t":"N","at":[0,3]},
-    {"k":"green","t":"B","at":[1,7]},
-    {"k":"green","t":"N","at":[2,7]}],
+    {"k":"blue","t":"R","at":[7,5]},
+    {"k":"blue","t":"N","at":[2,2]}],
   enemies: [
-    {"t":"Q","at":[3,4]},
-    {"t":"B","at":[2,1]},
-    {"t":"N","at":[7,3]}],
-  exit: [5,6],
+    {"t":"K","at":[2,1]},
+    {"t":"B","at":[1,4]},
+    {"t":"N","at":[2,6]}],
+  exit: [-9,-9],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
+  goal: "mate",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
-    {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
-  plan: [[1,2,2],[2,2,6],[3,0,6],[0,0,7],[2,3,7],[2,4,6],[2,5,7],[2,7,5],[2,5,3],[3,2,7],[0,0,3],[3,4,6],[2,4,4],[3,6,7],[0,2,3],[1,0,3],[0,2,1],[0,2,0],[0,7,0],[1,2,2],[3,7,5],[3,8,3],[3,7,1],[0,7,1],[1,4,3],[1,6,2],[1,8,1],[0,8,1],[0,8,3],[0,7,3],[0,7,4],[0,4,4],[0,4,6],[0,5,6]],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+    {"id":"special","text":"Finish in 22 moves or fewer","maxMoves":22},
+    {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
+  plan: [[0,4,2],[1,7,4],[1,6,4],[1,6,2],[0,4,0],[2,3,0],[1,2,2],[2,4,2],[2,2,1],[0,4,2],[2,4,0],[1,2,1],[0,2,2],[2,5,2],[2,7,1],[2,6,3],[2,4,2],[2,3,0],[1,1,1]],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "e-the-great-sacrifice",
-  name: "The Great Sacrifice",
-  idea: "Bait",
-  rating: 5.84,
-  map: [
-    ".#..##..",
-    ".#...#..",
-    "......#.",
-    ".....#.#",
-    "...##.#.",
-    "..##.#..",
-    "##.#####",
-    ".#......",
-    ".#.....#"],
-  start: {"type":"B","at":[0,2]},
-  available: ["B"],
-  pals: [
-    {"k":"green","t":"N","at":[2,3]},
-    {"k":"green","t":"B","at":[1,0]},
-    {"k":"blue","t":"N","at":[5,6]},
-    {"k":"green","t":"N","at":[2,7]}],
-  enemies: [
-    {"t":"Q","at":[8,4]},
-    {"t":"R","at":[4,1]},
-    {"t":"N","at":[7,3]},
-    {"t":"B","at":[0,3]}],
-  exit: [7,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 39 moves or fewer","maxMoves":39},
-    {"id":"moves","text":"Finish in 35 moves or fewer","maxMoves":35}],
-  plan: [[0,1,3],[1,0,2],[2,3,2],[1,1,0],[1,2,2],[1,3,4],[0,2,2],[1,1,3],[2,2,3],[1,3,2],[1,2,4],[1,4,5],[1,3,3],[2,4,5],[3,7,7],[4,0,6],[2,5,4],[4,2,5],[4,1,3],[0,3,3],[0,2,2],[4,3,2],[4,2,4],[4,4,5],[4,3,3],[4,5,4],[4,7,3],[3,8,5],[3,7,3],[3,5,4],[3,3,3],[3,4,1],[0,4,0],[0,8,4],[0,7,5]],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "e-two-horses-for-a-gate",
-  name: "Two Horses for a Gate",
-  idea: "Bait",
-  rating: 5.87,
-  map: [
-    "......##",
-    "#.##.#..",
-    ".#.#.##.",
-    "##..##..",
-    "##.###..",
-    "##.#####",
-    ".#......",
-    "#..#...#",
-    "#..#....",
-    "..##...#"],
-  start: {"type":"N","at":[4,2]},
-  available: ["N"],
-  pals: [
-    {"k":"green","t":"B","at":[2,4]},
-    {"k":"green","t":"N","at":[6,4]},
-    {"k":"blue","t":"B","at":[3,3]},
-    {"k":"green","t":"N","at":[2,2]},
-    {"k":"purple","t":"N","at":[3,6]}],
-  enemies: [
-    {"t":"Q","at":[0,2]},
-    {"t":"R","at":[8,5]},
-    {"t":"B","at":[5,2]},
-    {"t":"N","at":[2,0]},
-    {"t":"B","at":[4,6]}],
-  exit: [2,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 47 moves or fewer","maxMoves":47},
-    {"id":"moves","text":"Finish in 42 moves or fewer","maxMoves":42}],
-  plan: [[2,7,2],[2,6,0],[2,8,1],[2,6,2],[2,7,4],[4,1,4],[3,2,2],[1,3,3],[5,2,4],[5,0,3],[1,2,4],[3,3,3],[5,2,2],[5,0,1],[3,0,0],[1,3,3],[1,1,1],[3,1,1],[4,0,2],[5,2,2],[5,1,4],[5,3,3],[4,1,4],[5,5,2],[4,3,3],[5,7,1],[5,6,3],[4,5,2],[4,7,1],[5,7,5],[4,6,3],[0,6,3],[0,8,2],[0,7,4],[0,6,6],[0,8,5],[0,6,4],[0,7,6],[0,8,4],[0,6,5],[0,4,6],[0,2,7]],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
-  tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
-},
-{
-  id: "e-purple-in-between",
+  id: "x-purple-in-between",
   name: "Purple in Between",
-  idea: "Blockers",
+  idea: "Everything together",
   rating: 4.29,
   map: [
     "##...#.#",
@@ -10436,281 +9547,14 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[0,4,7],[2,3,7],[2,4,6],[3,2,6],[1,3,1],[1,4,3],[1,6,2],[1,4,1],[1,6,0],[1,7,2],[1,8,4],[1,6,5],[4,2,3],[3,3,4],[2,3,7],[1,4,6],[2,2,6],[0,3,7],[2,1,7],[3,2,6],[3,4,7],[1,3,4],[1,2,6],[1,4,5],[4,3,1],[4,4,3],[4,6,2],[4,4,1],[4,6,0],[4,7,2],[4,8,4],[4,6,5],[4,4,6],[0,3,6],[0,2,6],[0,2,5]],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-the-last-door",
-  name: "The Last Door",
-  idea: "Blockers",
-  rating: 4.58,
-  map: [
-    ".#..###.",
-    "#.#.....",
-    "..##..##",
-    "...##..#",
-    "#..#.#..",
-    "....#.#.",
-    ".#.##..#",
-    "....#.##",
-    ".#..#.#."],
-  start: {"type":"R","at":[4,7]},
-  available: ["R"],
-  pals: [
-    {"k":"purple","t":"B","at":[0,2]},
-    {"k":"blue","t":"N","at":[5,5]},
-    {"k":"purple","t":"N","at":[1,4]}],
-  enemies: [
-    {"t":"Q","at":[3,5]},
-    {"t":"B","at":[1,3]},
-    {"t":"N","at":[8,5]}],
-  exit: [3,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[1,2,0],[1,5,3],[1,4,4],[3,0,2],[3,2,1],[3,4,2],[3,5,0],[3,3,1],[3,5,2],[3,7,3],[3,6,5],[3,4,6],[0,5,7],[2,4,7],[1,6,6],[2,5,5],[0,4,7],[1,5,7],[3,2,5],[1,4,6],[3,4,4],[3,3,2],[3,2,4],[0,5,7],[2,4,7],[2,3,5],[0,4,7],[1,5,7],[0,4,6],[0,3,6]],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "e-the-exact-tile",
-  name: "The Exact Tile",
-  idea: "Blockers",
-  rating: 4.63,
-  map: [
-    "#..##...",
-    ".##...##",
-    ".###.###",
-    ".#..#...",
-    "##.##...",
-    ".###.##.",
-    ".##.###.",
-    "....###.",
-    ".#.#...#"],
-  start: {"type":"N","at":[3,2]},
-  available: ["N"],
-  pals: [
-    {"k":"purple","t":"B","at":[6,3]},
-    {"k":"purple","t":"N","at":[7,2]},
-    {"k":"green","t":"N","at":[8,4]}],
-  enemies: [
-    {"t":"Q","at":[3,6]},
-    {"t":"R","at":[2,0]},
-    {"t":"B","at":[0,6]}],
-  exit: [6,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[1,5,4],[3,6,3],[2,8,4],[3,8,2],[1,7,2],[2,6,3],[2,4,2],[2,5,4],[2,3,3],[2,4,5],[2,2,4],[1,4,5],[3,6,3],[3,4,2],[3,5,4],[3,3,3],[1,5,4],[3,4,5],[2,3,6],[2,1,5],[0,2,4],[0,4,5],[0,3,3],[1,4,5],[0,5,4],[0,4,2],[0,6,3],[0,8,4],[0,7,2],[0,6,0]],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "e-two-bolts",
-  name: "Two Bolts",
-  idea: "Blockers",
-  rating: 4.89,
-  map: [
-    ".......#",
-    "#...#..#",
-    "....#..#",
-    "#....##.",
-    ".......#",
-    "#....###",
-    "..#.#...",
-    "..#.##.."],
-  start: {"type":"N","at":[0,6]},
-  available: ["N"],
-  pals: [
-    {"k":"purple","t":"B","at":[1,3]},
-    {"k":"purple","t":"N","at":[0,5]}],
-  enemies: [
-    {"t":"Q","at":[4,3]},
-    {"t":"R","at":[0,3]}],
-  exit: [1,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
-    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
-  plan: [[1,0,4],[2,2,6],[2,3,4],[0,2,5],[1,2,2],[1,4,4],[0,4,6],[2,4,2],[2,5,4],[0,6,5],[1,5,3],[0,7,3],[2,3,3],[2,5,2],[0,6,1],[1,4,2],[0,4,0],[2,4,4],[2,3,2],[0,2,1],[1,2,0],[1,0,2],[0,0,0],[0,1,2]],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "e-the-blind-tower",
-  name: "The Blind Tower",
-  idea: "Blockers",
-  rating: 5.05,
-  map: [
-    "..#.###.",
-    ".##.#..#",
-    "..####.#",
-    "...##...",
-    "####.#.#",
-    "........",
-    "....##.#",
-    "#.#.#...",
-    "#.#....#"],
-  start: {"type":"B","at":[4,6]},
-  available: ["B"],
-  pals: [
-    {"k":"purple","t":"N","at":[2,6]},
-    {"k":"blue","t":"N","at":[7,5]},
-    {"k":"purple","t":"B","at":[1,5]}],
-  enemies: [
-    {"t":"Q","at":[5,3]},
-    {"t":"R","at":[8,3]},
-    {"t":"N","at":[4,4]}],
-  exit: [7,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[0,3,5],[1,0,7],[3,3,7],[1,1,5],[1,3,6],[1,5,5],[1,6,3],[2,8,3],[3,4,6],[3,5,7],[3,8,4],[3,7,3],[1,7,5],[1,5,4],[2,7,5],[3,8,4],[1,7,3],[2,8,3],[3,6,6],[3,5,5],[0,5,7],[0,8,4],[2,7,5],[1,5,2],[0,5,1],[0,6,0],[1,3,1],[1,5,0],[1,6,2],[0,7,1]],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "e-shut-and-run",
-  name: "Shut and Run",
-  idea: "Blockers",
-  rating: 5.3,
-  map: [
-    "....#...",
-    "##.....#",
-    "..#...#.",
-    "........",
-    "#.#.#...",
-    "....#..#",
-    "##..####",
-    "##....##"],
-  start: {"type":"R","at":[7,3]},
-  available: ["R"],
-  pals: [
-    {"k":"purple","t":"N","at":[2,5]},
-    {"k":"purple","t":"B","at":[1,4]}],
-  enemies: [
-    {"t":"Q","at":[3,4]},
-    {"t":"B","at":[2,4]}],
-  exit: [3,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 28 moves or fewer","maxMoves":28},
-    {"id":"moves","text":"Finish in 25 moves or fewer","maxMoves":25}],
-  plan: [[0,0,3],[1,1,3],[2,2,3],[0,0,2],[0,1,2],[1,2,5],[0,1,6],[2,0,5],[0,1,4],[1,0,6],[1,2,7],[2,1,6],[2,2,5],[0,1,6],[1,1,5],[0,0,6],[0,0,5],[1,2,7],[2,1,6],[0,5,5],[1,3,5],[2,2,7],[2,4,5],[0,5,6],[0,3,6]],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "e-three-lines-closed",
-  name: "Three Lines Closed",
-  idea: "Blockers",
-  rating: 5.76,
-  map: [
-    ".##..##.",
-    ".#....##",
-    "...####.",
-    "..#####.",
-    ".##.###.",
-    "......#.",
-    "..###.#.",
-    "#..##.#.",
-    ".#......",
-    "#.#..##."],
-  start: {"type":"N","at":[8,2]},
-  available: ["N"],
-  pals: [
-    {"k":"purple","t":"B","at":[4,0]},
-    {"k":"purple","t":"N","at":[0,7]},
-    {"k":"blue","t":"B","at":[1,5]},
-    {"k":"green","t":"N","at":[0,3]},
-    {"k":"purple","t":"N","at":[5,1]}],
-  enemies: [
-    {"t":"Q","at":[4,7]},
-    {"t":"R","at":[7,5]},
-    {"t":"B","at":[7,2]},
-    {"t":"Q","at":[9,7]},
-    {"t":"B","at":[3,1]}],
-  exit: [6,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 48 moves or fewer","maxMoves":48},
-    {"id":"moves","text":"Finish in 43 moves or fewer","maxMoves":43}],
-  plan: [[5,3,0],[1,5,1],[1,6,0],[5,2,2],[3,0,4],[2,1,5],[2,2,7],[4,1,5],[4,0,7],[2,1,5],[2,0,3],[3,1,5],[5,4,3],[2,2,2],[3,0,4],[4,1,5],[4,0,3],[3,1,5],[2,1,0],[4,2,2],[2,3,1],[2,5,2],[2,7,1],[2,8,3],[0,9,4],[1,9,3],[5,3,1],[5,5,2],[5,4,0],[5,6,1],[5,5,3],[5,6,5],[5,8,6],[0,7,5],[0,5,4],[1,7,5],[5,6,5],[1,8,6],[2,7,5],[2,8,7],[0,7,5],[5,5,7],[0,6,7]],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "e-the-queens-screen",
-  name: "The Queen’s Screen",
-  idea: "Blockers",
-  rating: 5.83,
-  map: [
-    "....#...",
-    "##.#..#.",
-    "......#.",
-    ".#...#.#",
-    ".#..#...",
-    "###.##..",
-    "##..###.",
-    ".#..#.#.",
-    "..#...##"],
-  start: {"type":"B","at":[6,2]},
-  available: ["B"],
-  pals: [
-    {"k":"purple","t":"N","at":[1,5]},
-    {"k":"purple","t":"B","at":[7,3]},
-    {"k":"blue","t":"N","at":[8,3]},
-    {"k":"green","t":"N","at":[0,6]}],
-  enemies: [
-    {"t":"Q","at":[2,3]},
-    {"t":"R","at":[4,3]},
-    {"t":"N","at":[4,7]},
-    {"t":"B","at":[3,3]}],
-  exit: [7,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
-    {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
-  plan: [[4,2,7],[1,3,6],[1,2,4],[4,1,5],[4,3,6],[1,4,5],[1,5,3],[2,8,4],[0,7,3],[3,6,2],[3,4,3],[0,6,2],[1,3,4],[4,5,7],[4,4,5],[4,5,3],[4,7,2],[0,5,3],[3,6,2],[3,8,1],[2,6,2],[4,8,4],[4,6,3],[4,4,2],[0,4,2],[2,5,3],[0,1,5],[2,4,2],[2,3,3],[2,2,2],[0,4,2],[2,3,3],[0,5,3],[0,6,2],[0,8,4],[0,7,5]],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
-  tips: [
-    {"when":{},"text":"Put the purple piece in the line that is in your way."}]
-},
-{
-  id: "e-one-step-ahead",
+  id: "x-one-step-ahead",
   name: "One Step Ahead",
-  idea: "Escape the hunter",
+  idea: "Everything together",
   rating: 4.44,
   map: [
     "..#..#..",
@@ -10746,269 +9590,9 @@ const WORLDS = [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
-  id: "e-the-trapdoor",
-  name: "The Trapdoor",
-  idea: "Escape the hunter",
-  rating: 4.86,
-  map: [
-    "......#.",
-    "##.###..",
-    "##.....#",
-    "##.#...#",
-    "....##..",
-    "#.#.#.#.",
-    ".#..#...",
-    "##..#.##"],
-  start: {"type":"R","at":[0,7]},
-  available: ["R"],
-  pals: [
-    {"k":"blue","t":"N","at":[4,3]},
-    {"k":"green","t":"B","at":[1,2]}],
-  enemies: [
-    {"t":"K","at":[2,6],"hunt":true},
-    {"t":"Q","at":[6,5]}],
-  exit: [3,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 30 moves or fewer","maxMoves":30},
-    {"id":"moves","text":"Finish in 27 moves or fewer","maxMoves":27}],
-  plan: [[1,2,4],[2,2,3],[2,3,2],[2,4,3],[2,2,5],[1,1,2],[0,1,7],[1,0,4],[0,1,6],[1,2,3],[0,4,6],[1,4,2],[1,6,3],[0,1,6],[1,5,1],[0,4,6],[1,3,2],[0,1,6],[1,5,3],[0,4,6],[1,6,5],[0,1,6],[1,4,6],[1,6,7],[1,5,5],[0,3,6],[0,3,4]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
-  id: "e-he-follows-your-shadow",
-  name: "He Follows Your Shadow",
-  idea: "Escape the hunter",
-  rating: 5.23,
-  map: [
-    "#...#.#.",
-    "...#...#",
-    "......#.",
-    ".###.#.#",
-    "#.#.#.##",
-    "#.###.#.",
-    "#.###.#.",
-    "##...#..",
-    ".#.##..#"],
-  start: {"type":"R","at":[8,6]},
-  available: ["R"],
-  pals: [
-    {"k":"blue","t":"N","at":[7,6]},
-    {"k":"green","t":"N","at":[1,2]},
-    {"k":"purple","t":"B","at":[0,1]},
-    {"k":"blue","t":"B","at":[7,2]}],
-  enemies: [
-    {"t":"K","at":[6,5],"hunt":true},
-    {"t":"Q","at":[2,5]},
-    {"t":"B","at":[5,5]},
-    {"t":"N","at":[8,5]}],
-  exit: [5,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
-    {"id":"moves","text":"Finish in 31 moves or fewer","maxMoves":31}],
-  plan: [[3,1,0],[3,2,1],[2,2,0],[2,0,1],[3,1,2],[3,2,3],[2,2,2],[2,3,0],[2,5,1],[3,3,4],[4,6,1],[2,7,2],[2,8,0],[4,7,2],[2,6,1],[2,8,2],[2,7,4],[1,5,5],[1,4,3],[0,8,5],[0,8,6],[1,5,1],[4,6,1],[1,7,2],[1,8,0],[4,7,2],[1,6,1],[1,7,3],[0,7,6],[0,7,7],[0,5,7]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
-  id: "e-the-cold-trail",
-  name: "The Cold Trail",
-  idea: "Escape the hunter",
-  rating: 5.33,
-  map: [
-    "##...#..",
-    "..#.###.",
-    "....#...",
-    "..###..#",
-    "......##",
-    "##.##.##",
-    "....#...",
-    ".#####.#",
-    "#......."],
-  start: {"type":"R","at":[0,6]},
-  available: ["R"],
-  pals: [
-    {"k":"purple","t":"N","at":[2,6]},
-    {"k":"blue","t":"N","at":[0,7]},
-    {"k":"green","t":"B","at":[3,5]}],
-  enemies: [
-    {"t":"K","at":[4,3],"hunt":true},
-    {"t":"Q","at":[6,7]},
-    {"t":"N","at":[4,1]}],
-  exit: [8,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[1,4,5],[3,1,7],[1,6,6],[2,2,6],[0,0,7],[3,0,6],[0,2,7],[2,0,7],[0,2,6],[0,2,5],[0,5,5],[1,4,5],[3,1,7],[1,6,6],[0,6,5],[2,2,6],[0,4,5],[0,4,4],[0,4,1],[1,8,7],[2,4,5],[3,4,4],[3,6,6],[2,6,6],[0,4,5],[0,6,5],[2,4,5],[0,6,6],[0,8,6],[0,8,2]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
-  id: "e-bait-for-a-kings-guard",
-  name: "Bait for a King’s Guard",
-  idea: "Escape the hunter",
-  rating: 5.97,
-  map: [
-    ".#......",
-    "........",
-    "#.#.####",
-    "...#.##.",
-    "#..#.#..",
-    "#.###..#",
-    "#..#.#.#",
-    "..#.#..#"],
-  start: {"type":"B","at":[6,4]},
-  available: ["B"],
-  pals: [
-    {"k":"green","t":"N","at":[7,5]},
-    {"k":"blue","t":"N","at":[1,6]}],
-  enemies: [
-    {"t":"K","at":[6,6],"hunt":true},
-    {"t":"R","at":[3,4]},
-    {"t":"N","at":[2,3]}],
-  exit: [4,4],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 29 moves or fewer","maxMoves":29},
-    {"id":"moves","text":"Finish in 26 moves or fewer","maxMoves":26}],
-  plan: [[2,3,7],[1,5,6],[0,4,6],[1,6,4],[2,1,6],[0,3,7],[1,7,6],[0,7,3],[1,5,5],[2,3,7],[1,4,7],[0,6,2],[2,5,6],[2,6,4],[0,7,3],[2,7,6],[2,5,5],[0,6,4],[2,3,4],[0,3,7],[2,1,3],[1,5,5],[1,3,4],[0,5,5],[1,1,5],[0,4,4]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
-  id: "e-between-king-and-queen",
-  name: "Between King and Queen",
-  idea: "Escape the hunter",
-  rating: 6.39,
-  map: [
-    "##...##.",
-    "##..#.#.",
-    "....#...",
-    ".##.####",
-    "##..####",
-    ".##.....",
-    "#.#..##.",
-    "###....."],
-  start: {"type":"N","at":[0,2]},
-  available: ["N"],
-  pals: [
-    {"k":"blue","t":"B","at":[7,4]},
-    {"k":"green","t":"N","at":[2,1]}],
-  enemies: [
-    {"t":"K","at":[0,4],"hunt":true},
-    {"t":"Q","at":[5,6]},
-    {"t":"B","at":[7,5]}],
-  exit: [2,2],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
-    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
-  plan: [[2,3,3],[0,2,1],[2,2,5],[0,3,3],[2,0,4],[0,2,5],[0,1,7],[2,2,5],[1,6,3],[2,3,3],[0,2,5],[0,1,3],[0,2,1],[2,5,4],[1,5,4],[0,3,3],[1,4,3],[0,5,4],[0,7,5],[0,6,3],[1,5,4],[0,5,5],[0,4,3],[0,2,2]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
-  id: "e-close-it-behind-you",
-  name: "Close It Behind You",
-  idea: "Escape the hunter",
-  rating: 6.91,
-  map: [
-    "#..#####",
-    ".#.#.###",
-    "#.##..##",
-    "##.#.##.",
-    "...###.#",
-    "#....#.#",
-    ".#.#.###",
-    "#.####.#"],
-  start: {"type":"N","at":[6,4]},
-  available: ["N"],
-  pals: [
-    {"k":"green","t":"N","at":[5,6]},
-    {"k":"blue","t":"B","at":[3,7]}],
-  enemies: [
-    {"t":"K","at":[4,1],"hunt":true},
-    {"t":"R","at":[2,1]}],
-  exit: [5,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 28 moves or fewer","maxMoves":28},
-    {"id":"moves","text":"Finish in 25 moves or fewer","maxMoves":25}],
-  plan: [[0,7,6],[2,4,6],[1,3,7],[1,2,5],[2,3,7],[1,4,6],[1,5,4],[1,6,2],[0,6,4],[0,5,6],[1,4,1],[1,6,0],[2,4,6],[0,3,7],[0,2,5],[2,3,7],[0,4,6],[0,3,4],[1,5,2],[0,4,2],[0,2,1],[0,4,0],[1,6,4],[0,3,2],[0,5,1]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
-  id: "e-the-final-chase",
-  name: "The Final Chase",
-  idea: "Escape the hunter",
-  rating: 7.33,
-  map: [
-    "..###.#.",
-    "#.######",
-    "........",
-    "..#.#..#",
-    "######.#",
-    "###.#..#",
-    "...##...",
-    ".#..#...",
-    "....#..."],
-  start: {"type":"N","at":[2,3]},
-  available: ["N"],
-  pals: [
-    {"k":"blue","t":"B","at":[2,7]},
-    {"k":"green","t":"N","at":[3,3]},
-    {"k":"purple","t":"N","at":[2,1]},
-    {"k":"green","t":"B","at":[3,6]}],
-  enemies: [
-    {"t":"K","at":[7,7],"hunt":true},
-    {"t":"Q","at":[6,6]},
-    {"t":"R","at":[6,5]},
-    {"t":"B","at":[5,6]}],
-  exit: [8,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
-    {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
-  plan: [[2,2,5],[2,4,6],[3,3,3],[4,2,5],[1,3,6],[2,2,7],[2,3,5],[1,2,7],[4,3,6],[3,2,5],[3,4,6],[3,6,7],[3,7,5],[4,2,5],[1,3,6],[2,2,7],[0,3,5],[2,4,6],[2,6,7],[3,5,6],[0,2,7],[0,4,6],[1,2,7],[4,3,6],[0,2,5],[3,3,5],[1,3,6],[0,4,6],[0,6,5],[0,4,6],[3,5,6],[3,3,5],[0,6,7],[0,7,5],[1,2,5],[0,8,7]],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
-  tips: [
-    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
-},
-{
-  id: "e-the-quiet-partner",
+  id: "x-the-quiet-partner",
   name: "The Quiet Partner",
-  idea: "Working together",
+  idea: "Everything together",
   rating: 4.48,
   map: [
     "........",
@@ -11041,12 +9625,12 @@ const WORLDS = [
   plan: [[0,3,3],[1,3,5],[1,1,4],[2,8,4],[0,8,3],[1,3,3],[1,4,1],[1,2,0],[1,0,1],[1,1,3],[1,0,5],[1,1,7],[1,3,6],[3,7,3],[3,8,1],[2,7,3],[0,8,7],[0,8,3],[2,8,4],[0,6,3],[3,7,3],[3,8,5],[3,6,6],[1,5,7],[1,7,6],[2,7,3],[1,8,4],[1,7,2],[1,8,0],[0,6,2]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-two-plans-one-gate",
-  name: "Two Plans, One Gate",
-  idea: "Working together",
+  id: "x-the-trapdoor",
+  name: "The Trapdoor",
+  idea: "Everything together",
   rating: 4.54,
   map: [
     "#...#..#",
@@ -11079,286 +9663,12 @@ const WORLDS = [
   plan: [[1,6,1],[0,5,2],[3,6,4],[0,4,0],[1,5,2],[0,6,1],[0,4,2],[1,6,1],[3,5,2],[3,4,0],[1,5,2],[3,6,1],[3,5,3],[3,3,4],[3,1,3],[3,2,5],[2,1,4],[2,3,5],[0,3,4],[0,1,3],[2,1,4],[2,0,6],[3,1,7],[3,0,5],[3,2,4],[3,1,6],[0,0,5],[0,2,4],[3,3,5],[3,1,4],[0,0,3]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-after-you",
-  name: "After You",
-  idea: "Working together",
-  rating: 4.56,
-  map: [
-    "####.###",
-    "..#.....",
-    "....##..",
-    "###.#.#.",
-    ".#..#...",
-    "#.###.#.",
-    ".#.#.#.#",
-    ".#.#..##",
-    ".#.#..#."],
-  start: {"type":"R","at":[2,6]},
-  available: ["R"],
-  pals: [
-    {"k":"blue","t":"N","at":[8,4]},
-    {"k":"blue","t":"B","at":[1,4]},
-    {"k":"blue","t":"N","at":[7,2]},
-    {"k":"green","t":"N","at":[8,0]}],
-  enemies: [
-    {"t":"Q","at":[4,6]},
-    {"t":"B","at":[4,2]},
-    {"t":"N","at":[5,5]},
-    {"t":"R","at":[2,2]}],
-  exit: [4,7],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 37 moves or fewer","maxMoves":37},
-    {"id":"moves","text":"Finish in 33 moves or fewer","maxMoves":33}],
-  plan: [[0,1,6],[3,6,4],[3,8,5],[3,6,6],[3,8,7],[4,7,2],[4,6,4],[1,7,2],[4,8,5],[1,6,4],[4,6,6],[4,7,4],[1,4,3],[1,2,2],[2,2,3],[0,1,3],[2,1,4],[0,4,3],[0,4,2],[0,4,3],[0,1,3],[2,2,3],[0,1,7],[1,1,4],[1,3,3],[1,2,1],[1,4,2],[2,1,4],[1,2,3],[1,1,5],[1,2,7],[1,4,6],[0,4,7]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
-},
-{
-  id: "e-shoulder-to-shoulder",
-  name: "Shoulder to Shoulder",
-  idea: "Working together",
-  rating: 5.01,
-  map: [
-    "....#.##",
-    "...###..",
-    "..#....#",
-    "...#.#..",
-    "#.....#.",
-    "..##...#",
-    "#.#.##..",
-    "...#.#.#",
-    "....#.#."],
-  start: {"type":"R","at":[7,6]},
-  available: ["R"],
-  pals: [
-    {"k":"blue","t":"N","at":[4,7]},
-    {"k":"blue","t":"B","at":[8,3]},
-    {"k":"green","t":"N","at":[1,6]}],
-  enemies: [
-    {"t":"Q","at":[4,4]},
-    {"t":"B","at":[8,1]},
-    {"t":"N","at":[6,3]}],
-  exit: [5,0],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[0,5,6],[1,2,6],[1,0,5],[1,1,7],[1,3,6],[2,7,4],[2,8,5],[2,6,7],[3,3,7],[3,2,5],[3,1,7],[3,0,5],[1,1,7],[1,2,5],[3,2,6],[0,7,6],[2,5,6],[2,4,7],[0,5,6],[2,3,6],[3,4,7],[3,5,5],[2,8,1],[1,4,4],[0,5,5],[0,4,5],[1,2,3],[0,4,1],[0,5,1],[0,5,0]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
-},
-{
-  id: "e-the-master-team",
-  name: "The Master Team",
-  idea: "Working together",
-  rating: 5.06,
-  map: [
-    "..##.#.#",
-    "....#...",
-    "#.......",
-    "#..####.",
-    "#.#.###.",
-    ".#.#####",
-    ".##.#...",
-    "#..#..##",
-    "#...###."],
-  start: {"type":"B","at":[6,3]},
-  available: ["B"],
-  pals: [
-    {"k":"blue","t":"N","at":[7,2]},
-    {"k":"blue","t":"B","at":[4,3]},
-    {"k":"purple","t":"N","at":[7,5]},
-    {"k":"blue","t":"N","at":[5,2]}],
-  enemies: [
-    {"t":"Q","at":[3,1]},
-    {"t":"R","at":[1,2]},
-    {"t":"N","at":[5,0]},
-    {"t":"B","at":[6,5]}],
-  exit: [0,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
-    {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
-  plan: [[1,6,0],[3,8,7],[3,6,6],[3,7,4],[0,8,1],[1,7,2],[4,6,0],[2,5,2],[2,6,3],[4,5,2],[1,6,0],[2,7,2],[2,8,3],[0,6,3],[1,8,1],[2,7,2],[3,8,2],[4,6,0],[0,5,2],[0,4,3],[3,6,3],[3,7,1],[2,6,3],[3,5,2],[4,7,2],[3,6,0],[3,4,1],[3,2,2],[0,5,2],[3,4,3],[3,2,4],[0,4,3],[3,3,2],[3,1,1],[0,1,0],[0,0,1]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
-},
-{
-  id: "e-three-friends-one-way",
-  name: "Three Friends, One Way",
-  idea: "Working together",
-  rating: 5.18,
-  map: [
-    "########",
-    "###.....",
-    "##....#.",
-    "..#.##..",
-    ".###.##.",
-    "#.###...",
-    ".#......",
-    "......##",
-    "...#...."],
-  start: {"type":"B","at":[7,2]},
-  available: ["B"],
-  pals: [
-    {"k":"blue","t":"N","at":[2,3]},
-    {"k":"blue","t":"R","at":[2,2]},
-    {"k":"green","t":"B","at":[3,1]}],
-  enemies: [
-    {"t":"Q","at":[1,6]},
-    {"t":"R","at":[6,4]},
-    {"t":"N","at":[3,6]}],
-  exit: [5,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[0,8,1],[3,4,0],[1,3,1],[2,2,3],[2,3,3],[1,2,3],[3,2,2],[1,3,1],[2,2,3],[3,3,3],[3,2,4],[2,2,4],[1,2,3],[1,4,4],[1,3,6],[2,2,3],[1,2,4],[1,1,6],[1,3,7],[1,2,5],[1,3,3],[1,1,4],[1,2,2],[1,3,0],[1,5,1],[1,7,2],[1,6,4],[0,6,3],[0,7,4],[0,5,6]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
-},
-{
-  id: "e-nobody-left-behind",
-  name: "Nobody Left Behind",
-  idea: "Working together",
-  rating: 5.63,
-  map: [
-    "........",
-    "##.#....",
-    "##.####.",
-    "#..##.#.",
-    "##.#....",
-    "#...#.##",
-    ".##..##.",
-    ".##.#...",
-    "........"],
-  start: {"type":"N","at":[2,2]},
-  available: ["N"],
-  pals: [
-    {"k":"blue","t":"B","at":[6,3]},
-    {"k":"blue","t":"R","at":[5,2]},
-    {"k":"green","t":"N","at":[4,2]}],
-  enemies: [
-    {"t":"Q","at":[4,4]},
-    {"t":"R","at":[8,3]},
-    {"t":"B","at":[7,3]}],
-  exit: [7,6],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[0,1,4],[2,5,1],[1,5,2],[3,6,3],[3,7,5],[1,6,3],[2,5,2],[2,4,2],[1,5,2],[3,6,3],[3,5,1],[1,6,3],[2,5,2],[3,3,2],[3,5,3],[2,5,3],[0,3,5],[0,1,6],[0,0,4],[0,1,2],[0,3,1],[0,5,2],[0,4,4],[1,5,2],[0,6,3],[0,7,5],[0,8,3],[2,7,3],[0,6,4],[0,7,6]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
-},
-{
-  id: "e-the-whole-garden-helps",
-  name: "The Whole Garden Helps",
-  idea: "Working together",
-  rating: 6.29,
-  map: [
-    "#.#.#.##",
-    "#...###.",
-    "..#...##",
-    ".#.##.##",
-    "##.###.#",
-    "###..###",
-    "###.....",
-    "..###.#.",
-    ".#.#.#.#",
-    "...#.#.#"],
-  start: {"type":"N","at":[0,5]},
-  available: ["N"],
-  pals: [
-    {"k":"blue","t":"B","at":[4,6]},
-    {"k":"blue","t":"N","at":[1,7]},
-    {"k":"blue","t":"R","at":[2,3]},
-    {"k":"purple","t":"N","at":[3,5]},
-    {"k":"blue","t":"B","at":[5,4]}],
-  enemies: [
-    {"t":"Q","at":[6,6]},
-    {"t":"R","at":[6,3]},
-    {"t":"B","at":[7,5]},
-    {"t":"N","at":[3,2]},
-    {"t":"B","at":[3,0]}],
-  exit: [2,1],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 47 moves or fewer","maxMoves":47},
-    {"id":"moves","text":"Finish in 42 moves or fewer","maxMoves":42}],
-  plan: [[3,2,5],[4,2,3],[1,3,5],[4,1,1],[3,2,3],[4,0,3],[4,2,4],[4,1,2],[4,2,0],[4,0,1],[4,1,3],[4,2,5],[4,4,6],[2,2,5],[4,6,5],[5,6,3],[2,4,6],[2,5,4],[1,4,6],[2,3,5],[3,2,5],[2,2,3],[1,3,5],[5,5,4],[4,5,3],[2,4,2],[2,3,0],[3,2,3],[3,0,3],[4,6,5],[5,6,3],[0,1,7],[0,2,5],[0,4,6],[0,5,4],[1,4,6],[0,3,5],[0,2,3],[5,5,4],[4,5,3],[0,4,2],[0,2,1]],
-  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
-  tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
-},
-{
-  id: "e-the-narrow-net",
-  name: "The Narrow Net",
-  idea: "Checkmate",
-  rating: 4.14,
-  map: [
-    "##...#.#",
-    "..#...##",
-    "#...##..",
-    ".#.##.#.",
-    "....##.#",
-    ".#.#.#.#",
-    ".#...#..",
-    "..##..#."],
-  start: {"type":"R","at":[6,2]},
-  available: ["R"],
-  pals: [
-    {"k":"blue","t":"R","at":[7,5]},
-    {"k":"blue","t":"N","at":[2,2]}],
-  enemies: [
-    {"t":"K","at":[2,1]},
-    {"t":"B","at":[1,4]},
-    {"t":"N","at":[2,6]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 22 moves or fewer","maxMoves":22},
-    {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
-  plan: [[0,4,2],[1,7,4],[1,6,4],[1,6,2],[0,4,0],[2,3,0],[1,2,2],[2,4,2],[2,2,1],[0,4,2],[2,4,0],[1,2,1],[0,2,2],[2,5,2],[2,7,1],[2,6,3],[2,4,2],[2,3,0],[1,1,1]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "e-no-escape",
+  id: "x-no-escape",
   name: "No Escape",
-  idea: "Checkmate",
+  idea: "Everything together",
   rating: 4.54,
   map: [
     ".#.#.#.#",
@@ -11395,9 +9705,122 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "e-step-by-step",
+  id: "x-two-plans-one-gate",
+  name: "Two Plans, One Gate",
+  idea: "Everything together",
+  rating: 4.56,
+  map: [
+    "####.###",
+    "..#.....",
+    "....##..",
+    "###.#.#.",
+    ".#..#...",
+    "#.###.#.",
+    ".#.#.#.#",
+    ".#.#..##",
+    ".#.#..#."],
+  start: {"type":"R","at":[2,6]},
+  available: ["R"],
+  pals: [
+    {"k":"blue","t":"N","at":[8,4]},
+    {"k":"blue","t":"B","at":[1,4]},
+    {"k":"blue","t":"N","at":[7,2]},
+    {"k":"green","t":"N","at":[8,0]}],
+  enemies: [
+    {"t":"Q","at":[4,6]},
+    {"t":"B","at":[4,2]},
+    {"t":"N","at":[5,5]},
+    {"t":"R","at":[2,2]}],
+  exit: [4,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 37 moves or fewer","maxMoves":37},
+    {"id":"moves","text":"Finish in 33 moves or fewer","maxMoves":33}],
+  plan: [[0,1,6],[3,6,4],[3,8,5],[3,6,6],[3,8,7],[4,7,2],[4,6,4],[1,7,2],[4,8,5],[1,6,4],[4,6,6],[4,7,4],[1,4,3],[1,2,2],[2,2,3],[0,1,3],[2,1,4],[0,4,3],[0,4,2],[0,4,3],[0,1,3],[2,2,3],[0,1,7],[1,1,4],[1,3,3],[1,2,1],[1,4,2],[2,1,4],[1,2,3],[1,1,5],[1,2,7],[1,4,6],[0,4,7]],
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-the-right-moment",
+  name: "The Right Moment",
+  idea: "Everything together",
+  rating: 4.57,
+  map: [
+    "..#.##..",
+    "#..##...",
+    "#...#..#",
+    ".#.##...",
+    "#.......",
+    ".#....#.",
+    "...#.#..",
+    "....####"],
+  start: {"type":"N","at":[1,2]},
+  available: ["N"],
+  pals: [
+    {"k":"green","t":"B","at":[0,7]},
+    {"k":"green","t":"N","at":[2,6]}],
+  enemies: [
+    {"t":"Q","at":[4,1]},
+    {"t":"R","at":[4,3]}],
+  exit: [5,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
+    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
+  plan: [[0,0,0],[1,2,5],[2,0,7],[2,1,5],[2,3,6],[2,1,7],[1,3,6],[2,2,5],[2,3,7],[2,1,6],[2,3,5],[2,5,4],[2,7,3],[1,5,4],[2,6,1],[2,5,3],[1,2,1],[1,1,2],[0,2,1],[1,2,3],[0,4,2],[0,2,3],[0,4,2],[0,5,0]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-the-last-door",
+  name: "The Last Door",
+  idea: "Everything together",
+  rating: 4.58,
+  map: [
+    ".#..###.",
+    "#.#.....",
+    "..##..##",
+    "...##..#",
+    "#..#.#..",
+    "....#.#.",
+    ".#.##..#",
+    "....#.##",
+    ".#..#.#."],
+  start: {"type":"R","at":[4,7]},
+  available: ["R"],
+  pals: [
+    {"k":"purple","t":"B","at":[0,2]},
+    {"k":"blue","t":"N","at":[5,5]},
+    {"k":"purple","t":"N","at":[1,4]}],
+  enemies: [
+    {"t":"Q","at":[3,5]},
+    {"t":"B","at":[1,3]},
+    {"t":"N","at":[8,5]}],
+  exit: [3,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[1,2,0],[1,5,3],[1,4,4],[3,0,2],[3,2,1],[3,4,2],[3,5,0],[3,3,1],[3,5,2],[3,7,3],[3,6,5],[3,4,6],[0,5,7],[2,4,7],[1,6,6],[2,5,5],[0,4,7],[1,5,7],[3,2,5],[1,4,6],[3,4,4],[3,3,2],[3,2,4],[0,5,7],[2,4,7],[2,3,5],[0,4,7],[1,5,7],[0,4,6],[0,3,6]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-step-by-step",
   name: "Step by Step",
-  idea: "Checkmate",
+  idea: "Everything together",
   rating: 4.59,
   map: [
     "....####",
@@ -11431,204 +9854,270 @@ const WORLDS = [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
 {
-  id: "e-the-kings-last-tile",
-  name: "The King’s Last Tile",
-  idea: "Checkmate",
-  rating: 5.43,
+  id: "x-no-step-to-waste",
+  name: "No Step to Waste",
+  idea: "Everything together",
+  rating: 4.6,
   map: [
-    ".#......",
-    "....#.#.",
-    ".#####..",
-    "..#.###.",
-    ".##.####",
-    "###..#..",
     "...#....",
-    "#....###",
-    ".#..####"],
-  start: {"type":"R","at":[3,3]},
-  available: ["R"],
+    ".#......",
+    "..#.....",
+    ".#.#....",
+    "#.###..#",
+    "##.####.",
+    "..####.#",
+    "..#...#.",
+    ".......#"],
+  start: {"type":"B","at":[8,6]},
+  available: ["B"],
+  cages: [{"t":"N","at":[6,6]}],
   pals: [
-    {"k":"blue","t":"R","at":[4,3]},
-    {"k":"green","t":"N","at":[5,3]},
-    {"k":"blue","t":"N","at":[0,5]}],
+    {"k":"blue","t":"N","at":[4,1]},
+    {"k":"green","t":"B","at":[6,0]},
+    {"k":"purple","t":"N","at":[2,0]}],
   enemies: [
-    {"t":"K","at":[7,3]},
-    {"t":"R","at":[3,0]},
-    {"t":"B","at":[0,7]}],
-  exit: [-9,-9],
+    {"t":"Q","at":[8,4]},
+    {"t":"R","at":[5,2]},
+    {"t":"N","at":[8,5]}],
+  exit: [8,0],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  goal: "mate",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
-    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[2,6,5],[1,5,3],[0,4,3],[1,5,4],[2,5,3],[2,7,4],[2,6,6],[1,5,3],[2,5,4],[2,3,3],[1,5,4],[0,5,3],[2,1,2],[3,2,6],[3,0,7],[3,1,5],[3,0,3],[3,1,1],[3,3,0],[2,3,1],[2,4,3],[2,6,4],[2,8,3],[1,6,4],[0,5,4],[1,7,4],[1,7,1],[0,7,4],[0,7,3],[1,7,2]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+    {"id":"special","text":"Finish in 30 moves or fewer","maxMoves":30},
+    {"id":"moves","text":"Finish in 26 moves or fewer","maxMoves":26}],
+  plan: [[2,7,1],[1,6,0],[1,5,2],[3,4,1],[3,6,0],[3,8,1],[1,6,0],[1,4,1],[1,2,0],[2,6,0],[3,7,3],[3,5,2],[3,7,1],[3,8,3],[2,8,2],[2,7,3],[0,7,7],[3,7,5],[0,6,6],["N"],[0,4,5],[3,8,3],["B"],[0,2,3],[0,4,1],["N"],[0,6,0],["B"],[0,7,1],[0,8,0]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
-  id: "e-the-silent-move",
-  name: "The Silent Move",
-  idea: "Checkmate",
-  rating: 5.57,
+  id: "x-two-minds",
+  name: "Two Minds",
+  idea: "Everything together",
+  rating: 4.6,
   map: [
-    "#.#...##",
-    "####.#..",
-    ".#...#..",
-    "#...##.#",
-    "....#...",
-    "###.#.##",
-    "....#..#",
-    "#..#...."],
-  start: {"type":"R","at":[6,1]},
+    "#...##..",
+    "#...#...",
+    "#..#....",
+    ".....#..",
+    "##.####.",
+    "#..#.##.",
+    ".....##.",
+    ".#..#..."],
+  start: {"type":"R","at":[6,4]},
   available: ["R"],
   pals: [
-    {"k":"blue","t":"N","at":[5,3]},
-    {"k":"blue","t":"B","at":[4,3]}],
+    {"k":"green","t":"N","at":[6,3]},
+    {"k":"green","t":"B","at":[7,5]}],
   enemies: [
-    {"t":"K","at":[0,5]},
-    {"t":"R","at":[2,6]},
-    {"t":"N","at":[3,6]}],
-  exit: [-9,-9],
+    {"t":"Q","at":[0,6]},
+    {"t":"B","at":[2,4]}],
+  exit: [1,6],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  goal: "mate",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
     {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
-  plan: [[0,6,3],[1,6,1],[1,4,2],[1,2,3],[2,3,2],[0,3,3],[2,4,3],[1,4,2],[0,2,3],[1,6,1],[1,4,0],[2,3,2],[2,4,1],[1,3,2],[0,2,2],[1,2,4],[1,0,5],[1,2,6],[2,0,5],[2,2,7],[2,3,6],[0,2,4],[1,1,4],[1,2,2]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  plan: [[0,5,4],[2,6,4],[1,7,5],[2,7,3],[0,6,4],[0,6,2],[0,3,2],[0,3,4],[1,5,4],[2,6,2],[1,7,3],[1,5,2],[1,6,4],[1,7,6],[1,5,7],[1,3,6],[0,2,4],[2,5,1],[0,3,4],[2,1,5],[0,2,4],[2,2,6],[0,2,6],[0,1,6]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-queen-against-queen",
-  name: "Queen Against Queen",
-  idea: "Checkmate",
-  rating: 5.94,
+  id: "x-the-exact-tile",
+  name: "The Exact Tile",
+  idea: "Everything together",
+  rating: 4.63,
   map: [
-    "#..#.##.",
-    "###.#...",
-    "#....#.#",
-    ".#####.#",
-    "###.#...",
-    "...###.#",
-    "..###...",
-    "#..#....",
-    "..##.##."],
-  start: {"type":"Q","at":[0,1]},
-  available: ["Q"],
+    "#..##...",
+    ".##...##",
+    ".###.###",
+    ".#..#...",
+    "##.##...",
+    ".###.##.",
+    ".##.###.",
+    "....###.",
+    ".#.#...#"],
+  start: {"type":"N","at":[3,2]},
+  available: ["N"],
   pals: [
-    {"k":"blue","t":"N","at":[4,5]},
-    {"k":"green","t":"N","at":[0,2]},
-    {"k":"purple","t":"N","at":[2,3]},
-    {"k":"blue","t":"B","at":[1,3]}],
+    {"k":"purple","t":"B","at":[6,3]},
+    {"k":"purple","t":"N","at":[7,2]},
+    {"k":"green","t":"N","at":[8,4]}],
   enemies: [
-    {"t":"K","at":[1,5]},
-    {"t":"Q","at":[3,0]},
-    {"t":"R","at":[2,4]},
-    {"t":"N","at":[1,6]}],
-  exit: [-9,-9],
+    {"t":"Q","at":[3,6]},
+    {"t":"R","at":[2,0]},
+    {"t":"B","at":[0,6]}],
+  exit: [6,0],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 43 moves or fewer","maxMoves":43},
-    {"id":"moves","text":"Finish in 38 moves or fewer","maxMoves":38}],
-  plan: [[1,6,6],[1,8,7],[1,7,5],[1,5,6],[1,7,7],[1,6,5],[1,8,4],[1,7,2],[1,5,1],[1,3,0],[2,2,1],[0,0,2],[4,2,2],[2,1,3],[2,0,1],[4,1,3],[2,2,2],[0,0,1],[3,0,2],[4,2,2],[3,2,1],[0,0,2],[3,1,3],[3,0,1],[4,1,3],[3,2,2],[3,4,3],[1,2,2],[1,0,1],[3,2,4],[3,4,5],[3,2,6],[4,2,2],[1,1,3],[1,2,1],[0,1,3],[1,0,2],[1,2,3]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "e-one-perfect-plan",
-  name: "One Perfect Plan",
-  idea: "Checkmate",
-  rating: 6.09,
-  map: [
-    ".#......",
-    ".#....#.",
-    ".####.##",
-    ".##.##..",
-    "#....#..",
-    "..#.##..",
-    "...####.",
-    "..#...##",
-    "...#.#.#"],
-  start: {"type":"Q","at":[8,6]},
-  available: ["Q"],
-  pals: [
-    {"k":"blue","t":"B","at":[6,7]},
-    {"k":"purple","t":"N","at":[1,7]},
-    {"k":"green","t":"N","at":[6,1]}],
-  enemies: [
-    {"t":"K","at":[3,6]},
-    {"t":"R","at":[5,6]},
-    {"t":"B","at":[6,2]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
     {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
-  plan: [[1,5,6],[0,7,5],[2,2,5],[2,3,3],[2,4,1],[2,5,3],[3,8,2],[3,7,4],[3,8,6],[0,7,4],[3,6,7],[3,7,5],[1,6,7],[3,5,6],[0,7,5],[3,4,4],[3,2,5],[1,5,6],[2,7,4],[2,8,6],[0,7,4],[2,6,7],[2,7,5],[1,6,7],[2,5,6],[2,4,4],[1,5,6],[2,3,6],[1,4,7],[2,1,5]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  plan: [[1,5,4],[3,6,3],[2,8,4],[3,8,2],[1,7,2],[2,6,3],[2,4,2],[2,5,4],[2,3,3],[2,4,5],[2,2,4],[1,4,5],[3,6,3],[3,4,2],[3,5,4],[3,3,3],[1,5,4],[3,4,5],[2,3,6],[2,1,5],[0,2,4],[0,4,5],[0,3,3],[1,4,5],[0,5,4],[0,4,2],[0,6,3],[0,8,4],[0,7,2],[0,6,0]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-the-masterpiece",
-  name: "The Masterpiece",
-  idea: "Checkmate",
-  rating: 6.24,
+  id: "x-one-road-up",
+  name: "One Road Up",
+  idea: "Everything together",
+  rating: 4.67,
   map: [
-    ".#....#.",
-    ".#.#..#.",
-    "###.##.#",
-    "....#...",
-    "..####..",
-    "..###.#.",
-    "#..#.##.",
-    "#.#.##.#",
-    "#.#.##.#"],
-  start: {"type":"R","at":[8,3]},
-  available: ["R"],
+    ".....#..",
+    ".#.....#",
+    ".....#..",
+    "......#.",
+    "..#..#..",
+    ".....#..",
+    ".#.#....",
+    "......#."],
+  start: {"type":"P","at":[7,7]},
+  available: ["P"],
   pals: [
-    {"k":"blue","t":"B","at":[6,7]},
-    {"k":"blue","t":"N","at":[8,1]},
-    {"k":"green","t":"N","at":[6,1]},
-    {"k":"purple","t":"N","at":[7,3]}],
+    {"k":"blue","t":"N","at":[5,2]},
+    {"k":"green","t":"N","at":[6,5]}],
   enemies: [
-    {"t":"K","at":[4,6]},
-    {"t":"R","at":[3,6]},
-    {"t":"B","at":[0,5]},
-    {"t":"N","at":[7,6]}],
-  exit: [-9,-9],
+    {"t":"Q","at":[4,4]},
+    {"t":"R","at":[5,6]}],
+  exit: [7,4],
   transform: {"rule":"free"},
   captured: "gone",
   pushers: ["R","Q"],
-  goal: "mate",
+  promotion: "choose",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 42 moves or fewer","maxMoves":42},
-    {"id":"moves","text":"Finish in 37 moves or fewer","maxMoves":37}],
-  plan: [[1,7,6],[2,6,2],[4,8,1],[0,7,3],[2,8,3],[2,7,1],[0,8,3],[3,7,3],[4,6,2],[3,8,1],[0,7,3],[4,4,1],[2,5,0],[2,3,1],[3,6,2],[3,8,3],[3,6,4],[0,8,3],[4,3,3],[4,1,4],[2,2,3],[2,1,5],[4,2,6],[4,4,7],[4,5,5],[4,6,7],[4,8,6],[1,6,7],[3,7,6],[3,5,5],[1,7,6],[4,6,7],[4,4,6],[2,3,6],[1,6,7],[2,5,7],[2,7,6]],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+    {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
+    {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
+  plan: [[0,6,7],[1,6,0],[2,7,3],[2,5,2],[2,3,1],[1,5,2],[1,7,3],[1,6,5],[1,7,7],[1,5,6],[0,5,7],[0,4,7],[0,3,7],[2,2,3],[2,1,5],[2,0,7],[2,2,6],[0,2,6],[0,1,6],[0,0,6],["Q"],[0,2,4],[0,7,4]],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
-  id: "e-open-and-close",
+  id: "x-the-horse-at-the-top",
+  name: "The Horse at the Top",
+  idea: "Everything together",
+  rating: 4.73,
+  map: [
+    "..#.....",
+    "#...###.",
+    "....###.",
+    "#.##.#..",
+    "...#....",
+    "..####.#",
+    "...##.#.",
+    "......#."],
+  start: {"type":"R","at":[2,2]},
+  available: ["R"],
+  cages: [{"t":"N","at":[3,6]}],
+  pals: [
+    {"k":"blue","t":"N","at":[0,3]},
+    {"k":"green","t":"B","at":[2,1]}],
+  enemies: [
+    {"t":"Q","at":[4,7]},
+    {"t":"N","at":[0,4]}],
+  exit: [6,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 29 moves or fewer","maxMoves":29},
+    {"id":"moves","text":"Finish in 26 moves or fewer","maxMoves":26}],
+  plan: [[1,1,1],[2,0,3],[0,2,1],[0,3,1],[2,2,1],[1,0,3],[1,2,2],[1,3,4],[1,4,2],[2,0,3],[0,1,1],[0,1,3],[2,2,1],[0,0,3],[0,0,4],[2,1,2],[2,3,4],[1,2,3],[2,5,6],[1,4,4],[1,5,6],[0,0,7],[0,3,7],[0,3,6],[0,4,6],["N"],[0,6,7]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "x-the-poisoned-gift",
+  name: "The Poisoned Gift",
+  idea: "Everything together",
+  rating: 4.75,
+  map: [
+    ".##.#.##",
+    "........",
+    "....#.#.",
+    ".#..##..",
+    ".##.....",
+    "##.####.",
+    "...###..",
+    ".#######",
+    "##...###"],
+  start: {"type":"R","at":[3,7]},
+  available: ["R"],
+  pals: [
+    {"k":"green","t":"N","at":[8,3]},
+    {"k":"green","t":"B","at":[6,1]},
+    {"k":"purple","t":"N","at":[7,0]},
+    {"k":"blue","t":"N","at":[6,2]}],
+  enemies: [
+    {"t":"Q","at":[1,4]},
+    {"t":"B","at":[0,3]},
+    {"t":"N","at":[5,2]},
+    {"t":"R","at":[2,1]}],
+  exit: [1,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
+    {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
+  plan: [[3,8,2],[2,7,0],[3,6,1],[3,4,0],[2,6,1],[3,3,2],[3,2,0],[3,1,2],[4,4,3],[1,6,2],[1,7,0],[1,8,2],[2,7,0],[1,6,1],[1,4,0],[4,6,2],[2,4,3],[4,7,0],[4,8,2],[2,6,1],[4,6,1],[4,4,0],[4,2,1],[4,0,0],[3,3,3],[3,2,5],[0,4,7],[0,4,3],[0,3,3],[3,4,4],[3,2,3],[0,3,2],[0,2,2],[0,2,0],[3,1,1],[0,1,0]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-the-quick-costume",
+  name: "The Quick Costume",
+  idea: "Everything together",
+  rating: 4.8,
+  map: [
+    ".##.....",
+    "...#..#.",
+    "...#####",
+    ".###.##.",
+    ".##..#..",
+    ".#.###..",
+    "..#.##.#",
+    ".#..#...",
+    "..##.#.."],
+  start: {"type":"N","at":[4,6]},
+  available: ["N"],
+  cages: [{"t":"R","at":[1,1]}],
+  pals: [
+    {"k":"purple","t":"N","at":[4,4]},
+    {"k":"green","t":"B","at":[6,3]},
+    {"k":"blue","t":"N","at":[8,4]}],
+  enemies: [
+    {"t":"Q","at":[7,0]},
+    {"t":"R","at":[3,0]},
+    {"t":"B","at":[0,0]}],
+  exit: [5,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 32 moves or fewer","maxMoves":32},
+    {"id":"moves","text":"Finish in 28 moves or fewer","maxMoves":28}],
+  plan: [[2,7,2],[1,6,3],[3,7,6],[1,8,4],[2,6,3],[1,7,2],[1,8,0],[1,6,1],[0,3,4],[0,2,2],[1,7,3],[1,8,1],[1,6,0],[0,3,0],[2,7,2],[2,5,0],[3,8,4],[3,7,2],[2,6,1],[3,8,0],[3,6,1],[3,4,0],[3,2,1],[3,0,0],[0,1,1],["R"],[0,2,1],["N"],[0,4,0],[0,5,2]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "x-open-and-close",
   name: "Open and Close",
   idea: "Everything together",
   rating: 4.81,
@@ -11665,12 +10154,309 @@ const WORLDS = [
     {"id":"special","text":"Finish in 39 moves or fewer","maxMoves":39},
     {"id":"moves","text":"Finish in 35 moves or fewer","maxMoves":35}],
   plan: [[1,5,5],[1,6,7],[3,7,6],[3,5,5],[2,7,6],[3,3,6],[1,5,5],[2,6,7],[2,4,5],[3,4,4],[2,3,6],[2,2,5],[0,5,3],[4,5,2],[0,7,3],[4,6,3],[3,5,2],[3,6,0],[3,4,1],[4,5,2],[1,6,3],[1,4,2],[1,2,1],[1,4,0],[1,2,1],[3,6,0],[4,4,1],[3,5,2],[3,4,4],[0,5,3],[0,5,2],[0,4,2],[4,5,2],[0,4,0],[0,3,0]],
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-shut-and-run",
+  name: "Shut and Run",
+  idea: "Everything together",
+  rating: 4.86,
+  map: [
+    "......#.",
+    "##.###..",
+    "##.....#",
+    "##.#...#",
+    "....##..",
+    "#.#.#.#.",
+    ".#..#...",
+    "##..#.##"],
+  start: {"type":"R","at":[0,7]},
+  available: ["R"],
+  pals: [
+    {"k":"blue","t":"N","at":[4,3]},
+    {"k":"green","t":"B","at":[1,2]}],
+  enemies: [
+    {"t":"K","at":[2,6],"hunt":true},
+    {"t":"Q","at":[6,5]}],
+  exit: [3,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 30 moves or fewer","maxMoves":30},
+    {"id":"moves","text":"Finish in 27 moves or fewer","maxMoves":27}],
+  plan: [[1,2,4],[2,2,3],[2,3,2],[2,4,3],[2,2,5],[1,1,2],[0,1,7],[1,0,4],[0,1,6],[1,2,3],[0,4,6],[1,4,2],[1,6,3],[0,1,6],[1,5,1],[0,4,6],[1,3,2],[0,1,6],[1,5,3],[0,4,6],[1,6,5],[0,1,6],[1,4,6],[1,6,7],[1,5,5],[0,3,6],[0,3,4]],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "x-now-or-never",
+  name: "Now or Never",
+  idea: "Everything together",
+  rating: 4.87,
+  map: [
+    "#.....#.",
+    "#..#.##.",
+    "#..##.##",
+    "####..##",
+    ".###....",
+    "..#...##",
+    "#....#.#",
+    ".#.#...."],
+  start: {"type":"B","at":[1,4]},
+  available: ["B"],
+  cages: [{"t":"N","at":[7,4]}],
+  pals: [
+    {"k":"green","t":"N","at":[4,7]},
+    {"k":"purple","t":"N","at":[5,3]}],
+  enemies: [
+    {"t":"Q","at":[5,5]},
+    {"t":"R","at":[5,0]}],
+  exit: [6,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 26 moves or fewer","maxMoves":26},
+    {"id":"moves","text":"Finish in 23 moves or fewer","maxMoves":23}],
+  plan: [[0,0,3],[2,4,5],[1,3,5],[1,1,4],[1,2,2],[2,5,3],[2,3,4],[2,4,6],[1,3,4],[2,5,4],[1,5,3],[1,7,2],[2,3,5],[0,2,5],[0,3,4],[2,5,4],[1,5,3],[1,4,5],[0,4,5],[2,3,5],[0,6,3],[0,7,4],["N"],[0,6,6]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "x-a-small-price",
+  name: "A Small Price",
+  idea: "Everything together",
+  rating: 4.89,
+  map: [
+    ".......#",
+    "#...#..#",
+    "....#..#",
+    "#....##.",
+    ".......#",
+    "#....###",
+    "..#.#...",
+    "..#.##.."],
+  start: {"type":"N","at":[0,6]},
+  available: ["N"],
+  pals: [
+    {"k":"purple","t":"B","at":[1,3]},
+    {"k":"purple","t":"N","at":[0,5]}],
+  enemies: [
+    {"t":"Q","at":[4,3]},
+    {"t":"R","at":[0,3]}],
+  exit: [1,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
+    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
+  plan: [[1,0,4],[2,2,6],[2,3,4],[0,2,5],[1,2,2],[1,4,4],[0,4,6],[2,4,2],[2,5,4],[0,6,5],[1,5,3],[0,7,3],[2,3,3],[2,5,2],[0,6,1],[1,4,2],[0,4,0],[2,4,4],[2,3,2],[0,2,1],[1,2,0],[1,0,2],[0,0,0],[0,1,2]],
   clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-the-secret-order",
+  id: "x-the-queens-net",
+  name: "The Queen’s Net",
+  idea: "Everything together",
+  rating: 4.91,
+  map: [
+    "..##....",
+    "..#.##..",
+    ".#..##..",
+    "###.#...",
+    "##...#.#",
+    "####....",
+    "...###.#",
+    "#...#.##",
+    ".#.#...#"],
+  start: {"type":"R","at":[2,6]},
+  available: ["R"],
+  cages: [{"t":"N","at":[2,3]}],
+  pals: [
+    {"k":"blue","t":"B","at":[7,2]},
+    {"k":"green","t":"N","at":[8,4]},
+    {"k":"purple","t":"N","at":[6,0]}],
+  enemies: [
+    {"t":"Q","at":[4,2]},
+    {"t":"B","at":[2,2]},
+    {"t":"N","at":[4,6]}],
+  exit: [8,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 33 moves or fewer","maxMoves":33},
+    {"id":"moves","text":"Finish in 29 moves or fewer","maxMoves":29}],
+  plan: [[0,4,6],[0,5,6],[1,6,1],[2,7,2],[2,8,0],[1,7,2],[2,6,1],[2,7,3],[1,6,1],[2,5,4],[2,3,5],[3,7,2],[3,8,0],[1,7,2],[3,6,1],[3,7,3],[3,5,4],[3,3,3],[0,5,4],[2,5,6],[2,4,4],[0,4,4],[0,4,3],[3,5,4],[0,2,3],["N"],[0,4,2],[0,6,1],[0,7,3],[0,8,5]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "x-he-follows-your-shadow",
+  name: "He Follows Your Shadow",
+  idea: "Everything together",
+  rating: 5.01,
+  map: [
+    "....#.##",
+    "...###..",
+    "..#....#",
+    "...#.#..",
+    "#.....#.",
+    "..##...#",
+    "#.#.##..",
+    "...#.#.#",
+    "....#.#."],
+  start: {"type":"R","at":[7,6]},
+  available: ["R"],
+  pals: [
+    {"k":"blue","t":"N","at":[4,7]},
+    {"k":"blue","t":"B","at":[8,3]},
+    {"k":"green","t":"N","at":[1,6]}],
+  enemies: [
+    {"t":"Q","at":[4,4]},
+    {"t":"B","at":[8,1]},
+    {"t":"N","at":[6,3]}],
+  exit: [5,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[0,5,6],[1,2,6],[1,0,5],[1,1,7],[1,3,6],[2,7,4],[2,8,5],[2,6,7],[3,3,7],[3,2,5],[3,1,7],[3,0,5],[1,1,7],[1,2,5],[3,2,6],[0,7,6],[2,5,6],[2,4,7],[0,5,6],[2,3,6],[3,4,7],[3,5,5],[2,8,1],[1,4,4],[0,5,5],[0,4,5],[1,2,3],[0,4,1],[0,5,1],[0,5,0]],
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-two-bolts",
+  name: "Two Bolts",
+  idea: "Everything together",
+  rating: 5.05,
+  map: [
+    "..#.###.",
+    ".##.#..#",
+    "..####.#",
+    "...##...",
+    "####.#.#",
+    "........",
+    "....##.#",
+    "#.#.#...",
+    "#.#....#"],
+  start: {"type":"B","at":[4,6]},
+  available: ["B"],
+  pals: [
+    {"k":"purple","t":"N","at":[2,6]},
+    {"k":"blue","t":"N","at":[7,5]},
+    {"k":"purple","t":"B","at":[1,5]}],
+  enemies: [
+    {"t":"Q","at":[5,3]},
+    {"t":"R","at":[8,3]},
+    {"t":"N","at":[4,4]}],
+  exit: [7,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[0,3,5],[1,0,7],[3,3,7],[1,1,5],[1,3,6],[1,5,5],[1,6,3],[2,8,3],[3,4,6],[3,5,7],[3,8,4],[3,7,3],[1,7,5],[1,5,4],[2,7,5],[3,8,4],[1,7,3],[2,8,3],[3,6,6],[3,5,5],[0,5,7],[0,8,4],[2,7,5],[1,5,2],[0,5,1],[0,6,0],[1,3,1],[1,5,0],[1,6,2],[0,7,1]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-after-you",
+  name: "After You",
+  idea: "Everything together",
+  rating: 5.06,
+  map: [
+    "..##.#.#",
+    "....#...",
+    "#.......",
+    "#..####.",
+    "#.#.###.",
+    ".#.#####",
+    ".##.#...",
+    "#..#..##",
+    "#...###."],
+  start: {"type":"B","at":[6,3]},
+  available: ["B"],
+  pals: [
+    {"k":"blue","t":"N","at":[7,2]},
+    {"k":"blue","t":"B","at":[4,3]},
+    {"k":"purple","t":"N","at":[7,5]},
+    {"k":"blue","t":"N","at":[5,2]}],
+  enemies: [
+    {"t":"Q","at":[3,1]},
+    {"t":"R","at":[1,2]},
+    {"t":"N","at":[5,0]},
+    {"t":"B","at":[6,5]}],
+  exit: [0,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
+    {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
+  plan: [[1,6,0],[3,8,7],[3,6,6],[3,7,4],[0,8,1],[1,7,2],[4,6,0],[2,5,2],[2,6,3],[4,5,2],[1,6,0],[2,7,2],[2,8,3],[0,6,3],[1,8,1],[2,7,2],[3,8,2],[4,6,0],[0,5,2],[0,4,3],[3,6,3],[3,7,1],[2,6,3],[3,5,2],[4,7,2],[3,6,0],[3,4,1],[3,2,2],[0,5,2],[3,4,3],[3,2,4],[0,4,3],[3,3,2],[3,1,1],[0,1,0],[0,0,1]],
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-not-a-queen-this-time",
+  name: "Not a Queen This Time",
+  idea: "Everything together",
+  rating: 5.1,
+  map: [
+    "...#..#.",
+    "..#..#..",
+    "......#.",
+    "#.......",
+    ".#....#.",
+    "...##..#",
+    "##.#....",
+    ".#...#.."],
+  start: {"type":"P","at":[6,2]},
+  available: ["P"],
+  pals: [
+    {"k":"green","t":"B","at":[7,3]},
+    {"k":"blue","t":"N","at":[6,5]}],
+  enemies: [
+    {"t":"Q","at":[0,2]},
+    {"t":"B","at":[2,2]}],
+  exit: [7,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 28 moves or fewer","maxMoves":28},
+    {"id":"moves","text":"Finish in 25 moves or fewer","maxMoves":25}],
+  plan: [[1,6,4],[2,7,3],[2,5,2],[1,7,3],[2,6,4],[0,5,2],[1,5,1],[2,4,3],[2,6,2],[2,5,0],[2,4,2],[2,2,1],[2,0,2],[1,4,2],[1,2,0],[0,4,2],[1,3,1],[0,3,1],[0,2,1],[0,1,1],[0,0,1],["N"],[0,1,3],[0,3,2],[0,5,1],[0,7,0]],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "x-the-secret-order",
   name: "The Secret Order",
   idea: "Everything together",
   rating: 5.13,
@@ -11708,7 +10494,82 @@ const WORLDS = [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-the-purple-eclipse",
+  id: "x-shoulder-to-shoulder",
+  name: "Shoulder to Shoulder",
+  idea: "Everything together",
+  rating: 5.18,
+  map: [
+    "########",
+    "###.....",
+    "##....#.",
+    "..#.##..",
+    ".###.##.",
+    "#.###...",
+    ".#......",
+    "......##",
+    "...#...."],
+  start: {"type":"B","at":[7,2]},
+  available: ["B"],
+  pals: [
+    {"k":"blue","t":"N","at":[2,3]},
+    {"k":"blue","t":"R","at":[2,2]},
+    {"k":"green","t":"B","at":[3,1]}],
+  enemies: [
+    {"t":"Q","at":[1,6]},
+    {"t":"R","at":[6,4]},
+    {"t":"N","at":[3,6]}],
+  exit: [5,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[0,8,1],[3,4,0],[1,3,1],[2,2,3],[2,3,3],[1,2,3],[3,2,2],[1,3,1],[2,2,3],[3,3,3],[3,2,4],[2,2,4],[1,2,3],[1,4,4],[1,3,6],[2,2,3],[1,2,4],[1,1,6],[1,3,7],[1,2,5],[1,3,3],[1,1,4],[1,2,2],[1,3,0],[1,5,1],[1,7,2],[1,6,4],[0,6,3],[0,7,4],[0,5,6]],
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-the-third-face",
+  name: "The Third Face",
+  idea: "Everything together",
+  rating: 5.19,
+  map: [
+    "..##....",
+    ".###..#.",
+    "..###.#.",
+    ".##.#..#",
+    "#....#.#",
+    "..###...",
+    "###.....",
+    "#.###..."],
+  start: {"type":"N","at":[2,5]},
+  available: ["N"],
+  cages: [{"t":"B","at":[5,0]}],
+  pals: [
+    {"k":"green","t":"N","at":[3,5]},
+    {"k":"blue","t":"B","at":[5,1]}],
+  enemies: [
+    {"t":"Q","at":[6,6]},
+    {"t":"R","at":[4,2]},
+    {"t":"B","at":[1,0]}],
+  exit: [0,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
+    {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
+  plan: [[2,4,2],[1,1,4],[0,0,6],[0,2,7],[0,3,5],[0,4,3],[1,3,5],[0,5,1],[0,3,0],[1,4,3],[2,5,1],[0,4,2],[0,5,0],["B"],[0,4,1],["N"],[0,2,0],[2,4,2],[1,5,1],[1,3,0],[2,5,1],[1,4,2],[1,2,1],[0,0,1]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "x-the-purple-eclipse",
   name: "The Purple Eclipse",
   idea: "Everything together",
   rating: 5.21,
@@ -11748,7 +10609,313 @@ const WORLDS = [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-one-after-another",
+  id: "x-think-before-you-climb",
+  name: "Think Before You Climb",
+  idea: "Everything together",
+  rating: 5.22,
+  map: [
+    "##.#....",
+    "........",
+    "#.......",
+    "..#..#.#",
+    "...##...",
+    "...#.#..",
+    "....#...",
+    "...#.#.."],
+  start: {"type":"P","at":[7,2]},
+  available: ["P"],
+  pals: [
+    {"k":"blue","t":"B","at":[1,3]},
+    {"k":"green","t":"N","at":[3,4]}],
+  enemies: [
+    {"t":"Q","at":[0,6]},
+    {"t":"R","at":[0,2]},
+    {"t":"N","at":[1,1]}],
+  exit: [7,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
+    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
+  plan: [[1,3,1],[2,1,3],[2,2,1],[1,1,3],[2,4,0],[2,5,2],[2,3,1],[2,5,0],[2,6,2],[2,7,0],[0,6,2],[2,5,1],[0,5,1],[0,4,1],[0,3,1],[0,2,1],[1,2,4],[1,3,3],[1,1,1],[1,3,3],[0,1,1],[0,0,2],["Q"],[0,1,1],[0,7,1]],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "x-the-cold-trail",
+  name: "The Cold Trail",
+  idea: "Everything together",
+  rating: 5.23,
+  map: [
+    "#...#.#.",
+    "...#...#",
+    "......#.",
+    ".###.#.#",
+    "#.#.#.##",
+    "#.###.#.",
+    "#.###.#.",
+    "##...#..",
+    ".#.##..#"],
+  start: {"type":"R","at":[8,6]},
+  available: ["R"],
+  pals: [
+    {"k":"blue","t":"N","at":[7,6]},
+    {"k":"green","t":"N","at":[1,2]},
+    {"k":"purple","t":"B","at":[0,1]},
+    {"k":"blue","t":"B","at":[7,2]}],
+  enemies: [
+    {"t":"K","at":[6,5],"hunt":true},
+    {"t":"Q","at":[2,5]},
+    {"t":"B","at":[5,5]},
+    {"t":"N","at":[8,5]}],
+  exit: [5,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
+    {"id":"moves","text":"Finish in 31 moves or fewer","maxMoves":31}],
+  plan: [[3,1,0],[3,2,1],[2,2,0],[2,0,1],[3,1,2],[3,2,3],[2,2,2],[2,3,0],[2,5,1],[3,3,4],[4,6,1],[2,7,2],[2,8,0],[4,7,2],[2,6,1],[2,8,2],[2,7,4],[1,5,5],[1,4,3],[0,8,5],[0,8,6],[1,5,1],[4,6,1],[1,7,2],[1,8,0],[4,7,2],[1,6,1],[1,7,3],[0,7,6],[0,7,7],[0,5,7]],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "x-the-hungry-crown",
+  name: "The Hungry Crown",
+  idea: "Everything together",
+  rating: 5.26,
+  map: [
+    ".#.###.#",
+    "..#.####",
+    "###....#",
+    "..#.#...",
+    "....##.#",
+    ".....##.",
+    "........",
+    "..#.#.#.",
+    "#.#....#"],
+  start: {"type":"N","at":[3,6]},
+  available: ["N"],
+  pals: [
+    {"k":"green","t":"B","at":[8,4]},
+    {"k":"green","t":"N","at":[7,5]},
+    {"k":"purple","t":"N","at":[5,7]}],
+  enemies: [
+    {"t":"Q","at":[6,1]},
+    {"t":"R","at":[6,4]},
+    {"t":"B","at":[6,5]}],
+  exit: [5,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[0,2,4],[2,6,7],[2,4,6],[2,2,5],[3,3,6],[1,5,7],[1,4,6],[3,5,7],[0,3,6],[1,2,4],[1,4,2],[2,3,3],[1,6,0],[2,5,2],[2,3,1],[2,4,3],[3,6,5],[3,4,6],[3,5,4],[3,4,2],[0,2,4],[0,4,3],[3,6,3],[0,6,4],[0,5,2],[0,6,0],[0,4,1],[0,6,2],[0,4,3],[0,5,1]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-who-bites-first",
+  name: "Who Bites First?",
+  idea: "Everything together",
+  rating: 5.27,
+  map: [
+    "....####",
+    "........",
+    ".##..#..",
+    ".....#.#",
+    ".##.#.#.",
+    "..####..",
+    ".#..###.",
+    "#......#",
+    "#..##..."],
+  start: {"type":"B","at":[7,2]},
+  available: ["B"],
+  pals: [
+    {"k":"green","t":"N","at":[1,4]},
+    {"k":"blue","t":"N","at":[5,1]},
+    {"k":"green","t":"N","at":[8,1]}],
+  enemies: [
+    {"t":"Q","at":[5,6]},
+    {"t":"R","at":[6,3]},
+    {"t":"N","at":[7,5]}],
+  exit: [4,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[1,0,2],[1,1,0],[1,3,1],[1,5,0],[2,3,0],[3,6,0],[0,8,1],[3,7,2],[3,5,1],[3,3,2],[2,5,1],[2,7,2],[2,6,0],[0,7,2],[2,8,1],[1,6,2],[2,6,2],[2,7,4],[2,8,2],[3,5,1],[3,6,3],[0,6,3],[0,8,5],[2,6,3],[2,7,5],[2,5,6],[0,6,7],[2,7,5],[0,3,4],[0,4,3]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-the-double-trick",
+  name: "The Double Trick",
+  idea: "Everything together",
+  rating: 5.3,
+  map: [
+    "....#...",
+    "##.....#",
+    "..#...#.",
+    "........",
+    "#.#.#...",
+    "....#..#",
+    "##..####",
+    "##....##"],
+  start: {"type":"R","at":[7,3]},
+  available: ["R"],
+  pals: [
+    {"k":"purple","t":"N","at":[2,5]},
+    {"k":"purple","t":"B","at":[1,4]}],
+  enemies: [
+    {"t":"Q","at":[3,4]},
+    {"t":"B","at":[2,4]}],
+  exit: [3,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 28 moves or fewer","maxMoves":28},
+    {"id":"moves","text":"Finish in 25 moves or fewer","maxMoves":25}],
+  plan: [[0,0,3],[1,1,3],[2,2,3],[0,0,2],[0,1,2],[1,2,5],[0,1,6],[2,0,5],[0,1,4],[1,0,6],[1,2,7],[2,1,6],[2,2,5],[0,1,6],[1,1,5],[0,0,6],[0,0,5],[1,2,7],[2,1,6],[0,5,5],[1,3,5],[2,2,7],[2,4,5],[0,5,6],[0,3,6]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-bait-for-a-kings-guard",
+  name: "Bait for a King’s Guard",
+  idea: "Everything together",
+  rating: 5.33,
+  map: [
+    "##...#..",
+    "..#.###.",
+    "....#...",
+    "..###..#",
+    "......##",
+    "##.##.##",
+    "....#...",
+    ".#####.#",
+    "#......."],
+  start: {"type":"R","at":[0,6]},
+  available: ["R"],
+  pals: [
+    {"k":"purple","t":"N","at":[2,6]},
+    {"k":"blue","t":"N","at":[0,7]},
+    {"k":"green","t":"B","at":[3,5]}],
+  enemies: [
+    {"t":"K","at":[4,3],"hunt":true},
+    {"t":"Q","at":[6,7]},
+    {"t":"N","at":[4,1]}],
+  exit: [8,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[1,4,5],[3,1,7],[1,6,6],[2,2,6],[0,0,7],[3,0,6],[0,2,7],[2,0,7],[0,2,6],[0,2,5],[0,5,5],[1,4,5],[3,1,7],[1,6,6],[0,6,5],[2,2,6],[0,4,5],[0,4,4],[0,4,1],[1,8,7],[2,4,5],[3,4,4],[3,6,6],[2,6,6],[0,4,5],[0,6,5],[2,4,5],[0,6,6],[0,8,6],[0,8,2]],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "x-the-perfect-switch",
+  name: "The Perfect Switch",
+  idea: "Everything together",
+  rating: 5.36,
+  map: [
+    "#.#.....",
+    ".#..###.",
+    "##.####.",
+    ".##.....",
+    "..###...",
+    "##.###.#",
+    ".####.##",
+    "##....#.",
+    "..#....#"],
+  start: {"type":"N","at":[1,3]},
+  available: ["N"],
+  cages: [{"t":"B","at":[7,7]}],
+  pals: [
+    {"k":"blue","t":"B","at":[4,6]},
+    {"k":"green","t":"N","at":[5,2]},
+    {"k":"purple","t":"N","at":[6,5]},
+    {"k":"green","t":"B","at":[3,5]}],
+  enemies: [
+    {"t":"Q","at":[3,3]},
+    {"t":"R","at":[2,2]},
+    {"t":"B","at":[3,4]},
+    {"t":"N","at":[7,2]}],
+  exit: [6,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
+    {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
+  plan: [[1,3,7],[2,7,3],[3,4,6],[2,6,5],[3,2,7],[4,4,6],[3,3,5],[3,5,6],[4,3,5],[1,4,6],[3,3,7],[3,4,5],[1,3,7],[2,4,6],[2,2,7],[4,4,6],[2,3,5],[2,5,6],[4,3,5],[1,4,6],[3,3,7],[0,0,1],[1,3,5],[0,2,2],[0,4,1],[0,3,3],[0,5,2],[0,7,3],[0,8,5],[0,7,7],[0,5,6],["B"],[0,8,3],[0,7,2],["N"],[0,6,0]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "x-the-kings-last-tile",
+  name: "The King’s Last Tile",
+  idea: "Everything together",
+  rating: 5.43,
+  map: [
+    ".#......",
+    "....#.#.",
+    ".#####..",
+    "..#.###.",
+    ".##.####",
+    "###..#..",
+    "...#....",
+    "#....###",
+    ".#..####"],
+  start: {"type":"R","at":[3,3]},
+  available: ["R"],
+  pals: [
+    {"k":"blue","t":"R","at":[4,3]},
+    {"k":"green","t":"N","at":[5,3]},
+    {"k":"blue","t":"N","at":[0,5]}],
+  enemies: [
+    {"t":"K","at":[7,3]},
+    {"t":"R","at":[3,0]},
+    {"t":"B","at":[0,7]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[2,6,5],[1,5,3],[0,4,3],[1,5,4],[2,5,3],[2,7,4],[2,6,6],[1,5,3],[2,5,4],[2,3,3],[1,5,4],[0,5,3],[2,1,2],[3,2,6],[3,0,7],[3,1,5],[3,0,3],[3,1,1],[3,3,0],[2,3,1],[2,4,3],[2,6,4],[2,8,3],[1,6,4],[0,5,4],[1,7,4],[1,7,1],[0,7,4],[0,7,3],[1,7,2]],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "x-one-after-another",
   name: "One After Another",
   idea: "Everything together",
   rating: 5.45,
@@ -11788,7 +10955,48 @@ const WORLDS = [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-the-last-lantern",
+  id: "x-the-master-team",
+  name: "The Master Team",
+  idea: "Everything together",
+  rating: 5.46,
+  map: [
+    "#.#..###",
+    "####..#.",
+    "##.#.###",
+    "##....#.",
+    "###.#..#",
+    ".###..#.",
+    ".###..#.",
+    "#####...",
+    "...##..#"],
+  start: {"type":"P","at":[7,5]},
+  available: ["P"],
+  pals: [
+    {"k":"blue","t":"N","at":[2,4]},
+    {"k":"green","t":"B","at":[6,7]},
+    {"k":"purple","t":"N","at":[0,3]},
+    {"k":"blue","t":"B","at":[1,5]}],
+  enemies: [
+    {"t":"Q","at":[3,2]},
+    {"t":"R","at":[5,4]},
+    {"t":"B","at":[2,2]},
+    {"t":"N","at":[3,7]}],
+  exit: [8,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
+    {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
+  plan: [[2,7,6],[4,0,4],[3,1,5],[1,0,3],[3,3,4],[3,5,5],[3,4,3],[4,1,5],[4,2,4],[4,4,6],[4,3,7],[1,2,4],[1,4,5],[1,5,7],[1,6,5],[1,4,6],[1,5,4],[0,5,5],[1,4,6],[2,5,4],[2,4,5],[3,3,5],[3,1,4],[3,3,3],[2,3,4],[0,4,5],[3,5,4],[0,3,4],[0,2,4],[0,1,4],[0,0,4],["Q"],[0,2,4],[0,3,5],[0,8,5]],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "x-the-last-lantern",
   name: "The Last Lantern",
   idea: "Everything together",
   rating: 5.49,
@@ -11829,12 +11037,126 @@ const WORLDS = [
     {"id":"special","text":"Finish in 53 moves or fewer","maxMoves":53},
     {"id":"moves","text":"Finish in 47 moves or fewer","maxMoves":47}],
   plan: [[2,1,3],[3,7,3],[3,6,4],[3,7,5],[3,6,6],[6,5,6],[5,3,7],[4,2,6],[1,1,6],[1,0,5],[4,1,6],[4,1,5],[1,1,6],[2,0,5],[2,2,6],[1,0,5],[2,0,7],[2,2,8],[5,4,6],[6,3,7],[6,1,6],[6,0,8],[2,1,6],[2,3,7],[2,5,6],[6,1,6],[6,3,7],[3,7,7],[6,5,6],[6,7,5],[6,6,7],[5,5,7],[5,7,5],[5,6,4],[5,7,3],[5,6,2],[0,6,2],[0,4,3],[0,6,4],[0,5,6],[0,3,7],[0,1,6],[0,2,8],[0,0,7],[4,1,6],[0,1,5],[0,0,3]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-the-borrowed-horse",
+  id: "x-the-silent-move",
+  name: "The Silent Move",
+  idea: "Everything together",
+  rating: 5.57,
+  map: [
+    "#.#...##",
+    "####.#..",
+    ".#...#..",
+    "#...##.#",
+    "....#...",
+    "###.#.##",
+    "....#..#",
+    "#..#...."],
+  start: {"type":"R","at":[6,1]},
+  available: ["R"],
+  pals: [
+    {"k":"blue","t":"N","at":[5,3]},
+    {"k":"blue","t":"B","at":[4,3]}],
+  enemies: [
+    {"t":"K","at":[0,5]},
+    {"t":"R","at":[2,6]},
+    {"t":"N","at":[3,6]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
+    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
+  plan: [[0,6,3],[1,6,1],[1,4,2],[1,2,3],[2,3,2],[0,3,3],[2,4,3],[1,4,2],[0,2,3],[1,6,1],[1,4,0],[2,3,2],[2,4,1],[1,3,2],[0,2,2],[1,2,4],[1,0,5],[1,2,6],[2,0,5],[2,2,7],[2,3,6],[0,2,4],[1,1,4],[1,2,2]],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "x-the-narrow-ladder",
+  name: "The Narrow Ladder",
+  idea: "Everything together",
+  rating: 5.61,
+  map: [
+    "....#...",
+    "#.##....",
+    "###.#...",
+    "#..#....",
+    "..##....",
+    ".###...#",
+    "...#...#",
+    "#..###.#",
+    "#.#....."],
+  start: {"type":"P","at":[7,6]},
+  available: ["P"],
+  pals: [
+    {"k":"green","t":"N","at":[4,5]},
+    {"k":"blue","t":"B","at":[6,6]},
+    {"k":"purple","t":"B","at":[5,4]}],
+  enemies: [
+    {"t":"Q","at":[3,7]},
+    {"t":"N","at":[1,5]},
+    {"t":"B","at":[4,7]}],
+  exit: [7,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
+    {"id":"moves","text":"Finish in 31 moves or fewer","maxMoves":31}],
+  plan: [[2,4,4],[1,6,6],[3,3,6],[1,5,4],[1,3,5],[1,1,4],[1,0,6],[1,2,5],[2,6,6],[1,4,4],[3,4,5],[3,5,6],[1,6,5],[1,8,4],[2,4,4],[0,6,6],[1,7,6],[1,5,5],[0,5,5],[0,4,5],[0,3,5],[3,4,5],[3,3,6],[0,2,5],[2,2,6],[2,1,5],[2,0,6],[0,1,5],[0,0,5],["Q"],[0,5,0],[0,7,2]],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "x-three-friends-one-way",
+  name: "Three Friends, One Way",
+  idea: "Everything together",
+  rating: 5.63,
+  map: [
+    "........",
+    "##.#....",
+    "##.####.",
+    "#..##.#.",
+    "##.#....",
+    "#...#.##",
+    ".##..##.",
+    ".##.#...",
+    "........"],
+  start: {"type":"N","at":[2,2]},
+  available: ["N"],
+  pals: [
+    {"k":"blue","t":"B","at":[6,3]},
+    {"k":"blue","t":"R","at":[5,2]},
+    {"k":"green","t":"N","at":[4,2]}],
+  enemies: [
+    {"t":"Q","at":[4,4]},
+    {"t":"R","at":[8,3]},
+    {"t":"B","at":[7,3]}],
+  exit: [7,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[0,1,4],[2,5,1],[1,5,2],[3,6,3],[3,7,5],[1,6,3],[2,5,2],[2,4,2],[1,5,2],[3,6,3],[3,5,1],[1,6,3],[2,5,2],[3,3,2],[3,5,3],[2,5,3],[0,3,5],[0,1,6],[0,0,4],[0,1,2],[0,3,1],[0,5,2],[0,4,4],[1,5,2],[0,6,3],[0,7,5],[0,8,3],[2,7,3],[0,6,4],[0,7,6]],
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-the-borrowed-horse",
   name: "The Borrowed Horse",
   idea: "Everything together",
   rating: 5.66,
@@ -11872,10 +11194,370 @@ const WORLDS = [
   plan: [[2,5,3],[0,8,3],[1,6,4],[1,8,4],[0,7,4],[1,8,0],[2,6,5],[2,4,6],[3,3,7],[2,2,7],[2,0,6],[3,1,6],[3,2,4],[2,1,4],[4,1,3],[2,2,2],[2,0,1],[3,1,6],[4,2,2],[2,1,3],[2,2,1],[4,1,3],[4,2,4],[2,3,3],[2,5,2],[1,5,0],[1,6,0],[1,6,2],[1,5,2],[0,6,3],["N"],[0,7,5],[0,8,7],[0,6,6],["B"],[0,5,7]],
   clue: "Work back from the gate: what has to happen last, and what makes that possible?",
   tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "x-nobody-left-behind",
+  name: "Nobody Left Behind",
+  idea: "Everything together",
+  rating: 5.68,
+  map: [
+    "....##..",
+    ".##.###.",
+    ".###.#..",
+    "###.###.",
+    "#..#.#..",
+    "##..##..",
+    ".#..#...",
+    "#.##.##.",
+    "##.###.."],
+  start: {"type":"R","at":[1,0]},
+  available: ["R"],
+  cages: [{"t":"N","at":[5,2]},{"t":"B","at":[2,0]}],
+  pals: [
+    {"k":"blue","t":"N","at":[0,3]},
+    {"k":"green","t":"B","at":[1,3]},
+    {"k":"purple","t":"N","at":[0,1]}],
+  enemies: [
+    {"t":"Q","at":[4,1]},
+    {"t":"B","at":[4,7]},
+    {"t":"N","at":[7,4]},
+    {"t":"R","at":[3,3]}],
+  exit: [5,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[0,2,0],[0,0,0],[1,2,4],[3,2,0],[0,0,3],[2,0,2],[0,1,3],["B"],[1,0,3],[0,2,4],[0,3,3],[0,2,4],[0,1,3],["R"],[1,2,4],[0,0,3],[2,1,3],[0,0,2],["B"],[1,0,3],[2,2,4],[2,3,3],[0,2,4],[2,4,2],[0,4,2],["R"],[0,5,2],["B"],[3,4,1],[3,5,3],[3,6,5],[0,7,4],["N"],[0,6,6],[0,4,7],["B"],[0,5,6]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "x-first-one-then-the-other",
+  name: "First One, Then the Other",
+  idea: "Everything together",
+  rating: 5.72,
+  map: [
+    ".#......",
+    ".##.###.",
+    "....##..",
+    ".#.#.##.",
+    ".##....#",
+    ".#...#..",
+    ".#.#.#..",
+    "..#...##",
+    "#...#.#."],
+  start: {"type":"R","at":[3,7]},
+  available: ["R"],
+  pals: [
+    {"k":"green","t":"N","at":[0,3]},
+    {"k":"green","t":"B","at":[1,7]},
+    {"k":"green","t":"N","at":[2,7]}],
+  enemies: [
+    {"t":"Q","at":[3,4]},
+    {"t":"B","at":[2,1]},
+    {"t":"N","at":[7,3]}],
+  exit: [5,6],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 38 moves or fewer","maxMoves":38},
+    {"id":"moves","text":"Finish in 34 moves or fewer","maxMoves":34}],
+  plan: [[1,2,2],[2,2,6],[3,0,6],[0,0,7],[2,3,7],[2,4,6],[2,5,7],[2,7,5],[2,5,3],[3,2,7],[0,0,3],[3,4,6],[2,4,4],[3,6,7],[0,2,3],[1,0,3],[0,2,1],[0,2,0],[0,7,0],[1,2,2],[3,7,5],[3,8,3],[3,7,1],[0,7,1],[1,4,3],[1,6,2],[1,8,1],[0,8,1],[0,8,3],[0,7,3],[0,7,4],[0,4,4],[0,4,6],[0,5,6]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-light-the-bait",
+  id: "x-three-lines-closed",
+  name: "Three Lines Closed",
+  idea: "Everything together",
+  rating: 5.76,
+  map: [
+    ".##..##.",
+    ".#....##",
+    "...####.",
+    "..#####.",
+    ".##.###.",
+    "......#.",
+    "..###.#.",
+    "#..##.#.",
+    ".#......",
+    "#.#..##."],
+  start: {"type":"N","at":[8,2]},
+  available: ["N"],
+  pals: [
+    {"k":"purple","t":"B","at":[4,0]},
+    {"k":"purple","t":"N","at":[0,7]},
+    {"k":"blue","t":"B","at":[1,5]},
+    {"k":"green","t":"N","at":[0,3]},
+    {"k":"purple","t":"N","at":[5,1]}],
+  enemies: [
+    {"t":"Q","at":[4,7]},
+    {"t":"R","at":[7,5]},
+    {"t":"B","at":[7,2]},
+    {"t":"Q","at":[9,7]},
+    {"t":"B","at":[3,1]}],
+  exit: [6,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 48 moves or fewer","maxMoves":48},
+    {"id":"moves","text":"Finish in 43 moves or fewer","maxMoves":43}],
+  plan: [[5,3,0],[1,5,1],[1,6,0],[5,2,2],[3,0,4],[2,1,5],[2,2,7],[4,1,5],[4,0,7],[2,1,5],[2,0,3],[3,1,5],[5,4,3],[2,2,2],[3,0,4],[4,1,5],[4,0,3],[3,1,5],[2,1,0],[4,2,2],[2,3,1],[2,5,2],[2,7,1],[2,8,3],[0,9,4],[1,9,3],[5,3,1],[5,5,2],[5,4,0],[5,6,1],[5,5,3],[5,6,5],[5,8,6],[0,7,5],[0,5,4],[1,7,5],[5,6,5],[1,8,6],[2,7,5],[2,8,7],[0,7,5],[5,5,7],[0,6,7]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-a-costly-crown",
+  name: "A Costly Crown",
+  idea: "Everything together",
+  rating: 5.82,
+  map: [
+    ".#...#.#",
+    ".##.#...",
+    "...##...",
+    ".###....",
+    ".##.....",
+    "..#...#.",
+    "..#####.",
+    "...#....",
+    "..##..#."],
+  start: {"type":"P","at":[7,0]},
+  available: ["P"],
+  pals: [
+    {"k":"blue","t":"N","at":[4,0]},
+    {"k":"blue","t":"B","at":[2,1]},
+    {"k":"green","t":"P","at":[6,0]}],
+  enemies: [
+    {"t":"Q","at":[4,5]},
+    {"t":"R","at":[5,1]},
+    {"t":"N","at":[0,3]}],
+  exit: [8,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[2,1,0],[1,2,1],[1,0,2],[2,2,1],[3,4,0],[3,3,0],[3,2,0],[2,3,0],[3,1,0],[3,0,0],["R"],[3,2,0],[1,1,0],[3,2,2],[1,2,2],[2,2,1],[1,3,0],[1,5,1],[0,5,0],[0,4,0],[0,3,0],[0,2,0],[0,1,0],[0,0,0],["Q"],[0,2,0],[2,1,0],[0,2,2],[0,0,4],[0,3,7],[0,6,7],[0,8,5]],
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"A helper’s pawn becomes a new piece at the top too. Which one do you need there?"}]
+},
+{
+  id: "x-the-queens-screen",
+  name: "The Queen’s Screen",
+  idea: "Everything together",
+  rating: 5.83,
+  map: [
+    "....#...",
+    "##.#..#.",
+    "......#.",
+    ".#...#.#",
+    ".#..#...",
+    "###.##..",
+    "##..###.",
+    ".#..#.#.",
+    "..#...##"],
+  start: {"type":"B","at":[6,2]},
+  available: ["B"],
+  pals: [
+    {"k":"purple","t":"N","at":[1,5]},
+    {"k":"purple","t":"B","at":[7,3]},
+    {"k":"blue","t":"N","at":[8,3]},
+    {"k":"green","t":"N","at":[0,6]}],
+  enemies: [
+    {"t":"Q","at":[2,3]},
+    {"t":"R","at":[4,3]},
+    {"t":"N","at":[4,7]},
+    {"t":"B","at":[3,3]}],
+  exit: [7,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
+    {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
+  plan: [[4,2,7],[1,3,6],[1,2,4],[4,1,5],[4,3,6],[1,4,5],[1,5,3],[2,8,4],[0,7,3],[3,6,2],[3,4,3],[0,6,2],[1,3,4],[4,5,7],[4,4,5],[4,5,3],[4,7,2],[0,5,3],[3,6,2],[3,8,1],[2,6,2],[4,8,4],[4,6,3],[4,4,2],[0,4,2],[2,5,3],[0,1,5],[2,4,2],[2,3,3],[2,2,2],[0,4,2],[2,3,3],[0,5,3],[0,6,2],[0,8,4],[0,7,5]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-the-great-sacrifice",
+  name: "The Great Sacrifice",
+  idea: "Everything together",
+  rating: 5.84,
+  map: [
+    ".#..##..",
+    ".#...#..",
+    "......#.",
+    ".....#.#",
+    "...##.#.",
+    "..##.#..",
+    "##.#####",
+    ".#......",
+    ".#.....#"],
+  start: {"type":"B","at":[0,2]},
+  available: ["B"],
+  pals: [
+    {"k":"green","t":"N","at":[2,3]},
+    {"k":"green","t":"B","at":[1,0]},
+    {"k":"blue","t":"N","at":[5,6]},
+    {"k":"green","t":"N","at":[2,7]}],
+  enemies: [
+    {"t":"Q","at":[8,4]},
+    {"t":"R","at":[4,1]},
+    {"t":"N","at":[7,3]},
+    {"t":"B","at":[0,3]}],
+  exit: [7,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 39 moves or fewer","maxMoves":39},
+    {"id":"moves","text":"Finish in 35 moves or fewer","maxMoves":35}],
+  plan: [[0,1,3],[1,0,2],[2,3,2],[1,1,0],[1,2,2],[1,3,4],[0,2,2],[1,1,3],[2,2,3],[1,3,2],[1,2,4],[1,4,5],[1,3,3],[2,4,5],[3,7,7],[4,0,6],[2,5,4],[4,2,5],[4,1,3],[0,3,3],[0,2,2],[4,3,2],[4,2,4],[4,4,5],[4,3,3],[4,5,4],[4,7,3],[3,8,5],[3,7,3],[3,5,4],[3,3,3],[3,4,1],[0,4,0],[0,8,4],[0,7,5]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-two-horses-for-a-gate",
+  name: "Two Horses for a Gate",
+  idea: "Everything together",
+  rating: 5.87,
+  map: [
+    "......##",
+    "#.##.#..",
+    ".#.#.##.",
+    "##..##..",
+    "##.###..",
+    "##.#####",
+    ".#......",
+    "#..#...#",
+    "#..#....",
+    "..##...#"],
+  start: {"type":"N","at":[4,2]},
+  available: ["N"],
+  pals: [
+    {"k":"green","t":"B","at":[2,4]},
+    {"k":"green","t":"N","at":[6,4]},
+    {"k":"blue","t":"B","at":[3,3]},
+    {"k":"green","t":"N","at":[2,2]},
+    {"k":"purple","t":"N","at":[3,6]}],
+  enemies: [
+    {"t":"Q","at":[0,2]},
+    {"t":"R","at":[8,5]},
+    {"t":"B","at":[5,2]},
+    {"t":"N","at":[2,0]},
+    {"t":"B","at":[4,6]}],
+  exit: [2,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 47 moves or fewer","maxMoves":47},
+    {"id":"moves","text":"Finish in 42 moves or fewer","maxMoves":42}],
+  plan: [[2,7,2],[2,6,0],[2,8,1],[2,6,2],[2,7,4],[4,1,4],[3,2,2],[1,3,3],[5,2,4],[5,0,3],[1,2,4],[3,3,3],[5,2,2],[5,0,1],[3,0,0],[1,3,3],[1,1,1],[3,1,1],[4,0,2],[5,2,2],[5,1,4],[5,3,3],[4,1,4],[5,5,2],[4,3,3],[5,7,1],[5,6,3],[4,5,2],[4,7,1],[5,7,5],[4,6,3],[0,6,3],[0,8,2],[0,7,4],[0,6,6],[0,8,5],[0,6,4],[0,7,6],[0,8,4],[0,6,5],[0,4,6],[0,2,7]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-queen-against-queen",
+  name: "Queen Against Queen",
+  idea: "Everything together",
+  rating: 5.94,
+  map: [
+    "#..#.##.",
+    "###.#...",
+    "#....#.#",
+    ".#####.#",
+    "###.#...",
+    "...###.#",
+    "..###...",
+    "#..#....",
+    "..##.##."],
+  start: {"type":"Q","at":[0,1]},
+  available: ["Q"],
+  pals: [
+    {"k":"blue","t":"N","at":[4,5]},
+    {"k":"green","t":"N","at":[0,2]},
+    {"k":"purple","t":"N","at":[2,3]},
+    {"k":"blue","t":"B","at":[1,3]}],
+  enemies: [
+    {"t":"K","at":[1,5]},
+    {"t":"Q","at":[3,0]},
+    {"t":"R","at":[2,4]},
+    {"t":"N","at":[1,6]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 43 moves or fewer","maxMoves":43},
+    {"id":"moves","text":"Finish in 38 moves or fewer","maxMoves":38}],
+  plan: [[1,6,6],[1,8,7],[1,7,5],[1,5,6],[1,7,7],[1,6,5],[1,8,4],[1,7,2],[1,5,1],[1,3,0],[2,2,1],[0,0,2],[4,2,2],[2,1,3],[2,0,1],[4,1,3],[2,2,2],[0,0,1],[3,0,2],[4,2,2],[3,2,1],[0,0,2],[3,1,3],[3,0,1],[4,1,3],[3,2,2],[3,4,3],[1,2,2],[1,0,1],[3,2,4],[3,4,5],[3,2,6],[4,2,2],[1,1,3],[1,2,1],[0,1,3],[1,0,2],[1,2,3]],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "x-close-it-behind-you",
+  name: "Close It Behind You",
+  idea: "Everything together",
+  rating: 5.97,
+  map: [
+    ".#......",
+    "........",
+    "#.#.####",
+    "...#.##.",
+    "#..#.#..",
+    "#.###..#",
+    "#..#.#.#",
+    "..#.#..#"],
+  start: {"type":"B","at":[6,4]},
+  available: ["B"],
+  pals: [
+    {"k":"green","t":"N","at":[7,5]},
+    {"k":"blue","t":"N","at":[1,6]}],
+  enemies: [
+    {"t":"K","at":[6,6],"hunt":true},
+    {"t":"R","at":[3,4]},
+    {"t":"N","at":[2,3]}],
+  exit: [4,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 29 moves or fewer","maxMoves":29},
+    {"id":"moves","text":"Finish in 26 moves or fewer","maxMoves":26}],
+  plan: [[2,3,7],[1,5,6],[0,4,6],[1,6,4],[2,1,6],[0,3,7],[1,7,6],[0,7,3],[1,5,5],[2,3,7],[1,4,7],[0,6,2],[2,5,6],[2,6,4],[0,7,3],[2,7,6],[2,5,5],[0,6,4],[2,3,4],[0,3,7],[2,1,3],[1,5,5],[1,3,4],[0,5,5],[1,1,5],[0,4,4]],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "x-light-the-bait",
   name: "Light the Bait",
   idea: "Everything together",
   rating: 5.98,
@@ -11914,12 +11596,326 @@ const WORLDS = [
     {"id":"special","text":"Finish in 50 moves or fewer","maxMoves":50},
     {"id":"moves","text":"Finish in 45 moves or fewer","maxMoves":45}],
   plan: [[0,3,5],[4,7,6],[5,8,5],[2,9,4],[1,7,5],[2,8,6],[5,9,6],[4,9,4],[5,8,5],[5,7,6],[4,8,5],[1,9,4],[5,6,5],[4,7,6],[4,6,5],[4,7,6],[2,6,5],[1,8,6],[2,5,7],[1,6,5],[4,9,4],[2,7,6],[1,5,7],[2,9,7],[1,7,6],[2,8,5],[1,9,7],[2,9,3],[2,7,2],[1,8,5],[1,9,3],[3,6,1],[1,7,2],[1,5,1],[1,7,0],[1,6,2],[1,5,0],[1,4,2],[3,5,0],[3,2,3],[3,3,4],[3,1,6],[0,1,5],[0,1,4],[0,0,4]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
-  id: "e-the-grand-puzzle",
+  id: "x-one-perfect-plan",
+  name: "One Perfect Plan",
+  idea: "Everything together",
+  rating: 6.09,
+  map: [
+    ".#......",
+    ".#....#.",
+    ".####.##",
+    ".##.##..",
+    "#....#..",
+    "..#.##..",
+    "...####.",
+    "..#...##",
+    "...#.#.#"],
+  start: {"type":"Q","at":[8,6]},
+  available: ["Q"],
+  pals: [
+    {"k":"blue","t":"B","at":[6,7]},
+    {"k":"purple","t":"N","at":[1,7]},
+    {"k":"green","t":"N","at":[6,1]}],
+  enemies: [
+    {"t":"K","at":[3,6]},
+    {"t":"R","at":[5,6]},
+    {"t":"B","at":[6,2]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
+    {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
+  plan: [[1,5,6],[0,7,5],[2,2,5],[2,3,3],[2,4,1],[2,5,3],[3,8,2],[3,7,4],[3,8,6],[0,7,4],[3,6,7],[3,7,5],[1,6,7],[3,5,6],[0,7,5],[3,4,4],[3,2,5],[1,5,6],[2,7,4],[2,8,6],[0,7,4],[2,6,7],[2,7,5],[1,6,7],[2,5,6],[2,4,4],[1,5,6],[2,3,6],[1,4,7],[2,1,5]],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "x-the-masterpiece",
+  name: "The Masterpiece",
+  idea: "Everything together",
+  rating: 6.24,
+  map: [
+    ".#....#.",
+    ".#.#..#.",
+    "###.##.#",
+    "....#...",
+    "..####..",
+    "..###.#.",
+    "#..#.##.",
+    "#.#.##.#",
+    "#.#.##.#"],
+  start: {"type":"R","at":[8,3]},
+  available: ["R"],
+  pals: [
+    {"k":"blue","t":"B","at":[6,7]},
+    {"k":"blue","t":"N","at":[8,1]},
+    {"k":"green","t":"N","at":[6,1]},
+    {"k":"purple","t":"N","at":[7,3]}],
+  enemies: [
+    {"t":"K","at":[4,6]},
+    {"t":"R","at":[3,6]},
+    {"t":"B","at":[0,5]},
+    {"t":"N","at":[7,6]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 42 moves or fewer","maxMoves":42},
+    {"id":"moves","text":"Finish in 37 moves or fewer","maxMoves":37}],
+  plan: [[1,7,6],[2,6,2],[4,8,1],[0,7,3],[2,8,3],[2,7,1],[0,8,3],[3,7,3],[4,6,2],[3,8,1],[0,7,3],[4,4,1],[2,5,0],[2,3,1],[3,6,2],[3,8,3],[3,6,4],[0,8,3],[4,3,3],[4,1,4],[2,2,3],[2,1,5],[4,2,6],[4,4,7],[4,5,5],[4,6,7],[4,8,6],[1,6,7],[3,7,6],[3,5,5],[1,7,6],[4,6,7],[4,4,6],[2,3,6],[1,6,7],[2,5,7],[2,7,6]],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "x-the-whole-garden-helps",
+  name: "The Whole Garden Helps",
+  idea: "Everything together",
+  rating: 6.29,
+  map: [
+    "#.#.#.##",
+    "#...###.",
+    "..#...##",
+    ".#.##.##",
+    "##.###.#",
+    "###..###",
+    "###.....",
+    "..###.#.",
+    ".#.#.#.#",
+    "...#.#.#"],
+  start: {"type":"N","at":[0,5]},
+  available: ["N"],
+  pals: [
+    {"k":"blue","t":"B","at":[4,6]},
+    {"k":"blue","t":"N","at":[1,7]},
+    {"k":"blue","t":"R","at":[2,3]},
+    {"k":"purple","t":"N","at":[3,5]},
+    {"k":"blue","t":"B","at":[5,4]}],
+  enemies: [
+    {"t":"Q","at":[6,6]},
+    {"t":"R","at":[6,3]},
+    {"t":"B","at":[7,5]},
+    {"t":"N","at":[3,2]},
+    {"t":"B","at":[3,0]}],
+  exit: [2,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 47 moves or fewer","maxMoves":47},
+    {"id":"moves","text":"Finish in 42 moves or fewer","maxMoves":42}],
+  plan: [[3,2,5],[4,2,3],[1,3,5],[4,1,1],[3,2,3],[4,0,3],[4,2,4],[4,1,2],[4,2,0],[4,0,1],[4,1,3],[4,2,5],[4,4,6],[2,2,5],[4,6,5],[5,6,3],[2,4,6],[2,5,4],[1,4,6],[2,3,5],[3,2,5],[2,2,3],[1,3,5],[5,5,4],[4,5,3],[2,4,2],[2,3,0],[3,2,3],[3,0,3],[4,6,5],[5,6,3],[0,1,7],[0,2,5],[0,4,6],[0,5,4],[1,4,6],[0,3,5],[0,2,3],[5,5,4],[4,5,3],[0,4,2],[0,2,1]],
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
+  tips: [
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+},
+{
+  id: "x-between-king-and-queen",
+  name: "Between King and Queen",
+  idea: "Everything together",
+  rating: 6.39,
+  map: [
+    "##...##.",
+    "##..#.#.",
+    "....#...",
+    ".##.####",
+    "##..####",
+    ".##.....",
+    "#.#..##.",
+    "###....."],
+  start: {"type":"N","at":[0,2]},
+  available: ["N"],
+  pals: [
+    {"k":"blue","t":"B","at":[7,4]},
+    {"k":"green","t":"N","at":[2,1]}],
+  enemies: [
+    {"t":"K","at":[0,4],"hunt":true},
+    {"t":"Q","at":[5,6]},
+    {"t":"B","at":[7,5]}],
+  exit: [2,2],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 27 moves or fewer","maxMoves":27},
+    {"id":"moves","text":"Finish in 24 moves or fewer","maxMoves":24}],
+  plan: [[2,3,3],[0,2,1],[2,2,5],[0,3,3],[2,0,4],[0,2,5],[0,1,7],[2,2,5],[1,6,3],[2,3,3],[0,2,5],[0,1,3],[0,2,1],[2,5,4],[1,5,4],[0,3,3],[1,4,3],[0,5,4],[0,7,5],[0,6,3],[1,5,4],[0,5,5],[0,4,3],[0,2,2]],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "x-the-pawns-master-plan",
+  name: "The Pawn’s Master Plan",
+  idea: "Everything together",
+  rating: 6.58,
+  map: [
+    "........",
+    ".#...###",
+    "##.#..#.",
+    "#...####",
+    "....#.#.",
+    "......#.",
+    "###..##.",
+    "..#.#.##",
+    "#.##...."],
+  start: {"type":"P","at":[7,3]},
+  available: ["P"],
+  pals: [
+    {"k":"blue","t":"N","at":[0,6]},
+    {"k":"green","t":"N","at":[2,5]},
+    {"k":"purple","t":"N","at":[0,4]}],
+  enemies: [
+    {"t":"Q","at":[3,2]},
+    {"t":"R","at":[1,2]},
+    {"t":"B","at":[4,3]}],
+  exit: [7,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 43 moves or fewer","maxMoves":43},
+    {"id":"moves","text":"Finish in 38 moves or fewer","maxMoves":38}],
+  plan: [[0,6,3],[1,2,7],[2,0,6],[3,2,5],[3,1,3],[2,1,4],[1,0,6],[1,2,5],[1,0,4],[2,0,6],[2,2,5],[3,0,1],[3,2,2],[1,1,2],[2,1,3],[2,0,5],[2,2,4],[2,4,5],[1,2,4],[2,6,4],[3,1,4],[3,3,3],[3,5,4],[3,4,2],[2,5,2],[0,5,2],[1,3,2],[1,1,3],[3,5,4],[0,4,2],[0,3,2],[0,2,2],[0,1,2],[0,0,2],["N"],[0,1,4],[0,3,3],[0,5,2],[0,7,1]],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
+  id: "x-the-blind-tower",
+  name: "The Blind Tower",
+  idea: "Everything together",
+  rating: 6.91,
+  map: [
+    "#..#####",
+    ".#.#.###",
+    "#.##..##",
+    "##.#.##.",
+    "...###.#",
+    "#....#.#",
+    ".#.#.###",
+    "#.####.#"],
+  start: {"type":"N","at":[6,4]},
+  available: ["N"],
+  pals: [
+    {"k":"green","t":"N","at":[5,6]},
+    {"k":"blue","t":"B","at":[3,7]}],
+  enemies: [
+    {"t":"K","at":[4,1],"hunt":true},
+    {"t":"R","at":[2,1]}],
+  exit: [5,1],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 28 moves or fewer","maxMoves":28},
+    {"id":"moves","text":"Finish in 25 moves or fewer","maxMoves":25}],
+  plan: [[0,7,6],[2,4,6],[1,3,7],[1,2,5],[2,3,7],[1,4,6],[1,5,4],[1,6,2],[0,6,4],[0,5,6],[1,4,1],[1,6,0],[2,4,6],[0,3,7],[0,2,5],[2,3,7],[0,4,6],[0,3,4],[1,5,2],[0,4,2],[0,2,1],[0,4,0],[1,6,4],[0,3,2],[0,5,1]],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "x-the-smallest-hero",
+  name: "The Smallest Hero",
+  idea: "Everything together",
+  rating: 6.94,
+  map: [
+    "#.......",
+    "...#.##.",
+    "..#..##.",
+    "#..####.",
+    "...#.##.",
+    "...##...",
+    "..#....#",
+    ".#.#....",
+    "...###.."],
+  start: {"type":"P","at":[7,0]},
+  available: ["P"],
+  pals: [
+    {"k":"green","t":"N","at":[7,6]},
+    {"k":"blue","t":"B","at":[8,7]},
+    {"k":"purple","t":"N","at":[7,5]},
+    {"k":"green","t":"P","at":[5,7]}],
+  enemies: [
+    {"t":"Q","at":[6,3]},
+    {"t":"R","at":[0,2]},
+    {"t":"N","at":[5,6]},
+    {"t":"B","at":[3,2]}],
+  exit: [7,4],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 43 moves or fewer","maxMoves":43},
+    {"id":"moves","text":"Finish in 38 moves or fewer","maxMoves":38}],
+  plan: [[1,5,5],[2,7,6],[3,8,7],[3,6,6],[2,8,7],[1,7,6],[3,4,7],[3,5,5],[4,4,7],[1,5,7],[3,7,6],[3,6,4],[2,6,5],[2,5,6],[1,6,5],[1,4,4],[3,5,2],[3,3,1],[3,1,2],[3,0,4],[4,3,7],[4,2,7],[4,1,7],[4,0,7],["R"],[4,0,5],[3,2,3],[0,5,0],[1,3,2],[1,2,0],[1,4,1],[0,4,1],[0,3,1],[0,2,1],[0,1,1],[0,0,2],["Q"],[0,0,1],[0,4,1],[0,7,4]],
+  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  tips: [
+    {"when":{},"text":"A helper’s pawn becomes a new piece at the top too. Which one do you need there?"}]
+},
+{
+  id: "x-the-final-chase",
+  name: "The Final Chase",
+  idea: "Everything together",
+  rating: 7.33,
+  map: [
+    "..###.#.",
+    "#.######",
+    "........",
+    "..#.#..#",
+    "######.#",
+    "###.#..#",
+    "...##...",
+    ".#..#...",
+    "....#..."],
+  start: {"type":"N","at":[2,3]},
+  available: ["N"],
+  pals: [
+    {"k":"blue","t":"B","at":[2,7]},
+    {"k":"green","t":"N","at":[3,3]},
+    {"k":"purple","t":"N","at":[2,1]},
+    {"k":"green","t":"B","at":[3,6]}],
+  enemies: [
+    {"t":"K","at":[7,7],"hunt":true},
+    {"t":"Q","at":[6,6]},
+    {"t":"R","at":[6,5]},
+    {"t":"B","at":[5,6]}],
+  exit: [8,7],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
+    {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
+  plan: [[2,2,5],[2,4,6],[3,3,3],[4,2,5],[1,3,6],[2,2,7],[2,3,5],[1,2,7],[4,3,6],[3,2,5],[3,4,6],[3,6,7],[3,7,5],[4,2,5],[1,3,6],[2,2,7],[0,3,5],[2,4,6],[2,6,7],[3,5,6],[0,2,7],[0,4,6],[1,2,7],[4,3,6],[0,2,5],[3,3,5],[1,3,6],[0,4,6],[0,6,5],[0,4,6],[3,5,6],[3,3,5],[0,6,7],[0,7,5],[1,2,5],[0,8,7]],
+  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  tips: [
+    {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
+},
+{
+  id: "x-the-grand-puzzle",
   name: "The Grand Puzzle",
   idea: "Everything together",
   rating: 8.04,
@@ -11964,9 +11960,9 @@ const WORLDS = [
     {"id":"special","text":"Finish in 59 moves or fewer","maxMoves":59},
     {"id":"moves","text":"Finish in 53 moves or fewer","maxMoves":53}],
   plan: [[1,8,6],[1,9,4],[0,8,6],[6,4,1],[4,3,0],[7,2,1],[7,4,2],[4,2,1],[7,3,0],[7,5,1],[6,3,0],[5,4,1],[2,5,2],[2,4,0],[3,5,2],[7,4,3],[7,6,2],[3,4,3],[5,5,2],[6,4,1],[4,3,0],[2,2,1],[2,4,2],[4,2,1],[2,3,0],[2,5,1],[6,3,0],[7,4,1],[7,2,0],[5,4,1],[3,5,2],[2,4,3],[2,6,2],[3,4,3],[5,5,2],[2,4,1],[2,5,3],[2,4,5],[5,4,1],[3,5,2],[1,7,5],[0,8,5],[1,8,7],[0,4,5],[0,4,3],[0,0,3],[7,0,1],[7,2,2],[0,0,4],[0,2,4],["N"],[0,1,6],[0,2,8],[0,4,7]],
-  clue: "Work back from the gate: what has to happen last, and what makes that possible?",
+  clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
+    {"when":{},"text":"Free your friend and use what each piece is good at."}]
 }
 ]}
 ];

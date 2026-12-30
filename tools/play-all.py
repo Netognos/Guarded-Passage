@@ -242,7 +242,7 @@ async def main():
         check('own fonts load', fonts >= 2, fonts)
         check('nothing loaded from other sites', not outside, outside[:3])
         # Expert: no move limit. The line above the goals counts, and nothing ends the level.
-        EXPERT = "WORLDS.slice(0, 3).flatMap(w => w.levels).length + WORLDS[3].levels.findIndex(l => l.idea == 'Blockers')"
+        EXPERT = "WORLDS.slice(0, 3).flatMap(w => w.levels).length + WORLDS[3].levels.findIndex(l => !l.goal && l.start.type == 'R' && !l.enemies.some(e => e.hunt))"
         g = await page(); e = await g.evaluate(EXPERT); await level(g, e); start = await g.inner_text('#moves')
         for i in range(60):
             q = g.locator('.dest:not([data-watched])'); await q.nth(i % await q.count()).click(force=True); await settle(g)
@@ -257,14 +257,14 @@ async def main():
             await g.reload(); await g.click('#start'); await settle(g)
             check('an old Expert save ' + name, await g.inner_text('#moves') == 'Your moves: 1' and not await g.is_visible('#over') and await g.evaluate("document.querySelectorAll('#stars .got').length") == 1, await g.inner_text('#moves'))
 
-        # Level list: themes fold, every level can be opened, names only show inside a level
+        # Level list: themes fold, Expert is one open list, every level can be opened, names only show inside a level
         g = await page(); await g.click('#toworlds')
         for w in range(4):
-            await g.click(f'#tabs [data-w="{w}"]'); m = await g.evaluate("""w => { const d = [...document.querySelectorAll('#list details')], t = document.querySelector('#list').innerText + [...document.querySelectorAll('#list [aria-label]')].map(x => x.ariaLabel).join();
-              return [d.length == WORLDS[w].parts.length, d.filter(x => x.open).length, document.querySelectorAll('.lvls button:enabled').length == WORLDS[w].levels.length, WORLDS[w].levels.filter(l => t.includes(l.name) && !WORLDS[w].parts.some(p => p.includes(l.name))).map(l => l.name)] }""", w)
+            await g.click(f'#tabs [data-w="{w}"]'); m = await g.evaluate("""w => { const d = [...document.querySelectorAll('#list details')], one = WORLDS[w].parts.length == 1, t = document.querySelector('#list').innerText + [...document.querySelectorAll('#list [aria-label]')].map(x => x.ariaLabel).join();
+              return [one ? !d.length && document.querySelectorAll('#list section').length == 1 : d.length == WORLDS[w].parts.length, one ? +[...document.querySelectorAll('.lvls button')].every(b => b.checkVisibility()) : d.filter(x => x.open).length, document.querySelectorAll('.lvls button:enabled').length == WORLDS[w].levels.length, WORLDS[w].levels.filter(l => t.includes(l.name) && !WORLDS[w].parts.some(p => p.includes(l.name))).map(l => l.name)] }""", w)
             check(f'level list {w + 1}: one theme open, all levels open to play, no names', m[0] and m[1] == 1 and m[2] and not m[3], m)
-        s1 = g.locator('#list summary').nth(2); await s1.click(); opened = await g.locator('#list details[open]').count(); await g.click('#wback'); await g.click('#toworlds')
-        await g.click('#tabs [data-w="3"]'); same = await g.locator('#list details[open]').count(); await s1.click(); check('themes fold open and shut, and stay that way', opened == 2 and same == 2 and await g.locator('#list details[open]').count() == 1, (opened, same))
+        await g.click('#tabs [data-w="2"]'); s1 = g.locator('#list summary').nth(2); await s1.click(); opened = await g.locator('#list details[open]').count(); await g.click('#wback'); await g.click('#toworlds')
+        await g.click('#tabs [data-w="2"]'); same = await g.locator('#list details[open]').count(); await s1.click(); check('themes fold open and shut, and stay that way', opened == 2 and same == 2 and await g.locator('#list details[open]').count() == 1, (opened, same))
 
         # Legend: what is in the level and nothing else, on every level; closes by button, Escape and a tap outside
         for w, h, lang in ((1366, 700, 'en'), (390, 844, 'nl'), (360, 640, 'fr'), (1920, 950, 'en'), (3840, 2000, 'nl')):

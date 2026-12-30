@@ -23,7 +23,7 @@ const TEMPLATES = [
   'P QNB gNbBpB flags=p > lamp > statue',
   'P QRN bNbBgP flags=p > pN > star > walk',
   'P QRNB gNbBpNgP flags=p > lamp > star',
-  'P QRBN bNgBpNbB flags=p > statue > star',
+  'P QRBN bNgBpNbB flags=p > lamp > star',
   'R QN bNgB cage=N > pN > lamp > star',
   'B QR gNpN cage=N > bN > star > walk',
   'N QRB gNbB cage=B > pN > lamp > walk',
@@ -105,19 +105,25 @@ const forge = (args, L) => new Promise(ok => { const p = cp.execFile(EXE, [...ar
 const cast = (spec, L, more = '') => { const t = parse(spec), n = L.pals.length + !!more; return [`you=${L.start.type}`, 'red=' + L.enemies.map(e => e.t + (e.patrol ? '~' : '')).join('') + (more && L.enemies.length < 8 ? '?' : ''), 'help=' + L.pals.map(p => p.k[0] + p.t).join('') + more, ...['cages', 'lamps'].filter(k => L[k]).map(k => k.slice(0, -1) + '=' + L[k].map(x => x.t).join('')),
   ...(L.statues ? ['statue=' + L.statues.length] : []), ...(L.gems ? ['star=' + L.gems.length] : []), 'flags=' + t.flags, ...(t.into ? ['into=' + t.into] : []), `size=${L.map.length}x${L.map[0].length}`, 'hedge=38', 'from=1', 'cap=1500000', `soft=${[0, 0, 40000, 60000, 80000, 100000, 150000, 200000, 250000][n]}`]; };
 const first = spec => { const t = parse(spec), n = t.help.length, more = ['cage', 'lamp', 'statue', 'star'].filter(k => t[k]); return ['make', `you=${t.you}`, `red=${t.red}`, `help=${t.help.join('')}`, ...more.map(k => k + '=' + t[k]), `flags=${t.flags}`, ...(t.into ? ['into=' + t.into] : []), `size=${n < 3 ? '8x8' : n < 5 ? '9x8' : '10x8'}`, 'hedge=36', 'soft=40000', 'cap=500000', 'tight=1', `secs=${[0, 60, 90, 180, 330, 540][Math.min(5, n + more.length)]}`]; };
-const want = L => 5 + .3 * (Math.min(6, L.pals.length) - 3); // the difficulty a level aims for. The hardest level outside Expert is about 2.6
+const want = helpers => 5 + .3 * (Math.min(6, helpers) - 3); // the difficulty a level aims for. The hardest level outside Expert is about 2.6
 // Which of two good levels is better: harder, more order and choice, less walking up and down (the same wishes as worth() in forge.c).
 const score = r => 14 * r.D + 2 * Math.min(r.chain, 10) + Math.min(r.tempt, 10) + 2 * Math.min(r.traps, 6) + 7 * r.choice - 4 * Math.max(0, r.again - 4) - 8 * (r.narrow || 0) + 1.5 * Math.min(18, Math.max(0, r.handovers - Math.max(0, r.again - 4) / 2)) - .8 * Math.max(0, r.steps - 2 * r.handovers - 6) - 5 * Math.max(0, Math.log2(r.positions / 60000));
 const say = (key, what, r, bad) => console.log(`${((Date.now() - START) / 60000).toFixed(0)}m ${key} ${what} ${bad ? 'REJECTED ' + bad : r.ok ? 'ok ' : 'NOT'} D ${r.D} S ${r.steps} least ${r.least} jobs ${r.jobs}${r.jobs ? ' lazy ' + r.lazy?.toString(2) : ''} idle ${r.idle} hand ${r.handovers} again ${r.again} choice ${r.choice} chain ${r.chain} tempt ${r.tempt} positions ${r.positions}`);
-const TRIES = 3; // from one part, before it goes back a step
-async function one(key, spec) { const items = spec.split(' > '), steps = items.length; if (done[key]?.spec !== spec) done[key] = { spec, parts: [] }; const d = done[key], try_ = async (what, args, L) => { const o = await forge(args, L), r = o.r; let bad = '', M; if (o.L) M = level(spec, o); if (r.ok) bad = check(M, r.steps); say(key, what, r, bad); return { r, L: M, ok: r.ok && !bad }; };
-  if (!d.parts.length) for (let k = steps; k && !d.parts.length; k--) { const p = lib.find(x => x.spec === items.slice(0, k).join(' > ')); if (p) d.parts[k - 1] = [{ L: p.L, D: p.r.D, fails: 0 }]; }
-  for (let go = 0; go < 6 * steps && !d.parts[steps - 1]?.length; go++) { let k = steps - 2, from; for (; k >= 0 && !from; k--) from = (d.parts[k] || []).filter(p => p.fails < TRIES).sort((a, b) => a.fails - b.fails || b.D - a.D)[0]; const i = from ? k + 2 : 0, x = items[i]; let o;
+const HELPER = /^[gbp][PRNBQ]$/, TRIES = 3; // from one part, before it goes back a step
+const pushes = L => /[RQ]/.test(L.start.type + L.pals.map(p => p.k === 'blue' ? p.t : '') + L.plan.filter(m => m.length < 2)); // only rooks and queens can push a statue
+async function one(key, spec) { if (done[key]?.spec !== spec) done[key] = { spec, parts: [] }; const d = done[key], items = d.items ||= spec.split(' > '), _ = d.miss ||= {}, steps = items.length, try_ = async (what, args, L) => { const o = await forge(args, L), r = o.r; let bad = '', M; if (o.L) M = level(spec, o); if (r.ok) bad = check(M, r.steps); say(key, what, r, bad); return { r, L: M, ok: r.ok && !bad }; };
+  if (!d.parts.length) for (let k = steps; k && !d.parts.length; k--) { const p = lib.find(x => x.spec === items.slice(0, k).join(' > ')); if (p) d.parts[k - 1] = [{ L: p.L, D: p.r.D, positions: p.r.positions, fails: 0 }]; }
+  const big = d.parts.flat().find(p => p && p.positions > 150000); if (big && !d.parts[steps - 1]?.length) { const o = await try_('tighten', ['make', ...cast(spec, big.L), 'tight=1', 'climb=0', 'secs=70'], big.L); if (o.ok) { big.L = o.L; big.D = o.r.D; } big.positions = 0; save(); }
+  // A new helper decides how hard the puzzle gets, so that step gets three chances. The other things hardly change the difficulty.
+  const helpers = items[0].split(' ')[2].length / 2 + items.filter(x => HELPER.test(x)).length, again = k => HELPER.test(items[k]) && d.parts[k]?.length < 3 && d.parts[k - 1]?.some(p => p.fails < TRIES) && d.parts[k].every(p => p.D < 4.8);
+  for (let go = 0; go < 6 * steps && !d.parts[steps - 1]?.length; go++) { let k = steps - 2, from; for (; k >= 0 && !from; k--) from = (again(k) ? [] : d.parts[k] || []).filter(p => p.fails < TRIES && (pushes(p.L) || !items.slice(k + 1).includes('statue'))).sort((a, b) => a.fails - b.fails || b.D - a.D)[0]; const i = from ? k + 2 : 0, x = items[i]; let o;
+    // Some puzzles have no room for a certain thing. After three times something else takes its place.
+    if (from && d.miss[x] > 2) { const other = ['star', 'walk', 'lamp', 'hunt', 'statue', 'cage'].find(a => !d.miss[a] && (a !== 'hunt' || !from.L.goal) && !items.some(y => y.includes(a)) && (a !== 'statue' || pushes(from.L))); if (other) { console.log(key, x, '->', other); items[i] = other; d.parts.flat().forEach(p => p.fails = 0); continue; } }
     if (!from) o = await try_('start', first(spec));
-    else if (/^[gbp][PRNBQ]$/.test(x)) o = await try_(x, ['make', ...cast(spec, from.L, x), 'tight=1', 'secs=' + (from.L.pals.length < 4 ? 110 : 200)], from.L);
-    else { o = await try_('+' + x, ['add', 'what=' + x, 'secs=45', 'cap=1500000', 'soft=100000'], from.L); if (!o.ok && o.L) o = await try_('+' + x + ' repaired', ['make', ...cast(spec, o.L), 'tight=1', 'secs=90'], o.L); }
-    if (o.ok) (d.parts[i] ||= []).push({ L: o.L, D: o.r.D, fails: 0 }); else if (from) from.fails++; save(); }
+    else if (HELPER.test(x)) o = await try_(x, ['make', ...cast(spec, from.L, x), 'tight=1', 'secs=' + (from.L.pals.length < 4 ? 90 : 150)], from.L);
+    else { o = await try_('+' + x, ['add', 'what=' + x, 'secs=45', 'cap=1500000', 'soft=100000'], from.L); if (!o.ok && o.L && (d.miss[x] || 0) < 2) o = await try_('+' + x + ' repaired', ['make', ...cast(spec, o.L), 'tight=1', 'secs=90'], o.L); }
+    if (o.ok) (d.parts[i] ||= []).push({ L: o.L, D: o.r.D, fails: 0 }); else if (from) { from.fails++; if (!HELPER.test(x)) d.miss[x] = (d.miss[x] || 0) + 1; } save(); }
   const p = d.parts[steps - 1]?.sort((a, b) => b.D - a.D)[0]; if (!p) return;
-  for (let round = d.rounds || 0; round < 4 && (!d.L || d.r.D < want(d.L)); round++) { const from = d.L || p.L, o = await try_('finish ' + (round + 1), ['make', ...cast(spec, from), 'secs=' + (from.pals.length < 5 ? 120 : 200)], from); if (o.ok && (!d.L || score(o.r) + 40 * Math.min(o.r.D, 4.6) > score(d.r) + 40 * Math.min(d.r.D, 4.6))) { d.r = o.r; d.L = o.L; } d.rounds = round + 1; save(); } }
+  for (let round = d.rounds || 0; !d.L ? round < 4 : round < 3 && d.r.D < 4.4; round++) { const from = d.L || p.L, there = (d.L ? d.r.D : p.D) >= want(helpers), o = await try_('finish ' + (round + 1), ['make', ...cast(spec, from), 'secs=' + (from.pals.length < 5 ? 120 : 200) * (there ? .5 : 1)], from); if (o.ok && (!d.L || score(o.r) + 40 * Math.min(o.r.D, 4.6) > score(d.r) + 40 * Math.min(d.r.D, 4.6))) { d.r = o.r; d.L = o.L; } d.rounds = round + 1; save(); } }
 const todo = TEMPLATES.map((s, i) => ['' + (i + 1), s]).slice(lo - 1, hi); async function work() { for (let j; (j = todo.shift());) await one(...j); }
 for (let i = 0; i < (+process.env.JOBS || os.cpus().length || 2); i++) work();
