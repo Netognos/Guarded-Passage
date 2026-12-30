@@ -4,7 +4,7 @@
 // A template is a cast, not a board: the piece you play, the red pieces, the helpers, and what else is in the garden.
 //   red      ? any piece that suits the helper it comes with;  ~ behind a piece: it walks up and down; K hunts you (with flag m you have to give checkmate)
 //   helpers  g green (bait), b blue (partner), p purple (blocker, any number of moves), each followed by its piece
-//   cage, lamp: pieces    statue, star: how many    flags: p pawns choose their new piece, s captured pieces turn to stone, b blocking is the theme
+//   into: what your pawn has to become    cage, lamp: pieces    statue, star: how many    flags: p pawns choose their new piece, s captured pieces turn to stone, b blocking is the theme
 // tools/forge.c looks for a board where these rules hold in ALL wins that exist, not just the shortest:
 //   1  every piece you control has to move at least LEAST times      2  every green piece has to be taken as bait
 //   3  purple has to block a red line                                4  lanterns must burn, statues must be pushed, cages must be used,
@@ -13,8 +13,8 @@
 // Then it makes the board as hard as it can: see grade() and worth() there.
 const LEAST = 4;
 const TEMPLATES = {
-  pawn: ['P QR bNgN', 'P QB gBbN', 'P QRN bBgN', 'P QRB bNgNpN', 'P QNB gNbBpB', 'P QRN bNbBgP', 'P QRNB gNbBpNgP', 'P QRBN bNgBpNbB'].map(x => x + ' flags=p'),
-  change: ['R QN bNgB cage=N', 'B QR gNpN cage=N', 'N QRB gNbB cage=B', 'R QBN bBgNpN cage=N', 'N QRB pNgBbN cage=R', 'B QRN bNgBpN cage=N', 'N QRBN bBgNpNgB cage=B', 'R QBNR bNgBpNbB cage=N'],
+  pawn: ['P QR bNgN', 'P QB gBbN into=N', 'P QRN bBgN', 'P QRB bNgNpN into=N', 'P QNB gNbBpB', 'P QRN bNbBgP', 'P QRNB gNbBpNgP', 'P QRBN bNgBpNbB'].map(x => x + ' flags=p'),
+  change: ['R QN bNgB cage=N', 'B QR gNpN cage=N', 'N QRB gNbB cage=B', 'R QBN bBgNpN cage=N', 'N QRB pNgBbN cage=R', 'B QRN bNgBpN cage=N', 'N QRBN bBgNpNgB cage=B', 'R QBNR bNgBpN cage=NB'],
   bait: ['R QB gNgB', 'N QR gBgN', 'B QRN gNbNgN', 'R QBN gNgBgN', 'N QRB gBgNpN', 'B QRNB gNgBbNgN', 'R QBNR gNgBpNbN', 'N QRBNB gBgNbBgNpN'],
   block: ['R QB pNpB', 'N QR pBpN', 'B QRN pNbNpB', 'R QBN pBbNpN', 'N QRB pBpNgN', 'B QRNB pNpBbNgN', 'R QBNR pNpBbNpN', 'N QRBQB pBpNbBgNpN'].map(x => x + ' flags=b'),
   hunt: ['N KR gNbB', 'R KQ bNgB', 'B KRN gNbN', 'N KQB bBgN', 'R KQN pNbNgB', 'N KRB gBpNbB', 'R KQBN bNgNpBbB', 'N KQRB bBgNpNgB'],
@@ -33,7 +33,7 @@ const stages = (spec, slow = 1) => { if (spec.includes(' > ')) return steps(spec
   const size = all < 3 ? '8x8' : all < 5 ? '9x8' : all < 6 ? '10x8' : '10x9';
   const add = (n, more, last) => { const load = n + (t.you === 'P') + more.length, alone = !out.length;
     out.push({ secs: Math.round((alone ? [0, 60, 90, 180, 330, 540, 800][Math.min(6, load)] : big ? 240 : [0, 60, 90, 180, 300, 420, 540][Math.min(6, load)]) * slow * (last || big ? 1 : .6)),
-      args: [`you=${t.you}`, `red=${reds.slice(0, last && !big ? reds.length : Math.min(reds.length, Math.max(2, n))).join('')}`, `help=${t.help.slice(0, n).join('')}`, ...more.map(k => k + '=' + t[k]), `flags=${t.flags}`, `size=${size}`, 'hedge=' + (big ? 40 : 36), `soft=${[0, 0, 40000, 40000, 60000, 80000, 120000, 200000, 300000][n]}`, `cap=${t.you === 'P' || n > 5 ? 1500000 : 500000}`, ...(last ? [] : ['tight=1'])] }); };
+      args: [`you=${t.you}`, `red=${reds.slice(0, last && !big ? reds.length : Math.min(reds.length, Math.max(2, n))).join('')}`, `help=${t.help.slice(0, n).join('')}`, ...more.map(k => k + '=' + t[k]), `flags=${t.flags}`, ...(t.into ? ['into=' + t.into] : []), `size=${size}`, 'hedge=' + (big ? 40 : 36), `soft=${[0, 0, 40000, 40000, 60000, 80000, 120000, 200000, 300000][n]}`, `cap=${t.you === 'P' || n > 5 ? 1500000 : 500000}`, ...(last ? [] : ['tight=1'])] }); };
   for (let n = first; n <= all; n++) add(n, n === all && !big ? extra : [], n === all && (!big || !extra.length));
   if (big) extra.forEach((k, i) => add(all, extra.slice(0, i + 1), i === extra.length - 1));
   return out; };
@@ -58,11 +58,12 @@ function check(L, steps) { let s = G.newGame(L), n = 0;
 const done = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F)) : {}, save = () => { fs.writeFileSync(F + '.new', JSON.stringify(done)); fs.renameSync(F + '.new', F); };
 const want = key => 3.6 + .35 * key.slice(-1) + (key.startsWith('mix') ? .8 : 0); // the difficulty a level aims for
 // Which of two good levels is better: harder, more order and choice, less walking up and down (the same wishes as worth() in forge.c).
-const score = r => 9 * r.D + 2 * Math.min(r.chain, 10) + Math.min(r.tempt, 10) + 2 * Math.min(r.traps, 6) + 7 * r.choice - 4 * Math.max(0, r.again - 4) - 8 * (r.narrow || 0) + 1.5 * Math.min(18, Math.max(0, r.handovers - Math.max(0, r.again - 4) / 2)) - .8 * Math.max(0, r.steps - 2 * r.handovers - 6) - 5 * Math.max(0, Math.log2(r.positions / 60000));
+const score = r => 14 * r.D + 2 * Math.min(r.chain, 10) + Math.min(r.tempt, 10) + 2 * Math.min(r.traps, 6) + 7 * r.choice - 4 * Math.max(0, r.again - 4) - 8 * (r.narrow || 0) + 1.5 * Math.min(18, Math.max(0, r.handovers - Math.max(0, r.again - 4) / 2)) - .8 * Math.max(0, r.steps - 2 * r.handovers - 6) - 5 * Math.max(0, Math.log2(r.positions / 60000));
 const make = (args, from) => new Promise(ok => { const p = cp.execFile(EXE, ['make', ...args, 'seed=' + Math.floor(Math.random() * 1e9), ...(from ? ['from=1'] : [])], { maxBuffer: 1e8 }, (e, out) => { try { ok(JSON.parse(out)); } catch { ok({ r: { ok: 0, crash: 1 } }); } }); p.stdin.on('error', () => {}); p.stdin.end(from ? text(from) : ''); });
 // Three rounds: the first one that works, then up to two more tries when it isn't hard enough yet. The best one stays. Smaller
 // puzzles on the way to a big one are kept as parts, so that a big cast can go on from the last one that was good.
 const todo = []; for (let round = 1; round < 4; round++) for (const [k, l] of Object.entries(TEMPLATES)) l.forEach((spec, i) => { if (only.test(k + (i + 1))) todo.push([k + (i + 1), spec, round]); });
+const lack = key => done[key]?.L ? want(key) - done[key].r.D : 9; todo.sort((a, b) => a[2] - b[2] || lack(b[0]) - lack(a[0])); // the ones that are furthest from their aim first
 const TRIES = 4; // from one part, before it goes back a stage
 async function work() { for (let j; (j = todo.shift());) { const [key, spec, round] = j; if (done[key]?.spec !== spec) done[key] = { spec, rounds: 0, parts: [] }; const d = done[key]; d.parts ||= []; if (d.L && (round <= d.rounds || d.r.D >= want(key))) continue;
     const list = stages(spec, slow); let won = false;

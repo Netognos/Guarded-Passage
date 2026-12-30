@@ -65,7 +65,7 @@ for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+
  for(const[r,c]of at)A.equal(L.map[r][c],'.',L.id);if(!L.goal)A.equal(L.map[L.exit[0]][L.exit[1]],'.',L.id);A(L.tips.at(-1).text&&L.clue&&L.idea&&L.stars.length==3,L.id);
  // The second star has to be missable, or it means nothing
  const x=L.stars[1],k=Object.keys(x).find(k=>/^(max|min)/.test(k));
- if(L.plan){const D=L;{const key=G.keyOf(D);let p=s,hit=false;const steps=[...G.planned(D).path];for(let i=0;i<steps.length&&!hit;i++){let q=p;for(let r=0;r<3&&!hit;r++){const b=G.nexts(D,q).flatMap(([,n])=>n.moves>q.moves&&!n.won?G.nexts(D,n).map(x=>x[1]).filter(z=>key(z)==key(q)&&z.moves>q.moves+1):[])[0];if(!b)break;q=b;const w=G.bestWay(D,q);hit=!!w&&w.end.moves>x.maxMoves}
+ if(L.plan){const D=L;{const key=G.keyOf(D);let p=s,hit=false;const steps=[...G.planned(D).path];for(let i=0;i<steps.length&&!hit;i++){let q=p;for(let r=0;r<8&&!hit;r++){const b=G.nexts(D,q).flatMap(([,n])=>n.moves>q.moves&&!n.won?G.nexts(D,n).map(x=>x[1]).filter(z=>key(z)==key(q)&&z.moves>q.moves+1):[])[0];if(!b)break;q=b;const w=G.bestWay(D,q);hit=!!w&&w.end.moves>x.maxMoves}
   const m=steps[i];p=m.form?G.transform(p,m.form):G.play(D,p,G.moves(D,p).find(y=>y.who===m.who&&y.to+''==m.to+''))}
  for(let i=0,seed=5;i<60&&!hit;i++){const rnd=n=>(seed=seed*48271%2147483647)%n;let q=s;for(let j=1+rnd(3);j--;){const n=G.nexts(D,q);if(n.length)q=n[rnd(n.length)][1]}const r=!q.won&&G.bestWay(D,q);hit=!!r&&r.end.moves>x.maxMoves}
  A(hit,'second star always earned in '+L.id)}}

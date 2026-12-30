@@ -429,7 +429,7 @@ const TEXT = {
 "The Double Trick": ["De dubbele truc", "La double ruse"],
 "Two Horses for a Gate": ["Twee paarden voor een poort", "Deux cavaliers pour une porte"],
 "The Great Sacrifice": ["Het grote offer", "Le grand sacrifice"],
-"One Move of Purple": ["Eén paarse zet", "Un seul coup violet"],
+"Purple in Between": ["Paars ertussen", "Violet entre les deux"],
 "The Last Door": ["De laatste deur", "La dernière porte"],
 "The Exact Tile": ["Het juiste vakje", "La case exacte"],
 "Two Bolts": ["Twee grendels", "Deux verrous"],
