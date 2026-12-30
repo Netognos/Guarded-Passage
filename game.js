@@ -377,6 +377,10 @@ const SCENE={
  'Lanterns and statues':()=>'<path d="M66 62L216 84V120L66 80Z" fill="#ffe066" opacity=".6"/>'+spotAt(lampArt('B'),16,36,.86)+put('R','stone',222,34,1)+put('N','foe',134,58,.72),
  'Everything together':()=>put('R','foe',250,40,.7)+put('Q','foe',212,28,.78)+put('K','foe',176,18,.78)+spotAt(lampArt('N'),6,34,.62)+put('N','green',52,56,.8)+put('B','purple',108,46,.86)+put('Q','me',150,46,1.02)};
 const scene=(theme,w,size)=>stage(w,SCENE[theme](PAL[WORLDS[w].look]),size);
+// How many stars somebody has in these levels: 5/24 with a star, and in words for a screen reader
+const count=(ls,tag)=>{const a=ls.reduce((n,l)=>n+best[l.id].length,0),b=ls.length*3;return`<${tag} class="count" role="img" aria-label="${T('{a} of {b} stars',{a,b})}">${starSvg(a)}${a}/${b}</${tag}>`};
+// Who stands on the button of each world
+const CAST=[()=>put('P','me',118,22,.62)+put('R','me',84,26,.56),()=>put('N','me',116,20,.64)+put('N','green',84,30,.52),()=>put('Q','me',116,20,.64)+put('R','purple',82,28,.56),()=>put('K','foe',116,18,.66)+put('Q','me',82,26,.58)];
 let tab=0,folds={}; // folds: per world, the themes that are open
 function home(){
  const any=LEVELS.some(l=>did[l.id]),n=LEVELS.findIndex(l=>!did[l.id]);
@@ -385,7 +389,7 @@ function home(){
  const going=hist.length>1&&!S().won,to=going?L:any&&LEVELS[n];
  $('start').innerHTML=`<span class="fit">${fit(()=>T(going?'Continue':to?'Next level':any?'Play again':'Start')+(to?`<small>${T('{world}, level {n}',{world:T(WORLDS[to.w].name),n:to.n})}</small>`:''))}</span>`;
  $('start').onclick=()=>{if(!player){wish=true;return view('players')}if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
- $('tabs').innerHTML=WORLDS.map((w,k)=>`<button data-w="${k}" class="${k==tab?'on':''}" aria-pressed="${k==tab}">${T(w.name)}<small>${T('{a} of {b} stars',{a:LEVELS.reduce((n,l)=>n+(l.w==k?best[l.id].length:0),0),b:w.levels.length*3})}</small></button>`).join('');
+ $('tabs').innerHTML=WORLDS.map((w,k)=>`<button data-w="${k}" class="${k==tab?'on':''}" aria-pressed="${k==tab}"><svg viewBox="0 0 176 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${stage(k,CAST[k](),{W:176,H:84,back:46,sun:[24,20,9]})}</svg><b>${T(w.name)}</b>${count(LEVELS.filter(l=>l.w==k),'small')}</button>`).join('');
  // One fold per theme. The one you are in is open; what you open or close yourself stays that way. A single theme doesn't fold.
  const w=WORLDS[tab],all=LEVELS.filter(l=>l.w==tab),m=per(tab);folds[tab]??=new Set([Math.floor(Math.max(0,L.w==tab&&hist.length>1?L.n-1:all.findIndex(l=>!did[l.id]))/m)]);
  $('list').innerHTML=w.parts.map((p,k)=>{const ls=all.slice(k*m,k*m+m),got=ls.reduce((n,l)=>n+best[l.id].length,0),one=w.parts.length<2;
