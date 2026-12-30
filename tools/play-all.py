@@ -286,6 +286,7 @@ async def main():
         # Players: the first one inherits what was played before there were players
         g = await page(player=False)
         await g.evaluate("localStorage.setItem('ca-stars-first-light', '[\"exit\",\"fast\"]')"); await g.reload()
+        await g.click('#toscores'); form = await g.is_visible('#pname'); await g.click('#pback'); check('a new device can look around and go back', form and await g.is_visible('#start'))
         await g.click('#toworlds'); check('a name is needed first', await g.is_visible('#pname'))
         await g.click('#psave'); check('empty name is refused', await g.inner_text('#perr') != '')
         await join(g, 'Mia', 1); check('greeting', 'Mia' in await g.inner_text('#who'))

@@ -923,7 +923,7 @@ const TEXT = {
 "Green: bait to lure a guard away.": ["Groen: lokaas om een bewaker weg te lokken.", "Vert : un appât pour attirer un garde."],
 "Purple: blocks every line.": ["Paars: blokkeert elke lijn.", "Violet : bloque toutes les lignes."],
 "Red guard: captures what it can see.": ["Rode bewaker: slaat wat hij kan zien.", "Garde rouge : capture ce qu’il voit."],
-"Orange guard: sees and captures like a red one. If you capture it, it becomes a statue.": ["Oranje bewaker: ziet en slaat zoals een rode. Sla je hem, dan wordt hij een standbeeld.", "Garde orange : voit et capture comme un rouge. Si tu le captures, il devient une statue."],
+"Orange guard: sees and captures like a red one. If you capture it, it becomes a statue on the tile you came from.": ["Oranje bewaker: ziet en slaat zoals een rode. Sla je hem, dan wordt hij een standbeeld op het vakje waar jij vandaan komt.", "Garde orange : voit et capture comme un rouge. Si tu le captures, il devient une statue sur la case d’où tu viens."],
 "Red king: follows you, step by step.": ["Rode koning: volgt je, stap voor stap.", "Roi rouge : te suit, pas à pas."],
 "Red king: catch him before his tower.": ["Rode koning: pak hem voordat hij in zijn burcht is.", "Roi rouge : attrape-le avant son donjon."],
 "Red king: checkmate him to win.": ["Rode koning: zet hem schaakmat om te winnen.", "Roi rouge : fais-lui échec et mat pour gagner."],

@@ -416,7 +416,7 @@ function home(){
  $('who').innerHTML=player?`${face(player)}<span class="fit">${fit(()=>T('Hello, {name}!',{name:esc(player.name)}))}</span><small class="fit">${fit(()=>T('Change player'))}</small>`:'';$('who').hidden=!player;
  const going=hist.length>1&&!S().won,to=going?L:any&&LEVELS[n];
  $('start').innerHTML=`<span class="fit">${fit(()=>T(going?'Continue':to?'Next level':any?'Play again':'Start')+(to?`<small>${T('{world}, level {n}',{world:T(WORLDS[to.w].name),n:to.n})}</small>`:''))}</span>`;
- $('start').onclick=()=>{if(!player){wish=true;return view('players')}if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
+ $('start').onclick=()=>{if(!player)return view('players');if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
 }
 // The levels of a world. Every theme is a card with a picture of what happens in it, and a tap on it opens its eight levels below it.
 // The one you are in is open already. Expert is one long theme, so its cards have numbers, and pictures of what it mixes.
@@ -461,11 +461,11 @@ const FACES=['R','N','B','Q','P','K'];
 const many=n=>T(n==1||!n&&lang=='fr'?'{n} star':'{n} stars',{n});
 const face=(p,skin='me')=>`<svg class="face" viewBox="8 -10 84 104" aria-hidden="true">${piece(p.face,skin)}</svg>`;
 const keep=()=>{write('ca-players',JSON.stringify(players));write('ca-player',player?.id||'')};
-let editing=null,chosen='R',sure=0,wish=false; // editing: a player, 'new', or null for the list
+let editing=null,chosen='R',sure=0; // editing: a player, 'new', or null for the list
 function lobby(){
  if(!players.length&&!editing)editing='new';
  const e=editing&&editing!='new'?editing:null;
- $('plist').hidden=!!editing;$('pform').hidden=!editing;$('pback').hidden=!players.length;
+ $('plist').hidden=!!editing;$('pform').hidden=!editing;
  $('ptitle').textContent=T(e?'Change your profile':editing?'New player':'Who is playing?');
  $('plist').innerHTML=players.map(p=>`<div><button class="pl ${p==player?'on':''}" data-p="${esc(p.id)}">${face(p)}<b>${esc(p.name)}</b><small>${many(LEVELS.reduce((n,l)=>n+starsOf(l,p).length,0))}</small></button><button class="ed" data-e="${esc(p.id)}" aria-label="${T('Change {name}',{name:esc(p.name)})}">${T('Change')}</button></div>`).join('')+`<div><button class="pl" data-p="new"><i aria-hidden="true">+</i><b>${T('New player')}</b></button></div>`;
  $('faces').innerHTML=FACES.map(f=>`<button type="button" data-f="${f}" class="${f==chosen?'on':''}" aria-pressed="${f==chosen}" aria-label="${cap(name(f))}">${face({face:f})}</button>`).join('');
@@ -490,11 +490,11 @@ $('pform').onsubmit=e=>{e.preventDefault();
  // Stars from before there were players go to the first one.
  if(!players.length)for(const l of LEVELS){for(const k of['stars-','seen-']){const v=read('ca-'+k+l.id);if(v){write(mine(k+l.id,p),v);wipe('ca-'+k+l.id)}}}
  if(!players.length)for(const[a,b]of[['ca-tutorial','seen-guarded-passage'],['ca-game','game']]){const v=read(a);if(v){write(mine(b,p),v);wipe(a)}}
- players.push(p);editing=null;enter(p);if(wish){wish=false;home();$('start').onclick()}else view('home')};
+ players.push(p);editing=null;enter(p);home();$('start').onclick()}; // the button says “Start playing”
 $('pgone').onclick=()=>{if(!sure||Date.now()-sure<700){sure=sure||Date.now();return lobby()} // the second tap of a double tap is not a yes
  const p=editing;for(const l of LEVELS){wipe(mine('stars-'+l.id,p));wipe(mine('seen-'+l.id,p))}wipe(mine('game',p));
  players=players.filter(x=>x!=p);if(player==p){player=null;loadBest();restart(0)}keep();edit(null);$('ptitle').focus()};
-$('pback').onclick=()=>{if(editing&&players.length){edit(null);$('ptitle').focus()}else{wish=false;view('home')}};
+$('pback').onclick=()=>{if(editing&&players.length){edit(null);$('ptitle').focus()}else view('home')};
 $('who').onclick=()=>{edit(null);view('players')};
 
 // The same game in another tab: take over its players and stars, so neither tab overwrites the other.
@@ -637,7 +637,7 @@ function legend(){
   [pal('green'),x=>piece(x.t,'green'),T('Green: bait to lure a guard away.')],
   [pal('purple'),x=>piece(x.t,'purple'),T('Purple: blocks every line.')],
   [is(e=>!e.hunt&&!e.route&&!e.shy&&e.t!='K'&&hue(e)=='red'),x=>piece(x.t,'foe'),T('Red guard: captures what it can see.')],
-  [orange,x=>piece(x.t,'orange'),T('Orange guard: sees and captures like a red one. If you capture it, it becomes a statue.')],
+  [orange,x=>piece(x.t,'orange'),T('Orange guard: sees and captures like a red one. If you capture it, it becomes a statue on the tile you came from.')],
   [is(e=>e.hunt),piece('K','foe'),T('Red king: follows you, step by step.')],
   [is(e=>e.route),piece('K','foe'),T('Red king: catch him before his tower.')],
   [L.goal=='mate',piece('K','foe'),T('Red king: checkmate him to win.')],
