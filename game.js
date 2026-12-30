@@ -36,7 +36,7 @@ let lv=0,L=LEVELS[0],sel=null,plan=null,flash=[];const $=i=>document.getElementB
 const SKIN={me:['#3f7df0','#2456b8','#8db6ff','#fff'],foe:['#d8352a','#97190f','#ff8a78','#fff'],caged:['#8db6ff','#4f7fd6','#cfe0ff','#fff'],green:['#2fae6a','#19734a','#9ae8bd','#fff'],purple:['#8f58da','#5c2fa0','#cfaef8','#fff'],lamp:['#ffc93c','#c98a12','#fff3bf','#fff'],stone:['#a3a7a3','#737a76','#cdd1cc','#737a76']};
 const STAR='<path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/>';
 const starSvg=on=>`<svg class="star" viewBox="0 0 24 24" aria-hidden="true" ${on?'style="fill:var(--gold);stroke:var(--gold)"':''}>${STAR}</svg>`;
-let hist=[newGame(L)],peeked=false,caught=false,helped=false,busy=false,fails={},best={},tip=null,note='',bad=false,beams=[],wasKey=false;
+let hist=[newGame(L)],peeked=false,caught=false,helped=false,free=0,busy=false,fails={},best={},tip=null,note='',bad=false,beams=[],wasKey=false;
 const starsOf=(l,p)=>{const got=p&&json(mine('stars-'+l.id,p),[]);return Array.isArray(got)?l.stars.map(x=>x.id).filter(i=>got.includes(i)):[]};
 // Finished levels are kept next to the stars, as 'done' ('exit' in older saves).
 const doneOf=(l,p)=>{const got=p&&json(mine('stars-'+l.id,p),[]);return Array.isArray(got)&&(got.includes('done')||got.includes('exit'))};
@@ -203,7 +203,7 @@ $('coach').onclick=e=>{const id=e.target.id;
  if(id=='cskip'){tutDone(1);guided=false;tip=null;draw()}};
 function draw(){
  const held=document.activeElement,spot=held?.closest('#forms,#levels')&&['t','own','i'].filter(k=>held.dataset[k]!=null).map(k=>`#${held.closest('#forms,#levels').id} [data-${k}="${held.dataset[k]}"]`)[0];
- const s=S();if(sel&&!s.pals.some(p=>p.id==sel&&p.left!==0))sel=null;const all=moves(L,s),team=s.pals.some(p=>p.left!==0)&&!s.won&&!s.lost,see=guided||$('zones').checked;if(guided){helped=true;tip=coach(s)}else $('coach').hidden=true;$('play').classList.toggle('tut',guided);$('play').classList.toggle('picking',!!s.pick);if(see&&s.moves&&!s.won)peeked=true;
+ const s=S();if(sel&&!s.pals.some(p=>p.id==sel&&p.left!==0))sel=null;const all=moves(L,s),team=s.pals.some(p=>p.left!==0)&&!s.won&&!s.lost,red=L.enemies.length>0,see=red&&(guided||$('zones').checked);if(guided){free=s.moves;tip=coach(s)}else $('coach').hidden=true;$('zones').parentNode.hidden=!red;$('play').classList.toggle('tut',guided);$('play').classList.toggle('picking',!!s.pick);if(see&&s.moves>free&&!s.won)peeked=true; // what an explanation shows doesn’t count (free: moves made with it)
  pieces(s);
  const hot=new Map;if(s.pals.length||strict(L)){if(!s.lost)watched(L,s).forEach(q=>hot.set(q+'',q))}else s.enemies.forEach(e=>attacksOf(L,s,e).forEach(q=>hot.set(q+'',q)));
  const bars=L.locked&&s.gems.length?`<g ${at(L.exit)}>${BARS}</g>`:'';
@@ -271,7 +271,7 @@ function pick(el){
  busy=true;$('pads').innerHTML='';pieces(apply(L,s,m));if(n.lost)beams=[[n.lost.from,n.lost.at]];else if(n.last.bait)beams=[[n.last.from,n.last.to]];
  setTimeout(()=>{busy=false;go(n)},420);
 }
-function restart(i=lv,g=false){if(busy)return;guided=g;step=0;stepAt=[];began={};load(i);hist=[newGame(L)];peeked=caught=helped=false;tip=null;note='';bad=false;draw()}
+function restart(i=lv,g=false){if(busy)return;guided=g;step=0;stepAt=[];began={};load(i);hist=[newGame(L)];peeked=caught=helped=false;free=0;tip=null;note='';bad=false;draw()}
 function become(t){if(guided&&STEPS[step].info)return nudge();if(!busy&&canTransform(L,S(),t))go(transform(S(),t))}
 function choose(id){if(busy)return;if(guided&&STEPS[step].info)return nudge();sel=id||null;draw()}
 function undo(){if(!busy&&hist.length>1){hist.pop();if(guided)step=stepAt[hist.length]||0;tip=null;note='';bad=false;draw()}}
@@ -451,7 +451,7 @@ const RULES=[
  ()=>frame({look:3,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[0,1]}],foes:[{t:'N',at:[0,3]}]},'The statue keeps the knight in the dark.')+frame({look:3,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[1,1]}]},'Statue gone, knight gone.')],
 ['palace','Pins and checkmate','<p><b>Pins:</b> in checkmate levels, a red piece can’t capture you if that would leave its own king open to attack.</p><p><b>Checkmate:</b> attack the king so that he can’t step away, and nobody can block or capture for him. Two kings never stand next to each other.</p><p>If you give check and he can step away, he takes the first safe tile, clockwise from the top. If he can’t, the least valuable piece that can help captures or blocks. When there is no check, red waits.</p>',
  ()=>frame({look:5,map:OPEN(4,3),foes:[{t:'K',at:[0,3]}],pals:[{k:'blue',t:'R',at:[1,0]}],me:['R',[0,0]]},'Checkmate with two rooks.')],
-['stars','Stars and hints','<p>Finish a level and it is done. The three stars are extra.</p><p>The first star is for winning by yourself: no hints, danger tiles hidden and never captured. The second asks for something special, such as capturing nothing or taking every golden star. The third is for a short solution.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move and never costs a star.</p>',
+['stars','Stars and hints','<p>Finish a level and it is done. The three stars are extra.</p><p>The first star is for winning by yourself: no hints, danger tiles hidden and never captured. An explanation doesn’t count as a hint, and without red pieces there are no danger tiles to hide. The second asks for something special, such as capturing nothing or taking every golden star. The third is for a short solution.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move and never costs a star.</p>',
  ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`]];
 // Chess concepts page: [theme, what it trains, where it is in the Steps Method, a question that helps].
 const GUIDE=[
@@ -560,7 +560,7 @@ $('toscores').onclick=()=>view('scores');$('sback').onclick=()=>view('home');
 $('togrown').onclick=()=>view('grown');$('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
 // The level in progress survives a refresh. A save only counts if that level hasn't changed since.
 const sign=i=>JSON.stringify([LEVELS[i].id,LEVELS[i].map,LEVELS[i].enemies,LEVELS[i].pals,LEVELS[i].exit,LEVELS[i].gems,LEVELS[i].cages]);
-const state=()=>({player:player?.id,hist,lv,peeked,caught,helped,fails,guided,step,stepAt,sign:sign(lv)});
+const state=()=>({player:player?.id,hist,lv,peeked,caught,helped,free,fails,guided,step,stepAt,sign:sign(lv)});
 const save=()=>{if(player)write(mine('game'),JSON.stringify(state()))};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...state(),now,from}));
 function resume(d){
@@ -569,7 +569,7 @@ function resume(d){
  // Levels can move to another place in the list, so look for the one with the same name and board.
  if(d?.hist?.length&&LEVELS[d.lv]&&d.sign!=sign(d.lv)){const i=LEVELS.findIndex((l,i)=>sign(i)==d.sign);if(i<0)return false;d={...d,lv:i}}
  if(!d?.hist?.length||!LEVELS[d.lv])return false;
- try{load(d.lv);({hist,peeked,caught,helped,fails}=d);guided=!!d.guided;step=d.step||0;stepAt=d.stepAt||[];draw();return true}
+ try{load(d.lv);({hist,peeked,caught,helped,fails}=d);free=d.free||0;guided=!!d.guided;step=d.step||0;stepAt=d.stepAt||[];draw();return true}
  catch{fails={};guided=false;return false}}
 const start=d=>{
  speak(lang);

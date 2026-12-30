@@ -28,7 +28,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Go all the way up, then all the way to the right.",
@@ -61,7 +61,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Jump from island to island. Every jump is two tiles and one to the side.",
@@ -93,7 +93,7 @@ const WORLDS = [
   captured: "statue",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
   clue: "Slide up to the right first. Then one step up to the left.",
@@ -158,7 +158,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Free the knight, then become the knight.",
@@ -295,7 +295,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -325,7 +325,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -355,7 +355,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -385,7 +385,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -415,7 +415,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -445,7 +445,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -505,7 +505,7 @@ const WORLDS = [
   captured: "gone",
   pushers: ["R","Q"],
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Pick up the golden star on the way","allGems":true},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Start at the gate and look back: from which tiles can you reach it?",
@@ -536,7 +536,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -571,7 +571,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -602,7 +602,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -633,7 +633,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -664,7 +664,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -695,7 +695,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
@@ -726,7 +726,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   locked: true,
   stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Take the star that is hardest to reach first, and plan the others around it.",
