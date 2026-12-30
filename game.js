@@ -1,6 +1,6 @@
 {
 // Every text is written in English and looked up in lang.js. Numbers are filled in, so one entry covers them all.
-const LANGS={en:'English',nl:'Nederlands',fr:'Français'};
+const LANGS={__proto__:null,en:'English',nl:'Nederlands',fr:'Français'};
 // Storage that never throws: when the browser blocks it, things are kept until the page closes.
 const kept=new Map;
 const saves=(()=>{try{localStorage.setItem('ca-try','1');localStorage.removeItem('ca-try');return true}catch{return false}})();
@@ -10,8 +10,8 @@ const wipe=k=>{try{localStorage.removeItem(k)}catch{}kept.delete(k)};
 const json=(k,or)=>{try{return JSON.parse(read(k))??or}catch{return or}};
 // Players live on this device only. Everything one of them does is stored under their own prefix.
 // The keys start with ca-, from the first name of the game. They stay that way, so nobody loses players or stars.
-let players=json('ca-players',[]);
-players=(Array.isArray(players)?players:[]).filter(p=>p&&typeof p.id=='string'&&typeof p.name=='string'&&'PRNBQK'.includes(p.face));
+const real=l=>(Array.isArray(l)?l:[]).filter(p=>p&&typeof p.id=='string'&&typeof p.name=='string'&&'PRNBQK'.includes(p.face));
+let players=real(json('ca-players',[]));
 let player=players.find(p=>p.id==read('ca-player'))||null;
 const mine=(k,p=player)=>`ca-p-${p.id}-${k}`;
 const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
@@ -394,7 +394,7 @@ function lobby(){
  const e=editing&&editing!='new'?editing:null;
  $('plist').hidden=!!editing;$('pform').hidden=!editing;$('pback').hidden=!players.length;
  $('ptitle').textContent=T(e?'Change your profile':editing?'New player':'Who is playing?');
- $('plist').innerHTML=players.map(p=>`<div><button class="pl ${p==player?'on':''}" data-p="${p.id}">${face(p)}<b>${esc(p.name)}</b><small>${many(LEVELS.reduce((n,l)=>n+starsOf(l,p).length,0))}</small></button><button class="ed" data-e="${p.id}" aria-label="${T('Change {name}',{name:esc(p.name)})}">${T('Change')}</button></div>`).join('')+`<div><button class="pl" data-p="new"><i aria-hidden="true">+</i><b>${T('New player')}</b></button></div>`;
+ $('plist').innerHTML=players.map(p=>`<div><button class="pl ${p==player?'on':''}" data-p="${esc(p.id)}">${face(p)}<b>${esc(p.name)}</b><small>${many(LEVELS.reduce((n,l)=>n+starsOf(l,p).length,0))}</small></button><button class="ed" data-e="${esc(p.id)}" aria-label="${T('Change {name}',{name:esc(p.name)})}">${T('Change')}</button></div>`).join('')+`<div><button class="pl" data-p="new"><i aria-hidden="true">+</i><b>${T('New player')}</b></button></div>`;
  $('faces').innerHTML=FACES.map(f=>`<button type="button" data-f="${f}" class="${f==chosen?'on':''}" aria-pressed="${f==chosen}" aria-label="${cap(name(f))}">${face({face:f})}</button>`).join('');
  $('pgone').hidden=!e;$('pgone').textContent=T(sure?'Yes, remove this player and all stars':'Remove player');$('pgone').classList.toggle('sure',sure);
  $('psave').textContent=T(e?'Save':'Start playing');
@@ -426,7 +426,7 @@ $('who').onclick=()=>{edit(null);view('players')};
 
 // The same game in another tab: take over its players and stars, so neither tab overwrites the other.
 addEventListener('storage',e=>{
- if(e.key=='ca-players'){const l=json('ca-players',[]);if(!Array.isArray(l))return;players=l.filter(p=>p?.id&&p.name);player=player&&players.find(p=>p.id==player.id)||null;if(editing&&editing!='new')editing=players.find(p=>p.id==editing.id)||null;if(!player&&!['home','rules','grown'].includes(now))show('players')}
+ if(e.key=='ca-players'){const l=json('ca-players',[]);if(!Array.isArray(l))return;players=real(l);player=player&&players.find(p=>p.id==player.id)||null;if(editing&&editing!='new')editing=players.find(p=>p.id==editing.id)||null;if(!player&&!['home','rules','grown'].includes(now))show('players')}
  if(e.key&&player&&e.key.startsWith(mine('stars-')))loadBest();
  if(now=='home'||now=='worlds')home();if(now=='players'&&!editing)lobby();if(now=='scores')scores()});
 
@@ -490,7 +490,8 @@ const RULES=[
 ['palace','Pins and checkmate','<p><b>Pins:</b> in checkmate levels, a red piece can’t capture you if that would leave its own king open to attack.</p><p><b>Checkmate:</b> attack the king so that he can’t step away, and nobody can block or capture for him. Two kings never stand next to each other.</p><p>If you give check and he can step away, he takes the first safe tile, clockwise from the top. If he can’t, the least valuable piece that can help captures or blocks. When there is no check, red waits.</p>',
  ()=>frame({look:5,map:OPEN(4,3),foes:[{t:'K',at:[0,3]}],pals:[{k:'blue',t:'R',at:[1,0]}],me:['R',[0,0]]},'Checkmate with two rooks.')],
 ['stars','Stars and hints','<p>Finish a level and it is done. The three stars are extra.</p><p>The first star is for winning by yourself: no hints, danger tiles hidden and never captured. An explanation doesn’t count as a hint, and without red pieces there are no danger tiles to hide. The second is for something special, such as capturing nothing or picking up the golden star, or for a short solution. The third is always for a short solution.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move and never costs a star.</p>',
- ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`]];
+ ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`],
+['privacy','Privacy','<p>Names, stars and games stay in this browser and are never sent to anyone. On a shared computer everyone can see the names, so a nickname is a good idea.</p><p>GitHub hosts the game and, like any web host, logs the internet addresses of visitors for security. The counter GoatCounter hears that the page was opened and that someone started a level. It uses the internet address and the type of browser to recognise a repeat visit, forgets them within eight hours and only keeps totals. There are no cookies and there is no advertising.</p>',()=>'']];
 // Chess concepts page: [theme, what it trains, where it is in the Steps Method, a question that helps].
 const GUIDE=[
 ['First steps','How each piece moves, how to capture, and which tiles are dangerous.','Step 1, lessons 1 to 4: board and pieces, moves, attack and capture, the pawn.','“Where can this piece go from here?”'],
@@ -596,7 +597,7 @@ const asked=()=>{const v=location.hash.slice(1)||'home';return VIEWS.includes(v)
 addEventListener('hashchange',function f(){if(busy)return void setTimeout(f,120);if(asked()==now)return;show(asked());title(now)});
 $('explain').onclick=()=>restart(lv,true);
 $('toworlds').onclick=$('toworlds2').onclick=()=>view('worlds');$('wback').onclick=()=>view('home');
-$('toscores').onclick=()=>view('scores');$('sback').onclick=()=>view('home');
+$('topriv').onclick=()=>{view('rules');$('r-privacy').scrollIntoView()};$('toscores').onclick=()=>view('scores');$('sback').onclick=()=>view('home');
 $('togrown').onclick=()=>view('grown');$('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
 // The level in progress survives a refresh. A save only counts if that level hasn't changed since.
 const sign=i=>JSON.stringify([LEVELS[i].id,LEVELS[i].map,LEVELS[i].enemies,LEVELS[i].pals,LEVELS[i].exit,LEVELS[i].gems,LEVELS[i].cages]);
@@ -605,12 +606,14 @@ const state=()=>({player:player?.id,hist:guided?hist:hist.slice(-100),lv,peeked,
 const save=()=>{if(player)write(mine('game'),JSON.stringify(state()))};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...state(),now,from}));
 function resume(d){
+ // What is in a save ends up in the page. Real positions hold no HTML signs and are never longer than 900 characters.
+ if(!Array.isArray(d?.hist)||d.hist.some(s=>{const t=JSON.stringify(s)||'';return t.length>3000||/[<>&\\]/.test(t)}))return false;
  // Saves from when Expert levels had a number of moves: that number was part of the sign, and running out of moves ended the level.
  if(d?.sign&&d.hist)try{d={...d,sign:JSON.stringify(JSON.parse(d.sign).slice(0,7)),hist:d.hist.map(({lost,...s})=>lost&&!lost.out?{...s,lost}:s)}}catch{}
  // Levels can move to another place in the list, so look for the one with the same name and board.
  if(d?.hist?.length&&LEVELS[d.lv]&&d.sign!=sign(d.lv)){const i=LEVELS.findIndex((l,i)=>sign(i)==d.sign);if(i<0)return false;d={...d,lv:i}}
  if(!d?.hist?.length||!LEVELS[d.lv])return false;
- try{load(d.lv);({hist,peeked,caught,helped,fails}=d);free=d.free||0;guided=!!d.guided;step=d.step||0;stepAt=d.stepAt||[];began={};$('zones').checked=d.zones!==false;draw();return true}
+ try{load(d.lv);({hist,peeked,caught,helped}=d);fails=d.fails||{};free=d.free||0;guided=!!d.guided;step=d.step||0;stepAt=d.stepAt||[];began={};$('zones').checked=d.zones!==false;draw();return true}
  catch{fails={};guided=false;return false}}
 const start=d=>{
  window.gameRuns=true;

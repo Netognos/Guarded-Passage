@@ -6,9 +6,11 @@ Guarded Passage is a chess puzzle game for the browser, in English, Dutch and Fr
 
 ## Play
 
-Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites. Players, stars and the level in progress stay in the browser on that device (the names of the saved items start with `ca-`; keep them, or everyone loses their stars). The public site only tells GoatCounter that there was a visit, and whether somebody played, without names or cookies (`tally` in `game.js`). For dependable saving, play it from a web address (such as GitHub Pages) rather than as a loose file.
+Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites, except the invisible picture of the visit counter on the public site. Players, stars and the level in progress stay in the browser on that device (the names of the saved items start with `ca-`; keep them, or everyone loses their stars). The public site only tells GoatCounter that there was a visit, and whether somebody played, without names or cookies (`tally` in `game.js`). For dependable saving, play it from a web address (such as GitHub Pages) rather than as a loose file.
 
-Each player makes a profile with a name and a piece, and has their own stars and progress. The scoreboard compares everyone who plays on the same device.
+Each player makes a profile with a name and a piece, and has their own stars and progress. The scoreboard compares everyone who plays on the same device. It is for fun, not for marks: everything runs in the browser, so somebody who knows how can give himself stars.
+
+In levels with helpers, only the piece with the golden key can go through the gate. The other golden keys lie on the board and open a locked gate. A golden star on the board opens nothing: it is extra, for the second star.
 
 ## Files
 
@@ -16,6 +18,7 @@ Each player makes a profile with a name and a piece, and has their own stars and
 |---|---|
 | `index.html` | Page and styles |
 | `old.js` | Tells people with a browser that is too old, instead of showing buttons that do nothing |
+| `think.js` | Looks for hints beside the page, so that nothing freezes while it searches. In a loose file `game.js` does it itself |
 | `game.js` | Screens, players, scoreboard, level list, board, legend, artwork, explanations, hints and saving |
 | `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver |
 | `levels.js` | The levels, as data only, with their texts in English |
@@ -41,6 +44,13 @@ python3 tools/play-all.py
 ```
 
 The second one needs Python with Playwright and takes about half an hour. With `--quick` it skips playing every level.
+
+## Safety
+
+- The line `Content-Security-Policy` at the top of `index.html` lets the browser run only our own files. A new script, picture or connection from elsewhere has to be added there first.
+- What comes out of the browser's storage is checked before it is shown (`real` and `resume` in `game.js`).
+- The page never sends a name, a star or a level. `tally` in `game.js` is the only thing that contacts another site.
+- An online ranking would need a server that plays the moves again with `engine.js`. It could never trust a number of stars that a browser sends.
 
 ## Put a new version online
 

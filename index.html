@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' https://guarded-passage.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Guarded Passage</title>
 <meta name="claude:search" content="Guarded Passage, a playable puzzle game with 360 levels in four worlds, where the player is a chess piece. Rescue and become other pieces, lure guards with green bait, block lines with purple pieces, wake lanterns and give checkmate. New ideas are explained inside the levels. Opens on an illustrated home screen with a list of levels by theme and a rules page with diagrams. Top-down board with a legend, undo, hints and three stars per level. Also: chess puzzle game, Sokoban-like, stealth puzzle.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -69,7 +71,7 @@ label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}in
 #home>p{font-size:18px;max-width:56ch;margin:22px auto 16px;text-align:center}
 .go,.more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:16px}.go button{min-height:66px;min-width:190px;padding:12px 34px;font-size:23px;border-radius:16px}.more{gap:8px;margin-bottom:28px}.more button{font-size:15px;padding:8px 14px}.gold{background:var(--gold);color:#2b2000}.gold:hover:enabled{background:#ffd970}
 #who{display:grid;grid-template-columns:52px auto;column-gap:12px;align-items:center;text-align:left;margin:0 auto 16px;padding:6px 18px 6px 10px;border-radius:16px;font-size:19px;line-height:1.2}#who small{color:var(--soft);font-weight:400;font-size:14px}#who svg{grid-row:span 2}
-.face{display:block;width:52px;height:56px}.soft{color:var(--soft);font-size:15px}
+.face{display:block;width:52px;height:56px}.soft{color:var(--soft);font-size:15px}.plain,.plain:hover:enabled{justify-self:start;padding:8px 0;background:none;color:var(--soft);font-size:15px;font-weight:400;text-decoration:underline}
 #plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}#plist div{display:grid;gap:6px;align-content:start}
 .pl{display:grid;justify-items:center;align-content:center;gap:2px;min-height:178px;border-radius:18px;font-size:19px;border:3px solid transparent}.pl .face{width:84px;height:92px}.pl b{overflow-wrap:anywhere}.pl small{color:var(--soft);font-weight:400}.pl.on{border-color:var(--gold)}.pl i{font:400 64px/1 "Berkshire Swash",Georgia,serif;color:var(--gold)}
 .ed{background:none;color:var(--soft);font-weight:400;text-decoration:underline}
@@ -153,9 +155,9 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="worlds" hidden><div class="bar"><h1 tabindex="-1">Worlds</h1><button id="wback">Back</button></div><div id="tabs" role="group" aria-label="Sections"></div><div id="list"></div></div>
 <div id="players" hidden><div class="bar"><h1 tabindex="-1" id="ptitle">Who is playing?</h1><button id="pback">Back</button></div>
 <div id="plist"></div>
-<form id="pform" hidden><label for="pname">Your name</label><input id="pname" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="perr"><p id="perr" role="alert"></p>
+<form id="pform" hidden><label for="pname">Your name (a nickname is fine)</label><input id="pname" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="perr"><p id="perr" role="alert"></p>
 <p id="pick1">Choose your piece</p><div id="faces" role="group" aria-labelledby="pick1"></div>
-<button id="psave" class="gold">Start playing</button><button type="button" id="pgone" hidden>Remove player</button><p class="soft">Names and stars stay on this device. We only count visits and whether someone plays, without names.</p></form></div>
+<button id="psave" class="gold">Start playing</button><button type="button" id="pgone" hidden>Remove player</button><p class="soft">Names and stars stay on this device. We only count visits and whether someone plays, without names.</p><button type="button" id="topriv" class="plain">Privacy</button></form></div>
 <div id="scores" hidden><div class="bar"><h1 tabindex="-1">Scoreboard</h1><button id="sback">Back</button></div><ol id="table"></ol><p class="soft">Everyone who plays on this device is on this list.</p></div>
 <div id="rules" hidden></div>
 <div id="grown" hidden></div>

@@ -142,6 +142,8 @@ A.deepEqual(texts.filter(k=>TEXT[k]?.filter(Boolean).length!=2),[],'missing tran
 A.deepEqual(Object.keys(TEXT).filter(k=>!texts.includes(k)),[],'translations nobody uses');
 for(const k in TEXT){const part=s=>(s.match(/\{\w+\}|#/g)||[]).sort().join(' ');for(const t of TEXT[k])A.equal(part(t),part(k),'a number or {name} is missing in: '+t);
  A(!/ [:;!?»]|« /.test(TEXT[k][1]),'French needs a no-break space there: '+TEXT[k][1])}
+// The policy line in index.html only allows our own files, so nothing in the page may count on scripts inside it
+{const h=require('fs').readFileSync(__dirname+'/index.html','utf8');A(/Content-Security-Policy" content="default-src 'none'; script-src 'self';/.test(h),'the policy line is gone');A(!/<script(?![^>]* src=)|<[^>]+ on[a-z]+=/.test(h),'a script inside index.html would not run')}
 // Every sentence in game.js goes through T(), and there is nothing in it that older iPads can't read
 {const fs=require('fs'),g=fs.readFileSync(__dirname+'/game.js','utf8');for(const m of g.matchAll(/'((?:[^'\\\n]|\\.)*)'/g))if(/^[A-Z“{][a-z’“{].*[a-z}]/.test(m[1])&&/ /.test(m[1])&&!m[1].includes('<')&&m[1]!='Guarded Passage')A(TEXT[m[1].replace(/\d+/g,'#')],'never translated: '+m[1]);
  for(const f of['game.js','engine.js','lang.js','levels.js'])A(!/\(\?<[=!]|\.at\(-?\d|\.findLast|replaceAll\(|structuredClone/.test(fs.readFileSync(__dirname+'/'+f,'utf8')),f+': needs a newer Safari than 14')}

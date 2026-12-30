@@ -34,10 +34,17 @@ SETTLED = """() => { const q = s => document.querySelector(s), on = s => q(s) &&
   return q('#say').textContent != 'Thinking…' && (q('#pads').innerHTML != '' || on('#win') || on('#over') || (on('#coach') && !!q('#cnext'))); }"""
 PLAYING = "document.querySelector('#win').hidden && document.querySelector('#over').hidden"
 
+async def until(g, js, ms):
+    """Like wait_for_function, but that one needs eval in the page, and the policy line in index.html forbids it."""
+    for _ in range(ms // 40):
+        if await g.evaluate(js): return
+        await g.wait_for_timeout(40)
+    raise TimeoutError(js[:80])
+
 async def settle(g):
-    await g.wait_for_function("document.querySelector('#say').textContent != 'Thinking…'", timeout=30000)
+    await until(g, "document.querySelector('#say').textContent != 'Thinking…'", 30000)
     # A pawn can be left without moves, so an empty board that outlasts red's animation is fine too.
-    try: await g.wait_for_function(SETTLED, timeout=1200)
+    try: await until(g, SETTLED, 1200)
     except Exception: pass
 
 async def follow(g):
@@ -207,6 +214,16 @@ async def main():
             check(name, await g.is_visible('#coach'))
             if name == 'blocked storage': await g.click('#tohome'); check('and the player is told that nothing is saved', await g.is_visible('#nosave'))
         g = await page(); check('no such warning when saving works', not await g.is_visible('#nosave'))
+
+        # What is saved can't bring its own script. The page's policy line is switched off here, to see that the game is safe without it too
+        EVIL = '"><img src=x onerror="window.evil=1">'
+        for name, js in {'player': "(e) => localStorage.setItem('ca-players', JSON.stringify([{ id: 't1', name: 'Tess', face: 'R' }, { id: e, name: e, face: 'R' }]))",
+                         'game': "(e) => { const l = WORLDS[3].levels[0], s = newGame(l); for (const k of ['moves', 'pals']) localStorage.setItem('ca-p-t1-game', JSON.stringify({ player: 't1', lv: 296, hist: [s, { ...s, moves: k == 'moves' ? e : 1, pals: k == 'pals' ? s.pals.map(p => ({ ...p, id: e, left: e })) : s.pals }], sign: JSON.stringify([l.id, l.map, l.enemies, l.pals, l.exit, l.gems, l.cages]) })) }"}.items():
+            c = await browser.new_context(bypass_csp=True); g = await c.new_page(); await g.add_init_script(PLAYER); await g.goto(URL); await g.evaluate(js, EVIL); await g.goto('about:blank'); await g.goto(URL)
+            await g.click('#who'); await g.wait_for_timeout(200); seen = await g.locator('#plist .pl').count(); await g.click('#pback'); await g.click('#start'); await g.wait_for_timeout(200)
+            check(f'no script from a saved {name}', not await g.evaluate('window.evil') and seen == (3 if name == 'player' else 2) and await g.is_visible('#board'), seen)
+        c = await browser.new_context(); g = await c.new_page(); await g.goto(URL); await g.evaluate("(e) => { const d = document.createElement('div'); d.innerHTML = e; document.body.append(d) }", EVIL); await g.wait_for_timeout(300)
+        check('the policy line stops scripts that are not ours', not await g.evaluate('window.evil'))
 
         # Players: the first one inherits what was played before there were players
         g = await page(player=False)
