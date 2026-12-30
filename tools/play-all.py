@@ -135,7 +135,7 @@ async def main():
         POS = "[...document.querySelectorAll('#pcs > g')].map(x => x.style.transform).join()"; before = await g.evaluate(POS); await g.reload(); await settle(g)
         check('refresh keeps the level', await g.is_visible('#board') and await g.evaluate(POS) == before)
         await g.go_back(); check('Back goes to Worlds', await g.is_visible('#list'))
-        await g.go_back(); check('Back again goes Home', await g.is_visible('#start') and 'Continue' in await g.inner_text('#start'))
+        await g.go_back(); check('Back again goes Home', await g.is_visible('#start') and 'Continue' in await g.inner_text('#start') and 'Beginner, level 14' in await g.inner_text('#start'), await g.inner_text('#start'))
 
         # The switch for danger tiles is only there when there is red, and following an explanation doesn't cost the first star
         g = await page(); cost = []

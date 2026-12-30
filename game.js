@@ -356,7 +356,8 @@ function home(){
  const any=LEVELS.some(l=>did[l.id]),n=LEVELS.findIndex(l=>!did[l.id]);
  $('nosave').hidden=!kept.size&&saves;
  $('who').innerHTML=player?`${face(player)}<span>${T('Hello, {name}!',{name:esc(player.name)})}</span><small>${T('Change player')}</small>`:'';$('who').hidden=!player;
- $('start').textContent=hist.length>1&&!S().won?T('Continue {name}',{name:T(L.name)}):any?T(n<0?'Play again':'Next level'):T('Start');
+ const going=hist.length>1&&!S().won,to=going?L:any&&LEVELS[n];
+ $('start').innerHTML=T(going?'Continue':to?'Next level':any?'Play again':'Start')+(to?`<small>${T('{world}, level {n}',{world:T(WORLDS[to.w].name),n:to.n})}</small>`:'');
  $('start').onclick=()=>{if(!player){wish=true;return view('players')}if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
  $('tabs').innerHTML=WORLDS.map((w,k)=>`<button data-w="${k}" class="${k==tab?'on':''}" aria-pressed="${k==tab}">${T(w.name)}<small>${T('{a} of {b} stars',{a:LEVELS.reduce((n,l)=>n+(l.w==k?best[l.id].length:0),0),b:w.levels.length*3})}</small></button>`).join('');
  // One fold per theme. The one you are in is open; what you open or close yourself stays that way. A single theme doesn't fold.
