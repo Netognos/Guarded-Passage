@@ -40,6 +40,10 @@ python3 tools/play-all.py
 
 The second one needs Python with Playwright and takes about half an hour. With `--quick` it skips playing every level.
 
+## Put a new version online
+
+The public site is the `main` branch. Before you push, change the number after `?v=` in `index.html`. Browsers keep files for ten minutes, and without a new number a returning player can get the new page with old scripts.
+
 ## Expert levels
 
 An Expert level starts from a template in `tools/templates.js`: a cast of pieces, not a board. `tools/forge.c` then looks for a board where these rules hold in **every** win there is, not just in the shortest one:
