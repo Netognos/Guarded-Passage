@@ -187,7 +187,11 @@ async def main():
         # A browser that can't read the scripts says so
         c = await browser.new_context(); g = await c.new_page()
         async def broken(r): await r.fulfill(status=200, content_type='text/javascript', body='let a = ;')
-        await c.route('**/game.js*', broken); await g.goto(URL); await g.wait_for_timeout(300); check('a browser that is too old says so', await g.is_visible('#old'))
+        await c.route('**/game.js*', broken); await g.goto(URL); await g.wait_for_timeout(300); check('a browser that is too old says so', 'too old' in await g.inner_text('#old'))
+        for f in ('levels', 'game'):
+            c = await browser.new_context(); g = await c.new_page()
+            async def gone(r): await r.abort()
+            await c.route(f'**/{f}.js*', gone); await g.goto(URL); await g.wait_for_timeout(300); check(f'without {f}.js the page says that the game did not load', await g.locator('#old').count() == 1 and 'did not load' in await g.inner_text('#old'))
 
         # Captured, then try again; third failure offers a move
         g = await page(); await level(g, await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => !l.intro && !l.pals?.length && moves(l, newGame(l)).some(m => m.watchers.length))"))
@@ -351,7 +355,7 @@ async def main():
         await g.click('#wback'); await g.click('#toworlds'); await g.click('#tabs [data-w="2"]'); one.append(await g.evaluate(OPEN)); await c5.click(); one.append(await g.evaluate(OPEN))
         check('a tap on a picture opens its levels and closes the others, and a second tap closes it', one == ['0', '5', '5', ''], one)
         check('the picture stays under the finger', moved < 2, moved)
-        await level(g, 90); await settle(g); await g.click('#toworlds2'); await g.wait_for_timeout(100)
+        await level(g, 90); await settle(g); await g.click('#toworlds2'); await g.click('#tabs [data-w="2"]'); await g.go_back(); await g.click('#toworlds2'); await g.wait_for_timeout(100)
         check('from a level, Worlds opens at that level', await g.evaluate("(() => { const b = document.querySelector('#list [data-i=\"90\"]').getBoundingClientRect(); return b.height > 0 && b.top >= 0 && b.bottom <= innerHeight })()"))
         for w, h, lang in ((320, 568, 'fr'), (360, 740, 'nl'), (390, 844, 'fr'), (768, 1024, 'nl'), (844, 390, 'fr'), (1366, 625, 'en'), (1920, 950, 'fr'), (3840, 2000, 'nl')):
             g = await page(w, h, locale=lang); await g.click('#toworlds'); bad = await g.evaluate("""() => { const bad = []; for (let k = 0; k < 4; k++) { document.querySelector(`#tabs [data-w="${k}"]`).click();

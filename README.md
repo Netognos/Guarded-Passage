@@ -23,7 +23,7 @@ The pieces that can capture you are the guards. A red guard disappears when you 
 | File | What it does |
 |---|---|
 | `index.html` | Page and styles |
-| `old.js` | Tells people with a browser that is too old, instead of showing buttons that do nothing |
+| `old.js` | Tells people that their browser is too old, or that the game did not load completely, instead of showing buttons that do nothing |
 | `think.js` | Looks for hints beside the page, so that nothing freezes while it searches. In a loose file `game.js` does it itself |
 | `game.js` | Screens, players, scoreboard, worlds with their pictures, board, legend, artwork, explanations, hints and saving |
 | `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver, and what a level asks you to know |

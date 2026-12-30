@@ -346,7 +346,7 @@ function think(list,then){
   if(!helper){awake=false;helper=new Worker('think.js'+(version?'?'+version:''))}
   helper.onmessage=e=>{awake=true;if(e.data!='awake')done(e.data)};
   helper.onerror=give;
-  helper.postMessage([lv,list]);
+  helper.postMessage([L,list]);
   setTimeout(()=>{if(!awake&&asking===s)give()},5000)} // on a bad connection it may never come, without an error
  catch{give()}}
 function forget(){asking=null;helper?.terminate();helper=null}
@@ -695,7 +695,7 @@ const told=new Set;
 function tally(what,event){if(told.has(what)||location.hostname!='netognos.github.io'||navigator.webdriver)return;told.add(what);
  new Image().src=`https://guarded-passage.goatcounter.com/count?p=${encodeURIComponent(what)}&e=${!!event}&rnd=${Math.random().toString(36).slice(2)}`}
 tally('/');
-function show(v){const was=now;shut();if(v=='rules'&&now!='rules')from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home')home();if(v=='worlds'){if(was=='play')card[L.w]=L.n-1>>3;worlds()}if(v=='players')lobby();if(v=='scores')scores();up(was)}
+function show(v){const was=now;shut();if(v=='rules'&&now!='rules')from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home')home();if(v=='worlds'){if(was=='play'){tab=L.w;card[tab]=L.n-1>>3}worlds()}if(v=='players')lobby();if(v=='scores')scores();up(was)}
 const up=was=>{scrollTo(0,0);if(now=='worlds'&&was=='play')find()};
 const title=v=>$(v).querySelector('h1').focus({preventScroll:true});
 function view(v){if(busy)return void setTimeout(view,120,v);const was=now;show(v);v=now;try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);up(was)}
@@ -722,7 +722,7 @@ function resume(d){
  try{load(d.lv);({hist,peeked,caught,helped}=d);fails=d.fails||{};free=d.free||0;step=d.step||0;stepAt=d.stepAt||[];began={};guided=d.guided=='all'?'all':!!d.guided;if(guided){STEPS=stepsOf(lv,guided=='all');if(!STEPS[step])guided=false}$('zones').checked=d.zones!==false;draw();return true}
  catch{fails={};guided=false;return false}}
 const start=d=>{
- window.gameRuns=true;
+ window.gameRuns=true;$('old')?.remove(); // the message of old.js
  speak(lang);
  const live=!!player&&d?.player==player.id&&resume(d);
  ready=true;
