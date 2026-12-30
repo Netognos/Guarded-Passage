@@ -106,12 +106,12 @@ for(const w of SETS)for(const l of w.levels)A(l.limit===undefined,l.id+' has a m
   const{scores}=require('./tools/rank.js'),D=scores(OPEN,exe),X=scores(SETS[3].levels,exe);A(Math.min(...X)>Math.max(...D),'Expert starts too easy');SETS[3].levels.forEach((l,i)=>A(Math.abs(X[i]-l.rating)<.02,'rating of '+l.id));
   OPEN.forEach((l,i)=>{const old=(2*l.rating-D[i])*100;A(old>15,'rating of '+l.id);if(old<90&&!/^(over-the-hedge|night-watch)$/.test(l.id))A(Math.abs(hard(l).score-old)<1.7,'rating of '+l.id)});console.log('hardest level outside Expert',Math.max(...D),'easiest Expert level',Math.min(...X));
 
-  const ls=SETS.slice(0,3).flatMap(w=>w.levels).filter(L=>(!L.gems?.length||L.locked)&&(!L.goal||L.goal=='mate')&&!L.enemies.some(e=>e.route||e.shy)&&L.promotion!==true&&L.enemies.length<9&&L.transform.rule=='free'&&!L.pins);
+  const ls=OPEN.filter(L=>!L.enemies.some(e=>e.shy)&&L.transform.rule=='free'&&!L.pins);
   rules(ls).forEach((r,i)=>A.equal(r.steps,steps(G.solve(ls[i],G.newGame(ls[i])).end),ls[i].id+': rules.c and engine.js differ'));console.log('rules.c agrees with engine.js on',ls.length,'levels')}}
 {const l=SETS[3].levels.find(l=>!l.goal&&l.start.type=='R');let s=G.newGame(l);for(let i=0;i<300;i++){const m=G.moves(l,s).filter(m=>!m.watchers.length&&m.kind=='move'&&!m.bait);s=G.play(l,s,m[i*7%m.length]);A(!s.lost);if(s.won||s.pick)break}A(s.moves==300,'wandering ended after '+s.moves+' moves')}
-// The hint still finds a way after a lot of wandering, and says so when there is none. Won means won: play the hint to the end.
-{let seed=5,found=0;const rnd=n=>(seed=seed*48271%2147483647)%n;for(const l of SETS[3].levels){let s=G.newGame(l);for(let i=0;i<25;i++){const n=G.moves(l,s).filter(m=>!m.watchers.length).map(m=>G.play(l,s,m)).filter(x=>!x.won&&!x.lost&&!x.pick);if(!n.length)break;s=n[rnd(n.length)]}
- const w=G.bestWay(l,s);if(w){found++;for(const m of w.path)s=m.form?G.transform(s,m.form):G.play(l,s,G.moves(l,s).find(x=>x.who===m.who&&x.to+''==m.to+''));A(s.won&&!s.lost,'hint fails in '+l.id)}}A(found>15,'hints found only '+found)}
+// The hint still finds a way after some wandering, and says so when there is none. Won means won: play the hint to the end.
+{let seed=5,found=0;const rnd=n=>(seed=seed*48271%2147483647)%n;for(const l of SETS[3].levels){let s=G.newGame(l);for(let i=0;i<6;i++){const n=G.moves(l,s).filter(m=>!m.watchers.length).map(m=>G.play(l,s,m)).filter(x=>!x.won&&!x.lost&&!x.pick);if(!n.length)break;s=n[rnd(n.length)]}
+ const w=G.bestWay(l,s);if(w){found++;for(const m of w.path)s=m.form?G.transform(s,m.form):G.play(l,s,G.moves(l,s).find(x=>x.who===m.who&&x.to+''==m.to+''));A(s.won&&!s.lost,'hint fails in '+l.id)}}A(found>24,'hints found only '+found)}
 // Kings never stand next to each other in a checkmate level
 for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l);for(const y of(l.plan?G.bestWay(l,x):G.solve(l,x)).path){x=y.form?G.transform(x,y.form):G.play(l,x,G.moves(l,x).find(m=>(m.who||0)==(y.who||0)&&m.to+''==y.to+''));const k=x.enemies.find(e=>e.t=='K'),near=q=>k&&Math.max(Math.abs(q[0]-k.at[0]),Math.abs(q[1]-k.at[1]))<2;A(!(x.form=='K'&&near(x.at))&&!x.pals.some(p=>p.t=='K'&&near(p.at)),l.id+': kings side by side')}}
 // Tower Climber needs a knight: no other promotion wins

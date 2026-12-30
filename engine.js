@@ -324,19 +324,25 @@ const ALL = { blind: true, solo: true };
 // [who, row, column] (0 is the hero, 1 the first friend) and [letter] for a change of piece or a pawn's new form.
 const plans = new WeakMap();
 function planned(L) {
-  if (!plans.has(L)) { const key = keyOf(L), at = new Map(), path = []; let s = newGame(L); const along = [s]; at.set(key(s), 0);
+  if (!plans.has(L)) { const key = keyOf(L), at = new Map(), path = []; let s = newGame(L); const along = [], add = () => { const k = key({ ...s, gems: [] }); at.set(k, [...(at.get(k) || []), along.push(s) - 1]); }; add();
     for (const p of L.plan) { const m = p.length === 1 ? { kind: 'transform', form: p[0] } : moves(L, s).find(x => (x.who ? +x.who.slice(1) + 1 : 0) === p[0] && same(x.to, [p[1], p[2]]));
-      s = m.form ? transform(s, m.form) : play(L, s, m); path.push(m); along.push(s); at.set(key(s), path.length); }
+      s = m.form ? transform(s, m.form) : play(L, s, m); path.push(m); add(); }
     plans.set(L, { at, path, along, end: s }); }
   return plans.get(L);
+}
+// Where on the plan a position is, or -1. It doesn't matter if the player already has a star that the plan picks up later.
+function spotOn({ at, along }, key, s) {
+  const list = at.get(key({ ...s, gems: [] })) || [];
+  for (let i = list.length; i--;) if (s.gems.every(g => along[list[i]].gems.some(x => same(x, g)))) return list[i];
+  return -1;
 }
 // On the plan: the rest of it. Off the plan: a short search for a win or for the way back to it. Further away: a search
 // that first looks at the positions that differ least from the plan.
 function follow(L, s) {
-  const { at, path, along } = planned(L), key = keyOf(L), home = n => n.won || at.has(key(n));
-  const r = home(s) ? { path: [], end: s } : solve(L, s, undefined, home, { cap: 6000 }) || solve(L, s, undefined, home, { cap: 25000, first: n => away(n, along) });
+  const P = planned(L), { path, along } = P, key = keyOf(L), home = n => n.won || spotOn(P, key, n) >= 0;
+  const r = home(s) ? { path: [], end: s } : solve(L, s, undefined, home, { cap: 6000 }) || solve(L, s, undefined, home, { cap: 10000, first: n => away(n, along) });
   if (!r) return null;
-  const rest = r.end.won ? [] : path.slice(at.get(key(r.end)));
+  const rest = r.end.won ? [] : path.slice(spotOn(P, key, r.end));
   let e = r.end; for (const m of rest) e = m.form ? transform(e, m.form) : play(L, e, moves(L, e).find(x => x.who === m.who && same(x.to, m.to)));
   return { path: [...r.path, ...rest], end: e };
 }
@@ -347,7 +353,7 @@ function away(s, along) {
   for (const p of along) {
     let d = !same(p.at, s.at) + (p.form !== s.form) * .5;
     const list = (now, then, id) => { for (const x of then) { const y = now.find(z => id(z) === id(x)); d += !y ? 99 : !same(x.at, y.at) || (x.left ?? 0) > (y.left ?? 0) * 99; } d += (now.length - then.length) * 3; };
-    list(s.enemies, p.enemies, x => x.id); list(s.pals, p.pals, x => x.id); list(s.cages, p.cages, x => x.t); d += p.statues.filter(x => !find(s.statues, x.at)).length;
+    list(s.enemies, p.enemies, x => x.id); list(s.pals, p.pals, x => x.id); list(s.cages, p.cages, x => x.t); d += p.statues.filter(x => !find(s.statues, x.at)).length + s.gems.filter(g => !p.gems.some(x => same(x, g))).length;
     if (d < best) best = d;
   }
   return best;

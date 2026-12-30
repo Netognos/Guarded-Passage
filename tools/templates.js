@@ -1,5 +1,5 @@
 // The templates for the 64 Expert levels, and the runner that turns each one into a level.
-//   node tools/templates.js <results.json> [numbers, such as 3 or 10-20] [older results to start from]     needs gcc; run it again to go on where it stopped
+//   node tools/templates.js <results.json> [numbers, such as 3,10-20] [older results to start from]     needs gcc; run it again to go on where it stopped
 //
 // A template is a cast, not a board, and every one is a mix of everything: green, blue and purple helpers and at least three specials.
 // It starts as a small puzzle (the piece you play, the red pieces, the helpers) and grows one step at a time:
@@ -31,7 +31,7 @@ const TEMPLATES = [
   'N QRB pNgBbN cage=R > star > lamp',
   'B QRN bNgBpN cage=N > walk > star',
   'N QRBN bBgNpNgB cage=B > lamp > star',
-  'R QBNR bNgBpN cage=NB > statue > star',
+  'R QBNR bNgBpN cage=NB > lamp > star',
   'R QB gNgB > bN > pN > statue > lamp > star',
   'N QR gBgN > bN > pB > lamp > star > walk',
   'B QRN gNbNgN > pB > lamp > star > cage',
@@ -43,10 +43,10 @@ const TEMPLATES = [
   'R QB pNpB > gN > bN > lamp > star > statue',
   'N QR pBpN > gN > bB > star > lamp > walk',
   'B QRN pNbNpB > gN > lamp > star > walk',
-  'R QBN pBbNpN > gB > statue > lamp > star',
+  'R QBN pBbNpN > gB > statue > star > walk',
   'N QRB pBpNgN > bB > lamp > walk > star',
-  'B QRNB pNpBbNgN > star > lamp > cage',
-  'R QBNR pNpBbNpN > gN > statue > star > lamp',
+  'B QRNB pNpBbNgN > star > lamp > walk',
+  'R QBNR pNpBbNpN > gN > walk > star > lamp',
   'N QRBQB pBpNbBgNpN > lamp > star > walk',
   'N KR gNbB > pN > lamp > star',
   'R KQ bNgB > pN > statue > star',
@@ -54,24 +54,24 @@ const TEMPLATES = [
   'N KQB bBgN > pN > lamp > star',
   'R KQN pNbNgB > star > statue',
   'N KRB gBpNbB > star > lamp',
-  'R KQBN bNgNpBbB > lamp > statue',
+  'R KQBN bNgNpBbB > lamp > star',
   'N KQRB bBgNpNgB > star > lamp',
   'R QBN bNbBgN > pB > lamp > star > statue',
-  'N QRB bBbNpN > gN > star > lamp > walk',
-  'B QRN bNbRgB > pN > statue > lamp > star',
-  'R QBN bNbBbN > gN > pN > lamp > star > cage',
+  'N QRB bBbNpN > gN > star > lamp > hunt',
+  'B QRN bNbRgB > pN > walk > lamp > star',
+  'R QBN bNbBbN > gN > pN > lamp > star > walk',
   'N QRB bBbRgN > pB > statue > star > lamp',
   'B QRNB bNbBpNbN > gB > star > lamp > walk',
-  'R QBNR bNbBbNgN > pB > lamp > statue > star',
+  'R QBNR bNbBbNgN > pB > lamp > walk > star',
   'N QRBNB bBbNbRpNbB > gN > lamp > star > walk',
   'Q KR bNgN flags=m > pN > lamp > walk',
   'R KBN bRbN flags=m > gN > pN > statue > lamp',
   'R KRN bNbB flags=m > gN > pN > lamp > statue',
   'Q KRB bBpNgN flags=m > statue > walk',
-  'R KRB bRgNbN flags=m > pN > lamp > statue',
+  'R KRB bRgNbN flags=m > pN > star > walk',
   'Q KQN bNgBbB flags=m > pN > lamp > walk',
-  'R KRBN bBbNgNpN flags=m > statue > walk',
-  'Q KQRN bNgNpNbB flags=m > lamp > statue',
+  'R KRBN bBbNgNpN flags=m > star > walk',
+  'Q KQRN bNgNpNbB flags=m > lamp > star',
   'R QBN bNgNpN flags=s > lamp > star',
   'N QRB~ bBgNpB star=2 > lamp',
   'R QBN bNgBpN lamp=B statue=1 > star',
@@ -92,7 +92,7 @@ if (require.main !== module) return;
 
 const G = require('../engine.js'), fs = require('fs'), cp = require('child_process'), os = require('os'), EXE = os.tmpdir() + '/forge-' + process.pid, [, , F, which = '1-64', LIB] = process.argv, START = Date.now(), J = JSON.stringify;
 cp.execSync(`gcc -O3 -march=native -w -mcmodel=medium -o ${EXE} ${__dirname}/forge.c -lm`); process.on('exit', () => { try { fs.unlinkSync(EXE); } catch {} });
-const [lo, hi = lo] = which.split('-').map(Number), lib = LIB ? JSON.parse(fs.readFileSync(LIB)) : [], done = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F)) : {}, save = () => { fs.writeFileSync(F + '.new', J(done)); fs.renameSync(F + '.new', F); };
+const chosen = n => which.split(',').some(x => { const [lo, hi = lo] = x.split('-').map(Number); return n >= lo && n <= hi; }), GOOD = +process.env.GOOD || 4.8, lib = LIB ? JSON.parse(fs.readFileSync(LIB)) : [], done = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F)) : {}, save = () => { fs.writeFileSync(F + '.new', J(done)); fs.renameSync(F + '.new', F); };
 const level = (spec, o) => { const t = parse(spec), L = { ...o.L }; for (const k of ['pals', 'cages', 'lamps', 'statues', 'gems']) if (!L[k]?.length) delete L[k];
   return { ...L, available: [t.you], transform: { rule: 'free' }, captured: t.flags.includes('s') ? 'statue' : 'gone', pushers: ['R', 'Q'], ...(t.flags.includes('p') || o.L.pals.some(p => p.t === 'P') ? { promotion: 'choose' } : {}), ...(t.flags.includes('m') ? { goal: 'mate' } : {}), stars: [], plan: o.plan }; };
 // Play the plan with the game's own rules.
@@ -115,7 +115,7 @@ async function one(key, spec) { if (done[key]?.spec !== spec) done[key] = { spec
   if (!d.parts.length) for (let k = steps; k && !d.parts.length; k--) { const p = lib.find(x => x.spec === items.slice(0, k).join(' > ')); if (p) d.parts[k - 1] = [{ L: p.L, D: p.r.D, positions: p.r.positions, fails: 0 }]; }
   const big = d.parts.flat().find(p => p && p.positions > 150000); if (big && !d.parts[steps - 1]?.length) { const o = await try_('tighten', ['make', ...cast(spec, big.L), 'tight=1', 'climb=0', 'secs=70'], big.L); if (o.ok) { big.L = o.L; big.D = o.r.D; } big.positions = 0; save(); }
   // A new helper decides how hard the puzzle gets, so that step gets three chances. The other things hardly change the difficulty.
-  const helpers = items[0].split(' ')[2].length / 2 + items.filter(x => HELPER.test(x)).length, again = k => HELPER.test(items[k]) && d.parts[k]?.length < 3 && d.parts[k - 1]?.some(p => p.fails < TRIES) && d.parts[k].every(p => p.D < 4.8);
+  const helpers = items[0].split(' ')[2].length / 2 + items.filter(x => HELPER.test(x)).length, again = k => HELPER.test(items[k]) && d.parts[k]?.length < 3 && d.parts[k - 1]?.some(p => p.fails < TRIES) && d.parts[k].every(p => p.D < GOOD);
   for (let go = 0; go < 6 * steps && !d.parts[steps - 1]?.length; go++) { let k = steps - 2, from; for (; k >= 0 && !from; k--) from = (again(k) ? [] : d.parts[k] || []).filter(p => p.fails < TRIES && (pushes(p.L) || !items.slice(k + 1).includes('statue'))).sort((a, b) => a.fails - b.fails || b.D - a.D)[0]; const i = from ? k + 2 : 0, x = items[i]; let o;
     // Some puzzles have no room for a certain thing. After three times something else takes its place.
     if (from && d.miss[x] > 2) { const other = ['star', 'walk', 'lamp', 'hunt', 'statue', 'cage'].find(a => !d.miss[a] && (a !== 'hunt' || !from.L.goal) && !items.some(y => y.includes(a)) && (a !== 'statue' || pushes(from.L))); if (other) { console.log(key, x, '->', other); items[i] = other; d.parts.flat().forEach(p => p.fails = 0); continue; } }
@@ -125,5 +125,5 @@ async function one(key, spec) { if (done[key]?.spec !== spec) done[key] = { spec
     if (o.ok) (d.parts[i] ||= []).push({ L: o.L, D: o.r.D, fails: 0 }); else if (from) { from.fails++; if (!HELPER.test(x)) d.miss[x] = (d.miss[x] || 0) + 1; } save(); }
   const p = d.parts[steps - 1]?.sort((a, b) => b.D - a.D)[0]; if (!p) return;
   for (let round = d.rounds || 0; !d.L ? round < 4 : round < 3 && d.r.D < 4.4; round++) { const from = d.L || p.L, there = (d.L ? d.r.D : p.D) >= want(helpers), o = await try_('finish ' + (round + 1), ['make', ...cast(spec, from), 'secs=' + (from.pals.length < 5 ? 120 : 200) * (there ? .5 : 1)], from); if (o.ok && (!d.L || score(o.r) + 40 * Math.min(o.r.D, 4.6) > score(d.r) + 40 * Math.min(d.r.D, 4.6))) { d.r = o.r; d.L = o.L; } d.rounds = round + 1; save(); } }
-const todo = TEMPLATES.map((s, i) => ['' + (i + 1), s]).slice(lo - 1, hi); async function work() { for (let j; (j = todo.shift());) await one(...j); }
+const todo = TEMPLATES.map((s, i) => ['' + (i + 1), s]).filter(x => chosen(+x[0])); async function work() { for (let j; (j = todo.shift());) await one(...j); }
 for (let i = 0; i < (+process.env.JOBS || os.cpus().length || 2); i++) work();
