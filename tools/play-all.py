@@ -1,7 +1,7 @@
 """Plays the whole game in a real browser: every explanation, every level for three stars, then the things
 players do by accident. Needs Python with playwright (pip install playwright, playwright install chromium).
 
-    python3 tools/play-all.py            everything, about ten minutes
+    python3 tools/play-all.py            everything, about half an hour
     python3 tools/play-all.py --quick    without playing every level
     python3 tools/play-all.py --world=4  only the levels of one world
     python3 tools/play-all.py --browser=webkit   in the browser of iPhones and iPads (or firefox)

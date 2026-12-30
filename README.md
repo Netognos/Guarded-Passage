@@ -45,7 +45,9 @@ node test.js
 python3 tools/play-all.py
 ```
 
-The second one needs Python with Playwright and takes about half an hour. With `--quick` it skips playing every level.
+The first one needs [Node](https://nodejs.org) and takes about four minutes. With `gcc` it also checks the Expert levels in C; without it, that part is skipped. `tools/boards.json` remembers what every board looks like, so a level can't change by accident. After changing one on purpose, run `node test.js --boards`.
+
+The second one plays in a real browser and takes about half an hour. It needs Python and Playwright (`pip install playwright`, then `playwright install chromium`). With `--quick` it skips playing every level, and with `--browser=webkit` it plays in the browser of iPhones and iPads.
 
 ## Safety
 
@@ -57,6 +59,15 @@ The second one needs Python with Playwright and takes about half an hour. With `
 ## Put a new version online
 
 The public site is the `main` branch. Before you push, change the number after `?v=` in `index.html`. Browsers keep files for ten minutes, and without a new number a returning player can get the new page with old scripts.
+
+If a new version turns out to be bad, go back like this. Never use a force push on `main`.
+
+```
+git log --oneline                  # find the version that has to go
+git revert <that version>          # makes a new version without it
+```
+
+Then give `?v=` a number that was never used before, and push. Good versions can get a name, so they are easy to find: `git tag v2026-12-30 && git push --tags`.
 
 ## Expert levels
 
@@ -93,15 +104,15 @@ That score says little about very easy levels. So the `rating` of a level outsid
 
 ```
 node tools/templates.js results.json          # all templates, a few hours with gcc; stop and start whenever you like
-node tools/build-expert.js results.json       # puts them in levels.js, easiest first
+node tools/build-expert.js results.json       # puts them in levels.js, easiest first; keep results.json, the same boards can't be made again
 node tools/rank.js                            # rates and sorts the levels of the other three worlds
 ```
 
 ## Add a level
 
-Add an entry to `levels.js` in place of another one of the same theme, translate its texts in `lang.js`, run `node tools/rank.js` to put the theme in order again, then run the tests. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation; that belongs in the first level of a theme.
+Add an entry to `levels.js` in place of another one of the same theme, with an `id` that was never used before: the stars of players are kept by that `id`. Give it a name, stars, a clue and a tip like the others, and translate those texts in `lang.js`. Run `node tools/rank.js` (needs `gcc`) to rate it and put the theme in order again, then `node test.js --boards`. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation; that belongs in the first level of a theme.
 
-To make a layout, pass a theme, a section (4 is Expert) and a number, then a seed and a number of seconds. The result is saved as a JSON file:
+To make a layout, pass a theme, a section (1 to 3) and a number, then a seed and a number of seconds. The result is saved as a JSON file:
 
 ```
 node tools/make-levels.js hunt2.1 11 60
