@@ -99,7 +99,7 @@ async def main():
                 else: await follow(g)
             if not await g.evaluate(PLAYING): await g.click('#again')
             elif await g.is_enabled('#restart'): await g.click('#restart')
-            await g.uncheck('#zones')
+            if await g.is_visible('label[for=zones]'): await g.uncheck('#zones')
             await g.click('#restart') if await g.is_enabled('#restart') else await level(g, i)
             await settle(g)
             if await g.is_visible('#cskip'): await g.click('#cskip'); await level(g, i); await settle(g)
