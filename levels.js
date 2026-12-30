@@ -132,7 +132,7 @@ const WORLDS = [
   tips: [
     {"when":{},"text":"Slide past the striped tiles, but never stop on them."}],
   intro: [
-    {"t":"A red piece","x":"Red pieces want to capture you. This red rook looks down the middle.","lit":["foes"]},
+    {"t":"A guard","x":"Guards want to capture you. This red rook looks down the middle.","lit":["foes"]},
     {"t":"Striped tiles","x":"If you stop on a striped tile, it captures you. Sliding past is fine!","lit":["foes","watched"]},
     {"t":"Go up","x":"Tap the gold tile.","goal":{"next":1}},
     {"t":"Slide past","x":"Now slide all the way to the other side in one go.","goal":{"next":1}},
@@ -197,12 +197,12 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Stand below the red bishop and slide up.",
   tips: [
-    {"when":{},"text":"Move onto a red piece to capture it."}],
+    {"when":{},"text":"Move onto a guard to capture it."}],
   intro: [
     {"t":"It is in the way","x":"This red bishop stands in front of the gate. You can capture it too!","lit":["foes","goal"]},
     {"t":"Get in line","x":"Go to the tile below the red bishop.","goal":{"next":1}},
-    {"t":"Capture it","x":"Move onto the red piece to capture it.","goal":{"captures":1}},
-    {"t":"Captured!","x":"Red pieces disappear when you capture them. Now you stand on that tile.","lit":["me"]},
+    {"t":"Capture it","x":"Move onto the bishop to capture it.","goal":{"captures":1}},
+    {"t":"Captured!","x":"Red guards disappear when you capture them. Now you stand on that tile.","lit":["me"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -697,7 +697,7 @@ const WORLDS = [
   locked: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
@@ -913,7 +913,7 @@ const WORLDS = [
   promotion: "choose",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":3},
+    {"id":"special","text":"Capture every guard","minCaptures":3},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
@@ -1039,11 +1039,11 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}],
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}],
   intro: [
-    {"t":"Capture them all","x":"This garden has no gate. You win when every red piece is gone.","lit":["foes"]},
+    {"t":"Capture them all","x":"This garden has no gate. You win when every guard is gone.","lit":["foes"]},
     {"t":"Watch out for pawns","x":"A red pawn captures diagonally downwards. Come from the side or from above.","lit":["watched"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
@@ -1075,9 +1075,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "three-on-a-plate",
@@ -1107,9 +1107,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "the-rook-on-the-menu",
@@ -1139,9 +1139,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "snack-time",
@@ -1171,9 +1171,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "four-pawns-please",
@@ -1204,9 +1204,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "the-queen-is-hungry",
@@ -1237,9 +1237,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "horse-feast",
@@ -1269,9 +1269,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "the-swap",
@@ -1297,7 +1297,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
@@ -1447,7 +1447,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
@@ -1477,7 +1477,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
@@ -1507,7 +1507,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
@@ -1539,12 +1539,12 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}],
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}],
   intro: [
-    {"t":"Green is bait","x":"You move the green piece too. It can’t capture, but red always takes it when it can. Red dashes show which red piece does.","lit":["green"]},
-    {"t":"Lure the guard away","x":"When red takes the bait, it leaves its place. Then the way is free.","lit":["foes","goal"]},
+    {"t":"Green is bait","x":"You move the green piece too. It can’t capture, but a guard always takes it when it can. Red dashes show which guard does.","lit":["green"]},
+    {"t":"Lure the guard away","x":"When the guard takes the bait, it leaves its place. Then the way is free.","lit":["foes","goal"]},
     {"t":"You have the key","x":"Only the piece with the key can go through the gate. That is you.","lit":["me","goal"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
@@ -1574,9 +1574,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "here-bishop",
@@ -1604,9 +1604,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-greedy-queen",
@@ -1634,9 +1634,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-green-present",
@@ -1664,9 +1664,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "follow-me",
@@ -1694,9 +1694,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "look-over-there",
@@ -1724,9 +1724,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "horse-for-a-tower",
@@ -1754,9 +1754,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "stop-queen",
@@ -1784,11 +1784,11 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}],
   intro: [
-    {"t":"Purple blocks","x":"Red can’t capture the purple piece and can’t see through it.","lit":["purple"]},
+    {"t":"Purple blocks","x":"Guards can’t capture the purple piece and can’t see through it.","lit":["purple"]},
     {"t":"Close the line","x":"You move purple as well. The number shows how many moves it has.","lit":["purple","watched"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
@@ -1818,7 +1818,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1846,9 +1846,9 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1878,7 +1878,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1906,9 +1906,9 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1938,7 +1938,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1966,9 +1966,9 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1998,7 +1998,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -2273,7 +2273,7 @@ const WORLDS = [
     {"when":{},"text":"You have a partner. Each turn you move one of the two."}],
   intro: [
     {"t":"Your partner","x":"The second blue piece helps you. It can capture too. Tap it to move it.","lit":["blue"]},
-    {"t":"Keep both safe","x":"If red captures one of them, you lose. Only the piece with the key can go through the gate: that is you.","lit":["me","goal"]},
+    {"t":"Keep both safe","x":"If a guard captures one of them, you lose. Only the piece with the key can go through the gate: that is you.","lit":["me","goal"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -3021,9 +3021,9 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}],
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}],
   intro: [
-    {"t":"A lantern","x":"A lantern sees like the piece inside it, here a bishop. Every red piece in its light disappears.","lit":["lamp","light"]},
+    {"t":"A lantern","x":"A lantern sees like the piece inside it, here a bishop. Every guard in its light disappears.","lit":["lamp","light"]},
     {"t":"Something is in the way","x":"This statue blocks the light. Behind it stands the rook that guards your gate.","lit":["statue","foes"]},
     {"t":"Push the statue","x":"Follow the arrows and slide into the statue.","goal":{"pushes":1}},
     {"t":"Step aside","x":"Now you are standing in the light yourself. Move out of the way.","goal":{"foes":0},"to":[1,5]},
@@ -3059,7 +3059,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "night-light",
@@ -3091,7 +3091,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "first-light",
@@ -3152,7 +3152,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "push-for-light",
@@ -3183,7 +3183,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "who-turned-on-the-light",
@@ -3215,7 +3215,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "into-the-glow",
@@ -3247,7 +3247,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Bring the green rook to a glowing tile that the red knight can jump to.",
   tips: [
-    {"when":{},"text":"A red piece that takes bait on a glowing tile walks straight into the light."}]
+    {"when":{},"text":"A guard that takes bait on a glowing tile walks straight into the light."}]
 }
 ]},
 { name: "Intermediate", look: 1, parts: ["Mazes","Golden keys","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
@@ -3698,7 +3698,7 @@ const WORLDS = [
   locked: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
   clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
@@ -3729,7 +3729,7 @@ const WORLDS = [
   locked: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":1},
+    {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
   clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
@@ -3992,7 +3992,7 @@ const WORLDS = [
   promotion: "choose",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":4},
+    {"id":"special","text":"Capture every guard","minCaptures":4},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
@@ -4061,9 +4061,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "the-buffet",
@@ -4094,9 +4094,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "no-leftovers",
@@ -4127,9 +4127,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "pawns-with-a-tower",
@@ -4160,9 +4160,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "two-towers-down",
@@ -4192,9 +4192,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "dinner-for-one",
@@ -4225,9 +4225,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "the-bishop-brothers",
@@ -4257,9 +4257,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "who-goes-first",
@@ -4290,9 +4290,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "quick-change",
@@ -4383,7 +4383,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
@@ -4414,13 +4414,13 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every orange piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "The knight ignores hedges. Look for the tiles it can land on, not the way in between.",
   tips: [
     {"when":{},"text":"The knight jumps two tiles and one to the side, over anything in between. Change between knight and rook as often as you like."}],
   intro: [
-    {"t":"Orange pieces","x":"Orange pieces move and watch like red ones. But when you capture one, it turns into a statue on the tile you came from.","lit":["foes"]},
+    {"t":"Orange guards","x":"Orange guards move and watch like red ones. But when you capture one, it turns into a statue on the tile you came from.","lit":["foes"]},
     {"t":"Statues","x":"A statue blocks the way and every view. A rook can push it, one tile at a time.","lit":["foes"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
@@ -4455,7 +4455,7 @@ const WORLDS = [
   tips: [
     {"when":{},"text":"Rook and bishop together reach every tile. Watch the patrol and pick your moment."}],
   intro: [
-    {"t":"Walking pieces","x":"This red piece walks up and down the dotted line, one step after each of your moves. The arrow shows its next step.","lit":["patrol"]},
+    {"t":"Walking pieces","x":"This guard walks up and down the dotted line, one step after each of your moves. The arrow shows its next step.","lit":["patrol"]},
     {"t":"A frame of dots","x":"A frame of dots marks tiles that are safe now but watched after its next step.","lit":["patrol"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
@@ -4551,7 +4551,7 @@ const WORLDS = [
   promotion: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every orange piece","minCaptures":3},
+    {"id":"special","text":"Capture every guard","minCaptures":3},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "You need a queen. Bring the pawn to the top row and it becomes one. The knight can do most of the travelling.",
   tips: [
@@ -4584,9 +4584,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-wrong-way",
@@ -4614,9 +4614,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-sneaky-plan",
@@ -4645,9 +4645,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "wake-the-queen",
@@ -4676,9 +4676,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "royal-bait",
@@ -4708,9 +4708,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "a-tower-for-a-tower",
@@ -4740,9 +4740,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-empty-corner",
@@ -4772,9 +4772,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-green-trap",
@@ -4804,9 +4804,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-purple-shield",
@@ -4834,7 +4834,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4864,9 +4864,9 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4896,7 +4896,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4925,9 +4925,9 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4958,7 +4958,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4989,7 +4989,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -5020,7 +5020,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -5051,7 +5051,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -5456,7 +5456,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
@@ -5487,7 +5487,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
@@ -6096,7 +6096,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "the-knights-glow",
@@ -6126,9 +6126,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Which red piece can you lure into the light?",
+  clue: "Which guard can you lure into the light?",
   tips: [
-    {"when":{},"text":"Red always takes the bait, even in the light."}]
+    {"when":{},"text":"A guard always takes the bait, even in the light."}]
 },
 {
   id: "the-long-corridor",
@@ -6161,7 +6161,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "the-knight-shines",
@@ -6194,7 +6194,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes orange pieces too, and leaves no statue. See what is standing in its way."}]
+    {"when":{},"text":"Light removes orange guards too, and leaves no statue. See what is standing in its way."}]
 },
 {
   id: "the-shadow-gate",
@@ -6258,9 +6258,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Which red piece can you lure into the light?",
+  clue: "Which guard can you lure into the light?",
   tips: [
-    {"when":{},"text":"Red always takes the bait, even in the light."}]
+    {"when":{},"text":"A guard always takes the bait, even in the light."}]
 },
 {
   id: "long-beam",
@@ -6325,7 +6325,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Lure the red queen into the light with the green piece, and move whatever blocks the light.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 }
 ]},
 { name: "Advanced", look: 5, parts: ["Mazes","Golden keys","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
@@ -6657,7 +6657,7 @@ const WORLDS = [
   locked: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
   clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
@@ -6789,7 +6789,7 @@ const WORLDS = [
   locked: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
   clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
@@ -7172,7 +7172,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Look which piece you can take without being taken back.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "pairs",
@@ -7204,9 +7204,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "the-big-clean-up",
@@ -7238,9 +7238,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "the-feast-of-the-queen",
@@ -7272,9 +7272,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "one-by-one",
@@ -7306,9 +7306,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "two-hunters-in-one",
@@ -7341,9 +7341,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Look for a short way from one red piece to the next.",
+  clue: "Look for a short way from one guard to the next.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "the-knight-beats-all",
@@ -7375,9 +7375,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 15 moves or fewer","maxMoves":15},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "straight-bites-slanted-bites",
@@ -7410,9 +7410,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
 },
 {
   id: "horse-in-the-tower-garden",
@@ -7440,7 +7440,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
@@ -7504,7 +7504,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
@@ -7571,7 +7571,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 3 pieces or fewer","maxCaptures":3},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
-  clue: "If a red piece stands on a striped tile, another one protects it. Take the protector first.",
+  clue: "If a guard stands on a striped tile, another one protects it. Take the protector first.",
   tips: [
     {"when":{},"text":"Take the pieces nobody protects first. Every capture leaves another one alone. A king steps one tile in any direction."}]
 },
@@ -7667,9 +7667,9 @@ const WORLDS = [
   promotion: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every orange piece","minCaptures":3},
+    {"id":"special","text":"Capture every guard","minCaptures":3},
     {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
-  clue: "You need everything here: jump with the knight, promote the pawn, and push a statue into an orange piece’s line of sight.",
+  clue: "You need everything here: jump with the knight, promote the pawn, and push a statue into a guard’s line of sight.",
   tips: [
     {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
 },
@@ -7700,9 +7700,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-clever-trade",
@@ -7732,9 +7732,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "two-tricks",
@@ -7764,9 +7764,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "two-presents",
@@ -7795,9 +7795,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-magician",
@@ -7826,9 +7826,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "bait-and-switch",
@@ -7858,9 +7858,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-great-distraction",
@@ -7890,9 +7890,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "twice-fooled",
@@ -7921,9 +7921,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 16 moves or fewer","maxMoves":16},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Find the red piece that guards your way and put the green one where it can take it.",
+  clue: "Find the guard that watches your way and put the green piece where it can take it.",
   tips: [
-    {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}]
+    {"when":{},"text":"A guard always takes the bait. Where do you want that guard to go?"}]
 },
 {
   id: "the-purple-team",
@@ -7952,7 +7952,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -7984,7 +7984,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8015,7 +8015,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8045,9 +8045,9 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":3},
+    {"id":"special","text":"Capture every guard","minCaptures":3},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8079,7 +8079,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8109,7 +8109,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8140,7 +8140,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8171,7 +8171,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the red piece. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8492,7 +8492,7 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
@@ -8941,7 +8941,7 @@ const WORLDS = [
   goal: "king",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every orange piece","minCaptures":3},
+    {"id":"special","text":"Capture every guard","minCaptures":3},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "You can’t chase him down a line, he moves on. Work out where he will be and have the knight waiting.",
   tips: [
@@ -9241,7 +9241,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "the-lighthouse",
@@ -9274,7 +9274,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "come-into-the-light",
@@ -9307,7 +9307,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Lure the red queen into the light with the green piece, and move whatever blocks the light.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes guards. See what is standing in its way."}]
 },
 {
   id: "three-red-shadows",
@@ -9341,7 +9341,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes orange pieces too, and leaves no statue. See what is standing in its way."}]
+    {"when":{},"text":"Light removes orange guards too, and leaves no statue. See what is standing in its way."}]
 },
 {
   id: "lamp-lighter",
@@ -9649,7 +9649,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 35 moves or fewer","maxMoves":35},
     {"id":"moves","text":"Finish in 31 moves or fewer","maxMoves":31}],
   plan: [[2,3,1],[2,4,2],[2,5,1],[0,3,6],[3,3,5],[3,1,4],[0,3,5],[3,2,2],[3,4,1],[3,6,2],[3,7,4],[3,5,5],[3,3,6],[3,5,7],[2,7,3],[3,6,5],[1,5,7],[0,5,5],[1,3,6],[1,1,5],[1,2,7],[1,3,5],[0,5,6],[0,5,5],[1,5,6],[1,7,5],[1,5,6],[3,7,3],[0,7,5],[3,6,5],[0,7,2]],
-  clue: "A good first goal: let red take the green bishop.",
+  clue: "A good first goal: let a guard take the green bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -9693,7 +9693,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 39 moves or fewer","maxMoves":39},
     {"id":"moves","text":"Finish in 35 moves or fewer","maxMoves":35}],
   plan: [[2,6,7],[2,4,5],[3,6,7],[1,5,5],[1,7,6],[1,8,4],[2,3,6],[2,2,5],[3,5,5],[3,3,6],[3,4,4],[0,5,3],[4,5,2],[0,7,3],[4,6,3],[3,5,2],[3,6,0],[3,4,1],[4,5,2],[1,6,3],[1,4,2],[0,6,3],[1,2,1],[1,4,0],[3,5,3],[0,6,2],[4,6,3],[1,5,2],[1,7,3],[1,8,5],[1,6,6],[1,4,5],[0,4,2],[0,4,0],[0,3,0]],
-  clue: "A good first goal: let red take the green bishop.",
+  clue: "A good first goal: let a guard take the green bishop.",
   tips: [
     {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
@@ -9818,7 +9818,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 37 moves or fewer","maxMoves":37},
     {"id":"moves","text":"Finish in 33 moves or fewer","maxMoves":33}],
   plan: [[0,5,0],[4,2,6],[3,1,5],[1,3,6],[4,4,4],[1,4,7],[4,5,5],[2,5,7],[2,3,6],[3,2,7],[2,1,5],[1,3,6],[3,3,5],[3,4,7],[2,2,7],[2,3,5],[0,4,2],[0,5,0],[1,5,4],[4,4,4],[3,5,5],[3,7,4],[3,5,3],[3,7,4],[4,5,3],[4,3,1],[4,2,2],[0,3,1],[0,4,3],[0,5,5],[0,3,6],[0,5,7],[0,4,5]],
-  clue: "A good first goal: let red take the green knight.",
+  clue: "A good first goal: let a guard take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -9986,7 +9986,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 33 moves or fewer","maxMoves":33},
     {"id":"moves","text":"Finish in 29 moves or fewer","maxMoves":29}],
   plan: [[1,2,2],[0,3,4],[1,0,1],[2,4,1],[0,2,3],[1,2,2],[1,3,4],[2,6,2],[2,5,4],[1,5,3],[0,3,4],[1,4,5],[0,4,5],[2,7,3],[2,6,5],[2,5,7],[2,3,6],[2,5,5],[2,6,3],[3,6,2],[3,4,1],[3,5,3],[3,7,2],[3,6,4],[0,5,4],[0,6,5],[0,7,4],["N"],[0,5,5],[0,6,7]],
-  clue: "A good first goal: let red take the green knight.",
+  clue: "A good first goal: let a guard take the green knight.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
@@ -10157,7 +10157,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 44 moves or fewer","maxMoves":44},
     {"id":"moves","text":"Finish in 39 moves or fewer","maxMoves":39}],
   plan: [[4,7,3],[4,5,2],[1,7,4],[0,6,2],[2,6,4],[1,5,5],[1,3,6],[1,5,7],[1,6,5],[1,7,3],[2,5,5],[3,6,4],[4,3,3],[1,5,2],[4,4,1],[3,5,2],[3,7,3],[0,5,2],[3,6,5],[2,7,3],[3,5,7],[3,3,6],[3,5,5],[3,7,4],[3,6,2],[3,5,0],[3,4,2],[0,5,1],[4,3,3],[3,3,0],[0,5,2],[2,5,1],[2,4,2],[2,3,1],[3,4,2],[4,1,2],[3,2,3],[3,3,1],[0,3,2]],
-  clue: "A good first goal: let red take the green knight.",
+  clue: "A good first goal: let a guard take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -10719,7 +10719,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[2,5,5],[3,6,7],[3,4,6],[2,6,7],[3,2,7],[3,0,6],[3,1,4],[4,2,0],[1,1,1],[3,0,2],[3,2,1],[3,1,3],[3,3,2],[3,4,4],[4,5,3],[1,2,0],[1,4,2],[1,5,1],[4,3,1],[1,4,2],[1,5,3],[4,4,2],[3,3,2],[1,4,4],[1,5,5],[1,4,6],[2,5,5],[0,5,7],[2,4,7],[3,2,4],[2,3,5],[2,2,7],[0,4,7],[1,3,5],[0,4,6],[0,3,6]],
-  clue: "A good first goal: let red take the green bishop.",
+  clue: "A good first goal: let a guard take the green bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -10944,7 +10944,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[3,4,3],[4,8,2],[2,6,1],[4,7,0],[4,6,2],[1,7,0],[1,8,2],[2,7,0],[1,6,1],[1,4,0],[3,5,1],[2,4,3],[3,3,2],[3,2,0],[4,7,0],[4,8,2],[4,6,1],[4,4,0],[4,5,2],[3,1,2],[4,3,3],[2,3,2],[4,2,1],[4,0,0],[3,3,3],[3,2,5],[0,3,6],[0,4,6],[3,4,4],[3,2,3],[0,4,3],[0,3,3],[0,3,2],[0,2,2],[0,2,0],[0,1,0]],
-  clue: "A good first goal: let red take the green knight.",
+  clue: "A good first goal: let a guard take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -11606,7 +11606,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 36 moves or fewer","maxMoves":36},
     {"id":"moves","text":"Finish in 32 moves or fewer","maxMoves":32}],
   plan: [[3,0,6],[4,2,5],[1,4,6],[0,3,5],[2,3,4],[4,1,3],[0,2,5],[1,3,5],[2,4,6],[4,3,4],[4,4,2],[2,3,4],[1,4,6],[0,3,5],[3,2,5],[3,1,3],[0,2,5],[4,2,3],[4,3,5],[4,5,6],[1,3,5],[2,4,6],[4,6,4],[4,7,2],[4,6,0],[4,8,1],[3,3,4],[3,4,2],[4,7,3],[2,3,4],[2,4,2],[2,6,3]],
-  clue: "A good first goal: let red take the green knight.",
+  clue: "A good first goal: let a guard take the green knight.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -11781,7 +11781,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 49 moves or fewer","maxMoves":49},
     {"id":"moves","text":"Finish in 44 moves or fewer","maxMoves":44}],
   plan: [[0,4,7],[2,3,7],[2,4,6],[3,2,6],[1,3,1],[1,4,3],[1,6,2],[4,7,3],[5,6,1],[5,8,0],[4,6,1],[4,4,0],[4,2,1],[4,0,0],[5,6,1],[5,4,0],[5,2,1],[1,7,4],[1,8,6],[1,6,7],[3,3,4],[2,3,7],[1,4,6],[2,2,6],[0,3,7],[2,1,7],[3,2,6],[3,4,7],[1,3,4],[1,2,6],[1,4,5],[4,1,2],[4,3,1],[4,5,0],[4,7,1],[4,8,3],[4,7,5],[4,6,7],[4,4,6],[3,2,6],[0,3,6],[3,4,7],[0,1,6],[0,1,5]],
-  clue: "A good first goal: let red take the green knight.",
+  clue: "A good first goal: let a guard take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -12049,7 +12049,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 40 moves or fewer","maxMoves":40},
     {"id":"moves","text":"Finish in 36 moves or fewer","maxMoves":36}],
   plan: [[0,3,2],[4,7,3],[3,8,4],[1,7,6],[1,6,5],[2,4,5],[1,5,6],[3,6,5],[2,2,4],[4,8,4],[3,7,3],[1,4,5],[3,5,4],[3,3,3],[4,7,3],[1,5,4],[3,4,5],[2,3,6],[2,1,5],[0,2,4],[0,1,6],[0,0,4],[0,2,3],[0,0,4],[0,1,6],[0,3,7],[0,4,5],[0,6,6],[0,8,5],[4,8,4],[0,7,3],[0,6,5],[4,7,3],[0,8,4],[0,6,3],[0,7,1]],
-  clue: "A good first goal: let red take the green knight.",
+  clue: "A good first goal: let a guard take the green knight.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
@@ -12275,7 +12275,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 59 moves or fewer","maxMoves":59},
     {"id":"moves","text":"Finish in 53 moves or fewer","maxMoves":53}],
   plan: [[1,7,8],[1,8,6],[1,9,4],[6,4,1],[4,3,0],[7,2,1],[7,4,2],[4,2,1],[7,3,0],[7,5,1],[6,3,0],[5,4,1],[2,5,2],[2,4,0],[3,5,2],[7,4,3],[7,6,2],[3,4,3],[5,5,2],[6,4,1],[4,3,0],[2,2,1],[2,4,2],[4,2,1],[2,3,0],[2,5,1],[6,3,0],[7,4,1],[7,2,0],[5,4,1],[3,5,2],[2,4,3],[2,6,2],[3,4,3],[5,5,2],[2,4,1],[2,5,3],[2,4,5],[5,4,1],[3,5,2],[1,7,5],[0,8,5],[1,8,7],[0,4,5],[7,0,1],[7,2,2],[0,4,3],[0,1,3],[0,1,4],[0,2,4],["N"],[0,4,3],[0,5,5],[0,4,7]],
-  clue: "A good first goal: let red take the green knight.",
+  clue: "A good first goal: let a guard take the green knight.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 }

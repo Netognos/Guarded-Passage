@@ -2,7 +2,7 @@
 
 <img src="logo.svg" width="260" alt="The logo: a blue pawn in a golden gate, with the name in front">
 
-Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. The pace of the other worlds follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. These three sections have the same twelve themes with eight levels each: mazes, golden keys, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one list of 64 levels that mix everything. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
+Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of guards. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. All levels are our own. The other three worlds have the same twelve themes with eight levels each: mazes, golden keys, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one list of 64 levels that mix everything. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” shows which idea from chess each theme trains.
 
 ## Play
 
@@ -12,7 +12,7 @@ Each player makes a profile with a name and a piece, and has their own stars and
 
 In levels with helpers, only the piece with the golden key can go through the gate. The other golden keys lie on the board and open a locked gate. A golden star on the board opens nothing: it is extra, for the second star.
 
-A red piece disappears when you capture it. In ten levels the captured pieces turn into statues, because the solution needs them or has to work around them. There they are orange, with feet of stone (`captured: "statue"` in `levels.js`). `test.js` checks that this rule is only used where it makes a difference.
+The pieces that can capture you are the guards. A red guard disappears when you capture it. In ten levels captured guards turn into statues, because the solution needs them or has to work around them. There they are orange, with feet of stone (`captured: "statue"` in `levels.js`). `test.js` checks that this rule is only used where it makes a difference.
 
 ## Files
 

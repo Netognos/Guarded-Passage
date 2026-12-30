@@ -182,7 +182,7 @@ const TUT=[
 {t:'Take your position',x:'Go to the marked tile, diagonally below the orange rook. You are not seen there.',goal:s=>s.at+''=='5,3'||took(s),mark:()=>[5,3]},
 {t:'Become the pawn',x:'Press the Pawn button to transform. You stay on the same tile, and it doesn’t cost a move.',goal:s=>s.form=='P'||took(s)},
 {t:'Capture',x:'A pawn walks straight up, but captures diagonally. Take the orange rook.',goal:took},
-{info:1,t:'It turned to stone',x:'You moved to the rook’s tile, and the captured rook became a statue on the tile you attacked from. Every orange piece does that, so choose where you attack from.',lit:s=>[stone(s),s.at]},
+{info:1,t:'It turned to stone',x:'You moved to the rook’s tile, and the captured rook became a statue on the tile you attacked from. Every orange guard does that, so choose where you attack from.',lit:s=>[stone(s),s.at]},
 {info:1,t:'Now the queen',x:'She watches the whole row you need to cross. Nobody can see through stone, so put the statue on the marked tile, right in her view.',lit:s=>[[2,0],...attacksOf(L,s,s.enemies.find(e=>e.t=='Q')).filter(q=>q[0]==2)],mark:()=>[2,2]},
 {t:'Become the rook again',x:'A pawn can’t push stone, but a rook can. Press the Rook button.',goal:s=>s.form=='R'},
 {t:'Stand beside the statue',x:'You push away from yourself. To push it left, stand on its right side.',goal:s=>s.at+''==[stone(s)[0],stone(s)[1]+1]+''||stone(s)[1]<=2},
@@ -351,6 +351,32 @@ function art(){
  ${[[60,345,46],[150,350,40],[235,372,38],[-60,340,60],[-190,340,70],[300,415,36]].map(([x,y,q],i)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${i%2?'#359162':'#2c7d52'}"/><circle cx="${1200-x}" cy="${y}" r="${q}" fill="${i%2?'#2c7d52':'#256c47'}"/>`).join('')}
  ${[[70,350],[180,372],[-40,352],[1090,360],[1010,385],[1240,350]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffb3c4" opacity=".25"/>`).join('')}
  ${put('Q','foe',790,262,1.35)}${put('R','foe',742,270,.55)}${put('N','me',455,300,1.25)}${put('P','me',650,372,1.2)}${put('R','me',520,318,1.95)}</svg>`}
+// A small scene for every theme, made of the pieces in the game. The sky tells the world: from morning in Beginner to night in Expert.
+const SKY=[['#fff0c9','#ffd59b','#fff7dc'],['#ffeec0','#f9c06a','#fff3cf'],['#ffc9b0','#b5688f','#ffe3c4'],['#1a2348','#4a5b93','#f4f1d8']];
+const put=(t,k,x,y,z,f)=>`<g transform="translate(${f?x+100*z:x} ${y}) scale(${f?-z:z} ${z})">${piece(t,k)}</g>`,spotAt=(d,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${d}</g>`;
+const bushes=(y,r,C,w,step,k,o=1)=>{let s='';for(let x=-r;x<w+r;x+=step)s+=`<circle cx="${x+(x*7+k)%9}" cy="${y+(x*3+k*5)%7}" r="${r+(x*11+k)%5}" fill="${C.h[Math.abs(Math.round(x/step)+k)%3]}" opacity="${o}"/>`;return s};
+function stage(w,inner,{W=320,H=150,back=80,sun=[262,34,17]}={}){
+ const C=PAL[WORLDS[w].look],S=SKY[w],i='c'+uid++,night=w==3;let f='';const Y=k=>back+(H+4-back)*(k/5)**1.55,XX=(c,y)=>W/2+(c-4)*(W/13+(y-back)*.36);
+ for(let k=0;k<5;k++)for(let c=-4;c<12;c++){const a=Y(k),b=Y(k+1);f+=`<path d="M${XX(c,a)} ${a}H${XX(c+1,a)}L${XX(c+1,b)} ${b}H${XX(c,b)}Z" fill="${C.f[(k+c+8)%2]}"/>`}
+ return`<defs><linearGradient id="${i}" x2="0" y2="1"><stop stop-color="${S[0]}"/><stop offset="1" stop-color="${S[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${i})"/>${night?Array.from({length:26},(_,k)=>`<circle cx="${k*97%W}" cy="${k*53%Math.round(back*.8)}" r="${.7+k%3*.5}" fill="#fff" opacity="${.5+k%4*.12}"/>`).join(''):''}<circle cx="${sun[0]}" cy="${sun[1]}" r="${sun[2]}" fill="${S[2]}"/>${night?`<circle cx="${sun[0]-7}" cy="${sun[1]-5}" r="${sun[2]*.86}" fill="#2b386b"/>`:''}${bushes(back-6,15,C,W,17,3,.75)}<rect y="${back-2}" width="${W}" height="${H}" fill="${C.h[3]}"/>${f}${inner}`}
+const redLine=d=>`<path d="${d}" stroke="#d8352a" stroke-width="6" stroke-dasharray="3 11" stroke-linecap="round" fill="none"/>`,trail=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>`,go2=(x,y,c)=>`<path d="M${x} ${y}h20" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M${x+36} ${y}l-16 -8v16z" fill="${c}"/>`;
+const SCENE={
+ 'First steps':()=>spotAt(GATE,214,20,.78)+put('R','me',62,30,1.12)+put('P','me',150,62,.78),
+ 'Mazes':C=>[[20,70,.42,1],[62,70,.42,2],[214,70,.42,3],[256,70,.42,1]].map(([x,y,z,k])=>spotAt(hedge(C,k,true),x,y,z)).join('')+trail('M160 142Q90 128 150 108T168 78','#7a5426')+spotAt(GATE,146,40,.38)+spotAt(hedge(C,2,true),-10,98,.62)+spotAt(hedge(C,1,true),248,98,.62)+put('N','me',112,52,.86),
+ 'Golden keys':()=>spotAt(GATE+LOCK(3),216,18,.8)+spotAt(KEY,20,84,.5)+spotAt(KEY,150,96,.5)+spotAt(KEY,176,62,.36)+put('B','me',74,30,1.08),
+ 'Pawn adventures':()=>[0,1,2,3].map(i=>`<rect x="${134+i*42}" y="${118-i*18}" width="${190-i*42}" height="${40+i*18}" fill="${['#c9a06a','#d8b27c','#e6c48f','#f2d6a5'][i]}"/><rect x="${134+i*42}" y="${118-i*18}" width="${190-i*42}" height="5" fill="#fff" opacity=".35"/>`).join('')+put('P','me',56,44,1)+put('P','me',146,52,.62)+put('Q','me',246,2,.66),
+ 'Capture them all':()=>put('P','foe',176,60,.66)+put('B','foe',216,44,.74)+put('P','foe',262,66,.66)+put('N','me',46,24,1.16)+go2(146,88,'#2456b8'),
+ 'Changing piece':()=>put('R','me',34,28,1.1)+put('N','me',182,28,1.1)+spotAt('<g fill="none" stroke="#ffc93c" stroke-width="9" stroke-linecap="round"><path d="M8 40Q30 8 60 22"/><path d="M92 60Q70 92 40 78"/></g><path d="M56 6l22 20-28 8zM44 94L22 74l28-8z" fill="#ffc93c"/>',126,48,.62),
+ 'Bait':()=>put('P','me',18,64,.78)+put('N','green',116,40,.98)+redLine('M236 88H184')+put('R','foe',214,24,1.12,1),
+ 'Blockers':()=>redLine('M84 92H130')+put('R','foe',12,24,1.12)+put('R','purple',118,28,1.08)+put('P','me',222,46,.92),
+ 'Escape the hunter':()=>put('K','foe',22,22,1.16)+go2(132,112,'#7a1a10')+put('N','me',186,40,.96,1),
+ 'Working together':()=>put('R','me',70,26,1.12)+put('N','me',158,32,1.06)+spotAt(KEY,140,20,.34),
+ 'The running king':()=>trail('M20 128H150Q190 128 214 104','#7a1a10')+spotAt(TOWER,220,16,.86)+put('K','foe',92,26,1.12),
+ 'Checkmate':()=>put('K','foe',118,14,.98)+put('R','me',18,38,1.06)+put('R','me',206,38,1.06),
+ 'Pins':()=>redLine('M196 96H238')+put('K','foe',222,24,1)+put('N','foe',122,40,.96)+put('R','me',14,30,1.1)+go2(96,112,'#2456b8'),
+ 'Lanterns and statues':()=>'<path d="M66 62L216 84V120L66 80Z" fill="#ffe066" opacity=".6"/>'+spotAt(lampArt('B'),16,36,.86)+put('R','stone',222,34,1)+put('N','foe',134,58,.72),
+ 'Everything together':()=>put('R','foe',250,40,.7)+put('Q','foe',212,28,.78)+put('K','foe',176,18,.78)+spotAt(lampArt('N'),6,34,.62)+put('N','green',52,56,.8)+put('B','purple',108,46,.86)+put('Q','me',150,46,1.02)};
+const scene=(theme,w,size)=>stage(w,SCENE[theme](PAL[WORLDS[w].look]),size);
 let tab=0,folds={}; // folds: per world, the themes that are open
 function home(){
  const any=LEVELS.some(l=>did[l.id]),n=LEVELS.findIndex(l=>!did[l.id]);
@@ -371,10 +397,10 @@ const PRACTISE={
  'Mazes':'Find a safe way with one piece',
  'Golden keys':'Collect the keys in a good order',
  'Pawn adventures':'Reach the top and choose a new piece',
- 'Capture them all':'Take every red piece in the right order',
+ 'Capture them all':'Take every guard in the right order',
  'Changing piece':'Use the right piece at the right moment',
- 'Bait':'Lure a red piece away',
- 'Blockers':'Close a line so that red can’t see you',
+ 'Bait':'Lure a guard away',
+ 'Blockers':'Close a line so that no guard can see you',
  'Escape the hunter':'Get away from a king who follows you',
  'Working together':'Let two pieces help each other',
  'The running king':'Be in the right place in time',
@@ -470,57 +496,83 @@ const RULES=[
 ['moving','Pieces and moves','<p>Every piece moves as in chess. Blue tiles are where you can go, and gold tiles are captures, rescues or pushes. Pick a piece to see its moves.</p><div id="pick"></div><p id="ptext" aria-live="polite"></p>','<div class="fr" id="pboard"></div>'],
 ['changing','Changing piece','<p>You begin most levels as one piece. Others sit in cages. Move onto a cage to free the piece inside.</p><p>From then on you can become it: press its button next to the board. You stay on the same tile, and patrols and the king stand still. Change back whenever you like. Changing is free.</p>',
  ()=>frame({map:OPEN(3,2),me:['R',[1,2]],cages:[{t:'N',at:[1,0]}],arrow:[[1,1.6],[1,1]]},'Move onto the cage.')+frame({map:OPEN(3,2),me:['R',[1,0]]},'The knight is free.')+frame({map:OPEN(3,2),me:['N',[1,0]]},'Press Knight and you are one.')],
-['watched','Danger tiles','<p>Striped tiles are the ones a red piece could capture on. Stop on one and it takes you: game over.</p><p>You may slide across them, as long as you don’t stop. Hedges, statues and other pieces block the view. Knights see over everything.</p><p>You can hide the stripes with “Show danger tiles”. There is a star for winning without them.</p>',
+['watched','Danger tiles','<p>Guards can capture on striped tiles. Stop on one and you are captured, and you have to try again.</p><p>You may slide across them, as long as you don’t stop. Hedges, statues and other pieces block the view. Knights see over everything.</p><p>You can hide the stripes with “Show danger tiles”. There is a star for winning without them.</p>',
  ()=>frame({map:['.....','..#..','.....'],foes:[{t:'R',at:[0,2]},{t:'B',at:[2,0]}],zone:1},'The rook sees along the top row, but not past the hedge below it.')],
-['capturing','Capturing','<p>Move onto a red piece to capture it. It disappears, and you stand on its tile. If another red piece watches that tile, you are captured right back, so check first. Only a capture that wins the level is always safe.</p>',
+['capturing','Capturing','<p>Move onto a guard to capture it. If another guard watches that tile, you are captured right back, so check first. Only a capture that wins the level is always safe.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],arrow:[[1.7,.3],[1.4,.6]]},'The pawn captures diagonally.')+frame({map:OPEN(3,3),me:['P',[1,1]]},'The red rook is gone.')],
-['statues','Orange pieces and statues','<p>In some levels you meet orange pieces. They move, watch and capture just like red ones, so everything these rules say about red goes for orange too.</p><p>One thing is different. When you capture an orange piece, it doesn’t disappear: it turns into a statue on the tile you came from.</p><p>A statue blocks the way and every view, for you as well, and it stops light. Nobody can capture it. Only a rook or a queen can move it: slide into it, and it goes one tile further, if that tile is free. So choose well where you attack from.</p><p>Light makes an orange piece disappear without a statue. Some levels have statues from the start.</p>',
+['statues','Red and orange guards','<p>Guards are red or orange. They move, watch and capture in the same way. You only see the difference when you capture one.</p><p>A red guard disappears. An orange guard turns into a statue on the tile you came from. That is why orange guards already have feet of stone.</p><p>A statue blocks the way and every view, for you as well, and it stops light. Nobody can capture it. Only a rook or a queen can move it: slide into it, and it goes one tile further, if that tile is free. So choose well where you attack from.</p><p>The light of a lantern makes an orange guard disappear without a statue. Some levels have statues from the start.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],orange:1,arrow:[[1.7,.3],[1.4,.6]]},'The pawn takes an orange rook.')+frame({map:OPEN(3,3),me:['P',[1,1]],stone:[{t:'R',at:[2,0]}]},'The rook is stone where the pawn stood.')+frame({map:OPEN(3,3),foes:[{t:'Q',at:[0,0]}],orange:1,stone:[{t:'R',at:[1,0]}],me:['R',[2,0]],zone:1},'Pushed up, it blocks the queen’s column.')],
 ['promotion','Promotion','<p>A pawn only moves upwards. When it reaches the top row it can’t go any further, and it becomes another piece.</p><p>In most levels you choose which one. Often that is a queen, but look at the way to the gate first. The new piece takes the pawn’s place for the rest of the level. You can still change to your other pieces. A green, purple or second blue pawn can promote too, and you choose its new piece. If the queen’s button says “Promote a pawn”, the pawn always becomes a queen there.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[1,1]],moved:1,arrow:[[.75,1],[.35,1]]},'One step from the top row.')+frame({map:OPEN(3,3),me:['Q',[0,1]],show:1},'The pawn is now a queen.')],
-['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>The arrow shows their next step. A frame of dots marks tiles that are safe now but watched after that step.</p><p>In some levels the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
+['patrols','Patrols and the king','<p>Some guards walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>The arrow shows their next step. A frame of dots marks tiles that are safe now but watched after that step.</p><p>In some levels the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
  ()=>frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,0]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'Before your move.')+frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,1]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'After it, another column is watched.')],
-['hunter','The hunter','<p>In some levels a red king hunts you. After each of your moves he takes one step towards you. The arrow shows exactly which tile that is.</p><p>If your move closes that tile or attacks it, he waits. If you attack him, he still takes the arrow’s step if that tile is safe. If it isn’t, he runs to the first safe tile, clockwise from the top. He also likes green bait: if he can take it, that is his step.</p><p>With a mouse you can point at a tile to see what red will do after that move.</p><p>He can’t jump hedges and he never steps onto a tile you attack. So a rook can keep him behind a line, and a knight can leave him behind a hedge.</p>',
+['hunter','The hunter','<p>In some levels a red king hunts you. After each of your moves he takes one step towards you. The arrow shows exactly which tile that is.</p><p>If your move closes that tile or attacks it, he waits. If you attack him, he still takes the arrow’s step if that tile is safe. If it isn’t, he runs to the first safe tile, clockwise from the top. He also likes green bait: if he can take it, that is his step.</p><p>With a mouse you can point at a tile to see what he will do after that move.</p><p>He can’t jump hedges and he never steps onto a tile you attack. So a rook can keep him behind a line, and a knight can leave him behind a hedge.</p>',
  ()=>frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[2,2]],arrow:[[0,0],[1,1]]},'He comes closer.')+frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[1,3]]},'He can’t cross the row your rook attacks.')],
-['golden','Golden keys and the gate','<p>Land on a golden key to pick it up. Sliding over it is not enough. Blue partners can pick up keys too.</p><p>A locked gate opens when you have all the keys. The number on the lock shows how many you still need.</p><p>In levels with helpers, you carry a key from the start. Only the piece with that key can go through the gate: your helpers stay in the garden.</p><p>A golden star on the board opens nothing. It is extra, and counts for one of your three stars. If there is no gate, the level tells you what to do: capture every red piece, catch the king or give checkmate.</p>',
+['golden','Golden keys and the gate','<p>Land on a golden key to pick it up. Sliding over it is not enough. Blue partners can pick up keys too.</p><p>A locked gate opens when you have all the keys. The number on the lock shows how many you still need.</p><p>In levels with helpers, you carry a key from the start. Only the piece with that key can go through the gate: your helpers stay in the garden.</p><p>A golden star on the board opens nothing. It is extra, and counts for one of your three stars. If there is no gate, the level tells you what to do: capture every guard, catch the king or give checkmate.</p>',
  ()=>frame({map:OPEN(3,2),me:['R',[1,0]],keys:[[1,2]],exit:[0,0],lock:1,arrow:[[1,.3],[1,1.6]]},'Stop on the key.')+frame({map:OPEN(3,2),me:['R',[1,0]],held:1,pals:[{k:'blue',t:'R',at:[1,2]}],exit:[0,0],hole:1},'Only the piece with the key can leave.')],
 ['expert','Expert levels','<p>The last world is for players who like to think ahead. Its 64 levels mix everything you know, and they go from hard to very hard. There are always many moves to choose from, but few of them help, and their order matters.</p><p>In every solution, each piece on your side moves at least four times. A long level is a row of smaller jobs: find out which one comes last, and what has to happen before it.</p><p>Take as many moves as you need: they never run out. Two of the stars are for a short solution. The line “Your moves” counts for you, and changing piece doesn’t count.</p><p>Stuck? “Show me a move” works in every position that can still be won, and tells you when it can’t. The first star is for playing without it.</p>',
  ()=>frame({look:4,map:['.....','.#.#.','.....'],me:['Q',[2,2]],foes:[{t:'N',at:[0,0]}],exit:[0,4],show:1},'Many moves, but only a few help.')],
-['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does. Red dashes show which one that is, also when the danger tiles are hidden.</p>',
+['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where a guard can see it, and that guard takes the bait. It now stands on that tile and has left its post. If several guards can take it, the least valuable one does. Red dashes show which one that is, also when the danger tiles are hidden.</p>',
  ()=>frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1,dash:[[0,0],[1,0]]},'The rook guards the top row.')+frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[1,0]}],zone:1},'It took the bait, and the top row is free.')],
-['purple','Purple pieces: blockers','<p>Purple friends can’t capture and can’t be captured. They block every line, for red, for you and for light.</p><p>The number shows how many moves they have left.</p>',
+['purple','Purple pieces: blockers','<p>Purple friends can’t capture and can’t be captured. They block every line, for guards, for you and for light.</p><p>The number shows how many moves they have left.</p>',
  ()=>frame({look:3,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[1,1]}],zone:1},'The rook sees the whole row.')+frame({look:3,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[0,1]}],zone:1},'Not past purple.')],
-['lanterns','Lanterns','<p>A lantern stands still and sees like the chess piece inside it. Every red piece in its light disappears.</p><p>Statues, purple pieces and you yourself block the light. Clear the way, or lure a red piece onto a glowing tile.</p>',
+['lanterns','Lanterns','<p>A lantern stands still and sees like the chess piece inside it. Every guard in its light disappears.</p><p>Statues, purple pieces and you yourself block the light. Clear the way, or lure a guard onto a glowing tile.</p>',
  ()=>frame({look:3,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[0,1]}],foes:[{t:'N',at:[0,3]}]},'The statue keeps the knight in the dark.')+frame({look:3,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[1,1]}]},'Statue gone, knight gone.')],
-['palace','Pins and checkmate','<p><b>Pins:</b> in checkmate levels, a red piece can’t capture you if that would leave its own king open to attack.</p><p><b>Checkmate:</b> attack the king so that he can’t step away, and nobody can block or capture for him. Two kings never stand next to each other.</p><p>If you give check and he can step away, he takes the first safe tile, clockwise from the top. If he can’t, the least valuable piece that can help captures or blocks. When there is no check, red waits.</p>',
+['palace','Pins and checkmate','<p><b>Pins:</b> in checkmate levels, a guard can’t capture you if that would leave its own king open to attack.</p><p><b>Checkmate:</b> attack the king so that he can’t step away, and nobody can block or capture for him. Two kings never stand next to each other.</p><p>If you give check and he can step away, he takes the first safe tile, clockwise from the top. If he can’t, the least valuable guard that can help captures or blocks. When there is no check, they all wait.</p>',
  ()=>frame({look:5,map:OPEN(4,3),foes:[{t:'K',at:[0,3]}],pals:[{k:'blue',t:'R',at:[1,0]}],me:['R',[0,0]]},'Checkmate with two rooks.')],
-['stars','Stars and hints','<p>Finish a level and it is done. The three stars are extra.</p><p>The first star is for winning by yourself: no hints, danger tiles hidden and never captured. An explanation doesn’t count as a hint, and without red pieces there are no danger tiles to hide. The second is for something special, such as capturing nothing or picking up the golden star, or for a short solution. The third is always for a short solution.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move and never costs a star.</p>',
+['stars','Stars and hints','<p>Finish a level and it is done. The three stars are extra.</p><p>The first star is for winning by yourself: no hints, danger tiles hidden and never captured. An explanation doesn’t count as a hint, and without guards there are no danger tiles to hide. The second is for something special, such as capturing nothing or picking up the golden star, or for a short solution. The third is always for a short solution.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. Undo takes back a move and never costs a star.</p>',
  ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`],
 ['privacy','Privacy','<p>Names, stars and games stay in this browser and are never sent to anyone. On a shared computer everyone can see the names, so a nickname is a good idea.</p><p>GitHub hosts the game and, like any web host, logs the internet addresses of visitors for security. The counter GoatCounter hears that the page was opened and that someone started a level. It uses the internet address and the type of browser to recognise a repeat visit, forgets them within eight hours and only keeps totals. There are no cookies and there is no advertising.</p>',()=>'']];
-// Chess concepts page: [theme, what it trains, where it is in the Steps Method, a question that helps].
+// Chess concepts page: [theme, what chess players call it, what you do in the game, what it is in chess].
 const GUIDE=[
-['First steps','How each piece moves, how to capture, and which tiles are dangerous.','Step 1, lessons 1 to 4: board and pieces, moves, attack and capture, the pawn.','“Where can this piece go from here?”'],
-['Mazes','Planning a route for one piece and choosing a safe one.','Step 1, lesson 2: how the pieces move. The route planner exercises in Step 1 plus.','“Which tile do you want to reach first?”'],
-['Golden keys','Visiting several targets in a good order, and seeing the whole board.','Step 1, lesson 2, and Step 1 plus, lesson 4: seeing the whole board.','“Which key is the hardest to reach?”'],
-['Pawn adventures','A pawn walks straight and captures diagonally. At the top you choose its new piece, and most of the time that should be a queen.','Step 1, lesson 4: the pawn. Step 1 plus, lesson 8: the passed pawn.','“What does your new piece have to do next?”'],
-['Capture them all','Finding pieces that nobody protects, and taking them in the right order.','Step 1, lesson 3: attack and capture. Step 1 plus, lesson 1: winning material.','“Who protects that piece?”'],
-['Changing piece','Knowing what each piece is good at and picking the right one.','Step 1, lesson 2, with every piece in one exercise.','“Which piece could make this move?”'],
-['Bait','Giving something up to pull a defender away.','Not in Step 1. Luring a piece away comes in later steps, so this is a first taste.','“If red takes this, what does it stop guarding?”'],
-['Blockers','Closing a line by putting a piece in between.','Step 1, lessons 5 and 6: defending, and getting out of check by blocking.','“Which line is dangerous, and who can stand in it?”'],
-['Escape the hunter','Defending: moving away in time, and using your lines to keep a king at a distance.','Step 1, lesson 5: defending. Step 1 plus, lesson 2 goes further.','“Where will he be after your move?”'],
-['Working together','Two pieces that help and protect each other.','Step 1, lessons 5 and 11: protecting, and attacking with two pieces.','“What can your other piece do?”'],
-['The running king','Thinking ahead: being in the right place at the right time.','Step 1, lesson 6: attacking the king. The race against time is our own idea.','“Where will the king be in two moves?”'],
-['Checkmate','The easy patterns: the back row, two rooks, and a queen with a helper.','Step 1, lessons 7, 8 and 13: mate, and mate with the queen. Step 1 plus, lessons 3 and 7.','“Which tiles can the king still go to?”'],
-['Everything together','The Expert levels: bait, blockers, partners, promotion, lanterns and more in one puzzle. You have to find out in which order they help.','Our own idea, for players who have finished Step 1 plus.','“What has to happen last, and what must come before it?”'],
-['Lanterns and statues','Seeing lines, and what happens when something moves out of the way.','Our own idea. It prepares for the discovered attack, which comes in a later step.','“What is standing in the light?”']];
-const ABOUT=['This page is for parents, teachers and anyone who helps. It shows which chess idea each theme trains and where you find that idea in the Steps Method, the chess books by Rob Brunia and Cor van Wijgerden.',
-'Beginner has the pace of the pre-step book, Intermediate of Step 1, and Advanced of Step 1 plus. The same themes come back in these three sections, a little harder each time. Expert mixes them all in 64 big puzzles: there are many moves to choose from and few of them help, so you have to work out the whole plan before you start.',
-'All levels are our own. None are copied from the books, and this game is not connected to their authors or publisher. The match between themes and lessons is our own too.',
-'Most levels have many solutions on purpose. Let a child try things out: Undo is free, and being captured only means trying again. A question often helps more than the answer.',
-'Within a theme the levels get harder. We measure that in two ways: with a score based on research into puzzles, and by letting a careful computer beginner try each level hundreds of times.'];
+['First steps','How the pieces move',
+ 'Each level lets you play one piece and shows how it moves and captures.',
+ 'The pieces move exactly as on a real chessboard.'],
+['Mazes','Finding a route',
+ 'Bring one piece to the gate without stopping where a guard can capture.',
+ 'Bringing a piece to a better square in a few safe moves is called manoeuvring.'],
+['Golden keys','Seeing the whole board',
+ 'Collect all the keys in an order that costs few moves.',
+ 'Players look at every square a piece can reach, also far away, before they choose a move.'],
+['Pawn adventures','Promotion',
+ 'Walk the pawn to the top row and choose its new piece.',
+ 'A queen is usually best. When a knight, rook or bishop works better, that is called underpromotion.'],
+['Capture them all','Unprotected pieces',
+ 'Find the guard that nobody protects, capture it, and look for the next one.',
+ 'An attacked piece without protection is hanging: you can take it for free.'],
+['Changing piece','The strength of each piece',
+ 'Become the piece that can do the next job.',
+ 'A knight jumps, a rook needs open lines, a bishop stays on one colour. That tells you which piece you need.'],
+['Bait','Sacrificing and luring',
+ 'Offer a green piece, and the guard that takes it leaves its post.',
+ 'Giving up a piece on purpose is a sacrifice. Pulling a defender away from its job is called deflection.'],
+['Blockers','Closing a line',
+ 'Put a purple piece between the guard and you.',
+ 'Putting a piece in between is called interposing. It is also a way to get out of check.'],
+['Escape the hunter','Cutting off a king',
+ 'A red king follows you. Attack or close tiles so that he can’t come closer.',
+ 'A king may never step onto an attacked square. One rook can hold him behind a whole row.'],
+['Working together','Teamwork',
+ 'Your blue pieces clear the way for each other. All of them have to stay safe.',
+ 'Pieces that support each other can do more than one piece alone. Players call this coordination.'],
+['The running king','Tempo',
+ 'The king walks to his tower. Be in the right place at the right moment.',
+ 'One move is called a tempo. Players count moves to see who is first, and sometimes a waiting move is best.'],
+['Checkmate','Checkmate',
+ 'Attack the king and take away every tile he can go to.',
+ 'Famous patterns are the back-rank mate, mate with two rooks, and mate with a protected queen.'],
+['Pins','Pins',
+ 'In checkmate levels a guard can’t capture you if that would open the way to its own king.',
+ 'Such a piece is pinned: it has to stay and protect the king.'],
+['Lanterns and statues','Open lines',
+ 'Move what stands in the light, and the lantern does the rest.',
+ 'When one piece steps aside and the piece behind it attacks, that is a discovered attack.'],
+['Everything together','Calculating ahead',
+ 'Expert levels mix everything. Each piece only helps at the right moment.',
+ 'Players think a few good moves through to the end. They also work back from the goal: what has to happen last?']];
 function guide(){
- $('grown').innerHTML=`<div class="bar"><h1 tabindex="-1">${T('Chess concepts used in the game')}</h1><button id="gback">${T('Back')}</button></div>${ABOUT.map(x=>`<p>${T(x)}</p>`).join('')}<div class="cards">`
-  +GUIDE.map(([t,learn,book,ask])=>`<section><h2>${T(t)}</h2><p>${T(learn)}</p><h3>${T('In the books')}</h3><p>${T(book)}</p><h3>${T('A question that helps')}</h3><p>${T(ask)}</p></section>`).join('')+'</div>';
+ $('grown').innerHTML=`<div class="bar"><h1 tabindex="-1">${T('Chess concepts used in the game')}</h1><button id="gback">${T('Back')}</button></div><p>${T('Every theme in the game trains something that chess players know well. Here you see what it is called and where you meet it.')}</p><div class="cards">`
+  +GUIDE.map(([p,name,play,chess],i)=>`<section><svg viewBox="0 12 320 128" aria-hidden="true">${scene(p,p=='Everything together'?3:i%3)}</svg><h2>${T(name)}</h2><p><b>${T('In the game')}</b>${T(play)}</p><p><b>${T('In chess')}</b>${T(chess)}</p></section>`).join('')+'</div>';
  $('gback').onclick=()=>view('home')}
 function rules(){
  $('rules').innerHTML=`<div class="bar"><h1 tabindex="-1">${T('Rules')}</h1><button id="rback">${T('Back')}</button></div><div class="toc">${RULES.map(x=>`<button data-to="r-${x[0]}">${T(x[1])}</button>`).join('')}</div>`
@@ -538,19 +590,19 @@ function legend(){
  $('lines').innerHTML=[
   [1,piece(s.form,'me')+(keyed()?HELD:''),T(keyed()?'You: only you have the key to the gate.':'You: {piece}.',{piece:name(s.form,'blue',1)})],
   [pal('blue'),x=>piece(x.t,'me'),T(L.pals?.filter(x=>x.k=='blue').length>1?'Partners: they move and capture too.':'Partner: moves and captures too.')],
-  [pal('green'),x=>piece(x.t,'green'),T('Green: bait to lure a piece away.')],
+  [pal('green'),x=>piece(x.t,'green'),T('Green: bait to lure a guard away.')],
   [pal('purple'),x=>piece(x.t,'purple'),T('Purple: blocks every line.')],
-  [is(e=>!e.hunt&&!e.route&&!e.shy&&e.t!='K'&&hue(e)=='red'),x=>piece(x.t,'foe'),T('Red: captures what it can see.')],
-  [orange,x=>piece(x.t,'orange'),T('Orange: like red, but turns into a statue when you capture it.')],
+  [is(e=>!e.hunt&&!e.route&&!e.shy&&e.t!='K'&&hue(e)=='red'),x=>piece(x.t,'foe'),T('Red guard: captures what it can see.')],
+  [orange,x=>piece(x.t,'orange'),T('Orange guard: sees and captures like a red one. If you capture it, it becomes a statue.')],
   [is(e=>e.hunt),piece('K','foe'),T('Red king: follows you, step by step.')],
   [is(e=>e.route),piece('K','foe'),T('Red king: catch him before his tower.')],
   [L.goal=='mate',piece('K','foe'),T('Red king: checkmate him to win.')],
-  [is(e=>e.shy),x=>piece(x.t,'foe')+sweat,T('Red with a sweat drop: runs when attacked.')],
+  [is(e=>e.shy),x=>piece(x.t,'foe')+sweat,T('Guard with a sweat drop: runs when attacked.')],
   [team,RING+piece(s.form,'me'),T('Gold ring: the piece you move now.')],
   [team,RING2+(team?piece(n.pals[0].t,SKINOF[n.pals[0].k]):''),T('White ring: you can choose this one.')],
   [left,x=>BADGE(x.left||1,50,42,30),T('Number: moves this piece has left.')],
   [both('cages')[0],x=>CAGED(x.t),T('Cage: stop on it to free the piece.')],
-  [both('lamps')[0],x=>lampArt(x.t),T(orange?'Lantern: its light removes orange.':'Lantern: its light removes red.')],
+  [both('lamps')[0],x=>lampArt(x.t),T('Lantern: its light removes guards.')],
   [both('lamps').length,floor('<rect width="100" height="100" rx="12" fill="#ffd83d" opacity=".5"/>'),T('Yellow tile: lantern light.')],
   [stone,piece('P','stone'),T('Statue: a rook or queen can push it.')],
   [both('gems').length&&!L.locked,GEM,T('Golden star: stop on it to take it.')],
@@ -561,13 +613,13 @@ function legend(){
   [L.map.some(r=>r.includes('#')),hedge(C,0,true),T('Hedge: only a knight jumps over it.')],
   [1,pad('#5b95ff'),T('Blue tile: you can go here.')],
   [gold.length,pad('#ffc93c'),T('Gold tile: {list}.',{list:gold.join(', ').replace(/, ([^,]*)$/,` ${T('or')} $1`)})],
-  [red.length&&on,floor(STRIPES),T(orange?'Striped tile: danger, orange sees it.':'Striped tile: danger, red sees it.')],
+  [red.length&&on,floor(STRIPES),T('Striped tile: danger, a guard sees it.')],
   [red.length&&on,pad('#ff9a86',CROSS),T('Pink with a cross: don’t stop here.')],
-  [goes&&(goes.patrol||goes.route),floor('<path d="M12 50H92" stroke="#7a1a10" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 19"/>'),T('Dotted line: the path of a red piece.')],
-  [goes,floor('<path d="M18 50H64" stroke="#7a1a10" stroke-width="11" stroke-linecap="round" marker-end="url(#ar2)"/>'),T('Arrow: red’s next step.')],
+  [goes&&(goes.patrol||goes.route),floor('<path d="M12 50H92" stroke="#7a1a10" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 19"/>'),T('Dotted line: the path of this piece.')],
+  [goes,floor('<path d="M18 50H64" stroke="#7a1a10" stroke-width="11" stroke-linecap="round" marker-end="url(#ar2)"/>'),T('Arrow: its next step.')],
   [goes&&on,floor(DOTS),T('Frame of dots: danger after that step.')],
-  [pal('green'),floor('<path d="M16 78L84 24" stroke="#d8352a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>'),T('Red dashes: this piece will take the bait.')],
-  [$('pads').querySelector('.snatch'),pad('#5b95ff',SNATCH(red[0]||{t:'R'})),T('Small piece in a circle: after this move it takes a green piece.')]
+  [pal('green'),floor('<path d="M16 78L84 24" stroke="#d8352a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>'),T('Red dashes: this guard will take the bait.')],
+  [$('pads').querySelector('.snatch'),pad('#5b95ff',SNATCH(red[0]||{t:'R'})),T('Small guard in a circle: after this move it takes a green piece.')]
  ].filter(x=>x[0]).map(([x,art,t])=>`<li><svg viewBox="-4 -16 108 118" aria-hidden="true">${typeof art=='function'?art(x):art}</svg><span>${t.replace(/^[^:]+:/,'<b>$&</b>')}</span></li>`).join('')}
 $('tolegend').onclick=()=>{if(busy)return;legend();const d=$('legend');d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0};
 const shut=()=>{const d=$('legend');if(d.open)d.close?d.close():d.removeAttribute('open')};
