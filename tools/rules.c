@@ -1,6 +1,6 @@
 // The game's rules (engine.js) in C, because the search for Expert levels has to look at millions of positions a minute.
 // Used by forge.c. test.js checks that both find the same positions and the same shortest wins.
-// Left out, because no Expert level uses them: pins, shy pieces, the running king and automatic promotion.
+// Left out, because no level uses them: pins and shy pieces.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,7 +15,7 @@ enum { ME = 8, MP = 10, MS = 8, MC = 4, MG = 6, ML = 2, MW = 4 }; // most red pi
 #define GONE 127
 // One position in 64 bytes. The first 48 say everything; occ follows from them (all tiles with something on them, except you).
 typedef struct { u8 at, form, have, moved; u8 e[ME], ps[MP], pt[MP] /* type, +8: this pawn has moved, high half: moves left, 15 is no limit */, st[MS]; u8 ns, cg, gm, won; u8 ph[MW]; BB occ; } S;
-typedef struct { int h, w, exit, mate, stone, promo, hunt, locked, strict, ne, np, nl, nc, ng, nw; u8 et[ME], pk[MP], pt[MP], lt[ML], lq[ML], ct[MC], cq[MC], gq[MG], we[MW], wn[MW], wq[MW][8]; BB wall; S s0; } L;
+typedef struct { int h, w, exit, mate, clear /* capture them all */, run /* the red king that runs to his tower, or -1 */, stone, promo /* 2: always a queen */, hunt, locked, strict, ne, np, nl, nc, ng, nw; u8 et[ME], pk[MP], pt[MP], lt[ML], lq[ML], ct[MC], cq[MC], gq[MG], we[MW], wn[MW], wq[MW][16]; BB wall; S s0; } L;
 
 // ---- Geometry of a board of a given size
 static BB bit_[128], btw[128][128]; static u8 al[128][128], nb[8][128], kn[8][128]; static int GH, GW; static BB noL, noR, all_;
@@ -48,6 +48,7 @@ static int kingOf(const L *l, const S *s) { for (int i = 0; i < l->ne; i++) if (
 static int legalK(const L *l, const S *s, int e, int q) { int k = l->et[e] == K ? e : kingOf(l, s); if (k < 0) return 1; S n = *s; landed(l, &n, e, q); return !covered(l, &n, n.e[k]); }
 static inline int legal(const L *l, const S *s, int e, int q) { return !l->strict || (l->et[e] != K && !l->mate) || legalK(l, s, e, q); } // a king doesn't take what is protected
 static inline int attacked(const L *l, const S *s, int q, BB b) { for (int i = 0; i < l->ne; i++) if (s->e[i] != GONE && sees(RED_[l->et[i]], s->e[i], q, b) && legal(l, s, i, q)) return 1; return 0; }
+static int done_(const L *l, const S *x) { if (l->run >= 0) return x->e[l->run] == GONE; if (l->clear) { for (int i = 0; i < l->ne; i++) if (x->e[i] != GONE) return 0; return 1; } return x->at == l->exit && !(l->locked && x->gm); }
 static int settle(const L *l, S *n) { // lanterns
   int burnt = 0; for (int hit = l->nl > 0; hit;) { hit = 0; u32 dead = 0; BB b = blocks(l, n) | bit_[n->at];
     for (int i = 0; i < l->ne; i++) if (n->e[i] != GONE && !(l->et[i] == K && l->mate)) for (int j = 0; j < l->nl; j++) if (sees(MINE_[l->lt[j]], l->lq[j], n->e[i], b)) dead |= 1u << i;
@@ -110,9 +111,8 @@ static int gen(const L *l, const S *s, S *out, Meta *mt) {
       else if (kind == STAT) { int a = bd[q] & 15; for (; a < x->ns - 1; a++) x->st[a] = x->st[a + 1]; x->st[x->ns - 1] = push[i]; SORT(); if (who < 0) x->occ &= ~bit_[q]; x->occ |= bit_[push[i]]; w += .6; did |= PUSHED; }
       else if (kind == CAGE) { int g = bd[q] & 15; x->cg &= ~(1 << g); x->occ &= ~bit_[q]; x->have |= 1 << l->ct[g]; w += 1.3; did |= OPENED; }
       if (x->gm && fights) for (int g = 0; g < l->ng; g++) if (x->gm >> g & 1 && l->gq[g] == q) x->gm &= ~(1 << g), did |= STAR, w += 1.3;
-      if (who < 0 && l->promo && t == P && ROW(q) == 0) pick = 1, w += 1; else if (!l->mate) x->won = x->at == l->exit && !(l->locked && x->gm);
-      if (settle(l, x)) did |= BURNT; BB b = blocks(l, x);
-      if (attacked(l, x, x->at, b)) continue; int bad = 0; for (int j = 0; j < l->np && !bad; j++) if (l->pk[j] == BLUE && x->ps[j] != GONE) bad = attacked(l, x, x->ps[j], b); if (bad) continue;
+      if (who < 0 && l->promo && t == P && ROW(q) == 0) { w += 1; if (l->promo == 2) x->form = Q, x->have = (x->have & ~1) | 1 << Q, x->moved = 0; else pick = 1; } if (settle(l, x)) did |= BURNT; if (!l->mate && !pick) x->won = done_(l, x); BB b = blocks(l, x);
+      int over = x->won && l->run >= 0, bad = 0; if (!over && attacked(l, x, x->at, b)) continue; for (int j = 0; j < l->np && !bad && !over; j++) if (l->pk[j] == BLUE && x->ps[j] != GONE) bad = attacked(l, x, x->ps[j], b); if (bad) continue;
       if (l->mate) { int k = kingOf(l, x); if (k >= 0 && covered(l, x, x->e[k])) { w += 1; rep = answer(l, x); if (!rep) x->won = 1; if (settle(l, x)) did |= BURNT; goto done; } }
       if (!x->won) { int stepped = 0;
         for (int j = 0; j < l->np; j++) if (l->pk[j] == GREEN && x->ps[j] != GONE) { int by = -1, g = x->ps[j]; for (int e = 0; e < l->ne; e++) if (x->e[e] != GONE && sees(RED_[l->et[e]], x->e[e], g, b) && legal(l, x, e, g)) { if (by < 0 || WORTH[l->et[e]] < WORTH[l->et[by]]) by = e, did &= ~TWIN; else if (l->et[e] == l->et[by]) did |= TWIN; }
@@ -121,8 +121,8 @@ static int gen(const L *l, const S *s, S *out, Meta *mt) {
           if (told != GONE && !(x->occ & bit_[told]) && told != x->at) { S z = *x; landed(l, &z, e, told); if (!covered(l, &z, told)) go = told; }
           if (go == GONE && covered(l, x, x->e[e])) for (int c = 0; c < 8 && go == GONE; c++) { int z = nb[CLOCK[c]][x->e[e]]; if (OPEN(z) && !(x->occ & bit_[z]) && z != x->at) { S y = *x; landed(l, &y, e, z); if (!covered(l, &y, z)) go = z; } }
           if (go != GONE) x->occ = (x->occ & ~bit_[x->e[e]]) | bit_[go], x->e[e] = go; }
-        for (int k = 0; k < l->nw; k++) { int e = l->we[k]; if (x->e[e] == GONE || x->ph[k] == 255) continue; int last = l->wn[k] - 1, p = (x->ph[k] + 1) % (2 * last), z = l->wq[k][p <= last ? p : 2 * last - p]; if (!(x->occ & bit_[z]) && z != x->at) x->occ = (x->occ & ~bit_[x->e[e]]) | bit_[z], x->e[e] = z, x->ph[k] = p; }
-        if (settle(l, x)) did |= BURNT; }
+        int away = 0; for (int k = 0; k < l->nw; k++) { int e = l->we[k]; if (x->e[e] == GONE || x->ph[k] == 255) continue; int last = l->wn[k] - 1, p = e == l->run ? x->ph[k] + 1 : (x->ph[k] + 1) % (2 * last), z = l->wq[k][p <= last ? p : 2 * last - p]; if (!(x->occ & bit_[z]) && z != x->at) x->occ = (x->occ & ~bit_[x->e[e]]) | bit_[z], x->e[e] = z, x->ph[k] = p, away |= e == l->run && p == last; }
+        if (settle(l, x)) did |= BURNT; if (l->run >= 0 || l->clear) x->won = done_(l, x); if (away && !x->won) continue; }
       done:
       if (taste && who < 0) w += (h0 - (did & STAR ? 0 : hdist(l, x))) * .9; if (x->won) w = 9; if (!(x->have & 1)) x->moved = 0;
       if (pick > 1 && x->ps[pick - 2] == GONE) pick = 0; if (pick) did |= pick > 1 ? FRIENDUP : YOUUP;
@@ -146,9 +146,9 @@ static void finish(L *l) { S *s = &l->s0; l->strict = l->mate || l->nl || l->hun
 static int num(void) { int x; if (scanf("%d", &x) != 1) exit(1); return x; }
 static int spot(void) { int r = num(), c = num(); return r < 0 ? GONE : r * GW + c; }
 static int letter(void) { char t[8]; if (scanf("%7s", t) != 1) exit(1); return typ(*t); }
-static int readL(L *l) { int h, w; char m[32]; if (scanf("%d %d", &h, &w) != 2) return 0; memset(l, 0, sizeof *l); geometry(h, w); l->h = h; l->w = w; l->hunt = -1; l->wall = ~all_; S *s = &l->s0;
-  for (int r = 0; r < h; r++) { if (scanf("%31s", m) != 1) exit(1); for (int c = 0; c < w; c++) if (m[c] != '.') l->wall |= bit_[r * w + c]; } s->form = letter(); s->have = 1 << s->form; s->at = spot(); l->exit = spot(); l->mate = num(); l->stone = num(); l->promo = num();
-  l->ne = num(); for (int i = 0; i < l->ne; i++) { l->et[i] = letter(); s->e[i] = spot(); if (num()) l->hunt = i; int k = num(); if (k) { l->we[l->nw] = i; l->wn[l->nw] = k; for (int j = 0; j < k; j++) l->wq[l->nw][j] = spot(); l->nw++; } }
+static int readL(L *l) { int h, w; char m[32]; if (scanf("%d %d", &h, &w) != 2) return 0; memset(l, 0, sizeof *l); geometry(h, w); l->h = h; l->w = w; l->hunt = l->run = -1; l->wall = ~all_; S *s = &l->s0;
+  for (int r = 0; r < h; r++) { if (scanf("%31s", m) != 1) exit(1); for (int c = 0; c < w; c++) if (m[c] != '.') l->wall |= bit_[r * w + c]; } s->form = letter(); s->have = 1 << s->form; s->at = spot(); l->exit = spot(); { int goal = num(); l->mate = goal == 1; l->clear = goal == 2; } l->stone = num(); l->promo = num();
+  l->ne = num(); for (int i = 0; i < l->ne; i++) { l->et[i] = letter(); s->e[i] = spot(); int way = num(); if (way == 1) l->hunt = i; if (way == 2) l->run = i; int k = num(); if (k) { l->we[l->nw] = i; l->wn[l->nw] = k; for (int j = 0; j < k; j++) l->wq[l->nw][j] = spot(); l->nw++; } }
   l->np = num(); for (int i = 0; i < l->np; i++) { l->pk[i] = num(); l->pt[i] = letter(); s->ps[i] = spot(); int a = num(); s->pt[i] = l->pt[i] | (a > 14 ? 15 : a) << 4; }
   l->nl = num(); for (int i = 0; i < l->nl; i++) l->lt[i] = letter(), l->lq[i] = spot(); s->ns = num(); for (int i = 0; i < s->ns; i++) s->st[i] = spot(); l->nc = num(); for (int i = 0; i < l->nc; i++) l->ct[i] = letter(), l->cq[i] = spot(); s->cg = (1 << l->nc) - 1;
   l->ng = num(); for (int i = 0; i < l->ng; i++) l->gq[i] = spot(); s->gm = (1 << l->ng) - 1; l->locked = num(); finish(l); return 1; }
