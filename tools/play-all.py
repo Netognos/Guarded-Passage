@@ -179,6 +179,13 @@ async def main():
               lines += want ? 1 : 0; if (want != is) bad.push([l.id, p.id, on, want, is].join(' ')) } } }); return [bad, lines] }""")
         check('dashes show who takes the bait, with and without danger tiles', not wrong[0] and wrong[1] > 100, (len(wrong[0]), wrong[0][:4], wrong[1]))
 
+        # Home goes on after the last level that was won, also when earlier levels are still open
+        g = await page(); await level(g, 296); await settle(g); await solo(g, 296); await g.click('#tohome'); to = [await g.inner_text('#start')]; await g.reload(); to.append(await g.inner_text('#start'))
+        check('Home goes on in the world where you are', all('Next level' in t and 'Expert, level 2' in t for t in to), to)
+        g = await page(320, 640, player=False); await g.click('#who') if await g.is_visible('#who') else await g.click('#start')
+        await g.fill('#pname', 'W' * 14); await g.click('#psave'); await g.click('#tohome') if await g.is_visible('#play') else None
+        check('the widest name fits the smallest phone', await g.evaluate('document.documentElement.scrollWidth') <= 320, await g.evaluate('document.documentElement.scrollWidth'))
+
         # A long game keeps its last hundred positions. After a refresh the oldest one is not the start any more, but Restart still works
         g = await page(); await level(g, 340); await settle(g)
         await g.evaluate("""() => { const all = WORLDS.flatMap(w => w.levels), L = all[340], d = JSON.parse(localStorage['ca-p-t1-game']); let s = d.hist[0], k = 0; const hist = [s];
