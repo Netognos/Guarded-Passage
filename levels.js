@@ -8547,7 +8547,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
   id: "the-clever-duo",
@@ -8640,7 +8640,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
   id: "all-colours",
@@ -8671,7 +8671,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
   id: "three-is-a-team",
@@ -8702,7 +8702,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
+    {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },
 {
   id: "the-net",

@@ -16,7 +16,7 @@ A player gets every explanation once: in the first level that needs it, whatever
 
 In levels with helpers, only the piece with the golden key can go through the gate. The other golden keys lie on the board and open a locked gate. A golden star on the board opens nothing: it is extra, for the second star.
 
-The pieces that can capture you are the guards. A red guard disappears when you capture it. In ten levels captured guards turn into statues, because the solution needs them or has to work around them. There they are orange, with feet of stone (`captured: "statue"` in `levels.js`). `test.js` checks that this rule is only used where it makes a difference.
+The pieces that can capture you are the guards. A red guard disappears when you capture it. In ten levels captured guards turn into statues, because the solution needs them or has to work around them. There they are orange, with feet of stone (`captured: "statue"` in `levels.js`). `test.js` checks that this rule is only used where it makes a difference; in the one Expert level that has it, it is part of the mix.
 
 ## Files
 
