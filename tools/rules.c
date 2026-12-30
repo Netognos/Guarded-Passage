@@ -82,10 +82,11 @@ static int hdist(const L *l, const S *s) { int d = 9; for (int t = 0; t < 6; t++
 
 // ---- Every move you can make without being captured, with red's answer. A pawn at the top becomes four positions.
 enum { BURNT = 1, PUSHED = 2, FRIENDUP = 4, TOOK = 8, YOUUP = 16, OPENED = 32, TWIN = 64, STAR = 128 };
-typedef struct { u8 who /* 0 you, 1.. a friend, 100+ a change */, to, rep, bait /* 1 + the friend that was taken */, did; signed char w; unsigned short shield; /* friends that stand between red and somebody */ } Meta;
+typedef struct { u8 who /* 0 you, 1.. a friend, 100+ a change */, to, rep, bait /* 1 + the friend that was taken */, did; signed char w; } Meta;
+static int TASTE = 1; // 0: leave out how natural a move looks, which is faster
 #define MAXM 320
 static int gen(const L *l, const S *s, S *out, Meta *mt) {
-  int n = 0, told = -1, h0 = l->mate ? 0 : hdist(l, s); u8 bd[128]; memset(bd, 0, sizeof bd); // what stands where
+  int n = 0, told = -1, taste = TASTE && !l->mate, h0 = taste ? hdist(l, s) : 0; u8 bd[128]; memset(bd, 0, sizeof bd); // what stands where
   enum { FOE = 16, PAL = 32, CAGE = 48, STAT = 64, LAMP = 80 };
   for (int i = 0; i < l->ne; i++) bd[s->e[i]] = FOE + i; for (int i = 0; i < l->np; i++) bd[s->ps[i]] = PAL + i; for (int i = 0; i < l->nc; i++) if (s->cg >> i & 1) bd[l->cq[i]] = CAGE + i; for (int i = 0; i < s->ns; i++) bd[s->st[i]] = STAT + i; for (int i = 0; i < l->nl; i++) bd[l->lq[i]] = LAMP; bd[GONE] = 0;
   for (int who = -1; who < l->np; who++) {
@@ -112,7 +113,6 @@ static int gen(const L *l, const S *s, S *out, Meta *mt) {
       if (who < 0 && l->promo && t == P && ROW(q) == 0) pick = 1, w += 1; else if (!l->mate) x->won = x->at == l->exit && !(l->locked && x->gm);
       if (settle(l, x)) did |= BURNT; BB b = blocks(l, x);
       if (attacked(l, x, x->at, b)) continue; int bad = 0; for (int j = 0; j < l->np && !bad; j++) if (l->pk[j] == BLUE && x->ps[j] != GONE) bad = attacked(l, x, x->ps[j], b); if (bad) continue;
-      int shield = 0; for (int j = -1; j < l->np; j++) { int a = j < 0 ? x->at : l->pk[j] == PURPLE ? GONE : x->ps[j]; if (a == GONE) continue; for (int e = 0; e < l->ne; e++) if (x->e[e] != GONE && al[x->e[e]][a] & RED_[l->et[e]] & (LINE | DIAG)) { BB z = btw[x->e[e]][a] & b; if (z && !(z & (z - 1))) for (int k = 0; k < l->np; k++) if (bit_[x->ps[k]] == z) shield |= 1 << k; } }
       if (l->mate) { int k = kingOf(l, x); if (k >= 0 && covered(l, x, x->e[k])) { w += 1; rep = answer(l, x); if (!rep) x->won = 1; if (settle(l, x)) did |= BURNT; goto done; } }
       if (!x->won) { int stepped = 0;
         for (int j = 0; j < l->np; j++) if (l->pk[j] == GREEN && x->ps[j] != GONE) { int by = -1, g = x->ps[j]; for (int e = 0; e < l->ne; e++) if (x->e[e] != GONE && sees(RED_[l->et[e]], x->e[e], g, b) && legal(l, x, e, g)) { if (by < 0 || WORTH[l->et[e]] < WORTH[l->et[by]]) by = e, did &= ~TWIN; else if (l->et[e] == l->et[by]) did |= TWIN; }
@@ -124,14 +124,18 @@ static int gen(const L *l, const S *s, S *out, Meta *mt) {
         for (int k = 0; k < l->nw; k++) { int e = l->we[k]; if (x->e[e] == GONE || x->ph[k] == 255) continue; int last = l->wn[k] - 1, p = (x->ph[k] + 1) % (2 * last), z = l->wq[k][p <= last ? p : 2 * last - p]; if (!(x->occ & bit_[z]) && z != x->at) x->occ = (x->occ & ~bit_[x->e[e]]) | bit_[z], x->e[e] = z, x->ph[k] = p; }
         if (settle(l, x)) did |= BURNT; }
       done:
-      if (!l->mate && who < 0) w += (h0 - (did & STAR ? 0 : hdist(l, x))) * .9; if (x->won) w = 9; if (!(x->have & 1)) x->moved = 0;
+      if (taste && who < 0) w += (h0 - (did & STAR ? 0 : hdist(l, x))) * .9; if (x->won) w = 9; if (!(x->have & 1)) x->moved = 0;
       if (pick > 1 && x->ps[pick - 2] == GONE) pick = 0; if (pick) did |= pick > 1 ? FRIENDUP : YOUUP;
-      Meta y = {who + 1, q, rep, bait, did, 0, shield};
+      Meta y = {who + 1, q, rep, bait, did, 0};
 #define SAY(v) (mt[n] = y, mt[n].w = (signed char)lrintf(fmaxf(-12, fminf(12, v)) * 10))
       if (pick) { S z = *x; for (int f = 1; f < 5; f++) { out[n] = z; if (pick > 1) out[n].pt[pick - 2] = (z.pt[pick - 2] & 0xf0) | f; else out[n].form = f, out[n].have = (z.have & ~1) | 1 << f, out[n].moved = 0; SAY(w + (pick == 1 && f == Q ? 1.5f : 0)); n++; } }
       else SAY(w), n++; } }
-  for (int t = 0; t < 6; t++) if (t != s->form && s->have >> t & 1 && !kings(l, s, t, s->at)) { out[n] = *s; out[n].form = t; Meta y = {100 + t, s->at, 0, 0, 0, 0, 0}; SAY(.2 + (l->mate ? 0 : (fmin(9, formDist(l, s, s->form)) - fmin(9, formDist(l, s, t))) * .5)); n++; }
+  for (int t = 0; t < 6; t++) if (t != s->form && s->have >> t & 1 && !kings(l, s, t, s->at)) { out[n] = *s; out[n].form = t; Meta y = {100 + t, s->at, 0, 0, 0, 0}; SAY(.2 + (!taste ? 0 : (fmin(9, formDist(l, s, s->form)) - fmin(9, formDist(l, s, t))) * .5)); n++; }
   return n; }
+
+// Friends that stand between a red piece and you or another friend, as bits.
+static int shields(const L *l, const S *x) { int out = 0; BB b = blocks(l, x); for (int j = -1; j < l->np; j++) { int a = j < 0 ? x->at : l->pk[j] == PURPLE ? GONE : x->ps[j]; if (a == GONE) continue;
+    for (int e = 0; e < l->ne; e++) if (x->e[e] != GONE && al[x->e[e]][a] & RED_[l->et[e]] & (LINE | DIAG)) { BB z = btw[x->e[e]][a] & b; if (z && !(z & (z - 1))) for (int k = 0; k < l->np; k++) if (bit_[x->ps[k]] == z) out |= 1 << k; } } return out; }
 
 // ---- Reading and writing a level as text (tools/templates.js writes the same)
 static int typ(char c) { return strchr(LET, c) - LET; }
