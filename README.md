@@ -1,5 +1,7 @@
 # Guarded Passage
 
+<img src="logo.svg" width="260" alt="The logo: a blue pawn in a golden gate, with the name in front">
+
 Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. The pace of the other worlds follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. Every section has the same twelve themes with eight levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
 
 ## Play
@@ -17,6 +19,7 @@ Each player makes a profile with a name and a piece, and has their own stars and
 | `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver |
 | `levels.js` | The levels, as data only, with their texts in English |
 | `lang.js` | Every text in Dutch and French |
+| `logo.svg`, `icon.svg`, `icon.png` | The logo on the title screen, and the picture on the browser tab and the phone’s home screen |
 | `test.js` | Checks the rules and the level data, and that all three stars can be earned in one run on every level |
 | `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, the level list, the legend, refresh, Back, keyboard, phones, languages, and old and damaged saves |
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
