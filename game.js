@@ -261,7 +261,7 @@ function draw(){
   return`<path d="M${p.map(mid).join('L')}" stroke-dasharray="1 16" opacity=".75"/>`+(to&&!s.lost?`<path d="M${X(e.at)+50+(to[1]-e.at[1])*38} ${Y(e.at)+60+(to[0]-e.at[0])*38}l${(to[1]-e.at[1])*24} ${(to[0]-e.at[0])*24}" marker-end="url(#ar2)"/>`:'')}).join('');
  const what={move:'Move to row {r}, column {c}',push:'Push the statue from row {r}, column {c}',capture:'Capture on row {r}, column {c}',rescue:'Free the piece on row {r}, column {c}'};
  // Who takes the green piece has to be clear before the move, so this shows with hidden danger tiles too.
- const mine=all.filter(m=>(m.who||null)==sel),late=m=>m.bait&&!same(m.bait.at,m.to),some=mine.some(late)&&!mine.every(late);
+ const mine=all.filter(m=>(m.who||null)==sel),late=m=>m.bait&&!same(m.bait.at,m.to),alive=mine.filter(m=>!m.watchers.length),some=alive.some(late)&&!alive.every(late); // a tile where you are captured yourself is not the answer
  const who=[...(sel?[[null,s.at,name(s.form,0,1)]]:[]),...s.pals.filter(p=>p.id!=sel&&p.left!==0).map(p=>[p.id,p.at,name(p.t,p.k,1)])],cur=sel?s.pals.find(p=>p.id==sel).at:s.at;
  $('pads').innerHTML=(team?`<g ${at(cur)}>${RING}</g>`+who.map(([id,q,n])=>`<g class="own" data-own="${id||''}" tabindex="0" role="button" aria-label="${T('Choose {piece}',{piece:n})}, ${spotName(q)}" ${at(q)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/>${RING2}</g>`).join(''):'')+all.map((m,i)=>{
   if((m.who||null)!=sel)return'';
