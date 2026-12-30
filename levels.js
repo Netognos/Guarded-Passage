@@ -5,7 +5,7 @@
 // intro: the explanation played the first time. A step with a goal waits until it is reached.
 // transform.rule: free | tiles | limited. captured: statue | remove. tips: the first whose conditions hold is shown.
 // plan: the shortest win of an Expert level, for hints: [who, row, column], or [piece] for a change.
-// parts: a theme for every eight levels. rating: how hard, measured by tools/difficulty.js (Expert: tools/expert.c).
+// parts: a theme for every eight levels. rating: how hard, measured by tools/difficulty.js (Expert: tools/forge.c).
 const WORLDS = [
 { name: "Beginner", look: 0, parts: ["First steps","Mazes","Golden stars","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
 {

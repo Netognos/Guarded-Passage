@@ -124,6 +124,9 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
  #play #wrap{grid-column:1;grid-row:1/20;width:min((100vh - 16px)*var(--a),62vw);width:min((100dvh - 16px)*var(--a),62vw);position:sticky;top:8px;justify-self:center}#play aside{display:contents}
  #play>header,#play>#levels,#play>#coach,#play aside>*{grid-column:2;grid-row:auto;margin:0 0 8px}#play header{order:0;display:block}#play header p{font-size:14px;margin-bottom:4px}.head{margin:0;width:100%}.head button{flex:1;padding:4px}#acts .row{order:1}#forms{order:2}#say{order:3;min-height:0!important;padding:8px 10px!important}#hint,#explain{order:4}#moves,#stars{order:5}#info label{order:6}#play #levels{order:7}#coach{order:1;min-height:0!important}
  #forms{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))!important;gap:6px!important}#forms svg{height:38px!important}#play button{min-height:40px}#win,#over{padding:8px;gap:6px}#win .star{width:32px}#win h2,#over h2{font-size:26px}}
+/* Levels with many helpers get small buttons. On a phone only the pictures: tapping the piece on the board works too. */
+@media(min-width:641px){#forms.many{grid-template-columns:1fr 1fr 1fr}#forms.many button{font-size:14px;padding:3px 3px 6px!important}#forms.many small{font-size:12px}#forms.many svg{height:44px!important}}
+@media(max-width:640px),(max-height:480px){#forms.many{grid-template-columns:repeat(auto-fit,minmax(42px,1fr))!important;gap:6px!important}#forms.many button,#forms.many small{font-size:0!important}#forms.many button{padding:4px 2px!important}#forms.many svg{height:42px!important}}
 /* Smartboards */
 @media(min-width:1600px) and (min-height:850px){#home{max-width:1500px}#home>:not(#art),#worlds,#players,#scores,#rules,#grown{zoom:1.3}}
 @media(min-width:2800px) and (min-height:1500px){#art{height:50vh}#art h1{font-size:9vh}#home{max-width:2800px}#home>:not(#art),#worlds,#players,#scores,#rules,#grown{zoom:2.3}

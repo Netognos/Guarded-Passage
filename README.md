@@ -23,6 +23,9 @@ Each player makes a profile with a name and a piece, and has their own stars and
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |
 | `tools/difficulty.js` | Measures how hard a level is and how much freedom it gives, by letting a careful beginner wander through it. Within a theme the eight levels get harder |
 | `tools/jobs.js` | Checks that every friend, lantern, statue and cage is needed: it switches one job off and solves the level again |
+| `tools/templates.js` | The templates for Expert, and the program that turns each one into a level |
+| `tools/forge.c`, `tools/rules.c` | The search behind it, and the rules of the game in C because it has to be fast |
+| `tools/build-expert.js` | Puts the finished Expert levels into `levels.js` |
 | `tools/make-levels.js` | Makes levels for a theme: its idea has to be needed, it aims for a difficulty, and it prefers many routes and few dead ends |
 
 ## Test
@@ -34,16 +37,37 @@ python3 tools/play-all.py
 
 The second one needs Python with Playwright and takes about half an hour. With `--quick` it skips playing every level.
 
-## How hard is an Expert level?
+## Expert levels
 
-`tools/expert.c` maps every position of a level and gives it a difficulty, D:
+An Expert level starts from a template in `tools/templates.js`: a cast of pieces, not a board. `tools/forge.c` then looks for a board where these rules hold in **every** win there is, not just in the shortest one:
 
-- **Choices**: for each step of the shortest win, log2(safe moves / moves that make progress). A step with fewer than four safe moves counts for nothing, because a person sees it at once.
-- **Order**: that sum grows by up to a factor two when neighbouring moves can't be swapped and the plan keeps going from one piece to another.
-- **Traps**: 2 points for each step where the right move looks wrong, such as walking away from the gate.
-- **Ideas**: 2 points for each kind of special piece.
+1. Every piece on your side has to move at least four times.
+2. Green pieces have to be taken as bait, lanterns have to burn, statues have to be pushed, cages have to be used and pawns have to promote.
+3. Purple has to block a red line, and never shows how often it moves.
+4. At most one red piece may be a decoy, and red never has a choice you can't predict.
 
-`node tools/make-expert.js results.json` searches for new levels with the recipes in that file and checks each one with the real rules. It needs gcc and takes a few hours for all 64.
+To check that, it maps all positions of a board and all moves between them. That map says for every position at once how often each piece has to move from there, so the best position becomes the start. Then it changes a hedge or a piece and tries again, a few hundred times a second. It cuts off shortcuts, rewards order, traps and choice, and punishes walking up and down.
+
+### How hard is a level?
+
+The number is an estimate for somebody who knows every rule and pattern, from 0 to about 10. It is an average of seven parts. The weights are how well each part ranked puzzles by the time people needed for them (Spearman's rank correlation in Jarušek and Pelánek, 2010, about Sokoban):
+
+| Part | Weight |
+|---|---|
+| Split: how often you have to switch between two groups of pieces, for the easiest way to make two equal groups | .82 |
+| Hand-overs: how often you have to change to another piece | .74 |
+| Against the grain: moves that take a piece further from where it ends up | .69 |
+| Wandering: steps of a simulated person who drifts towards the goal | .66 |
+| Length of the shortest win | .47 |
+| Trial and error: moves tried by a simulated player who likes natural moves and walks into traps | .70, our own choice |
+| Traps: tempting decisions that lose, but only show it later, and moments where only a quiet move works | .70, our own choice |
+
+Sources: P. Jarušek and R. Pelánek, [Difficulty Rating of Sokoban Puzzle](https://www.fi.muni.cz/~xpelanek/publications/stairs2010-final.pdf) (2010), and for the last two parts D. Hristova, M. Guid and I. Bratko, [Assessing the Difficulty of Chess Tactical Problems](https://scispace.com/pdf/assessing-the-difficulty-of-chess-tactical-problems-546epdscxz.pdf) (2014). Nobody has measured it for this game yet, so it ranks the levels; it doesn't predict minutes.
+
+```
+node tools/templates.js results.json          # all templates, a few hours with gcc; stop and start whenever you like
+node tools/build-expert.js results.json       # puts them in levels.js, easiest first within each theme
+```
 
 ## Add a level
 

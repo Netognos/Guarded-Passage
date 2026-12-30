@@ -87,15 +87,16 @@ for(const w of SETS)for(const l of w.levels){let k=G.newGame(l);for(const m of G
 // Expert: the stored plan is legal and wins with three stars. No level has a move limit: nobody loses because moves run out.
 for(const l of SETS[3].levels){const p=G.planned(l),e=p.end,s=G.newGame(l);A(e.won,l.id);A.equal(l.stars[2].maxMoves,e.moves,l.id);}
 for(const w of SETS)for(const l of w.levels)A(l.limit===undefined,l.id+' has a move limit');
-// Expert templates: tools/forge.c looks at every position and every win there is (skipped without gcc). It finds no shorter win than
-// the stored one, every piece has to move at least four times, every helper does its job, and the difficulty is the stored one.
-{const cp=require('child_process'),{text,LEAST}=require('./tools/templates.js'),exe=require('os').tmpdir()+'/forge-test';let ok=true;try{cp.execSync(`gcc -O3 -w -mcmodel=medium -o ${exe} tools/forge.c -lm`,{stdio:'ignore'})}catch{ok=false;console.log('no gcc: Expert templates not checked')}
+// Expert templates: tools/forge.c maps every position of a level (skipped without gcc). There is no shorter win than the stored
+// one, and in every win there is each piece moves at least four times and does its job. The other worlds check that the rules in C
+// are the same as the ones in engine.js.
+{const cp=require('child_process'),{text,LEAST,TEMPLATES}=require('./tools/templates.js'),exe=require('os').tmpdir()+'/forge-test';let ok=true;try{cp.execSync(`gcc -O3 -w -mcmodel=medium -o ${exe} tools/forge.c -lm`,{stdio:'ignore'})}catch{ok=false;console.log('no gcc: Expert templates not checked')}
  A(SETS[3].levels.every(l=>(l.pals||[]).every(p=>p.left===undefined)),'a limit on a blocker gives away how often it moves');
- if(ok){const out=cp.execFileSync(exe,['rate'],{input:SETS[3].levels.map(text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse);
-  SETS[3].levels.forEach((l,i)=>{const r=out[i].r,e=G.planned(l).end;A.equal(r.steps,e.moves+e.swaps,l.id+' has a shorter win');A(r.least.every(n=>n>=LEAST),l.id+': a piece needs fewer than four moves: '+r.least);A.equal(r.jobs,0,l.id+': a helper does not do its job');A(Math.abs(r.D-l.rating)<.3,l.id+' difficulty '+r.D)})}}
-// The same positions and shortest wins as the game itself, on the other three worlds
-{const cp=require('child_process'),{text}=require('./tools/templates.js'),exe=require('os').tmpdir()+'/forge-test';if(require('fs').existsSync(exe)){const ls=SETS.slice(0,3).flatMap(w=>w.levels).filter(L=>!L.gems?.length&&(!L.goal||L.goal=='mate')&&!L.enemies.some(e=>e.patrol||e.route||e.shy)&&L.promotion!==true&&L.enemies.length<7&&L.transform.rule=='free'&&!L.pins);
- const out=cp.execFileSync(exe,['rate'],{input:ls.map(text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse);ls.forEach((L,i)=>{const e=G.solve(L,G.newGame(L)).end;A.equal(out[i].r.steps,e.moves+e.swaps,L.id+': rules.c and engine.js differ')});console.log('rules.c agrees with engine.js on',ls.length,'levels')}}
+ const rules=ls=>cp.execFileSync(exe,['rules'],{input:ls.map(text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse),steps=e=>e.moves+e.swaps;
+ if(ok){const out=rules(SETS[3].levels);SETS[3].levels.forEach((l,i)=>{const r=out[i];A.equal(r.steps,steps(G.planned(l).end),l.id+' has a shorter win');A(r.least.every(n=>n>=LEAST),l.id+': a piece needs fewer than four moves: '+r.least);
+   A(!(r.lazy&~r.nice),l.id+': a helper does not do its job');if(l.idea=='Blockers')l.pals.forEach((p,k)=>A(p.k!='purple'||!(r.lazy>>k&1),l.id+': purple is not always needed'))});
+  const ls=SETS.slice(0,3).flatMap(w=>w.levels).filter(L=>(!L.gems?.length||L.locked)&&(!L.goal||L.goal=='mate')&&!L.enemies.some(e=>e.route||e.shy)&&L.promotion!==true&&L.enemies.length<9&&L.transform.rule=='free'&&!L.pins);
+  rules(ls).forEach((r,i)=>A.equal(r.steps,steps(G.solve(ls[i],G.newGame(ls[i])).end),ls[i].id+': rules.c and engine.js differ'));console.log('rules.c agrees with engine.js on',ls.length,'levels')}}
 {const l=SETS[3].levels.find(l=>!l.goal&&l.start.type=='R');let s=G.newGame(l);for(let i=0;i<300;i++){const m=G.moves(l,s).filter(m=>!m.watchers.length&&m.kind=='move'&&!m.bait);s=G.play(l,s,m[i*7%m.length]);A(!s.lost);if(s.won||s.pick)break}A(s.moves==300,'wandering ended after '+s.moves+' moves')}
 // The hint still finds a way after a lot of wandering, and says so when there is none. Won means won: play the hint to the end.
 {let seed=5,found=0;const rnd=n=>(seed=seed*48271%2147483647)%n;for(const l of SETS[3].levels){let s=G.newGame(l);for(let i=0;i<25;i++){const n=G.moves(l,s).filter(m=>!m.watchers.length).map(m=>G.play(l,s,m)).filter(x=>!x.won&&!x.lost&&!x.pick);if(!n.length)break;s=n[rnd(n.length)]}

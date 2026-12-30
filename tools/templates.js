@@ -13,22 +13,25 @@
 // Then it makes the board as hard as it can: see grade() and worth() there.
 const LEAST = 4;
 const TEMPLATES = {
-  pawn: ['P QR bNgN', 'P QB gBbN', 'P QRN bBgN', 'P QRB bNgNpN', 'P QNB gNbBpB', 'P QRN bNgBbP', 'P QRNB gNbBpNgP', 'P QRBN bNgBpNbB'].map(x => x + ' flags=p'),
+  pawn: ['P QR bNgN', 'P QB gBbN', 'P QRN bBgN', 'P QRB bNgNpN', 'P QNB gNbBpB', 'P QRN bNbBgP', 'P QRNB gNbBpNgP', 'P QRBN bNgBpNbB'].map(x => x + ' flags=p'),
   change: ['R QN bNgB cage=N', 'B QR gNpN cage=N', 'N QRB gNbB cage=B', 'R QBN bBgNpN cage=N', 'N QRB pNgBbN cage=R', 'B QRN bNgBpN cage=N', 'N QRBN bBgNpNgB cage=B', 'R QBNR bNgBpNbB cage=N'],
   bait: ['R QB gNgB', 'N QR gBgN', 'B QRN gNbNgN', 'R QBN gNgBgN', 'N QRB gBgNpN', 'B QRNB gNgBbNgN', 'R QBNR gNgBpNbN', 'N QRBNB gBgNbBgNpN'],
   block: ['R QB pNpB', 'N QR pBpN', 'B QRN pNbNpB', 'R QBN pBbNpN', 'N QRB pBpNgN', 'B QRNB pNpBbNgN', 'R QBNR pNpBbNpN', 'N QRBQB pBpNbBgNpN'].map(x => x + ' flags=b'),
   hunt: ['N KR gNbB', 'R KQ bNgB', 'B KRN gNbN', 'N KQB bBgN', 'R KQN pNbNgB', 'N KRB gBpNbB', 'R KQBN bNgNpBbB', 'N KQRB bBgNpNgB'],
   team: ['R QB bNbB', 'N QR bBbN', 'B QRN bNbR', 'R QBN bNbBbN', 'N QRB bBbRgN', 'B QRNB bNbBpNbN', 'R QBNR bNbBbNgN', 'N QRBNB bBbNbRpNbB'],
   mate: ['Q KR bNgN', 'R KBN bRbN', 'R KRN bNbB', 'Q KRB bBpNgN', 'R KRB bRgNbN', 'Q KQN bNgBbB', 'R KRBN bBbNgNpN', 'Q KQRN bNgNpNbB'].map(x => x + ' flags=m'),
-  mix: ['R QBN bNgNpN flags=s', 'N QRB~ bBgNpB star=2', 'R QBN bNgBpN lamp=B statue=1', 'B QRNB bRgNpNgB cage=N', 'R QBNR bNgBpNbB lamp=N star=2', 'P QRBN bNgBpNgP flags=p lamp=B', 'R QBNRB bNgNpBbBgB lamp=B statue=1', 'R QBNRBN bNbBbNgNgBpNbB lamp=B cage=N statue=1'],
+  mix: ['R QBN bNgNpN flags=s', 'N QRB~ bBgNpB star=2', 'R QBN bNgBpN lamp=B statue=1', 'B QRNB bRgNpNgB cage=N', 'R QBNR bNgBpNbB lamp=N statue=1', 'R QBNRB bNgNpBbBgB lamp=B', 'R QBNRBR bNgNpBbBgBbB lamp=N statue=1', 'R QBNRBRN bNgNpBbBgBbBbN lamp=B statue=1 cage=N'],
 };
 const parse = spec => { const [you, red, help, ...more] = spec.split(' '), o = Object.fromEntries(more.map(x => x.split('='))); return { you, red, help: help.match(/../g), ...o, flags: o.flags || '' }; };
-// The stages: a cast with a pawn, or with more than five helpers, grows helper by helper from a smaller puzzle that is already good.
-const stages = (spec, slow = 1) => { const t = parse(spec), all = t.help.length, out = [];
-  for (let n = Math.min(all, t.you === 'P' ? 2 : 5); n <= all; n++) { const last = n === all, reds = t.red.replace(/~/g, '').length, r = last ? reds : Math.min(reds, Math.max(2, n)), big = n + (t.you === 'P') + !!t.cage + !!t.lamp + !!t.star;
-    const red = [...t.red].reduce((a, c) => c === '~' ? (a.k > 0 && a.k <= r ? { ...a, s: a.s + c } : a) : { k: a.k + 1, s: a.k < r ? a.s + c : a.s }, { k: 0, s: '' }).s;
-    out.push({ secs: Math.round([0, 60, 90, 180, 330, 540, 800, 1100, 1500][Math.min(8, big)] * slow * (last ? 1 : .6)), args: [`you=${t.you}`, `red=${red}`, `help=${t.help.slice(0, n).join('')}`, ...(last ? ['cage', 'lamp', 'statue', 'star'].filter(k => t[k]).map(k => k + '=' + t[k]) : []), `flags=${t.flags}`,
-      `size=${all < 3 ? '8x8' : all < 5 ? '9x8' : all < 6 ? '10x8' : '10x9'}`, 'hedge=36', `soft=${[0, 0, 40000, 40000, 60000, 80000, 120000, 200000][n]}`, `cap=${t.you === 'P' || n > 5 ? 1200000 : 500000}`] }); }
+// The stages: a cast with a pawn, or with more than five helpers, grows one helper at a time from a smaller puzzle that is already
+// good. In the biggest ones lanterns, statues, cages and stars come one at a time too.
+const stages = (spec, slow = 1) => { const t = parse(spec), all = t.help.length, extra = ['lamp', 'statue', 'cage', 'star'].filter(k => t[k]), big = all + extra.length > 5, reds = t.red.match(/.~?/g), out = [], first = t.you === 'P' ? 2 : big ? Math.min(all, 5) : all;
+  const size = all < 3 ? '8x8' : all < 5 ? '9x8' : all < 6 ? '10x8' : '10x9';
+  const add = (n, more, last) => { const load = n + (t.you === 'P') + more.length, alone = !out.length;
+    out.push({ secs: Math.round((alone ? [0, 60, 90, 180, 330, 540, 800][Math.min(6, load)] : big ? 240 : [0, 60, 90, 180, 300, 420, 540][Math.min(6, load)]) * slow * (last || big ? 1 : .6)),
+      args: [`you=${t.you}`, `red=${reds.slice(0, last && !big ? reds.length : Math.min(reds.length, Math.max(2, n))).join('')}`, `help=${t.help.slice(0, n).join('')}`, ...more.map(k => k + '=' + t[k]), `flags=${t.flags}`, `size=${size}`, 'hedge=' + (big ? 40 : 36), `soft=${[0, 0, 40000, 40000, 60000, 80000, 120000, 200000, 300000][n]}`, `cap=${t.you === 'P' || n > 5 ? 1500000 : 500000}`] }); };
+  for (let n = first; n <= all; n++) add(n, n === all && !big ? extra : [], n === all && (!big || !extra.length));
+  if (big) extra.forEach((k, i) => add(all, extra.slice(0, i + 1), i === extra.length - 1));
   return out; };
 // A level as text for forge.
 const at = q => q.join(' '), list = (l, f) => [(l || []).length, ...(l || []).map(f)];
@@ -51,13 +54,15 @@ function check(L, steps) { let s = G.newGame(L), n = 0;
 const done = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F)) : {}, save = () => { fs.writeFileSync(F + '.new', JSON.stringify(done)); fs.renameSync(F + '.new', F); };
 const want = key => 3.6 + .35 * key.slice(-1) + (key.startsWith('mix') ? .8 : 0); // the difficulty a level aims for
 const make = (args, from) => new Promise(ok => { const p = cp.execFile(EXE, ['make', ...args, 'seed=' + Math.floor(Math.random() * 1e9), ...(from ? ['from=1'] : [])], { maxBuffer: 1e8 }, (e, out) => { try { ok(JSON.parse(out)); } catch { ok({ r: { ok: 0, crash: 1 } }); } }); p.stdin.on('error', () => {}); p.stdin.end(from ? text(from) : ''); });
-// Three rounds: the first one that works, then up to two more tries when it isn't hard enough yet. The best one stays.
+// Three rounds: the first one that works, then up to two more tries when it isn't hard enough yet. The best one stays. Smaller
+// puzzles on the way to a big one are kept as parts, so that a big cast can go on from the last one that was good.
 const todo = []; for (let round = 1; round < 4; round++) for (const [k, l] of Object.entries(TEMPLATES)) l.forEach((spec, i) => { if (only.test(k + (i + 1))) todo.push([k + (i + 1), spec, round]); });
-async function work() { for (let j; (j = todo.shift());) { const [key, spec, round] = j, old = done[key]; if (old?.spec === spec && old.L && (round <= (old.rounds || 1) || old.r.D >= want(key))) continue;
-    const list = stages(spec, slow); let from = null, last = null, fails = 0;
-    for (let i = 0; i < list.length;) { const g = list[i], o = await make([...g.args, 'secs=' + g.secs], from), r = o.r, end = i === list.length - 1; let bad = '';
-      if (r.ok) { const L = level(spec, o); bad = check(L, r.steps); if (!bad) { from = L; if (end) last = { r, L }; } }
+const TRIES = 4; // from one part, before it goes back a stage
+async function work() { for (let j; (j = todo.shift());) { const [key, spec, round] = j; if (done[key]?.spec !== spec) done[key] = { spec, rounds: 0, parts: [] }; const d = done[key]; d.parts ||= []; if (d.L && (round <= d.rounds || d.r.D >= want(key))) continue;
+    const list = stages(spec, slow); let won = false;
+    for (let go = 0; go < 6 + 3 * list.length && !won; go++) { let i = 0, from = null; for (let k = list.length - 2; k >= 0 && !from; k--) { const p = (d.parts[k] || []).filter(p => p.fails < TRIES).sort((a, b) => a.fails - b.fails || b.v - a.v)[0]; if (p) from = p, i = k + 1; }
+      const o = await make([...list[i].args, 'secs=' + list[i].secs], from?.L), r = o.r, last = i === list.length - 1; let bad = '', L; if (r.ok) { L = level(spec, o); bad = check(L, r.steps); }
       console.log(`${((Date.now() - START) / 60000).toFixed(0)}m ${key} ${i + 1}/${list.length} ${bad ? 'REJECTED ' + bad : r.ok ? 'ok ' : 'NOT'} D ${r.D} S ${r.steps} least ${r.least} jobs ${r.jobs}${r.jobs ? ' lazy ' + r.lazy.toString(2) : ''} idle ${r.idle} hand ${r.handovers} split ${r.split} again ${r.again} choice ${r.choice} chain ${r.chain} tempt ${r.tempt} traps ${r.traps} positions ${r.positions}`);
-      if (r.ok && !bad) { i++; fails = 0; } else if (++fails > 2) { fails = 0; if (!i) break; i--; if (!i) from = null; else { i = 0; from = null; } } }
-    if (last) { if (!old?.L || old.spec !== spec || last.r.v > old.r.v) done[key] = { spec, rounds: round, ...last }; else old.rounds = round; save(); } else if (round < 3) todo.push(j); } }
+      if (!r.ok || bad) { if (from) from.fails++; else if (list.length === 1 && go > 3) break; } else if (!last) (d.parts[i] ||= []).push({ L, v: r.v, D: r.D, fails: 0 }); else { won = true; if (from) from.fails++; if (!d.L || r.v > d.r.v) Object.assign(d, { r, L }); } save(); }
+    if (won || round === 3) d.rounds = round; else todo.push(j[3] ? [key, spec, 3, 1] : [key, spec, round, 1]); save(); } }
 for (let i = 0; i < (+process.env.JOBS || os.cpus().length || 2); i++) work();
