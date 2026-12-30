@@ -178,6 +178,18 @@ async def main():
               lines += want ? 1 : 0; if (want != is) bad.push([l.id, p.id, on, want, is].join(' ')) } } }); return [bad, lines] }""")
         check('dashes show who takes the bait, with and without danger tiles', not wrong[0] and wrong[1] > 100, (len(wrong[0]), wrong[0][:4], wrong[1]))
 
+        # A long game keeps its last hundred positions. After a refresh the oldest one is not the start any more, but Restart still works
+        g = await page(); await level(g, 340); await settle(g)
+        await g.evaluate("""() => { const all = WORLDS.flatMap(w => w.levels), L = all[340], d = JSON.parse(localStorage['ca-p-t1-game']); let s = d.hist[0], k = 0; const hist = [s];
+          while (hist.length < 130) { const m = moves(L, s).filter(m => !m.watchers.length && !m.bait && m.kind == 'move'); const n = play(L, s, m[(k += 7) % m.length]); if (n.won || n.lost || n.pick) continue; hist.push(s = n); }
+          localStorage['ca-p-t1-game'] = JSON.stringify({ ...d, hist: hist.slice(-100) }); }"""); await g.goto('about:blank'); await g.goto(URL + '#play'); await settle(g)
+        for _ in range(120):
+            if not await g.is_enabled('#undo'): break
+            await g.click('#undo')
+        kept = await g.inner_text('#moves'); ok = await g.is_enabled('#restart')
+        if ok: await g.click('#restart')
+        check('Restart works after a long game and a refresh', ok and kept != 'Your moves: 0' and await g.inner_text('#moves') == 'Your moves: 0' and not await g.is_enabled('#restart'), (kept, ok))
+
         # Danger tiles that are switched off stay off after a refresh, and tapping the number of the level you are in changes nothing
         g = await page(); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-p-t1-seen-' + l.id, '1'))"); e = await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => l.enemies.length && !l.pals?.length && !l.goal)")
         await level(g, e); await settle(g); await g.uncheck('#zones'); await hint(g); await follow(g); before = await g.inner_text('#moves'); await g.reload(); await settle(g)
