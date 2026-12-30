@@ -196,7 +196,22 @@ async def main():
             await g.click('#retry')
         check('captured three times offers help', seen)
 
+        # The first star is gone after being captured, also when you undo it or refresh, and after a hint. Restart gives a new chance
+        FIND = "WORLDS.flatMap(w => w.levels).findIndex(l => !l.intro && !l.pals?.length && !l.goal && l.start.type == 'R' && moves(l, newGame(l)).some(m => m.watchers.length))"
+        async def caught(g, i):
+            to = await g.evaluate("i => { const L = WORLDS.flatMap(w => w.levels)[i]; return moves(L, newGame(L)).find(m => m.watchers.length).to + '' }", i)
+            await g.locator(f'.dest[data-to="{to}"] .pad').click(force=True); await g.wait_for_selector('#over:not([hidden])'); await g.wait_for_timeout(600); await g.click('#back')
+        async def reload(g, i): await caught(g, i); await g.reload()
+        async def asked(g, i): await hint(g)
+        async def again(g, i): await hint(g); await follow(g); await g.click('#restart')
+        for name, do, want in (('without help', None, True), ('after being captured', caught, False), ('after being captured and a refresh', reload, False), ('after a hint', asked, False), ('after a hint and Restart', again, True)):
+            g = await page(); i = await g.evaluate(FIND); await level(g, i); await settle(g); await g.uncheck('#zones')
+            if do: await do(g, i); await settle(g)
+            await solo(g, i, True); got = 'clean' in await g.evaluate("i => localStorage['ca-p-t1-stars-' + WORLDS.flatMap(w => w.levels)[i].id]", i)
+            check(f'first star {name}: ' + ('yes' if want else 'no'), got == want)
+
         # Keyboard
+        g = await page()
         await level(g, 13); await settle(g); await g.focus('.dest'); await g.keyboard.press('Enter'); await g.wait_for_timeout(600)
         check('keyboard focus stays on the board', await g.evaluate("document.activeElement.classList.contains('dest')"))
         await g.click('#torules'); check('focus follows the view', await g.evaluate("document.activeElement.innerText") == 'Rules', await g.evaluate("document.activeElement.outerHTML.slice(0, 80)"))
@@ -249,8 +264,8 @@ async def main():
         await g.click('#toworlds'); check('back to the first player with her stars', await g.evaluate("document.querySelectorAll('.lvls .star[style]').length") == rows[0][2])
         await g.click('#wback'); await g.click('#who'); await g.locator('#plist .ed').first.click(); await join(g, 'Mila', 3)
         check('rename keeps the stars', 'Mila' in await g.inner_text('#plist') and f'{rows[0][2]} stars' in await g.inner_text('#plist'))
-        await g.locator('#plist .ed').first.click(); await g.dblclick('#pgone'); still = await g.is_visible('#pname'); await g.wait_for_timeout(800); await g.click('#pgone')
-        check('remove asks first, also after a double tap, then forgets everything', still and await g.locator('#plist .ed').count() == 1 and not await g.evaluate("Object.keys(localStorage).some(k => k.includes('first-light'))"))
+        gone = await g.locator('#plist .ed').first.get_attribute('data-e'); await g.locator('#plist .ed').first.click(); await g.dblclick('#pgone'); still = await g.is_visible('#pname'); await g.wait_for_timeout(800); await g.click('#pgone')
+        check('remove asks first, also after a double tap, then forgets everything', still and await g.locator('#plist .ed').count() == 1 and not await g.evaluate("id => Object.keys(localStorage).some(k => k.startsWith('ca-p-' + id + '-'))", gone))
 
         # Phones: board and piece buttons on one screen, nothing wider than the screen
         for w, h, lang in ((360, 740, 'en'), (360, 740, 'nl'), (360, 740, 'fr'), (390, 844, 'nl')):

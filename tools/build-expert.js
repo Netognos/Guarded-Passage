@@ -37,6 +37,10 @@ const out = NAMES.flatMap((names, k) => {
   return list.map((f, i) => { const L = { ...f.L }, m = G.planned(L).end.moves, more = Math.ceil(f.r.steps / 9);
     return { ...L, id: slug(got[i]), name: got[i], idea: THEME, rating: +f.r.D.toFixed(2), clue: CLUE(L), tips: [{ when: {}, text: TIP(L) }], stars: [CLEAN, { id: 'special', text: text(m + more), maxMoves: m + more }, { id: 'moves', text: text(m), maxMoves: m }] }; });
 }).sort((a, b) => a.rating - b.rating);
+// The stars of players are kept by a level's id. So an empty or half list is refused, and another board under an old name gets an id of its own.
+if (out.length < X.levels.length && !process.argv.includes('--fewer')) throw Error(`only ${out.length} levels: that would throw away ${X.levels.length - out.length}. Add --fewer if that is what you want`);
+const board = l => J([l.map, l.start, l.enemies, l.pals, l.exit]), known = new Map(X.levels.map(l => [l.id, board(l)]));
+for (const l of out) { const id = l.id; for (let k = 2; known.has(l.id) && known.get(l.id) !== board(l); k++) l.id = id + '-' + k; }
 const rows = v => `[\n${v.map(e => '    ' + J(e)).join(',\n')}]`, ROWS = ['map', 'enemies', 'pals', 'stars', 'tips', 'intro'];
 const KEYS = ['id', 'name', 'idea', 'rating', 'map', 'start', 'available', 'cages', 'pals', 'lamps', 'statues', 'gems', 'locked', 'enemies', 'exit', 'transform', 'captured', 'pushers', 'promotion', 'goal', 'stars', 'plan', 'clue', 'tips'];
 const block = L => { for (const p of L.pals) delete p.left; return '{\n' + KEYS.filter(k => L[k] !== undefined).map(k => `  ${k}: ${ROWS.includes(k) ? rows(L[k]) : J(L[k])}`).join(',\n') + '\n}'; };

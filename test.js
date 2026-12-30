@@ -52,6 +52,18 @@ s=go(D,s,undefined,'2,6');A.equal(s.enemies[0].at[0],1);A(!G.covered(D,s,s.enemi
 [D,s]=F({enemies:[{t:'K',at:[3,3],hunt:true}],start:{type:'R',at:[0,0]}});s=go(D,s,undefined,'3,0');A(s.enemies[0].at[0]!=3); // attacked, so he steps away
 [D,s]=F({enemies:[{t:'R',at:[0,0],patrol:[[0,0],[0,1],[0,2]]}],start:{type:'N',at:[7,7]}});
 A(G.soon(D,s).some(q=>q+''=='5,1')&&!G.watched(D,s).some(q=>q+''=='5,1'));                                                // the column he sees next
+// Stars: exactly the number of moves still counts, and the first star is lost by looking at the danger tiles
+{const X={stars:[{id:'moves',maxMoves:3},{id:'clean',blind:true}]},won=n=>({won:true,moves:n,gems:[],captures:0,swaps:0,pushes:0,baits:0,slides:0,checks:0});
+A.equal(G.earned(X,won(3),{}).join(),'moves');A.equal(G.earned(X,won(4),{blind:true}).join(),'clean')}
+[D,s]=F({goal:'mate',enemies:[{t:'K',at:[0,0]}],start:{type:'R',at:[1,1]}});s={...s,have:['R','K']};A(!G.canTransform(D,s,'K')&&G.canTransform(D,{...s,at:[4,4]},'K'),'two kings can stand next to each other');
+[D,s]=F({pals:[{k:'green',t:'P',at:[4,4]}],enemies:[{t:'N',at:[3,3]}],start:{type:'R',at:[7,7]}});A(!G.moves(D,s).some(m=>m.who&&m.kind=='capture'),'a green pawn captures');
+[D,s]=F({enemies:[{t:'B',at:[3,3],patrol:[[3,3],[3,4]]}],start:{type:'R',at:[5,4]}});A.equal(go(D,s,undefined,'3,4').enemies[0].at+'','3,3','a guard walks onto you');
+[D,s]=F({statues:[{t:'P',at:[0,2]}],exit:[0,3],start:{type:'R',at:[0,0]}});A(!G.moves(D,s).some(m=>m.kind=='push'),'a statue is pushed onto the gate');
+[D,s]=F({goal:'mate',enemies:[{t:'K',at:[3,3]}],start:{type:'R',at:[5,0]}});A.equal(go(D,s,undefined,'3,0').enemies[0].at+'','2,3','the king takes the first safe tile, clockwise from the top');
+[D,s]=F({pals:[{k:'green',t:'R',at:[0,4]}],enemies:[{t:'R',at:[0,0],patrol:[[0,0],[1,0]]}],start:{type:'N',at:[7,7]}});s=go(D,s,undefined,'5,6');A(s.baits==1&&!s.enemies[0].patrol,'a guard that took bait goes on walking');
+// A hint also works for somebody who is on the plan but has not picked up a single key yet
+for(const l of require('./levels.js')[3].levels.filter(l=>l.gems)){const P=G.planned(l);for(const i of P.along.keys()){const from={...P.along[i],gems:G.newGame(l).gems},w=G.bestWay(l,from);if(!w)continue;
+ let k=from;for(const m of w.path)k=m.form?G.transform(l,k,m.form):G.play(l,k,G.moves(l,k).find(x=>x.who===m.who&&x.to+''==m.to+''));A(k.won,'hint without keys in '+l.id+' at '+i)}}
 [D,s]=F({goal:'king',enemies:[{t:'K',at:[0,0],route:[[0,0],[0,1],[0,2]]}],start:{type:'N',at:[7,7]}});A(G.soon(D,s).some(q=>q+''=='1,2'));
 // A pawn that promotes on the open gate has won, and so has a change of piece that is checkmate. Red answers a check by a change too.
 [D,s]=F({promotion:'choose',start:{type:'P',at:[1,2]},available:['P'],exit:[0,2]});s=go(D,{...s,pawnMoved:true},undefined,'0,2');A(s.pick&&!s.won);A(G.transform(D,s,'N').won);
@@ -92,6 +104,10 @@ A(SETS[3].levels[0].rating>Math.max(...OPEN.map(l=>l.rating)),'the easiest Exper
 {const stone=SETS.flatMap(w=>w.levels).filter(l=>l.captured=='statue'&&l.enemies.length);for(const l of stone){A(!/\bred (?!king|ones)/i.test(JSON.stringify([l.name,l.clue,l.tips,l.stars,l.intro||''])),l.id+' says red, but its pieces are orange');if(l.plan)continue;
  const way=c=>{const L={...l,captured:c},r=G.bestWay(L,G.newGame(L));return r?r.end.moves+'/'+r.path.length:''};A(way('statue')!=way('gone'),l.id+': statues change nothing here, so let captured pieces disappear')}
  for(const l of SETS.flatMap(w=>w.levels))if(l.captured!='statue')A(!/\borange\b/i.test(JSON.stringify([l.name,l.clue,l.tips,l.stars,l.intro||''])),l.id+' says orange, but its pieces are red');console.log(' ',stone.length,'levels with orange pieces')}
+// The boards and the limits of the stars are the ones we checked by hand. After changing a level on purpose:   node test.js --boards
+{const fs=require('fs'),file=__dirname+'/tools/boards.json',print=l=>require('crypto').createHash('sha1').update(JSON.stringify([l.map,l.start,l.exit,l.goal,l.enemies,l.pals,l.cages,l.lamps,l.statues,l.gems,l.locked,l.captured,l.promotion,l.pins,l.stars.map(({text,...x})=>x)])).digest('hex').slice(0,10);
+ const now=Object.fromEntries(SETS.flatMap(w=>w.levels).map(l=>[l.id,print(l)]));if(process.argv.includes('--boards'))fs.writeFileSync(file,JSON.stringify(now,null,1)+'\n');
+ const old=JSON.parse(fs.readFileSync(file));for(const id in{...old,...now})A.equal(now[id],old[id],'the board or a star of '+id+' has changed')}
 // Whatever is new is explained in the first level that has it, and explanations are at the start of a theme
 {const all=SETS.flatMap(w=>w.levels),pal=k=>l=>l.pals?.some(p=>p.k==k),NEW={cages:l=>l.cages?.length,green:pal('green'),purple:pal('purple'),blue:pal('blue'),lanterns:l=>l.lamps?.length,'golden keys':l=>l.locked,'orange pieces':l=>l.captured=='statue'&&l.enemies.length,hunter:l=>l.enemies.some(e=>e.hunt),'walking pieces':l=>l.enemies.some(e=>e.patrol),'running king':l=>l.goal=='king',checkmate:l=>l.goal=='mate','capture them all':l=>l.goal=='clear','choosing a promotion':l=>l.promotion=='choose'};
  for(const k in NEW){const l=all.find(NEW[k]);A(l.intro,k+': new in '+l.id+' but not explained there')}
@@ -148,6 +164,10 @@ for(const k in TEXT){const part=s=>(s.match(/\{\w+\}|#/g)||[]).sort().join(' ');
  A(!/ [:;!?»]|« /.test(TEXT[k][1]),'French needs a no-break space there: '+TEXT[k][1])}
 // The policy line in index.html only allows our own files, so nothing in the page may count on scripts inside it
 {const h=require('fs').readFileSync(__dirname+'/index.html','utf8');A(/Content-Security-Policy" content="default-src 'none'; script-src 'self';/.test(h),'the policy line is gone');A(!/<script(?![^>]* src=)|<[^>]+ on[a-z]+=/.test(h),'a script inside index.html would not run')}
+// A translation that is the same as the English text is a mistake, except for these. And Dutch and French are not the wrong way round
+{const same=['Start','Home','Levels','Partner','{world}, level {n}','Tempo','Beginner','Privacy','Expert','Capture {piece}.','Promotion','{n} transformation','{n} transformations','{n} capture','{n} captures','Statues','Statue'];
+for(const k in TEXT)if(!same.includes(k))A(!TEXT[k].includes(k),'not translated: '+k);
+const words=(i,w)=>Object.values(TEXT).filter(t=>w.test(t[i])).length;A(words(0,/\b(het|een|je)\b/)>200&&words(1,/\b(le|la|une?|tu)\b/)>200&&words(1,/\b(het|een)\b/)<3,'Dutch and French are the wrong way round')}
 // Every sentence in game.js goes through T(), and there is nothing in it that older iPads can't read
 {const fs=require('fs'),g=fs.readFileSync(__dirname+'/game.js','utf8');for(const m of g.matchAll(/'((?:[^'\\\n]|\\.)*)'/g))if(/^[A-Z“{][a-z’“{].*[a-z}]/.test(m[1])&&/ /.test(m[1])&&!m[1].includes('<')&&m[1]!='Guarded Passage')A(TEXT[m[1].replace(/\d+/g,'#')],'never translated: '+m[1]);
  for(const f of['game.js','engine.js','lang.js','levels.js'])A(!/\(\?<[=!]|\.at\(-?\d|\.findLast|replaceAll\(|structuredClone/.test(fs.readFileSync(__dirname+'/'+f,'utf8')),f+': needs a newer Safari than 14')}
