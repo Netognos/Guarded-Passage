@@ -60,7 +60,7 @@ A new lantern or statue comes with its own lock: first a red piece that leaves n
 
 ### How hard is a level?
 
-The number is an estimate for somebody who knows every rule and pattern, from 0 to about 10. The hardest level outside Expert gets 2.6 and the easiest Expert level EASIEST. It is an average of seven parts. The weights are how well each part ranked puzzles by the time people needed for them (Spearman's rank correlation in Jarušek and Pelánek, 2010, about Sokoban):
+The number is an estimate for somebody who knows every rule and pattern, from 0 to about 10. The hardest level outside Expert gets 2.6 and the easiest Expert level 4.8. It is an average of seven parts. The weights are how well each part ranked puzzles by the time people needed for them (Spearman's rank correlation in Jarušek and Pelánek, 2010, about Sokoban):
 
 | Part | Weight |
 |---|---|
