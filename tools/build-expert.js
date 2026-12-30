@@ -1,0 +1,38 @@
+// Puts the results of tools/templates.js into levels.js as the Expert world: orders each theme from easier to harder, and adds
+// the stars and the plan for hints.   node tools/build-expert.js <results.json> [--partial: keep the old level where there is no new one yet]
+const fs = require('fs'), G = require('../engine.js'), { TEMPLATES } = require('./templates.js'), FILE = __dirname + '/../levels.js';
+const W = require(FILE), X = W[3], J = JSON.stringify, found = JSON.parse(fs.readFileSync(process.argv[2]));
+const PART = process.argv.includes('--partial'), text = n => `Finish in ${n} moves or fewer`, CLEAN = X.levels[0].stars[0], KEEP = { pawn: 'Walk straight, capture diagonally. At the top you choose a new piece.' };
+// Texts that differ from the ones in the other worlds, because there are more helpers here.
+const TIP = { team: 'Blue pieces are heroes too. Each turn you move one piece.', mix: 'Every piece on your side has a job. Make a plan before you move.' };
+const CLUE = { team: 'Which blue piece has to clear the way first? Keep all of them off the danger tiles.' }, PAWN = 'A helper’s pawn becomes a new piece at the top too. Which one do you need there?';
+const slug = n => 'e-' + n.toLowerCase().normalize('NFD').replace(/[^a-z0-9 -]/g, '').trim().replace(/ +/g, '-');
+// The names, roughly from easy to hard. Some only fit a level that has what they talk about.
+const NAMES = {
+  pawn: ['One Road Up', 'The Horse at the Top', 'Think Before You Climb', 'Not a Queen This Time', 'A Costly Crown', 'The Narrow Ladder', 'The Pawn’s Master Plan', 'The Smallest Hero'],
+  change: ['The Right Moment', 'No Step to Waste', 'Two Minds', 'The Quick Costume', 'Now or Never', 'The Queen’s Net', 'The Third Face', 'The Perfect Switch'],
+  bait: ['The Poisoned Gift', 'A Small Price', 'The Hungry Crown', 'Who Bites First?', 'The Double Trick', 'First One, Then the Other', 'The Great Sacrifice', 'Two Horses for a Gate'],
+  block: ['Purple in Between', 'The Last Door', 'The Exact Tile', 'Two Bolts', 'Shut and Run', 'The Blind Tower', 'Three Lines Closed', 'The Queen’s Screen'],
+  hunt: ['One Step Ahead', 'The Trapdoor', 'He Follows Your Shadow', 'The Cold Trail', 'Bait for a King’s Guard', 'Between King and Queen', 'Close It Behind You', 'The Final Chase'],
+  team: ['The Quiet Partner', 'Two Plans, One Gate', 'After You', 'Shoulder to Shoulder', 'The Master Team', 'Three Friends, One Way', 'Nobody Left Behind', 'The Whole Garden Helps'],
+  mate: ['The Narrow Net', 'No Escape', 'Step by Step', 'The King’s Last Tile', 'The Silent Move', 'Queen Against Queen', 'One Perfect Plan', 'The Masterpiece'],
+  mix: ['Open and Close', 'The Purple Eclipse', 'The Secret Order', 'The Last Lantern', 'One After Another', 'The Borrowed Horse', 'Light the Bait', 'The Grand Puzzle'],
+};
+const red = (L, t) => L.enemies.some(e => e.t === t), team = (L, k, t) => L.pals.filter(p => p.k === k && (!t || p.t === t)).length, first = L => L.plan.find(m => m.length === 1)?.[0], friendPawn = L => L.pals.some(p => p.t === 'P');
+const FITS = { 'The Horse at the Top': L => !friendPawn(L) && first(L) === 'N', 'Not a Queen This Time': L => !friendPawn(L) && first(L) !== 'Q', 'A Costly Crown': friendPawn, 'The Queen’s Net': L => red(L, 'Q'), 'The Third Face': L => L.cages.length > 1,
+  'The Hungry Crown': L => red(L, 'Q'), 'Two Horses for a Gate': L => team(L, 'green', 'N') > 1, 'Two Bolts': L => team(L, 'purple') === 2, 'The Blind Tower': L => red(L, 'R'), 'Three Lines Closed': L => team(L, 'purple') > 2, 'The Queen’s Screen': L => red(L, 'Q'),
+  'Bait for a King’s Guard': L => team(L, 'green') > 0, 'Between King and Queen': L => red(L, 'Q'), 'Three Friends, One Way': L => L.pals.length > 2, 'Queen Against Queen': L => L.start.type === 'Q' && red(L, 'Q'),
+  'The Purple Eclipse': L => L.lamps && team(L, 'purple') > 0, 'The Last Lantern': L => L.lamps, 'Light the Bait': L => L.lamps && team(L, 'green') > 0, 'The Borrowed Horse': L => L.cages?.some(c => c.t === 'N'), 'The Grand Puzzle': (L, i) => i === 7 };
+const allot = (names, list) => { let best = null, least = 1e9; const go = (i, left, cost, got) => { if (cost >= least) return; if (i === list.length) { least = cost; best = got; return; } for (const n of left) go(i + 1, left.filter(x => x !== n), cost + Math.abs(names.indexOf(n) - i) + (FITS[n] && !FITS[n](list[i].L, i) ? 100 : 0), [...got, n]); };
+  go(0, names, 0, []); best.forEach((n, i) => { if (FITS[n] && !FITS[n](list[i].L, i)) console.log('this name does not fit:', n); }); return best; };
+const out = Object.keys(TEMPLATES).flatMap((t, k) => {
+  const old = X.levels.slice(k * 8, k * 8 + 8), idea = X.parts[k];
+  const list = TEMPLATES[t].map((spec, i) => { const f = found[t + (i + 1)]; if (!f?.L && !PART) throw Error('no good level yet for ' + t + (i + 1)); return f?.L && f; }).filter(Boolean).sort((a, b) => a.r.D - b.r.D), names = allot(NAMES[t].slice(0, list.length), list);
+  return old.map((was, i) => { const f = list[i]; if (!f) return was; const L = { ...f.L }, m = G.planned(L).end.moves, more = Math.ceil(f.r.steps / 9); for (const p of L.pals) delete p.left;
+    return { ...L, id: slug(names[i]), name: names[i], idea, rating: +f.r.D.toFixed(2), clue: CLUE[t] || old[0].clue, tips: TIP[t] || (t === 'pawn' && friendPawn(L)) ? [{ when: {}, text: TIP[t] || PAWN }] : KEEP[t] ? [{ when: {}, text: KEEP[t] }] : old[0].tips, stars: [CLEAN, { id: 'special', text: text(m + more), maxMoves: m + more }, { id: 'moves', text: text(m), maxMoves: m }] }; });
+});
+const rows = v => `[\n${v.map(e => '    ' + J(e)).join(',\n')}]`, ROWS = ['map', 'enemies', 'pals', 'stars', 'tips', 'intro'];
+const KEYS = ['id', 'name', 'idea', 'rating', 'map', 'start', 'available', 'cages', 'pals', 'lamps', 'statues', 'gems', 'locked', 'enemies', 'exit', 'transform', 'captured', 'pushers', 'promotion', 'goal', 'stars', 'plan', 'clue', 'tips'];
+const block = L => '{\n' + KEYS.filter(k => L[k] !== undefined).map(k => `  ${k}: ${ROWS.includes(k) ? rows(L[k]) : J(L[k])}`).join(',\n') + '\n}';
+const src = fs.readFileSync(FILE, 'utf8'), at = src.indexOf('levels: [', src.indexOf(`{ name: ${J(X.name)}`)) + 9, end = src.lastIndexOf('\n]}');
+fs.writeFileSync(FILE, src.slice(0, at) + '\n' + out.map(block).join(',\n') + src.slice(end));

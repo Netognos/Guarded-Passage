@@ -3,6 +3,7 @@ players do by accident. Needs Python with playwright (pip install playwright, pl
 
     python3 tools/play-all.py            everything, about ten minutes
     python3 tools/play-all.py --quick    without playing every level
+    python3 tools/play-all.py --world=4  only the levels of one world
 """
 import asyncio, functools, http.server, pathlib, sys, threading
 from playwright.async_api import async_playwright
@@ -21,6 +22,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{server.server_port}/index.html'
 failed = []
 QUICK = '--quick' in sys.argv  # skips playing every level
+WORLD = next((int(a[8:]) for a in sys.argv if a.startswith('--world=')), 0)  # --world=4 plays only the levels of the fourth world
 
 def check(name, ok, info=''):
     print('ok  ' if ok else 'FAIL', name, info if not ok else '')
@@ -82,10 +84,11 @@ async def main():
             return await g.inner_text('#wintext')
         g = await page()
         n = await g.evaluate("WORLDS.flatMap(w => w.levels).length")
-        await level(g, 0)
+        first = await g.evaluate("w => WORLDS.slice(0, w).reduce((a, w) => a + w.levels.length, 0)", max(0, WORLD - 1)); last = await g.evaluate("w => WORLDS.slice(0, w).reduce((a, w) => a + w.levels.length, 0)", WORLD or 99)
+        await level(g, first)
         explained, short = 0, []
-        for i in ([] if QUICK else range(n)):
-            if i: await g.click('#next')
+        for i in ([] if QUICK else range(first, last)):
+            if i > first: await g.click('#next')
             await settle(g)
             if await g.is_visible('#coach'): explained += 1
             await g.evaluate("document.querySelector('#zones').checked || document.querySelector('#zones').click()")
@@ -96,26 +99,26 @@ async def main():
                 else: await follow(g)
             if not await g.evaluate(PLAYING): await g.click('#again')
             elif await g.is_enabled('#restart'): await g.click('#restart')
-            await g.uncheck('#zones')
+            if await g.is_visible('label[for=zones]'): await g.uncheck('#zones')
             await g.click('#restart') if await g.is_enabled('#restart') else await level(g, i)
             await settle(g)
             if await g.is_visible('#cskip'): await g.click('#cskip'); await level(g, i); await settle(g)
             try: text = await solo(g, i)
             except Exception as e: text = 'not won: ' + str(e)[:90]; await level(g, i)
             if 'All three' not in text: short.append(f'{i + 1}: {text}')
-        if not QUICK: check(f'{n} levels, three stars in one go, {explained} explanations', not short, short)
+        if not QUICK: check(f'{last - first} levels, three stars in one go, {explained} explanations', not short, short)
 
         # The hints alone lead to a win too
         bad = []
-        for i in ([] if QUICK else range(3, n, 9)):
+        for i in ([] if QUICK else range(first + 3, last, 9)):
             await level(g, i); await settle(g)
-            for _ in range(60):
+            for _ in range(120):
                 if not await g.evaluate(PLAYING): break
                 await hint(g); await follow(g)
             if not await g.is_visible('#win'): bad.append(i + 1)
         if not QUICK: check('hints lead to a win', not bad, bad)
         stars = await g.evaluate("Object.keys(localStorage).filter(k => k.startsWith('ca-p-t1-stars-')).reduce((n, k) => n + JSON.parse(localStorage[k]).filter(x => x != 'done').length, 0)")
-        if not QUICK: check('all stars saved', stars == n * 3, stars)
+        if not QUICK: check('all stars saved', stars == (last - first) * 3, stars)
 
         # Refresh and the Back button
         g = await page(); await level(g, 13); await settle(g)
@@ -269,7 +272,7 @@ async def main():
             m = await g.evaluate("(() => { const d = document.querySelector('#legend'), b = d.getBoundingClientRect(); return [d.open, b.left >= 0 && b.right <= innerWidth + 1 && b.top >= 0 && b.bottom <= innerHeight + 1, d.scrollWidth <= d.clientWidth + 1, document.querySelectorAll('#lines li').length, document.querySelector('#lclose').offsetHeight] })()")
             await g.click('#lclose'); shut = not await g.is_visible('#legend'); await g.click('#tolegend'); await g.keyboard.press('Escape'); shut = shut and not await g.is_visible('#legend')
             await g.click('#tolegend'); await g.mouse.click(w / 2, 4); check(f'legend {w}x{h} {lang}', m[0] and m[1] and m[2] and m[3] > 12 and m[4] >= 44 and shut and not await g.is_visible('#legend'), (m, shut))
-        g = await page(); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), has = { Green: l => l.pals?.some(p => p.k == 'green'), Purple: l => l.pals?.some(p => p.k == 'purple'), Second: l => l.pals?.some(p => p.k == 'blue'), Cage: l => l.cages?.length, Lantern: l => l.lamps?.length, Golden: l => l.gems?.length,
+        g = await page(); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), has = { Green: l => l.pals?.some(p => p.k == 'green'), Purple: l => l.pals?.some(p => p.k == 'purple'), Second: l => l.pals?.filter(p => p.k == 'blue').length == 1, Heroes: l => l.pals?.filter(p => p.k == 'blue').length > 1, Cage: l => l.cages?.length, Lantern: l => l.lamps?.length, Golden: l => l.gems?.length,
             'Gate:': l => !l.goal && !l.locked, 'Barred': l => !l.goal && l.locked, Tower: l => l.goal == 'king', Striped: l => l.enemies.length, Number: l => l.pals?.some(p => p.left !== undefined), Dotted: l => l.enemies.some(e => e.patrol || e.route), 'Gold ring': l => l.pals?.length, 'Red king: follows': l => l.enemies.some(e => e.hunt), 'Red with': l => l.enemies.some(e => e.shy), 'Blue tile': () => 1, 'You:': () => 1 };
           WORLDS.flatMap(w => w.levels).forEach((l, i) => { location.hash = 'worlds'; document.querySelector('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click(); q('#tolegend').click(); const t = [...document.querySelectorAll('#lines li span')].map(x => x.innerText); q('#lclose').click();
             for (const k in has) if (t.some(x => x.startsWith(k)) != !!has[k](l)) bad.push(l.id + ' ' + k) }); return bad }""")
