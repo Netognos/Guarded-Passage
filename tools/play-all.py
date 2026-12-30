@@ -72,7 +72,7 @@ async def main():
         # Every level: its explanation if it has one, then a win for three stars by hand, with the watched tiles hidden
         async def solo(g, i, on=False):  # on: go on from where the player is now
             path = await g.evaluate("""([i, on]) => { const L = WORLDS.flatMap(w => w.levels)[i]; let s = on ? JSON.parse(localStorage['ca-p-t1-game']).hist.at(-1) : newGame(L); return bestWay(L, s).path.map(m => {
-                const now = s.form; s = m.kind == 'transform' ? transform(s, m.form) : play(L, s, moves(L, s).find(x => x.who === m.who && x.to + '' == m.to + ''));
+                const now = s.form; s = m.kind == 'transform' ? transform(L, s, m.form) : play(L, s, moves(L, s).find(x => x.who === m.who && x.to + '' == m.to + ''));
                 return { form: m.form, to: m.to + '', who: m.who || '', now, team: L.pals?.length > 0 }; }); }""", [i, on])
             for m in path:
                 await settle(g)

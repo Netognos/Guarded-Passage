@@ -42,8 +42,8 @@ s=go(D,s,undefined,'5,3');A(!s.lost&&s.enemies[0].at+''!='3,3');                
 [D,s]=F({gems:[[7,3]],locked:true,start:{type:'R',at:[7,0]},exit:[0,0]});
 A(!go(D,s,undefined,'0,0').won);A.equal(go(D,s,undefined,'7,5').gems.length,1);s=go(D,s,undefined,'7,3');A(!s.gems.length);s=go(D,s,undefined,'0,3');A(go(D,s,undefined,'0,0').won);
 [D,s]=F({promotion:'choose',start:{type:'P',at:[1,2]},available:['P']});s={...s,pawnMoved:true};s=go(D,s,undefined,'0,2');
-A(s.pick&&!G.moves(D,s).length&&['Q','R','B','N'].every(t=>G.canTransform(D,s,t))&&!G.canTransform(D,s,'K'));s=G.transform(s,'N');A(!s.pick&&s.form=='N'&&!s.have.includes('P')&&s.swaps==0);
-[D,s]=F({promotion:'choose',pals:[{k:'purple',t:'P',at:[1,2]},{k:'green',t:'P',at:[1,6]}],enemies:[{t:'R',at:[0,7]}]});{const z=go(D,s,'p0','0,2');A(z.pick=='p0'&&!G.moves(D,z).length);const k=G.transform(z,'N');
+A(s.pick&&!G.moves(D,s).length&&['Q','R','B','N'].every(t=>G.canTransform(D,s,t))&&!G.canTransform(D,s,'K'));s=G.transform(D,s,'N');A(!s.pick&&s.form=='N'&&!s.have.includes('P')&&s.swaps==0);
+[D,s]=F({promotion:'choose',pals:[{k:'purple',t:'P',at:[1,2]},{k:'green',t:'P',at:[1,6]}],enemies:[{t:'R',at:[0,7]}]});{const z=go(D,s,'p0','0,2');A(z.pick=='p0'&&!G.moves(D,z).length);const k=G.transform(D,z,'N');
  A(!k.pick&&k.pals[0].t=='N'&&k.form=='R'&&k.swaps==0&&G.moves(D,k).some(m=>m.who=='p0'&&m.to+''=='2,1'));                      // a friend's pawn becomes the piece you choose
  const b=go(D,s,'p1','0,6');A(!b.pick&&b.baits==1&&b.pals.length==1);}                                                      // unless red takes it as bait
 [D,s]=F({goal:'clear',captured:'gone',enemies:[{t:'N',at:[0,0]}],start:{type:'R',at:[5,0]}});A(go(D,s,undefined,'0,0').won);
@@ -53,6 +53,15 @@ s=go(D,s,undefined,'2,6');A.equal(s.enemies[0].at[0],1);A(!G.covered(D,s,s.enemi
 [D,s]=F({enemies:[{t:'R',at:[0,0],patrol:[[0,0],[0,1],[0,2]]}],start:{type:'N',at:[7,7]}});
 A(G.soon(D,s).some(q=>q+''=='5,1')&&!G.watched(D,s).some(q=>q+''=='5,1'));                                                // the column he sees next
 [D,s]=F({goal:'king',enemies:[{t:'K',at:[0,0],route:[[0,0],[0,1],[0,2]]}],start:{type:'N',at:[7,7]}});A(G.soon(D,s).some(q=>q+''=='1,2'));
+// A pawn that promotes on the open gate has won, and so has a change of piece that is checkmate. Red answers a check by a change too.
+[D,s]=F({promotion:'choose',start:{type:'P',at:[1,2]},available:['P'],exit:[0,2]});s=go(D,{...s,pawnMoved:true},undefined,'0,2');A(s.pick&&!s.won);A(G.transform(D,s,'N').won);
+[D,s]=F({promotion:'choose',start:{type:'P',at:[1,2]},available:['P'],exit:[0,2],gems:[[5,5]],locked:true});s=go(D,{...s,pawnMoved:true},undefined,'0,2');A(!G.transform(D,s,'N').won);
+[D,s]=F({goal:'mate',pals:[{k:'blue',t:'R',at:[1,0]}],enemies:[{t:'K',at:[0,7]}],start:{type:'N',at:[0,1]},available:['N','R']});A(G.transform(D,s,'R').won&&!s.won);
+[D,s]=F({goal:'mate',enemies:[{t:'K',at:[0,7]}],start:{type:'N',at:[0,1]},available:['N','R']});s=G.transform(D,s,'R');A(!s.won&&s.enemies[0].at[0]==1&&s.checks==1&&s.moves==0);
+// The red king is never captured in a checkmate level, also when a walking piece uncovers him on your turn
+[D,s]=F({goal:'mate',enemies:[{t:'K',at:[0,7]}],start:{type:'R',at:[0,1]}});A(!G.moves(D,s).some(m=>m.kind=='capture'));
+// Captured on the top row: no new piece to choose any more
+[D,s]=F({promotion:'choose',enemies:[{t:'R',at:[0,7]}],start:{type:'P',at:[1,2]},available:['P']});s=go(D,{...s,pawnMoved:true},undefined,'0,2');A(s.lost&&!s.pick&&!G.canTransform(D,s,'Q'));
 // sees() must always agree with sight(), on random boards
 let seed=7;const rnd=n=>(seed=seed*48271%2147483647)%n;
 for(let k=0;k<4000;k++){const map=Array.from({length:6},()=>Array.from({length:6},()=>rnd(4)?'.':'#').join('')),D={map},p={t:'PRNBQK'[rnd(6)],at:[rnd(6),rnd(6)]},
@@ -66,7 +75,7 @@ for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+
  // The second star has to be missable, or it means nothing: going back and forth a few times (until walking red pieces are back in place too) costs it
  const x=L.stars[1],k=Object.keys(x).find(k=>/^(max|min)/.test(k));
  if(L.plan){const D=L;{const key=G.keyOf(D),still=z=>key({...z,enemies:z.enemies.filter(e=>!e.patrol)});let p=s,hit=false;const steps=[...G.planned(D).path];for(let i=0;i<steps.length&&!hit;i++){let q=p;for(let r=0;r<12&&!hit;r++){const b=G.nexts(D,q).flatMap(([,n])=>n.moves>q.moves&&!n.won?G.nexts(D,n).map(x=>x[1]).filter(z=>still(z)==still(q)&&z.moves>q.moves+1):[])[0];if(!b)break;q=b;if(key(q)!=key(p))continue;const w=G.bestWay(D,q);hit=!!w&&w.end.moves>x.maxMoves}
-  const m=steps[i];p=m.form?G.transform(p,m.form):G.play(D,p,G.moves(D,p).find(y=>y.who===m.who&&y.to+''==m.to+''))}
+  const m=steps[i];p=m.form?G.transform(D,p,m.form):G.play(D,p,G.moves(D,p).find(y=>y.who===m.who&&y.to+''==m.to+''))}
  for(let i=0,seed=5;i<60&&!hit;i++){const rnd=n=>(seed=seed*48271%2147483647)%n;let q=s;for(let j=1+rnd(3);j--;){const n=G.nexts(D,q);if(n.length)q=n[rnd(n.length)][1]}const r=!q.won&&G.bestWay(D,q);hit=!!r&&r.end.moves>x.maxMoves}
  A(hit,'second star always earned in '+L.id)}}
  else if(k){const f=k.slice(3).toLowerCase(),v=x[k],up=k.startsWith('max');A(L.goal!='king'||L.enemies.some(e=>e.route));A(G.solve(L,s,undefined,n=>n.won&&(up?n[f]>v:n[f]<v),{extra:n=>'|'+Math.min(n[f],v+1),cap:200000}),'second star always earned in '+L.id)}}
@@ -90,7 +99,7 @@ const jobs=require('./tools/jobs.js');for(const w of SETS)for(const l of w.level
 for(const w of SETS)for(const l of w.levels){let k=G.newGame(l);for(const m of G.bestWay(l,k).path){const x=!m.form&&G.moves(l,k).find(y=>y.who===m.who&&y.to+''==m.to+'');if(x){const n=G.apply(l,k,x);
   if(!n.won&&G.checked(l,n))A(G.replies(l,n).length<2,l.id+': more than one reply to a check');if(x.bait){const c=G.attackers(l,n,x.bait.at).map(e=>e.t);A.equal(new Set(c).size,c.length,l.id+': equal pieces want the same bait')}
   // the hunter goes where the arrow pointed, waits, or runs from an attack
-  const h=k.enemies.find(e=>e.hunt),to=h&&G.nextOf(l,k,h),z=G.play(l,k,x),e=h&&z.enemies.find(e=>e.id==h.id);if(e&&!z.lost&&!z.won&&!(z.last&&z.last.to+''==e.at)&&!G.covered(l,n,h.at))A(e.at+''==h.at||e.at+''==to,l.id+': the arrow was wrong');k=z}else k=G.transform(k,m.form)}}
+  const h=k.enemies.find(e=>e.hunt),to=h&&G.nextOf(l,k,h),z=G.play(l,k,x),e=h&&z.enemies.find(e=>e.id==h.id);if(e&&!z.lost&&!z.won&&!(z.last&&z.last.to+''==e.at)&&!G.covered(l,n,h.at))A(e.at+''==h.at||e.at+''==to,l.id+': the arrow was wrong');k=z}else k=G.transform(l,k,m.form)}}
 // Expert: the stored plan is legal and wins with three stars. No level has a move limit: nobody loses because moves run out.
 for(const l of SETS[3].levels){const p=G.planned(l),e=p.end,s=G.newGame(l);A(e.won,l.id);A.equal(l.stars[2].maxMoves,e.moves,l.id);}
 for(const w of SETS)for(const l of w.levels)A(l.limit===undefined,l.id+' has a move limit');
@@ -111,9 +120,9 @@ for(const w of SETS)for(const l of w.levels)A(l.limit===undefined,l.id+' has a m
 {const l=SETS[3].levels.find(l=>!l.goal&&l.start.type=='R');let s=G.newGame(l);for(let i=0;i<300;i++){const m=G.moves(l,s).filter(m=>!m.watchers.length&&m.kind=='move'&&!m.bait);s=G.play(l,s,m[i*7%m.length]);A(!s.lost);if(s.won||s.pick)break}A(s.moves==300,'wandering ended after '+s.moves+' moves')}
 // The hint still finds a way after some wandering, and says so when there is none. Won means won: play the hint to the end.
 {let seed=5,found=0;const rnd=n=>(seed=seed*48271%2147483647)%n;for(const l of SETS[3].levels){let s=G.newGame(l);for(let i=0;i<6;i++){const n=G.moves(l,s).filter(m=>!m.watchers.length).map(m=>G.play(l,s,m)).filter(x=>!x.won&&!x.lost&&!x.pick);if(!n.length)break;s=n[rnd(n.length)]}
- const w=G.bestWay(l,s);if(w){found++;for(const m of w.path)s=m.form?G.transform(s,m.form):G.play(l,s,G.moves(l,s).find(x=>x.who===m.who&&x.to+''==m.to+''));A(s.won&&!s.lost,'hint fails in '+l.id)}}A(found>24,'hints found only '+found)}
+ const w=G.bestWay(l,s);if(w){found++;for(const m of w.path)s=m.form?G.transform(l,s,m.form):G.play(l,s,G.moves(l,s).find(x=>x.who===m.who&&x.to+''==m.to+''));A(s.won&&!s.lost,'hint fails in '+l.id)}}A(found>24,'hints found only '+found)}
 // Kings never stand next to each other in a checkmate level
-for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l);for(const y of(l.plan?G.bestWay(l,x):G.solve(l,x)).path){x=y.form?G.transform(x,y.form):G.play(l,x,G.moves(l,x).find(m=>(m.who||0)==(y.who||0)&&m.to+''==y.to+''));const k=x.enemies.find(e=>e.t=='K'),near=q=>k&&Math.max(Math.abs(q[0]-k.at[0]),Math.abs(q[1]-k.at[1]))<2;A(!(x.form=='K'&&near(x.at))&&!x.pals.some(p=>p.t=='K'&&near(p.at)),l.id+': kings side by side')}}
+for(const w of SETS)for(const l of w.levels)if(l.goal=='mate'){let x=G.newGame(l);for(const y of(l.plan?G.bestWay(l,x):G.solve(l,x)).path){x=y.form?G.transform(l,x,y.form):G.play(l,x,G.moves(l,x).find(m=>(m.who||0)==(y.who||0)&&m.to+''==y.to+''));const k=x.enemies.find(e=>e.t=='K'),near=q=>k&&Math.max(Math.abs(q[0]-k.at[0]),Math.abs(q[1]-k.at[1]))<2;A(!(x.form=='K'&&near(x.at))&&!x.pals.some(p=>p.t=='K'&&near(p.at)),l.id+': kings side by side')}}
 // Tower Climber needs a knight: no other promotion wins
 {const L=SETS[1].levels.find(l=>l.id=='tower-climber'),win=f=>G.solve(L,G.newGame(L),(m,n,p)=>!p.pick||m.form===f);A(win('N'));for(const f of'QRB')A(!win(f),'Tower Climber can be won with '+f)}
 {const seen=new Map;for(const l of SETS.flatMap(w=>w.levels)){const k=l.map.join()+l.start.at+l.exit;A(!seen.has(k),l.id+' is the same board as '+seen.get(k));seen.set(k,l.id)}}
@@ -122,7 +131,7 @@ const routes=[];
 for(const w of SETS)for(const l of w.levels){const c=l.stars[0],red=l.enemies.length>0;A(c.solo&&!!c.blind===red&&c.text===(red?'No hints, hidden danger tiles, never captured':'No hints'),l.id+': first star')}
 for(const L of W.levels){const s=G.newGame(L);const t0=Date.now(),r=G.bestWay(L,s);console.log('  '+L.name,r.end.moves+' moves',G.earned(L,r.end,{blind:true,solo:true}).length+' stars',Date.now()-t0+'ms');
  A.equal(G.earned(L,r.end,{blind:true,solo:true}).length,3,L.name);
- let k=s;for(const m of r.path)k=m.kind=='transform'?(A(G.canTransform(L,k,m.form)),G.transform(k,m.form)):G.play(L,k,G.moves(L,k).find(x=>x.who===m.who&&x.to+''==m.to+''));A(k.won&&!k.lost);
+ let k=s;for(const m of r.path)k=m.kind=='transform'?(A(G.canTransform(L,k,m.form)),G.transform(L,k,m.form)):G.play(L,k,G.moves(L,k).find(x=>x.who===m.who&&x.to+''==m.to+''));A(k.won&&!k.lost);
  routes.push(r.path.length)}
 console.log('all three stars reachable in one run on',routes.length,'levels');
 // Translations: every text in both languages, nothing left over

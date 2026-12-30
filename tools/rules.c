@@ -96,10 +96,11 @@ static int gen(const L *l, const S *s, S *out, Meta *mt) {
 #define KIND(q) (bd[q] & 0xf0)
 #define OPEN(q) ((q) != GONE && !(l->wall & bit_[q]))
 #define MINE(q) (KIND(q) == PAL || KIND(q) == LAMP || (who >= 0 && (q) == s->at))
-#define MAY(q) (!kings(l, s, t, q) && (who < 0 || ((q) != l->exit && KIND(q) != CAGE && (fights || KIND(q) != FOE))))
+#define HIM(q) (l->mate && KIND(q) == FOE && l->et[bd[q] & 15] == K) /* he is checkmated, never captured */
+#define MAY(q) (!kings(l, s, t, q) && !HIM(q) && (who < 0 || ((q) != l->exit && KIND(q) != CAGE && (fights || KIND(q) != FOE))))
 #define ADD(q, z) (to[m] = q, push[m++] = z)
     if (t == P) { int a = nb[0][from], b; if (OPEN(a) && KIND(a) != FOE && KIND(a) != STAT && !MINE(a) && MAY(a)) { ADD(a, GONE); if (!(who < 0 ? s->moved : s->pt[who] & 8) && !bd[a] && (b = nb[0][a], OPEN(b)) && !bd[b] && !MINE(b) && MAY(b)) ADD(b, GONE); }
-      if (fights) for (int d = 4; d < 6; d++) { int q = nb[d][from]; if (OPEN(q) && KIND(q) == FOE) ADD(q, GONE); } }
+      if (fights) for (int d = 4; d < 6; d++) { int q = nb[d][from]; if (OPEN(q) && KIND(q) == FOE && !HIM(q)) ADD(q, GONE); } }
     else if (t == N || t == K) { for (int i = 0; i < 8; i++) { int q = t == N ? kn[i][from] : nb[i][from]; if (OPEN(q) && !MINE(q) && KIND(q) != STAT && MAY(q)) ADD(q, GONE); } }
     else for (int i = t == B ? 4 : 0; i < (t == R ? 4 : 8); i++) for (int q = nb[i][from]; OPEN(q) && !MINE(q); q = nb[i][q]) {
       if (KIND(q) == STAT) { int z = nb[i][q]; if (fights && t != B && OPEN(z) && !bd[z] && z != l->exit && z != s->at) ADD(q, z); break; } if (MAY(q)) ADD(q, GONE); if (bd[q]) break; }
@@ -128,9 +129,9 @@ static int gen(const L *l, const S *s, S *out, Meta *mt) {
       if (pick > 1 && x->ps[pick - 2] == GONE) pick = 0; if (pick) did |= pick > 1 ? FRIENDUP : YOUUP;
       Meta y = {who + 1, q, rep, bait, did, 0};
 #define SAY(v) (mt[n] = y, mt[n].w = (signed char)lrintf(fmaxf(-12, fminf(12, v)) * 10))
-      if (pick) { S z = *x; for (int f = 1; f < 5; f++) { out[n] = z; if (pick > 1) out[n].pt[pick - 2] = (z.pt[pick - 2] & 0xf0) | f; else out[n].form = f, out[n].have = (z.have & ~1) | 1 << f, out[n].moved = 0; SAY(w + (pick == 1 && f == Q ? 1.5f : 0)); n++; } }
+      if (pick) { S z = *x; for (int f = 1; f < 5; f++) { out[n] = z; if (pick > 1) out[n].pt[pick - 2] = (z.pt[pick - 2] & 0xf0) | f; else out[n].form = f, out[n].have = (z.have & ~1) | 1 << f, out[n].moved = 0, out[n].won = !l->mate && l->run < 0 && !l->clear && done_(l, &out[n]); SAY(w + (pick == 1 && f == Q ? 1.5f : 0)); n++; } }
       else SAY(w), n++; } }
-  for (int t = 0; t < 6; t++) if (t != s->form && s->have >> t & 1 && !kings(l, s, t, s->at)) { out[n] = *s; out[n].form = t; Meta y = {100 + t, s->at, 0, 0, 0, 0}; SAY(.2 + (!taste ? 0 : (fmin(9, formDist(l, s, s->form)) - fmin(9, formDist(l, s, t))) * .5)); n++; }
+  for (int t = 0; t < 6; t++) if (t != s->form && s->have >> t & 1 && !kings(l, s, t, s->at)) { out[n] = *s; out[n].form = t; Meta y = {100 + t, s->at, 0, 0, 0, 0}; if (l->mate) { int k = kingOf(l, &out[n]); if (k >= 0 && covered(l, &out[n], out[n].e[k])) { y.rep = answer(l, &out[n]); if (!y.rep) out[n].won = 1; if (settle(l, &out[n])) y.did |= BURNT; } } SAY(.2 + (!taste ? 0 : (fmin(9, formDist(l, s, s->form)) - fmin(9, formDist(l, s, t))) * .5)); n++; }
   return n; }
 
 // Friends that stand between a red piece and you or another friend, as bits.

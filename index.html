@@ -40,7 +40,7 @@ header p{margin:0;color:var(--soft)}
 #wrap{position:relative}
 #board{display:block;width:100%;border-radius:20px;background:#0f3b30;touch-action:manipulation;user-select:none}
 .pc{transition:transform .32s cubic-bezier(.3,.8,.4,1)}
-.own{cursor:pointer;outline:none}.own:hover ellipse,.own:focus-visible ellipse{fill:#fff;fill-opacity:.5}.dest{cursor:pointer;outline:none}.dest:not(.no):hover .pad{fill-opacity:.95}.dest:focus-visible .pad{stroke:#0b3229;stroke-width:7}
+.own{cursor:pointer;outline:none}.own:hover ellipse,.own:focus-visible ellipse{fill:#fff;fill-opacity:.5}.nogate{cursor:not-allowed;outline:none}.nogate:focus-visible rect{stroke:#0b3229;stroke-width:7}.dest{cursor:pointer;outline:none}.dest:not(.no):hover .pad{fill-opacity:.95}.dest:focus-visible .pad{stroke:#0b3229;stroke-width:7}
 .no{cursor:not-allowed}
 .bob{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
 .beam{animation:beam .9s ease-out forwards}@keyframes beam{70%{opacity:1}to{opacity:0}}
@@ -56,12 +56,13 @@ aside{display:grid;gap:14px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 li{display:grid;grid-template-columns:24px 1fr;gap:8px;line-height:1.35;font-size:15px}
 .star{width:24px;fill:none;stroke:var(--soft);stroke-width:2}.got .star{fill:var(--gold);stroke:var(--gold)}
-#win,#over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:20px;background:#0b3229e8;border-radius:20px}#over{background:#5e130ce8}
-#win[hidden],#over[hidden]{display:none}#win h2,#over h2{font:400 clamp(30px,6vw,46px)/1.1 "Berkshire Swash",Georgia,serif;margin:0}
+#win,#over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:auto;text-align:center;gap:10px;padding:20px;background:#0b3229e8;border-radius:20px}#over{background:#5e130ce8}
+#win[hidden],#over[hidden]{display:none}#win>:first-child,#over>:first-child{margin-top:auto}#win>:last-child,#over>:last-child{margin-bottom:auto}#win h2,#over h2{font:400 clamp(30px,6vw,46px)/1.1 "Berkshire Swash",Georgia,serif;margin:0}
 #win .star{width:52px}#win p,#over p{margin:0;max-width:34ch}#win button,#over button{background:var(--gold);color:#2b2000}
 label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:var(--gold)}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding:12px}aside{display:contents}#forms{order:1}#say{order:2;min-height:0}#acts .row{order:3}#hint{order:4}#explain{order:5}#moves,#stars{order:6}#info label{order:7}#forms{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}#forms button{padding:4px 4px 8px;font-size:15px}#forms svg{height:46px}header p{font-size:15px}}
 [hidden]{display:none!important}
+#old,#home>#nosave{max-width:none;margin:0 auto 14px;padding:12px 16px;border-radius:12px;background:#ffd9d2;color:#6b130c;font-size:17px;text-align:center}#nosave[hidden]{display:none!important}
 #home,#worlds,#players,#scores,#rules,#grown{max-width:1080px;margin:auto;padding:0 16px 40px}
 #art{position:relative;margin:0 calc(50% - 50vw);background:#ffe0a0;overflow:hidden}#art{height:clamp(270px,calc(100vh - 330px),560px)}#art svg{position:absolute;left:50%;height:100%;aspect-ratio:1200/520;transform:translateX(-50%);overflow:visible}
 #art h1{position:absolute;top:2%;height:60%;z-index:1;left:0;right:0;text-align:center}#art h1 img{height:100%;width:auto}
@@ -118,7 +119,7 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .row button{padding:8px 4px}@media(min-width:900px) and (max-width:1200px){.row button{font-size:13.5px}.row{gap:6px}}#coach button{flex:0 0 auto}#coach #cnext{flex:1 0 auto}
 /* Phones: the board comes first, then Undo; the list of levels goes to the bottom. */
-@media(max-width:350px){.head button{font-size:14px}}@media(max-width:640px){#play h1{position:absolute;opacity:0;pointer-events:none}#play #wrap{width:max(88%,min(100%,(100vh - 330px)*var(--a)));justify-self:center}.head{margin:0}#play header{gap:4px}#acts .row{order:1!important}#forms{order:2!important}#say,#hint,#explain{order:3!important}#levels{order:9}#levels button{min-height:44px}.picking #forms{order:1!important}.picking #say{order:0!important}}
+@media(max-width:350px){.head button{font-size:14px}#langs button{padding:8px 4px;font-size:15px}}@media(max-width:380px){#pick{grid-template-columns:repeat(3,minmax(0,1fr))}#over p{font-size:14px;line-height:1.3}#win,#over{padding:8px;gap:7px}#over h2{font-size:26px}}@media(max-width:640px){#play h1{position:absolute;opacity:0;pointer-events:none}#play #wrap{width:max(88%,min(100%,(100vh - 330px)*var(--a)));justify-self:center}.head{margin:0}#play header{gap:4px}#acts .row{order:1!important}#forms{order:2!important}#say,#hint,#explain{order:3!important}#levels{order:9}#levels button{min-height:44px}.picking #forms{order:1!important}.picking #say{order:0!important}}
 /* A phone held sideways: the board on the left at full height, everything else next to it. */
 @media(min-width:560px) and (max-height:480px){main{grid-template-columns:auto minmax(190px,1fr);grid-template-rows:none;justify-content:stretch;gap:0 12px;padding:8px}#play h1{position:absolute;opacity:0;pointer-events:none}
  #play #wrap{grid-column:1;grid-row:1/20;width:min((100vh - 16px)*var(--a),62vw);width:min((100dvh - 16px)*var(--a),62vw);position:sticky;top:8px;justify-self:center}#play aside{display:contents}
@@ -126,9 +127,9 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
  #forms{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))!important;gap:6px!important}#forms svg{height:38px!important}#play button{min-height:40px}#win,#over{padding:8px;gap:6px}#win .star{width:32px}#win h2,#over h2{font-size:26px}}
 /* Levels with many helpers get small buttons. On a phone only the pictures: tapping the piece on the board works too. */
 @media(min-width:641px){#forms.many{grid-template-columns:1fr 1fr 1fr}#forms.many button{font-size:14px;padding:3px 3px 6px!important}#forms.many small{font-size:12px}#forms.many svg{height:44px!important}}
-@media(max-width:640px),(max-height:480px){#forms.many{grid-template-columns:repeat(auto-fit,minmax(42px,1fr))!important;gap:6px!important}#forms.many button,#forms.many small{font-size:0!important}#forms.many button{padding:4px 2px!important}#forms.many svg{height:42px!important}}
+@media(max-width:640px),(max-height:480px){#forms.many{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))!important;gap:6px!important}#forms.many button,#forms.many small{font-size:0!important}#forms.many button{padding:4px 2px!important}#forms.many svg{height:42px!important}}
 /* Smartboards */
-@media(max-height:480px){#art{height:200px}#home>p{display:none}}
+@media(max-height:480px){#art{height:200px}#home>p:not(#nosave){display:none}}
 @media(min-width:1600px) and (min-height:850px){#art{height:clamp(300px,calc(100vh - 440px),640px)}#home{max-width:1500px}#home>:not(#art),#worlds,#players,#scores,#rules,#grown{zoom:1.3}}
 @media(min-width:2800px) and (min-height:1500px){#art{height:50vh}#home{max-width:2800px}#home>:not(#art),#worlds,#players,#scores,#rules,#grown{zoom:2.3}
  main{--head:180px;--side:760px;gap:20px 40px}#play header{zoom:2.2}#levels,#info,#acts,#coach,#win>*,#over>*{zoom:2.3}}
@@ -143,6 +144,7 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="home">
 <div id="art"><h1 tabindex="-1"><img src="logo.svg" alt="Guarded Passage" width="420" height="418"></h1></div>
 <p>You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out without being captured.</p>
+<p id="nosave" hidden>This browser saves nothing. Players and stars disappear when you close the page.</p>
 <button id="who" hidden></button>
 <div class="go"><button id="start" class="gold">Start</button><button id="toworlds">Worlds</button></div>
 <div class="more"><button id="toscores">Scoreboard</button><button id="learn">Rules</button><button id="togrown">Chess concepts used in the game</button></div>
@@ -161,7 +163,7 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <header><h1 tabindex="-1">Guarded Passage</h1><p id="where"></p><div class="head"><button id="tohome">Home</button><button id="toworlds2">Worlds</button><button id="torules">Rules</button><button id="tolegend">Legend</button></div></header>
 <nav id="levels" aria-label="Levels"></nav>
 <section id="coach" aria-live="polite" hidden></section>
-<p id="seen" class="sr"></p>
+<p id="seen" class="sr"></p><p id="news" class="sr" aria-live="polite"></p>
 <div id="wrap"><svg id="board" viewBox="-14 -30 828 846" role="group" aria-label="Game board"></svg>
 <div id="win" hidden><h2 id="winhead">You made it through!</h2><div id="winstars"></div><p id="wintext"></p><div class="acts"><button id="next">Next level</button><button id="again">Play again</button></div></div>
 <div id="over" role="alert" hidden><h2>Caught!</h2><p id="overtext"></p><div class="acts"><button id="retry">Try again</button><button id="back">Take back that move</button><button id="help">Show me a move</button></div></div></div>
@@ -179,5 +181,6 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 </aside>
 </main>
 <dialog id="legend" aria-labelledby="lname"><div class="bar"><h2 class="t" id="lname">Legend</h2><button id="lclose" class="gold">Close</button></div><ul id="lines"></ul></dialog>
-<script src="lang.js?v=20261230-2"></script><script src="levels.js?v=20261230-2"></script><script src="engine.js?v=20261230-2"></script>
+<noscript><p id="old">This game needs JavaScript.<br>Dit spel heeft JavaScript nodig.<br>Ce jeu a besoin de JavaScript.</p></noscript>
+<script src="old.js?v=20261230-2"></script><script src="lang.js?v=20261230-2"></script><script src="levels.js?v=20261230-2"></script><script src="engine.js?v=20261230-2"></script>
 <script src="game.js?v=20261230-2"></script></body></html>

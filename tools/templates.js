@@ -97,7 +97,7 @@ const level = (spec, o) => { const t = parse(spec), L = { ...o.L }; for (const k
   return { ...L, available: [t.you], transform: { rule: 'free' }, captured: t.flags.includes('s') ? 'statue' : 'gone', pushers: ['R', 'Q'], ...(t.flags.includes('p') || o.L.pals.some(p => p.t === 'P') ? { promotion: 'choose' } : {}), ...(t.flags.includes('m') ? { goal: 'mate' } : {}), stars: [], plan: o.plan }; };
 // Play the plan with the game's own rules.
 function check(L, steps) { let s = G.newGame(L), n = 0;
-  for (const m of L.plan) { if (m.length === 1) { const pick = s.pick; if (!G.canTransform(L, s, m[0])) return 'no change to ' + m[0]; s = G.transform(s, m[0]); n += !pick; continue; }
+  for (const m of L.plan) { if (m.length === 1) { const pick = s.pick; if (!G.canTransform(L, s, m[0])) return 'no change to ' + m[0]; s = G.transform(L, s, m[0]); n += !pick; continue; }
     const x = G.moves(L, s).find(y => (y.who ? +y.who.slice(1) + 1 : 0) === m[0] && y.to[0] === m[1] && y.to[1] === m[2]); if (!x || x.watchers.length) return 'move ' + m; s = G.play(L, s, x); n++; }
   return !s.won ? 'no win' : n !== steps ? 'length ' + n : ''; }
 const forge = (args, L) => new Promise(ok => { const p = cp.execFile(EXE, [...args, 'seed=' + Math.floor(Math.random() * 1e9)], { maxBuffer: 1e8 }, (e, out) => { try { ok(JSON.parse(out)); } catch { ok({ r: { ok: 0, crash: 1 } }); } }); p.stdin.on('error', () => {}); p.stdin.end(L ? text(L) : ''); });

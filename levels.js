@@ -7,7 +7,7 @@
 // plan: the shortest win of an Expert level, for hints: [who, row, column], or [piece] for a change.
 // parts: the themes, eight levels each; Expert is one theme of 64. rating: how hard, from tools/rank.js (Expert: tools/forge.c).
 const WORLDS = [
-{ name: "Beginner", look: 0, parts: ["First steps","Mazes","Golden stars","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
+{ name: "Beginner", look: 0, parts: ["First steps","Mazes","Golden keys","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
 {
   id: "hello-rook",
   name: "Hello, Rook!",
@@ -228,7 +228,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Take two steps, capture the red knight and walk to the top row. Then slide the queen down to the gate.",
+  clue: "Take two steps, capture the red knight and walk to the top row. Then the queen goes down, down to the left, and right to the gate.",
   tips: [
     {"when":{},"text":"The pawn walks up. At the top it becomes a queen."}],
   intro: [
@@ -514,8 +514,8 @@ const WORLDS = [
 },
 {
   id: "three-little-stars",
-  name: "Three Little Stars",
-  idea: "Golden stars",
+  name: "Three Little Keys",
+  idea: "Golden keys",
   rating: 0.37,
   map: [
     "..#.#..",
@@ -539,18 +539,18 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}],
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}],
   intro: [
-    {"t":"Golden stars","x":"The gate has bars. It opens when you have all the golden stars.","lit":["gems","goal"]},
-    {"t":"Stop on a star","x":"Land on a star to pick it up. Sliding over it is not enough.","lit":["gems"]},
+    {"t":"Golden keys","x":"The gate is locked. It opens when you have all the golden keys. The number shows how many you still need.","lit":["gems","goal"]},
+    {"t":"Stop on a key","x":"Land on a key to pick it up. Sliding over it is not enough.","lit":["gems"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
   id: "diagonal-stars",
-  name: "Diagonal Stars",
-  idea: "Golden stars",
+  name: "Diagonal Keys",
+  idea: "Golden keys",
   rating: 0.4,
   map: [
     ".#.##.#",
@@ -574,14 +574,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "star-street",
-  name: "Star Street",
-  idea: "Golden stars",
+  name: "Key Street",
+  idea: "Golden keys",
   rating: 0.47,
   map: [
     ".......",
@@ -605,14 +605,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "star-jumper",
-  name: "Star Jumper",
-  idea: "Golden stars",
+  name: "Key Jumper",
+  idea: "Golden keys",
   rating: 0.56,
   map: [
     "...###.",
@@ -636,14 +636,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "twinkle-twinkle",
-  name: "Twinkle, Twinkle",
-  idea: "Golden stars",
+  name: "Jingle, Jangle",
+  idea: "Golden keys",
   rating: 0.56,
   map: [
     "..##.#.",
@@ -667,14 +667,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "shiny-treasures",
   name: "Shiny Treasures",
-  idea: "Golden stars",
+  idea: "Golden keys",
   rating: 0.59,
   map: [
     ".......",
@@ -698,14 +698,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "the-star-queen",
-  name: "The Star Queen",
-  idea: "Golden stars",
+  name: "The Queen of Keys",
+  idea: "Golden keys",
   rating: 0.6,
   map: [
     "..##...",
@@ -729,14 +729,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "four-little-hops",
   name: "Four Little Hops",
-  idea: "Golden stars",
+  idea: "Golden keys",
   rating: 0.69,
   map: [
     "#......",
@@ -760,9 +760,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "the-first-bite",
@@ -1038,7 +1038,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}],
   intro: [
@@ -1074,7 +1074,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -1106,7 +1106,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -1138,7 +1138,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -1170,7 +1170,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -1203,7 +1203,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -1268,7 +1268,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -1544,6 +1544,7 @@ const WORLDS = [
   intro: [
     {"t":"Green is bait","x":"You move the green piece too. It can’t capture, but red always takes it when it can.","lit":["green"]},
     {"t":"Lure the guard away","x":"When red takes the bait, it leaves its place. Then the way is free.","lit":["foes","goal"]},
+    {"t":"You have the key","x":"Only the piece with the key can go through the gate. That is you.","lit":["me","goal"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -2177,7 +2178,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "He never steps onto a tile you attack. Use your jumps and the hedges to keep him away.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -2236,7 +2237,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "He never steps onto a tile you attack. Use your jumps and the hedges to keep him away.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
@@ -2268,10 +2269,10 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}],
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}],
   intro: [
-    {"t":"Two heroes","x":"The second blue piece is your partner. It can capture too. Tap it to move it.","lit":["blue"]},
-    {"t":"Keep both safe","x":"If red captures one of them, you lose. Only the piece you started with can go through the gate.","lit":["me","goal"]},
+    {"t":"Your partner","x":"The second blue piece helps you. It can capture too. Tap it to move it.","lit":["blue"]},
+    {"t":"Keep both safe","x":"If red captures one of them, you lose. Only the piece with the key can go through the gate: that is you.","lit":["me","goal"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -2302,7 +2303,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "help-from-a-horse",
@@ -2332,7 +2333,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "twin-towers-in-the-garden",
@@ -2362,7 +2363,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "hand-in-hand",
@@ -2392,7 +2393,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "you-go-i-follow",
@@ -2422,7 +2423,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "a-little-teamwork",
@@ -2452,7 +2453,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "two-by-two",
@@ -2482,7 +2483,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "stop-king",
@@ -2957,7 +2958,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+    {"when":{},"text":"Attack the king so that he has no safe tile left. A king steps one tile in any direction."}]
 },
 {
   id: "queen-and-knight",
@@ -3248,7 +3249,7 @@ const WORLDS = [
     {"when":{},"text":"A red piece that takes bait on a glowing tile walks straight into the light."}]
 }
 ]},
-{ name: "Intermediate", look: 1, parts: ["Mazes","Golden stars","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
+{ name: "Intermediate", look: 1, parts: ["Mazes","Golden keys","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
 {
   id: "the-queens-detour",
   name: "The Queen’s Detour",
@@ -3510,8 +3511,8 @@ const WORLDS = [
 },
 {
   id: "stars-in-the-hedges",
-  name: "Stars in the Hedges",
-  idea: "Golden stars",
+  name: "Keys in the Hedges",
+  idea: "Golden keys",
   rating: 0.57,
   map: [
     "........",
@@ -3536,14 +3537,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "star-shopping",
-  name: "Star Shopping",
-  idea: "Golden stars",
+  name: "The Key Hunt",
+  idea: "Golden keys",
   rating: 0.59,
   map: [
     ".#######",
@@ -3568,14 +3569,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "the-star-path",
-  name: "The Star Path",
-  idea: "Golden stars",
+  name: "The Key Path",
+  idea: "Golden keys",
   rating: 0.61,
   map: [
     "..#.##..",
@@ -3600,14 +3601,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "a-handful-of-stars",
-  name: "A Handful of Stars",
-  idea: "Golden stars",
+  name: "A Handful of Keys",
+  idea: "Golden keys",
   rating: 0.82,
   map: [
     "#....#..",
@@ -3632,14 +3633,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "a-crown-of-stars",
-  name: "A Crown of Stars",
-  idea: "Golden stars",
+  name: "A Bunch of Keys",
+  idea: "Golden keys",
   rating: 0.83,
   map: [
     "..#...##",
@@ -3665,14 +3666,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "the-royal-collection",
   name: "The Royal Collection",
-  idea: "Golden stars",
+  idea: "Golden keys",
   rating: 1.04,
   map: [
     ".#....#.",
@@ -3698,14 +3699,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "five-jumps-for-five",
-  name: "Five Jumps for Five",
-  idea: "Golden stars",
+  name: "Five Keys for a Knight",
+  idea: "Golden keys",
   rating: 1.16,
   map: [
     "#......",
@@ -3729,14 +3730,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":1},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "the-star-round",
-  name: "The Star Round",
-  idea: "Golden stars",
+  name: "The Key Round",
+  idea: "Golden keys",
   rating: 1.22,
   map: [
     ".#..#..#",
@@ -3761,9 +3762,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 20 moves or fewer","maxMoves":20},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "up-the-stairs",
@@ -3864,6 +3865,39 @@ const WORLDS = [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
 },
 {
+  id: "which-way-up",
+  name: "Which Way Up?",
+  idea: "Pawn adventures",
+  rating: 0.73,
+  map: [
+    "......",
+    ".#..#.",
+    "#.....",
+    "#.....",
+    ".#....",
+    "..#...",
+    "......",
+    "..#.#."],
+  start: {"type":"P","at":[7,1]},
+  available: ["P"],
+  cages: [{"t":"B","at":[2,1]}],
+  enemies: [
+    {"t":"N","at":[3,1]},
+    {"t":"N","at":[4,2]}],
+  exit: [0,5],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  promotion: "choose",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
+    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
+  clue: "Look at the way from the top row to the gate. Which piece can do that?",
+  tips: [
+    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
+},
+{
   id: "the-slalom",
   name: "The Slalom",
   idea: "Pawn adventures",
@@ -3892,39 +3926,6 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Look at the way from the top row to the gate. Which piece can do that?",
-  tips: [
-    {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
-},
-{
-  id: "which-way-up",
-  name: "Which Way Up?",
-  idea: "Pawn adventures",
-  rating: 0.77,
-  map: [
-    "......",
-    ".#..#.",
-    "#.....",
-    "#.....",
-    ".#....",
-    "..#...",
-    "......",
-    "..#.#."],
-  start: {"type":"P","at":[7,1]},
-  available: ["P"],
-  cages: [{"t":"B","at":[2,1]}],
-  enemies: [
-    {"t":"N","at":[3,1]},
-    {"t":"N","at":[4,2]}],
-  exit: [0,5],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  promotion: "choose",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
-    {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
     {"when":{},"text":"Walk straight, capture diagonally. At the top you choose a new piece."}]
@@ -4059,7 +4060,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -4092,7 +4093,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -4125,7 +4126,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -4190,7 +4191,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -4255,7 +4256,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -5138,13 +5139,13 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "He never steps onto a tile you attack. Use your lines and the hedges to keep him away.",
+  clue: "He never steps onto a tile you attack. Use your jumps and the hedges to keep him away.",
   tips: [
     {"when":{},"text":"The arrow shows the red king’s next step. Close or attack that tile, and he waits."}]
 },
 {
   id: "stars-on-the-run",
-  name: "Stars on the Run",
+  name: "Keys on the Run",
   idea: "Escape the hunter",
   rating: 0.69,
   map: [
@@ -5240,7 +5241,7 @@ const WORLDS = [
 },
 {
   id: "stars-and-a-hunter",
-  name: "Stars and a Hunter",
+  name: "Keys and a Hunter",
   idea: "Escape the hunter",
   rating: 0.99,
   map: [
@@ -5331,7 +5332,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "the-helpful-bishop",
@@ -5362,7 +5363,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "side-by-side",
@@ -5392,7 +5393,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "partners-on-a-mission",
@@ -5423,7 +5424,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "the-perfect-pair",
@@ -5454,7 +5455,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "one-clears-one-goes",
@@ -5485,7 +5486,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "your-turn-my-turn",
@@ -5516,7 +5517,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "together-against-the-queen",
@@ -5546,7 +5547,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "cut-him-off",
@@ -6317,12 +6318,12 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
+  clue: "Lure the red queen into the light with the green piece, and move whatever blocks the light.",
   tips: [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 }
 ]},
-{ name: "Advanced", look: 5, parts: ["Mazes","Golden stars","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
+{ name: "Advanced", look: 5, parts: ["Mazes","Golden keys","Pawn adventures","Capture them all","Changing piece","Bait","Blockers","Escape the hunter","Working together","The running king","Checkmate","Lanterns and statues"], levels: [
 {
   id: "wait-for-the-rook",
   name: "Wait for the Rook",
@@ -6593,8 +6594,8 @@ const WORLDS = [
 },
 {
   id: "the-milky-way",
-  name: "The Milky Way",
-  idea: "Golden stars",
+  name: "The Lost Keys",
+  idea: "Golden keys",
   rating: 0.83,
   map: [
     "##.....#",
@@ -6620,14 +6621,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "falling-stars",
-  name: "Falling Stars",
-  idea: "Golden stars",
+  name: "Scattered Keys",
+  idea: "Golden keys",
   rating: 1.02,
   map: [
     ".##...#.",
@@ -6653,14 +6654,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "light-and-dark-stars",
-  name: "Light and Dark Stars",
-  idea: "Golden stars",
+  name: "Light and Dark Keys",
+  idea: "Golden keys",
   rating: 1.05,
   map: [
     ".#......",
@@ -6686,14 +6687,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "six-for-the-queen",
   name: "Six for the Queen",
-  idea: "Golden stars",
+  idea: "Golden keys",
   rating: 1.23,
   map: [
     "##....#.",
@@ -6719,14 +6720,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 19 moves or fewer","maxMoves":19},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "stars-for-two",
-  name: "Stars for Two",
-  idea: "Golden stars",
+  name: "Keys for Two",
+  idea: "Golden keys",
   rating: 1.37,
   map: [
     "#.#...#.",
@@ -6752,14 +6753,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 4 times or fewer","maxSwaps":4},
     {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "stars-and-sentries",
-  name: "Stars and Sentries",
-  idea: "Golden stars",
+  name: "Keys and Sentries",
+  idea: "Golden keys",
   rating: 1.41,
   map: [
     ".#...#..",
@@ -6785,14 +6786,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every red piece","minCaptures":2},
     {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "the-last-star",
-  name: "The Last Star",
-  idea: "Golden stars",
+  name: "The Last Key",
+  idea: "Golden keys",
   rating: 1.43,
   map: [
     "##....#.",
@@ -6818,14 +6819,14 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "the-night-rider",
   name: "The Night Rider",
-  idea: "Golden stars",
+  idea: "Golden keys",
   rating: 1.6,
   map: [
     ".#....#.",
@@ -6851,15 +6852,15 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
     {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
-  clue: "Take the star that is hardest to reach first, and plan the others around it.",
+  clue: "Take the key that is hardest to reach first, and plan the others around it.",
   tips: [
-    {"when":{},"text":"Pick up every golden star. Then the gate opens."}]
+    {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
 {
   id: "a-lift-from-the-knight",
   name: "A Lift from the Knight",
   idea: "Pawn adventures",
-  rating: 0.72,
+  rating: 0.59,
   map: [
     "###..#",
     ".##..#",
@@ -7335,7 +7336,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Start with a piece that no other red piece protects.",
+  clue: "Look for a short way from one red piece to the next.",
   tips: [
     {"when":{},"text":"There is no gate here. Capture every red piece to win."}]
 },
@@ -7535,7 +7536,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
   clue: "If a red piece stands on a striped tile, another one protects it. Take the protector first.",
   tips: [
-    {"when":{},"text":"Take the pieces nobody protects first. Every capture leaves another one alone."}]
+    {"when":{},"text":"Take the pieces nobody protects first. Every capture leaves another one alone. A king steps one tile in any direction."}]
 },
 {
   id: "three-costumes",
@@ -8399,7 +8400,7 @@ const WORLDS = [
 },
 {
   id: "starlight-escape",
-  name: "Starlight Escape",
+  name: "The Key to Freedom",
   idea: "Escape the hunter",
   rating: 1.71,
   map: [
@@ -8459,7 +8460,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "queen-and-rook-watch",
@@ -8490,7 +8491,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "blue-and-purple",
@@ -8521,7 +8522,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "the-clever-duo",
@@ -8552,7 +8553,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "leave-no-one-behind",
@@ -8583,7 +8584,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "the-dream-team",
@@ -8614,7 +8615,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "all-colours",
@@ -8645,7 +8646,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "three-is-a-team",
@@ -8676,7 +8677,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "Let your blue partner clear the way first. Keep both of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"You have two heroes. Each turn you move one of them."}]
+    {"when":{},"text":"You have a partner. Each turn you move one of the two."}]
 },
 {
   id: "the-net",
@@ -8942,6 +8943,75 @@ const WORLDS = [
     {"when":{},"text":"Follow the dotted line and plan ahead. Strike where he will be, not where he was."}]
 },
 {
+  id: "a-guard-at-the-back",
+  name: "A Guard at the Back",
+  idea: "Checkmate",
+  rating: 0.53,
+  map: [
+    ".......",
+    ".......",
+    "....#..",
+    "....###",
+    ".....##",
+    ".#...##",
+    "#....##"],
+  start: {"type":"R","at":[4,3]},
+  available: ["R"],
+  cages: [{"t":"N","at":[1,3]}],
+  enemies: [
+    {"t":"K","at":[0,5]},
+    {"t":"R","at":[0,1]},
+    {"t":"P","at":[1,4]},
+    {"t":"P","at":[1,5]},
+    {"t":"P","at":[1,6]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Win with only one check","maxChecks":1},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
+  id: "break-through-the-back",
+  name: "Break Through the Back",
+  idea: "Checkmate",
+  rating: 0.6,
+  map: [
+    "#......",
+    "....###",
+    "#..#.#.",
+    "#......",
+    ".......",
+    ".......",
+    "......."],
+  start: {"type":"R","at":[4,4]},
+  available: ["R"],
+  cages: [{"t":"B","at":[4,6]}],
+  enemies: [
+    {"t":"K","at":[0,1]},
+    {"t":"P","at":[1,0]},
+    {"t":"P","at":[1,1]},
+    {"t":"P","at":[1,2]}],
+  exit: [-9,-9],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  goal: "mate",
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
+    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
+  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  tips: [
+    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
+},
+{
   id: "the-royal-couple",
   name: "The Royal Couple",
   idea: "Checkmate",
@@ -9066,75 +9136,6 @@ const WORLDS = [
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "a-guard-at-the-back",
-  name: "A Guard at the Back",
-  idea: "Checkmate",
-  rating: 0.71,
-  map: [
-    ".......",
-    ".......",
-    "....#..",
-    "....###",
-    ".....##",
-    ".#...##",
-    "#....##"],
-  start: {"type":"R","at":[4,3]},
-  available: ["R"],
-  cages: [{"t":"N","at":[1,3]}],
-  enemies: [
-    {"t":"K","at":[0,5]},
-    {"t":"R","at":[0,1]},
-    {"t":"P","at":[1,4]},
-    {"t":"P","at":[1,5]},
-    {"t":"P","at":[1,6]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Win with only one check","maxChecks":1},
-    {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
-  tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left."}]
-},
-{
-  id: "break-through-the-back",
-  name: "Break Through the Back",
-  idea: "Checkmate",
-  rating: 0.72,
-  map: [
-    "#......",
-    "....###",
-    "#..#.#.",
-    "#......",
-    ".......",
-    ".......",
-    "......."],
-  start: {"type":"R","at":[4,4]},
-  available: ["R"],
-  cages: [{"t":"B","at":[4,6]}],
-  enemies: [
-    {"t":"K","at":[0,1]},
-    {"t":"P","at":[1,0]},
-    {"t":"P","at":[1,1]},
-    {"t":"P","at":[1,2]}],
-  exit: [-9,-9],
-  transform: {"rule":"free"},
-  captured: "gone",
-  pushers: ["R","Q"],
-  goal: "mate",
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
   clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
   tips: [
@@ -9299,7 +9300,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
+  clue: "Lure the red queen into the light with the green piece, and move whatever blocks the light.",
   tips: [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
@@ -9468,7 +9469,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
+  clue: "Lure the red queen into the light with the green piece, and move whatever blocks the light.",
   tips: [
     {"when":{},"text":"Follow the light. What is standing in it, and who should step into it?"}]
 }
@@ -9603,7 +9604,7 @@ const WORLDS = [
   plan: [[0,7,6],[1,6,6],[1,4,7],[3,3,7],[3,5,6],[3,7,7],[0,5,6],[3,8,5],[3,6,6],[3,7,4],[2,8,3],[2,7,4],[1,6,6],[2,8,5],[1,7,4],[4,1,1],[4,2,0],[4,4,2],[4,5,1],[1,6,2],[1,8,1],[2,6,3],[1,6,2],[1,7,4],[1,8,2],[1,6,1],[4,4,2],[1,4,0],[1,5,2],[1,4,4],[0,5,5],[0,4,5],[1,2,5],[4,3,1],[0,4,0],[0,5,0]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-open-and-close",
@@ -9689,7 +9690,7 @@ const WORLDS = [
   plan: [[2,6,7],[2,4,5],[3,6,7],[1,5,5],[1,7,6],[1,8,4],[2,3,6],[2,2,5],[3,5,5],[3,3,6],[3,4,4],[0,5,3],[4,5,2],[0,7,3],[4,6,3],[3,5,2],[3,6,0],[3,4,1],[4,5,2],[1,6,3],[1,4,2],[0,6,3],[1,2,1],[1,4,0],[3,5,3],[0,6,2],[4,6,3],[1,5,2],[1,7,3],[1,8,5],[1,6,6],[1,4,5],[0,4,2],[0,4,0],[0,3,0]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-no-step-to-waste",
@@ -10109,7 +10110,7 @@ const WORLDS = [
   plan: [[2,3,3],[1,2,3],[3,2,0],[1,1,1],[3,3,1],[4,0,5],[2,2,3],[3,4,0],[4,2,6],[4,4,7],[4,6,6],[4,7,4],[3,8,4],[3,6,6],[4,6,2],[4,8,1],[4,7,3],[4,6,5],[0,6,3],[0,7,4],[4,4,4],[0,4,7],[0,3,6],[0,4,7],[4,3,6],[4,1,5],[2,2,6],[2,1,6],[2,3,6],[4,2,3],[4,4,4],[1,2,3],[4,6,5],[1,4,4],[1,6,3],[1,7,5],[1,8,7],[1,6,6],[0,5,6]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-the-hungry-crown",
@@ -10373,7 +10374,7 @@ const WORLDS = [
   plan: [[1,6,3],[2,3,2],[3,1,2],[0,1,4],[3,3,1],[3,5,2],[4,5,3],[3,7,1],[1,5,2],[3,6,3],[3,5,1],[1,6,3],[2,5,2],[3,3,2],[4,6,2],[3,5,3],[2,5,3],[2,5,2],[4,3,5],[2,6,2],[4,4,6],[0,3,5],[0,1,6],[0,0,4],[0,1,2],[0,3,1],[0,5,2],[0,7,1],[1,5,2],[0,6,3],[0,5,5],[0,3,6],[0,5,7],[2,6,5],[2,5,5],[0,6,5],[0,7,7]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-the-secret-order",
@@ -10807,7 +10808,7 @@ const WORLDS = [
   plan: [[3,7,3],[3,6,4],[3,7,5],[3,6,6],[6,5,6],[5,3,7],[4,2,6],[1,1,6],[1,0,5],[4,1,6],[4,1,5],[1,1,6],[2,0,5],[2,2,6],[1,0,5],[2,0,7],[2,2,8],[5,4,6],[6,3,7],[6,1,6],[6,0,8],[2,1,6],[2,3,7],[2,5,6],[6,1,6],[6,3,7],[3,7,7],[6,5,6],[3,8,6],[6,7,7],[5,5,7],[5,7,5],[5,6,4],[5,7,3],[5,6,2],[0,6,2],[0,8,1],[0,7,3],[0,8,5],[0,6,4],[0,5,6],[0,3,7],[0,1,6],[0,2,8],[0,0,7],[4,1,6],[0,1,5],[0,0,3]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-think-before-you-climb",
@@ -11205,7 +11206,7 @@ const WORLDS = [
   plan: [[3,1,4],[0,8,3],[2,8,4],[4,0,5],[4,1,3],[5,5,3],[1,7,3],[1,8,1],[2,7,3],[0,8,7],[0,8,3],[2,8,4],[1,7,3],[1,8,5],[1,6,6],[5,3,2],[5,1,1],[2,7,3],[3,3,3],[3,1,4],[3,2,2],[3,0,3],[4,3,2],[5,3,0],[4,1,1],[3,1,1],[3,3,2],[3,1,3],[3,0,5],[3,1,7],[3,3,6],[3,5,7],[3,7,6],[3,8,4],[3,7,2],[3,8,0],[2,8,4],[0,7,3],[0,7,2],[0,6,2]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-one-after-another",
@@ -11294,7 +11295,7 @@ const WORLDS = [
   plan: [[0,3,5],[4,7,6],[5,8,5],[2,9,4],[1,7,5],[2,8,6],[5,9,6],[4,9,4],[5,8,5],[5,7,6],[4,8,5],[1,9,4],[5,6,5],[4,7,6],[4,6,5],[4,7,6],[2,6,5],[1,8,6],[2,5,7],[1,6,5],[4,9,4],[2,7,6],[1,5,7],[2,9,7],[1,7,6],[2,8,5],[1,9,7],[2,9,3],[2,7,2],[1,8,5],[1,9,3],[3,6,1],[1,7,2],[1,9,1],[1,7,0],[1,6,2],[1,5,0],[1,4,2],[3,5,0],[3,2,3],[3,3,4],[3,1,6],[0,1,5],[0,1,4],[0,0,4]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-the-great-sacrifice",
@@ -11823,7 +11824,7 @@ const WORLDS = [
   plan: [[2,5,2],[2,4,3],[1,5,2],[4,6,0],[0,6,3],[4,7,2],[1,6,0],[1,8,1],[5,7,7],[5,6,6],[5,5,7],[5,4,6],[3,0,4],[5,3,7],[5,1,5],[5,2,4],[3,2,3],[3,0,2],[3,1,4],[3,2,2],[3,4,1],[3,6,0],[3,5,2],[3,7,1],[2,5,2],[4,6,0],[0,7,2],[2,6,3],[4,5,2],[1,6,0],[0,8,1],[2,7,2],[3,6,3],[3,8,2],[3,7,4],[2,8,3],[0,6,3],[1,7,2],[4,6,0],[0,5,2],[0,4,3],[0,1,0]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-the-smallest-hero",
@@ -12002,7 +12003,7 @@ const WORLDS = [
   plan: [[5,7,5],[5,5,3],[5,6,2],[5,5,1],[1,6,0],[3,7,2],[3,8,4],[1,7,2],[5,6,2],[5,5,3],[1,6,4],[1,8,5],[1,6,6],[1,8,7],[4,7,2],[4,6,4],[3,7,2],[4,8,5],[3,6,4],[4,6,6],[4,7,4],[3,4,3],[3,2,2],[2,2,3],[0,1,3],[2,1,4],[0,4,3],[0,4,2],[0,4,3],[0,1,3],[2,2,3],[0,1,7],[3,1,4],[3,3,3],[2,1,4],[3,2,1],[3,4,2],[3,2,3],[3,1,5],[3,2,7],[3,4,6],[0,4,7]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-the-blind-tower",
@@ -12221,7 +12222,7 @@ const WORLDS = [
   plan: [[3,2,5],[1,3,5],[6,7,0],[4,1,1],[4,0,3],[4,2,4],[6,8,2],[4,1,2],[3,2,3],[2,2,5],[2,4,6],[3,2,5],[4,0,0],[4,2,1],[4,4,0],[4,6,1],[4,5,3],[4,6,5],[6,9,0],[6,7,1],[5,6,3],[2,5,4],[1,4,6],[2,3,5],[5,5,4],[4,5,3],[2,2,3],[2,3,1],[1,3,5],[2,1,2],[2,0,0],[2,2,1],[3,2,3],[3,0,3],[4,6,5],[5,6,3],[0,1,7],[0,2,5],[0,4,6],[0,5,4],[1,4,6],[0,3,5],[0,2,3],[5,5,4],[4,5,3],[0,4,2]],
   clue: "Which blue piece has to clear the way first? Keep all of them off the danger tiles.",
   tips: [
-    {"when":{},"text":"Blue pieces are heroes too. Each turn you move one piece."}]
+    {"when":{},"text":"The other blue pieces are your partners. Each turn you move one piece."}]
 },
 {
   id: "x-the-grand-puzzle",
