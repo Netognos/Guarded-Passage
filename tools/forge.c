@@ -1,8 +1,9 @@
 // The template machine for Expert levels. It changes a board bit by bit until the rules of its template hold in EVERY win there
 // is, however long, and then makes it as hard as it can. It maps all positions of a board, so nothing here is a guess.
 //   forge make you=R red=QBN~ help=bNgNpB [cage=N] [lamp=B] [statue=1] [star=2] [flags=ps] size=9x8 hedge=28 seed=1 secs=60 cap=200000 [from=1]
-//        red: ~ walks up and down, K hunts you (flag m: checkmate)   help: g green, b blue, p purple, each with its piece
+//        red: ? is any piece that suits the last helper, ~ walks up and down, K hunts you (flag m: checkmate)   help: g green, b blue, p purple, each with its piece
 //        flags: p pawns choose their new piece, s captured pieces turn to stone   from=1: go on from a level on stdin
+//        tight=1: leave as few open tiles as possible, for a puzzle that will still grow
 //        door=1, entry=column: a room of a bigger level, with the gate in the last row or the start in the first one
 //   forge rate [positions]   reads levels as text and prints everything it knows about them
 //   forge rules [positions]  only the shortest win and the rules, which is quick
@@ -107,11 +108,12 @@ static double solver(int games, long cut) { u64 keep = rs; rs = 8817264546332525
 
 // ---- One shortest win, the most natural one. against: moves that take a piece further away from the tile where it ends up.
 // choice: per step, how many safe moves there are for each one that makes progress (in doublings).
-typedef struct { u8 who, to, piece; } Step; static Step plan[250]; static u32 pjobs; static int nplan, guess_, against, again_; static double choice_; // again_: moves back to a tile where that piece has been
+typedef struct { u8 who, to, piece; } Step; static Step plan[250]; static u32 pjobs; static int nplan, guess_, against, again_, narrow_; static double choice_; // again_: moves back to a tile where that piece has been
 static int walkDist(const L *l, int t, int a, int b) { if (a == b) return 0; static int d[128], todo[128]; memset(d, -1, sizeof d); int x = 0, y = 0; d[a] = 0; todo[y++] = a; while (x < y) { int z = todo[x++]; for (int i = t == B ? 4 : 0; i < (t == R ? 4 : 8); i++) for (int q = t == N ? kn[i][z] : nb[i][z]; q != GONE && !(l->wall & bit_[q]); q = nb[i][q]) { if (d[q] < 0) { d[q] = d[z] + 1; if (q == b) return d[q]; todo[y++] = q; } if (t == N || t == K) break; } } return 99; }
 static void route(const L *l) { static S out[MAXM]; static Meta mt[MAXM]; static u8 type[250], from[250]; int v = 0; pjobs = 0; nplan = guess_ = against = again_ = 0; choice_ = 0; BB was_[17]; was_[0] = bit_[nd[0].at]; for (int i = 0; i < l->np; i++) was_[i + 1] = bit_[nd[0].ps[i]]; while (far_[v] && nplan < 249) { Edge *b = 0; int good = 0; for EACH(v, e) if (far_[e->to] == far_[v] - 1) { good++; if (!b || e->w > b->w) b = e; } choice_ += log2((double)(e0[v + 1] - e0[v]) / good); pjobs |= jobOf(l, b);
     int m = gen(l, &nd[v], out, mt); for (int a = 0; a < m; a++) if (!memcmp(&out[a], &nd[b->to], 48)) { if (mt[a].rep > 1 || mt[a].did & TWIN) guess_ = 1; int w = mt[a].who; from[nplan] = w ? w < 100 ? nd[v].ps[w - 1] : 0 : nd[v].at; type[nplan] = w ? w < 100 ? nd[v].pt[w - 1] & 7 : 0 : nd[v].form;
       if (w < 17) { if (was_[w] & bit_[mt[a].to]) again_++; was_[w] |= bit_[mt[a].to]; } plan[nplan++] = (Step){w, mt[a].to, mt[a].did & FRIENDUP ? nd[b->to].pt[w - 1] & 7 : mt[a].did & YOUUP ? nd[b->to].form : 9}; break; } v = b->to; }
+  narrow_ = 0; for (int i = 0; i <= l->np; i++) narrow_ += __builtin_popcountll((u64)was_[i]) + __builtin_popcountll((u64)(was_[i] >> 64)) < 4; // pieces that see fewer than three new tiles
   if (nplan) choice_ /= nplan; int last[17]; memset(last, -1, sizeof last); for (int i = 0; i < nplan; i++) if (plan[i].who < 16) last[plan[i].who] = plan[i].to; for (int i = 0; i < nplan; i++) if (plan[i].who < 16 && type[i] != P) against += walkDist(l, type[i], plan[i].to, last[plan[i].who]) > walkDist(l, type[i], from[i], last[plan[i].who]); }
 
 // ---- How hard is it for a person who knows all the rules and patterns? 0 to about 10.
@@ -119,7 +121,7 @@ static void route(const L *l) { static S out[MAXM]; static Meta mt[MAXM]; static
 // needed (Spearman, Jarusek and Pelanek 2010, Sokoban): split .82, hand-overs .74, moves against the grain .69, wandering .66, length .47.
 // The solver and the traps come from studies of chess problems, without a number there: .7 is our own choice.
 enum { NPART = 7 }; static const double WEIGHT[NPART] = {.82, .74, .69, .66, .47, .70, .70};
-typedef struct { int S, least[MP + 1], sum, missing, jobs, extra, hand, split, idle, positions, ok, full, against, again; u32 lazy; double wander, solve, D, part[NPART], choice, credit, near_, bonus, v; Hum h; Parts p; } F;
+typedef struct { int S, least[MP + 1], sum, missing, jobs, extra, hand, split, idle, positions, ok, full, against, again, narrow; u32 lazy; double wander, solve, D, part[NPART], choice, credit, near_, bonus, v; Hum h; Parts p; } F;
 static void grade(F *f) { double *p = f->part; p[0] = f->split / 1.6; p[1] = f->hand / 2.2; p[2] = f->against / 1.2; p[3] = (log2(f->wander + 1) - 5) / 1.1; p[4] = f->S / 5.; p[5] = log2(f->solve + 1) / 1.8; p[6] = log2(f->h.effort + 1) * .5 + f->h.traps + .5 * f->h.quiet;
   double t = 0, w = 0; for (int i = 0; i < NPART; i++) p[i] = fmax(0, fmin(p[i], 12)), t += WEIGHT[i] * p[i], w += WEIGHT[i]; f->D = t / w; }
 
@@ -134,12 +136,12 @@ static int idleReds(const L *l, int S_) { int n = 0; TASTE = 0; for (int i = 0; 
 // What a board is worth while searching: first the rules, then how hard it is, how much there is to choose, and no walking up and down.
 static void worth(F *f, int k) { int fit = 6 * k + 6; double v = 10 * f->credit + f->near_ - 16 * f->jobs - 5 * f->extra + .3 * fmin(f->S, fit) - 1.5 * fmax(0, f->S - fit) - 5 * fmax(0, log2((double)f->positions / (f->ok ? soft : soft / 4))) + fmin(f->hand, 16);
   for (int w = 0; w < k; w++) v += .6 * fmin(3, fmax(0, f->least[w] - LEAST)); f->bonus = 0;
-  if (f->full) f->bonus = 25 + 9 * f->D + 1.5 * fmin(fmax(0, f->hand - .5 * fmax(0, f->again - 4)), 18) + 2 * fmin(f->p.chain, 10) + fmin(f->p.tempt, 10) + 2 * fmin(f->h.traps, 6) + 7 * f->choice - 4 * fmax(0, f->again - 4) - .8 * fmax(0, f->S - 2 * f->hand - 6); f->v = v + f->bonus; }
+  if (f->full) f->bonus = 25 + 9 * f->D + 1.5 * fmin(fmax(0, f->hand - .5 * fmax(0, f->again - 4)), 18) + 2 * fmin(f->p.chain, 10) + fmin(f->p.tempt, 10) + 2 * fmin(f->h.traps, 6) + 7 * f->choice - 4 * fmax(0, f->again - 4) - 8 * f->narrow - .8 * fmax(0, f->S - 2 * f->hand - 6); f->v = v + f->bonus; }
 // Everything about one level. deep: with exact numbers, for a report.
 static F judge(const L *l, int deep) { F f; memset(&f, 0, sizeof f); f.v = -1000; if (!fairStart(l)) return f; int k = l->np + 1; src_ = 0; f.S = explore(l, lim, 0); f.positions = cnt; if (f.S <= 0 || !whole) { f.v = f.S ? -400 : -300; return f; }
   for (int w = 0; w < k; w++) { int a = f.least[w] = fewest(w, deep ? 60 : 12); f.sum += a < LEAST ? a : LEAST; } f.missing = LEAST * k - f.sum; f.credit = f.sum; screens(l); f.lazy = avoidable(l, allJobs(l)); f.jobs = __builtin_popcount(f.lazy & ~niceJobs(l)); f.hand = handovers(l->np); f.full = 1;
   toWin(); route(l); if (guess_) f.jobs++; for (int i = 0; i < l->np; i++) if (!(pjobs >> i & 1)) { if (l->pk[i] == PURPLE) f.jobs++; else f.extra++; }
-  f.against = against; f.again = again_; f.choice = choice_; f.p = parts(l); f.h = human(l); f.split = deep || k < 7 ? split(l->np) : f.hand * .6; f.wander = deep ? wanderer(60, 300000) : wanderer(12, 20000); f.solve = deep ? solver(24, 300000) : solver(8, 40000); grade(&f); f.ok = !f.missing && !f.jobs; worth(&f, k); return f; }
+  f.against = against; f.again = again_; f.narrow = narrow_; f.choice = choice_; f.p = parts(l); f.h = human(l); f.split = deep || k < 7 ? split(l->np) : f.hand * .6; f.wander = deep ? wanderer(60, 300000) : wanderer(12, 20000); f.solve = deep ? solver(24, 300000) : solver(8, 40000); grade(&f); f.ok = !f.missing && !f.jobs; worth(&f, k); return f; }
 
 // ---- Boards
 typedef struct { BB wall; u8 me, ex, e[ME], wd[ME], wl[ME], p[MP], c[MC], la[ML], st[MS], g[MG]; } Bd;
@@ -163,7 +165,8 @@ static int build(const Bd *g, L *l) { *l = T; S *s = &l->s0; BB used = 0, open =
   s->ns = NST; s->cg = (1 << T.nc) - 1; s->gm = (1 << T.ng) - 1; l->wall = (~all_ | g->wall) & ~used & ~open; finish(l); return 1; }
 // A smaller level on a bigger board, with random tiles for everything new.
 static Bd boardOf(const L *l, int dr) { Bd g = scratch(); int up = dr * GW; g.wall &= fresh_; g.wall |= (l->wall & (((BB)1 << (l->h * GW)) - 1)) << up; const S *s = &l->s0; g.me = s->at + up; if (!l->mate) g.ex = l->exit + up; for (int i = 0; i < l->ne; i++) g.e[i] = s->e[i] + up; for (int k = 0; k < l->nw; k++) { int e = l->we[k]; g.wl[e] = l->wn[k]; for (int d = 0; d < 8; d++) if (nb[d][l->wq[k][0]] == l->wq[k][1]) g.wd[e] = d; }
-  for (int i = 0; i < l->np; i++) g.p[i] = s->ps[i] + up; for (int i = 0; i < l->nc; i++) g.c[i] = l->cq[i] + up; for (int i = 0; i < l->nl; i++) g.la[i] = l->lq[i] + up; for (int i = 0; i < s->ns; i++) g.st[i] = s->st[i] + up; for (int i = 0; i < l->ng; i++) g.g[i] = l->gq[i] + up; return g; }
+  for (int i = 0; i < l->np; i++) g.p[i] = s->ps[i] + up; for (int i = 0; i < l->nc; i++) g.c[i] = l->cq[i] + up; for (int i = 0; i < l->nl; i++) g.la[i] = l->lq[i] + up; for (int i = 0; i < s->ns; i++) g.st[i] = s->st[i] + up; for (int i = 0; i < l->ng; i++) g.g[i] = l->gq[i] + up;
+  for (int i = l->np; i < T.np; i++) g.p[i] = pocket(T.pt[i], T.pk[i] == PURPLE, &g, danger(&g)); return g; } // new helpers get a small place of their own
 
 // ---- Changes
 static int CUTS = 45, nshort[2]; static BB path_, shorts[2][16]; // tiles of the shortest win, and of the shortcuts: [0] on the board being looked at, [1] on the current one
@@ -255,9 +258,10 @@ int main(int ac, char **av) {
   if (ac < 3 || strcmp(av[1], "make")) { fputs("use: forge make ... or forge rate, see the top of forge.c\n", stderr); return 1; }
 #define ARG(k, none) arg(ac, av, k, none)
   const char *fl = ARG("flags", ""); int h = 8, w = 8; sscanf(ARG("size", "8x8"), "%dx%d", &h, &w); geometry(h, w); memset(&T, 0, sizeof T); T.h = h; T.w = w; T.hunt = -1; T.mate = !!strchr(fl, 'm'); T.stone = !!strchr(fl, 's'); T.promo = !!strchr(fl, 'p'); BLOCK = !!strchr(fl, 'b'); DOOR = atoi(ARG("door", "0")); ENTRY = atoi(ARG("entry", "-1")); T.s0.form = typ(*ARG("you", "R")); T.s0.have = 1 << T.s0.form;
-  for (const char *p = ARG("red", "Q"); *p; p++) if (*p == '~') { T.we[T.nw++] = T.ne - 1; } else { T.et[T.ne] = typ(*p); if (*p == 'K' && !T.mate) T.hunt = T.ne; T.ne++; } for (const char *p = ARG("help", ""); *p; p += 2) { T.pk[T.np] = *p == 'g' ? GREEN : *p == 'b' ? BLUE : PURPLE; T.pt[T.np++] = typ(p[1]); }
+  for (const char *p = ARG("red", "Q"); *p; p++) if (*p == '~') { T.we[T.nw++] = T.ne - 1; } else { T.et[T.ne] = *p == '?' ? 9 : typ(*p); if (*p == 'K' && !T.mate) T.hunt = T.ne; T.ne++; } for (const char *p = ARG("help", ""); *p; p += 2) { T.pk[T.np] = *p == 'g' ? GREEN : *p == 'b' ? BLUE : PURPLE; T.pt[T.np++] = typ(p[1]); }
   for (const char *p = ARG("cage", ""); *p; p++) T.ct[T.nc++] = typ(*p); for (const char *p = ARG("lamp", ""); *p; p++) T.lt[T.nl++] = typ(*p); NST = atoi(ARG("statue", "0")); T.ng = atoi(ARG("star", "0")); T.locked = T.ng > 0; hedge = atoi(ARG("hedge", "36")); LEAST = atoi(ARG("least", "4")); rs = strtoull(ARG("seed", "1"), 0, 10) * 0x9E3779B97F4A7C15ull + 88172645463325252ull; CUTS = atoi(ARG("cuts", "45"));
   int FIRST = atoi(ARG("first", "10000")), KICK = atoi(ARG("kick", "300")), cap = atoi(ARG("cap", "200000")), loud = getenv("SHOW") != 0; double secs = atof(ARG("secs", "60")); soft = atoi(ARG("soft", "40000")); lim = cap; rooms(cap * 2 + 1000);
+  for (int i = 0; i < T.ne; i++) if (T.et[i] == 9) do T.et[i] = 1 + rnd(4); while ((T.pk[T.np - 1] == BLUE && (T.et[i] == T.pt[T.np - 1] || T.et[i] == Q)) || (T.pk[T.np - 1] == PURPLE && T.et[i] == N)); // ?: a red piece that suits the newest helper
   Bd cur, from, top; int dr = 0, kept = atoi(ARG("from", "0")); L o; if (kept) { if (!readL(&o)) return 1; geometry(h, w); if (o.w != w) { fputs("an earlier stage has to be as wide\n", stderr); return 1; } old_[0] = o.ne; old_[1] = o.np; old_[2] = o.nc; old_[3] = o.nl; old_[4] = o.s0.ns; old_[5] = o.ng; grows = 1; }
   // Several short climbs from different boards, then on with the best one. When a climb is stuck, a kick changes a lot at once.
   enum { CLIMBS = 4 }; static struct { Bd g; F f; double v; } climb[CLIMBS]; int nclimb = 0, stuck = 0, kicks = 0; static Bd firstB; static F first_; first_.v = -1e9; double began = 0; static BB firstS[16]; static int firstN; double cv = -1e9, topv = -1e9; static Bd peak; static F peakF; F best; memset(&best, 0, sizeof best); best.v = -1e9; L bl = T; long tries = 0, all = 0; memset(&now, 0, sizeof now);
@@ -277,6 +281,10 @@ int main(int ac, char **av) {
     if (loud && tries % 500 == 0) fprintf(stderr, "%.0fs tries %ld ok %d D %.2f hand %d again %d S %d v %.1f missing %d jobs %d | now %.1f missing %d jobs %d stuck %d kicks %d positions %d\n", el, tries, best.ok, best.D, best.hand, best.again, best.S, best.v, best.missing, best.jobs, cv, now.missing, now.jobs, stuck, kicks, now.positions); }
   if (best.v <= -200) { printf("{\"tries\":%ld,\"r\":{\"ok\":0}}\n", tries); return 0; }
   // Polish: take hedges away where that leaves the puzzle as good, so that there is more to choose from, and fill in tiles nobody can use.
-  lim = cap; if (best.ok) for (int pass = 0; pass < 2; pass++) { int order[128], n = GH * GW; for (int i = 0; i < n; i++) order[i] = i; for (int i = n - 1; i; i--) { int j = rnd(i + 1); SWAP(order[i], order[j]); } BB used = 0; if (pass) { explore(&bl, lim, 0); for (int i = 0; i < cnt; i++) used |= nd[i].occ | bit_[nd[i].at]; used |= bit_[bl.exit]; for (int i = 0; i < bl.ng; i++) used |= bit_[bl.gq[i]]; }
+  int tight = atoi(ARG("tight", "0")); lim = cap;
+  // Or the other way round, for a puzzle that will still grow: close every tile it can do without, so that there is room for more positions.
+  if (best.ok && tight) for (int more = 1, round = 0; more && round < 3; round++) { more = 0; double least_ = best.D - .4; int order[128], n = GH * GW; for (int i = 0; i < n; i++) order[i] = i; for (int i = n - 1; i; i--) { int j = rnd(i + 1); SWAP(order[i], order[j]); }
+      for (int i = 0; i < n && clock_() < secs * 1.3; i++) { int q = order[i]; if (bl.wall & bit_[q]) continue; Bd g = top; g.wall = (bl.wall & all_) | bit_[q]; L l; if (!build(&g, &l) || !(l.wall & bit_[q])) continue; F f = judge(&l, 0); if (!f.ok || f.positions > best.positions || f.D < least_) continue; int id = idleReds(&l, f.S); if (id > 1) continue; f.idle = id; best = f; bl = l; top = g; more = 1; } }
+  if (best.ok && !tight) for (int pass = 0; pass < 2; pass++) { int order[128], n = GH * GW; for (int i = 0; i < n; i++) order[i] = i; for (int i = n - 1; i; i--) { int j = rnd(i + 1); SWAP(order[i], order[j]); } BB used = 0; if (pass) { explore(&bl, lim, 0); for (int i = 0; i < cnt; i++) used |= nd[i].occ | bit_[nd[i].at]; used |= bit_[bl.exit]; for (int i = 0; i < bl.ng; i++) used |= bit_[bl.gq[i]]; }
       for (int i = 0; i < n && clock_() < secs * 1.15; i++) { int q = order[i], closed = (bl.wall & bit_[q]) != 0; if (closed == pass || (pass && used & bit_[q])) continue; Bd g = top; g.wall = (bl.wall & all_) ^ bit_[q]; L l; if (!build(&g, &l) || (l.wall & bit_[q] ? 1 : 0) == closed) continue; F f = judge(&l, 0); f.credit += best.credit - (int)best.credit; if (f.v > -200) worth(&f, T.np + 1); if (f.ok && f.D >= best.D - .02 && f.v >= best.v - 1) { int id = idleReds(&l, f.S); if (id <= 1) { f.idle = id; best = f; bl = l; top = g; } } } }
   lim = cap * 2; int idle = best.idle; best = judge(&bl, 1); best.idle = idle; if (idle > 1) best.jobs++, best.ok = 0; printf("{\"tries\":%ld,\"all\":%ld,\"r\":", tries, all); say(&best, T.np); printf(",\"L\":"); show(&bl); sayPlan(plan, nplan); puts("}"); }
