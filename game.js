@@ -34,7 +34,7 @@ function name(t,colour,the){
  return(the?'the ':'')+(c?c+' ':'')+w}
 const LEVELS=WORLDS.flatMap((w,i)=>w.levels.map((l,k)=>({...l,w:i,n:k+1,look:w.look})));
 let lv=0,L=LEVELS[0],sel=null,plan=null,flash=[];const $=i=>document.getElementById(i);
-const SKIN={me:['#3f7df0','#2456b8','#8db6ff','#fff'],foe:['#d8352a','#97190f','#ff8a78','#fff'],caged:['#8db6ff','#4f7fd6','#cfe0ff','#fff'],green:['#2fae6a','#19734a','#9ae8bd','#fff'],purple:['#8f58da','#5c2fa0','#cfaef8','#fff'],lamp:['#ffc93c','#c98a12','#fff3bf','#fff'],stone:['#a3a7a3','#737a76','#cdd1cc','#737a76']};
+const SKIN={me:['#3f7df0','#2456b8','#8db6ff','#fff'],foe:['#d8352a','#97190f','#ff8a78','#fff'],orange:['#f2811d','#ab4f07','#ffc48a','#fff'],caged:['#8db6ff','#4f7fd6','#cfe0ff','#fff'],green:['#2fae6a','#19734a','#9ae8bd','#fff'],purple:['#8f58da','#5c2fa0','#cfaef8','#fff'],lamp:['#ffc93c','#c98a12','#fff3bf','#fff'],stone:['#a3a7a3','#737a76','#cdd1cc','#737a76']};
 const STAR='<path d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z"/>';
 const starSvg=on=>`<svg class="star" viewBox="0 0 24 24" aria-hidden="true" ${on?'style="fill:var(--gold);stroke:var(--gold)"':''}>${STAR}</svg>`;
 let hist=[newGame(L)],peeked=false,caught=false,helped=false,free=0,busy=false,fails={},best={},tip=null,note='',bad=false,beams=[],wasKey=false,nokey=false; // nokey: somebody just tried the gate with a piece that has no key
@@ -65,20 +65,22 @@ const PAL=[
 const SKINOF={green:'green',purple:'purple',blue:'me'};
 const lampArt=t=>`<ellipse cx="50" cy="52" rx="48" ry="50" fill="#ffe066" opacity=".35"/><g transform="translate(17 22) scale(.66)">${piece(t,'lamp')}</g><g fill="none" stroke="#4a3a1c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 82V30L34 12H66L80 30V82"/><path d="M40 12Q50 -8 60 12"/></g><rect x="14" y="80" width="72" height="11" rx="5" fill="#4a3a1c"/>`;
 const sweat='<path d="M80 4q11 15 0 20q-11 -5 0 -20z" fill="#7fd0ff" stroke="#fff" stroke-width="2"/>';
-// Colour isn't the only difference between helpers: purple is built of bricks, and green has spots. Some children can't tell purple from blue.
-const MARK={purple:'<path d="M20 55H80M20 66H80M38 55V66M62 55V66M26 66V76M50 66V76M74 66V76M50 44V55" fill="none" stroke="#e9dcff" stroke-width="3"/>',green:'<g fill="#d5ffe6"><circle cx="40" cy="58" r="3.5"/><circle cx="57" cy="62" r="3.5"/><circle cx="46" cy="69" r="3.5"/><circle cx="66" cy="70" r="3"/><circle cx="33" cy="68" r="3"/></g>'};
+// Colour is never the only difference: purple is built of bricks, green has spots, and orange, which turns into a statue, already has feet of stone.
+const MARK={orange:'<path d="M18 92V64l9 7 8-10 8 9 8-8 9 9 8-9 8 8 8-6V92Z" fill="#a3a7a3"/><path d="M60 70l8-9 8 8 8-6V92H60Z" fill="#737a76"/>',purple:'<path d="M20 55H80M20 66H80M38 55V66M62 55V66M26 66V76M50 66V76M74 66V76M50 44V55" fill="none" stroke="#e9dcff" stroke-width="3"/>',green:'<g fill="#d5ffe6"><circle cx="40" cy="58" r="3.5"/><circle cx="57" cy="62" r="3.5"/><circle cx="46" cy="69" r="3.5"/><circle cx="66" cy="70" r="3"/><circle cx="33" cy="68" r="3"/></g>'};
 function piece(t,skin,look=0){
- const [a,b,c,w]=SKIN[skin],i='c'+uid++,y=t=='P'?35:t=='R'?46:t=='B'?36:42,stone=skin=='stone';
+ const [a,b,c,w]=SKIN[skin],i='c'+uid++,y=t=='P'?35:t=='R'?46:t=='B'?36:42,stone=skin=='stone',angry=skin=='foe'||skin=='orange',[f,d]=skin=='orange'?SKIN.stone:[a,b];
  const eye=stone?`<path d="M40 ${y}h7M53 ${y}h7" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`
   :`<circle cx="43" cy="${y}" r="5.5" fill="${w}"/><circle cx="57" cy="${y}" r="5.5" fill="${w}"/><circle cx="${43+look}" cy="${y+1}" r="2.8" fill="#1c1030"/><circle cx="${57+look}" cy="${y+1}" r="2.8" fill="#1c1030"/>`
-  +(skin=='foe'?`<path d="M36 ${y-9}l11 4M64 ${y-9}l-11 4" stroke="${b}" stroke-width="4" stroke-linecap="round"/>`:'')
-  +`<path d="M45 ${y+11}q5 ${skin=='foe'?-4:4} 10 0" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`;
+  +(angry?`<path d="M36 ${y-9}l11 4M64 ${y-9}l-11 4" stroke="${b}" stroke-width="4" stroke-linecap="round"/>`:'')
+  +`<path d="M45 ${y+11}q5 ${angry?-4:4} 10 0" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`;
  return `<clipPath id="${i}"><path d="${BODY[t]}"/></clipPath><ellipse cx="56" cy="84" rx="32" ry="8" fill="#5b3b1a" opacity=".3"/>
  <path d="${BODY[t]}" fill="${a}"/><g clip-path="url(#${i})"><path d="M60 -5H90V90H62Q70 50 60 -5Z" fill="${b}"/><path d="M20 -5H36L38 90H20Z" fill="${c}" opacity=".6"/>${MARK[skin]||''}</g>
- <rect x="21" y="74" width="58" height="13" rx="6" fill="${b}"/><rect x="21" y="74" width="58" height="6" rx="3" fill="${a}"/>${eye}
+ <rect x="21" y="74" width="58" height="13" rx="6" fill="${d}"/><rect x="21" y="74" width="58" height="6" rx="3" fill="${f}"/>${eye}
  ${t=='Q'&&!stone?'<circle cx="50" cy="0" r="5" fill="#ffc93c"/><circle cx="22" cy="6" r="4" fill="#ffc93c"/><circle cx="78" cy="6" r="4" fill="#ffc93c"/>':''}
  ${stone?`<path d="M66 28l-7 9 6 8-5 9" fill="none" stroke="${b}" stroke-width="2.5"/><path d="M22 80q8-9 15 0 6-6 11 0z" fill="#4c9a5e"/>`:''}`;
 }
+// In some levels a captured piece turns into a statue. Those pieces are orange. A king never does: capturing him wins the level.
+const foeSkin=e=>L.captured=='statue'&&e.t!='K'?'orange':'foe',hue=e=>foeSkin(e)=='foe'?'red':'orange';
 const X=q=>q[1]*100,Y=q=>q[0]*100,at=q=>`transform="translate(${X(q)} ${Y(q)})"`;
 
 // Scenery is drawn once. The engine never reads it.
@@ -114,7 +116,7 @@ const DOTS=`<g class="soon" fill="#b84a00" stroke="#fff3da" stroke-width="2">${[
 const CROSS='<path d="M40 40l20 20M60 40l-20 20" stroke="#97190f" stroke-width="8" stroke-linecap="round"/>';
 // Red dashes: from a red piece to the green one it will take. The small red piece marks a move that leaves a green piece elsewhere open to it.
 const DASH=(a,b)=>`<path class="dash" d="M${X(a)+50} ${Y(a)+50}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="7" stroke-dasharray="4 13" stroke-linecap="round" pointer-events="none"/>`;
-const SNATCH=t=>`<g class="snatch" transform="translate(52 48) scale(.42)" pointer-events="none"><circle cx="50" cy="48" r="58" fill="#fff" stroke="#d8352a" stroke-width="7"/>${piece(t,'foe')}</g>`;
+const SNATCH=e=>`<g class="snatch" transform="translate(52 48) scale(.42)" pointer-events="none"><circle cx="50" cy="48" r="58" fill="#fff" stroke="#d8352a" stroke-width="7"/>${piece(e.t,foeSkin(e))}</g>`;
 const RING='<ellipse cx="50" cy="82" rx="44" ry="15" fill="#ffc93c" stroke="#fff" stroke-width="4"/>',RING2='<ellipse cx="50" cy="82" rx="42" ry="14" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/>';
 const live=new Map;
 function load(i){
@@ -124,14 +126,14 @@ function load(i){
  $('where').textContent=`${T(WORLDS[L.w].name)}${lang=='fr'?'\u00a0:':':'} ${T(L.name)}`;
 }
 function pieces(s){
- const list=[...s.cages.map(x=>['cage'+x.t+x.at,x,'caged']),...s.enemies.map((x)=>['e'+x.id,x,'foe']),...s.statues.map(x=>['e'+x.id,x,'stone']),...s.lamps.map(x=>['l'+x.at,x,'lamp']),...s.pals.map(p=>[p.id,p,SKINOF[p.k]]),...(s.lost&&!s.lost.escaped&&!s.lost.pal?[]:[['me',{t:s.form,at:s.at},'me']])];
+ const list=[...s.cages.map(x=>['cage'+x.t+x.at,x,'caged']),...s.enemies.map(x=>['e'+x.id,x,foeSkin(x)]),...s.statues.map(x=>['e'+x.id,x,'stone']),...s.lamps.map(x=>['l'+x.at,x,'lamp']),...s.pals.map(p=>[p.id,p,SKINOF[p.k]]),...(s.lost&&!s.lost.escaped&&!s.lost.pal?[]:[['me',{t:s.form,at:s.at},'me']])];
  const ids=new Set(list.map(x=>x[0]));
  for(const [k,g] of live)if(!ids.has(k)){g.remove();live.delete(k)}
  for(const [k,x,skin] of list){
   let g=live.get(k);if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pc');live.set(k,g)}
-  const look=skin=='foe'?Math.sign(s.at[1]-x.at[1])*2:0,own=k=='me',sig=x.t+skin+look+(x.left??'')+(own&&!sel||sel==k);
+  const look=skin=='foe'||skin=='orange'?Math.sign(s.at[1]-x.at[1])*2:0,own=k=='me',sig=x.t+skin+look+(x.left??'')+(own&&!sel||sel==k);
   if(g.dataset.s!=sig){g.dataset.s=sig;g.innerHTML=skin=='lamp'?lampArt(x.t):own||x.k?`<g class="${own&&!sel||sel==k?'bob':''}">${piece(x.t,skin)}${x.left!==undefined?BADGE(x.left,82,74,15):own&&keyed()?HELD:''}</g>`
-   :skin=='caged'?CAGED(x.t):piece(x.t,skin,look)+(x.shy&&skin=='foe'?sweat:'')}
+   :skin=='caged'?CAGED(x.t):piece(x.t,skin,look)+(x.shy&&skin!='stone'?sweat:'')}
   g.style.transform=`translate(${X(x.at)}px,${Y(x.at)}px)`;
   if(!g.parentNode)$('pcs').append(g);
  }
@@ -174,14 +176,14 @@ const stone=s=>s.statues[0]?.at||[-9,-9],took=s=>s.captures>0,safe=s=>!attackers
 const TUT=[
 {info:1,t:'This is you',x:'You are the blue rook. Get to the golden gate in the top right corner.',lit:s=>[s.at,L.exit]},
 {t:'Slide',x:'A rook slides in straight lines, as far as the way is clear. Tap the gold tile.',goal:s=>s.moves>0},
-{info:1,t:'Watch the stripes',x:'Red pieces can capture you on striped tiles. This rook sees along its row and its column. You may slide across stripes, but never stop on them.',lit:s=>[[4,4],...attacksOf(L,s,s.enemies.find(e=>e.t=='R'))]},
-{t:'Free the pawn',x:'A friend is locked in the cage on the left. Slide straight across the red column and move onto the cage.',goal:s=>s.have.includes('P'),mark:()=>[6,1]},
-{info:1,t:'The red rook is in the way',x:'It stands in the passage to the gate, so it has to go. Your rook can’t get close, because it is seen on every straight line. But a rook can’t see diagonally, and that is exactly how a pawn captures.',lit:()=>[[4,4],[5,3]]},
-{t:'Take your position',x:'Go to the marked tile, diagonally below the red rook. You are not seen there.',goal:s=>s.at+''=='5,3'||took(s),mark:()=>[5,3]},
+{info:1,t:'Watch the stripes',x:'The orange rook can capture you on striped tiles. It sees along its row and its column. You may slide across stripes, but never stop on them.',lit:s=>[[4,4],...attacksOf(L,s,s.enemies.find(e=>e.t=='R'))]},
+{t:'Free the pawn',x:'A friend is locked in the cage on the left. Slide straight across the striped column and move onto the cage.',goal:s=>s.have.includes('P'),mark:()=>[6,1]},
+{info:1,t:'The orange rook is in the way',x:'It stands in the passage to the gate, so it has to go. Your rook can’t get close, because it is seen on every straight line. But a rook can’t see diagonally, and that is exactly how a pawn captures.',lit:()=>[[4,4],[5,3]]},
+{t:'Take your position',x:'Go to the marked tile, diagonally below the orange rook. You are not seen there.',goal:s=>s.at+''=='5,3'||took(s),mark:()=>[5,3]},
 {t:'Become the pawn',x:'Press the Pawn button to transform. You stay on the same tile, and it doesn’t cost a move.',goal:s=>s.form=='P'||took(s)},
-{t:'Capture',x:'A pawn walks straight up, but captures diagonally. Take the red rook.',goal:took},
-{info:1,t:'It turned to stone',x:'You moved to the red rook’s tile, and the captured rook was placed on the tile you attacked from. That happens with every capture, so choose where you attack from.',lit:s=>[stone(s),s.at]},
-{info:1,t:'Now the queen',x:'She watches the whole row you need to cross. Red pieces can’t see through stone, so put the statue on the marked tile, right in her view.',lit:s=>[[2,0],...attacksOf(L,s,s.enemies.find(e=>e.t=='Q')).filter(q=>q[0]==2)],mark:()=>[2,2]},
+{t:'Capture',x:'A pawn walks straight up, but captures diagonally. Take the orange rook.',goal:took},
+{info:1,t:'It turned to stone',x:'You moved to the rook’s tile, and the captured rook became a statue on the tile you attacked from. Every orange piece does that, so choose where you attack from.',lit:s=>[stone(s),s.at]},
+{info:1,t:'Now the queen',x:'She watches the whole row you need to cross. Nobody can see through stone, so put the statue on the marked tile, right in her view.',lit:s=>[[2,0],...attacksOf(L,s,s.enemies.find(e=>e.t=='Q')).filter(q=>q[0]==2)],mark:()=>[2,2]},
 {t:'Become the rook again',x:'A pawn can’t push stone, but a rook can. Press the Rook button.',goal:s=>s.form=='R'},
 {t:'Stand beside the statue',x:'You push away from yourself. To push it left, stand on its right side.',goal:s=>s.at+''==[stone(s)[0],stone(s)[1]+1]+''||stone(s)[1]<=2},
 {t:'Push it left',x:'Slide into the statue. It moves one tile and you take its place. Push until it is below the opening.',goal:s=>stone(s)[1]==2,mark:()=>[2,2]},
@@ -217,7 +219,7 @@ $('coach').onclick=e=>{const id=e.target.id;
  if(id=='cskip'){tutDone(1);guided=false;tip=null;draw()}};
 // For players who listen to the board: where things are, and what red did after your move.
 const tell=(q,n)=>T('{piece}: row {r}, column {c}',{piece:cap(n),r:q[0]+1,c:q[1]+1}),spotName=q=>T('row {r}, column {c}',{r:q[0]+1,c:q[1]+1});
-const news=(a,b)=>a.enemies.flatMap(e=>{const x=b.enemies.find(y=>y.id==e.id),n=name(e.t,'red');return!x?[T('{piece} is gone.',{piece:cap(n)})]:same(x.at,e.at)?[]:[tell(x.at,n)+'.']}).join(' ');
+const news=(a,b)=>a.enemies.flatMap(e=>{const x=b.enemies.find(y=>y.id==e.id),n=name(e.t,hue(e));return!x?[T('{piece} is gone.',{piece:cap(n)})]:same(x.at,e.at)?[]:[tell(x.at,n)+'.']}).join(' ');
 const notYou=()=>T('Only the piece with the key can go through the gate.');
 function draw(){
  const held=document.activeElement,spot=held?.closest('#forms,#levels')&&['t','own','i'].filter(k=>held.dataset[k]!=null).map(k=>`#${held.closest('#forms,#levels').id} [data-${k}="${held.dataset[k]}"]`)[0];
@@ -238,9 +240,9 @@ function draw(){
  const who=[...(sel?[[null,s.at,name(s.form,0,1)]]:[]),...s.pals.filter(p=>p.id!=sel&&p.left!==0).map(p=>[p.id,p.at,name(p.t,p.k,1)])],cur=sel?s.pals.find(p=>p.id==sel).at:s.at;
  $('pads').innerHTML=(team?`<g ${at(cur)}>${RING}</g>`+who.map(([id,q,n])=>`<g class="own" data-own="${id||''}" tabindex="0" role="button" aria-label="${T('Choose {piece}',{piece:n})}, ${spotName(q)}" ${at(q)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/>${RING2}</g>`).join(''):'')+all.map((m,i)=>{
   if((m.who||null)!=sel)return'';
-  const no=see&&m.watchers.length,where=T(what[m.kind],{r:m.to[0]+1,c:m.to[1]+1})+(no?', '+T('watched'):'')+(m.bait?', '+T('{piece} takes the bait',{piece:name(m.bait.by.t,'red')}):''),t=tip&&tip.to&&same(tip.to,m.to);
+  const no=see&&m.watchers.length,where=T(what[m.kind],{r:m.to[0]+1,c:m.to[1]+1})+(no?', '+T('watched'):'')+(m.bait?', '+T('{piece} takes the bait',{piece:name(m.bait.by.t,hue(m.bait.by))}):''),t=tip&&tip.to&&same(tip.to,m.to);
   const dx=m.pushTo?m.pushTo[1]-m.to[1]:0,dy=m.pushTo?m.pushTo[0]-m.to[0]:0;
-  return`<g class="dest" data-i="${i}" ${no?'data-watched="1"':''} data-to="${m.to}" tabindex="0" role="button" aria-label="${where}" ${at(m.to)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><rect class="pad${t?' tip':''}" ${m.kind=='move'?'x="9" y="9" width="82" height="82"':'x="2" y="2" width="96" height="96"'} rx="16" fill="${t?'#ffc93c':no?'#ff9a86':m.kind=='move'||tip?.to?'#5b95ff':'#ffc93c'}" fill-opacity="${m.kind=='move'?.62:.85}" stroke="${t?'#12302a':'#fff'}" stroke-width="${t?8:4}"/>${m.pushTo?`<path d="M${50+dx*42} ${50+dy*42}l${dx*34} ${dy*34}" stroke="#2456b8" stroke-width="9" marker-end="url(#ar)"/>`:''}${no?CROSS:''}${some&&late(m)?SNATCH(m.bait.by.t):''}</g>`}).join('')+[...new Set(mine.filter(m=>m.bait).map(m=>DASH(m.bait.by.at,m.bait.at)))].join('')+(shut?`<g class="nogate" tabindex="0" role="button" aria-label="${notYou()}" ${at(L.exit)}>${NOKEY}</g>`:'');
+  return`<g class="dest" data-i="${i}" ${no?'data-watched="1"':''} data-to="${m.to}" tabindex="0" role="button" aria-label="${where}" ${at(m.to)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><rect class="pad${t?' tip':''}" ${m.kind=='move'?'x="9" y="9" width="82" height="82"':'x="2" y="2" width="96" height="96"'} rx="16" fill="${t?'#ffc93c':no?'#ff9a86':m.kind=='move'||tip?.to?'#5b95ff':'#ffc93c'}" fill-opacity="${m.kind=='move'?.62:.85}" stroke="${t?'#12302a':'#fff'}" stroke-width="${t?8:4}"/>${m.pushTo?`<path d="M${50+dx*42} ${50+dy*42}l${dx*34} ${dy*34}" stroke="#2456b8" stroke-width="9" marker-end="url(#ar)"/>`:''}${no?CROSS:''}${some&&late(m)?SNATCH(m.bait.by):''}</g>`}).join('')+[...new Set(mine.filter(m=>m.bait).map(m=>DASH(m.bait.by.at,m.bait.at)))].join('')+(shut?`<g class="nogate" tabindex="0" role="button" aria-label="${notYou()}" ${at(L.exit)}>${NOKEY}</g>`:'');
  $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('')+flash.map(q=>`<circle class="beam" cx="${X(q)+50}" cy="${Y(q)+50}" r="54" fill="#fff2a8"/>`).join('');beams=[];flash=[];
  spotlight(s);
  const chooser=s.pals.find(p=>p.id===s.pick); // a friend's pawn at the top
@@ -257,7 +259,7 @@ function draw(){
  $('win').hidden=!s.won;$('next').hidden=lv==LEVELS.length-1;$('next').textContent=LEVELS[lv+1]?.n==1?T('To {name}',{name:T(WORLDS[L.w+1].name)}):T('Next level');$('over').hidden=!s.lost;
  if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
   $('over').querySelector('h2').textContent=T(esc?'The king got away':'Caught!');
-  $('overtext').textContent=(esc?T('He reached the tower before you could catch him.'):T(s.lost.pal?'{piece} could see your partner.':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'{piece} could see you after that move.':'{piece} could see that tile.',{piece:cap(name(s.lost.t,'red',1))}))
+  $('overtext').textContent=(esc?T('He reached the tower before you could catch him.'):T(s.lost.pal?'{piece} could see your partner.':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'{piece} could see you after that move.':'{piece} could see that tile.',{piece:cap(name(s.lost.t,hue(s.lost),1))}))
    +(f>1?' '+T(L.clue):'')+(f>2&&!see?' '+T('You can also switch the danger tiles back on.'):'');
   $('help').hidden=f<3}
  if(s.won){$('winhead').textContent=T(L.goal=='mate'?'Checkmate!':L.goal=='hunt'?'Got one!':L.goal=='clear'?'All captured!':L.goal=='king'?'You got the king!':'You made it through!');const g=earned(L,s,run());
@@ -265,7 +267,7 @@ function draw(){
   const miss=L.stars.filter(x=>!g.includes(x.id)).map(x=>T(x.text).toLowerCase());
   $('wintext').textContent=[[s.moves,'move'],[s.swaps,'transformation'],[s.captures,'capture']].filter(x=>x[0]).map(([n,w])=>T(`{n} ${w}${n==1?'':'s'}`,{n})).join(', ')+'. '+(miss.length?T('Still to try: {list}.',{list:miss.join('; ')}):T('All three stars in one run.'))}
  $('board').setAttribute('aria-label',T('Game board'));
- $('seen').textContent=[tell(s.at,T(keyed()?'You, {piece}, with the key to the gate':'You, {piece}',{piece:name(s.form)})),...s.pals.map(p=>tell(p.at,name(p.t,p.k))),...s.enemies.map(e=>tell(e.at,name(e.t,'red'))),...s.cages.map(e=>tell(e.at,T('Caged {piece}',{piece:name(e.t)}))),...s.lamps.map(e=>tell(e.at,T('Lantern, {piece}',{piece:name(e.t)}))),...s.statues.map(e=>tell(e.at,T('Statue'))),...s.gems.map(q=>tell(q,T(L.locked?'Golden key':'Golden star'))),...(L.exit[0]<0?[]:[tell(L.exit,T(L.locked&&s.gems.length?'Locked gate':'Gate'))])].join('. ')+'.';
+ $('seen').textContent=[tell(s.at,T(keyed()?'You, {piece}, with the key to the gate':'You, {piece}',{piece:name(s.form)})),...s.pals.map(p=>tell(p.at,name(p.t,p.k))),...s.enemies.map(e=>tell(e.at,name(e.t,hue(e)))),...s.cages.map(e=>tell(e.at,T('Caged {piece}',{piece:name(e.t)}))),...s.lamps.map(e=>tell(e.at,T('Lantern, {piece}',{piece:name(e.t)}))),...s.statues.map(e=>tell(e.at,T('Statue'))),...s.gems.map(q=>tell(q,T(L.locked?'Golden key':'Golden star'))),...(L.exit[0]<0?[]:[tell(L.exit,T(L.locked&&s.gems.length?'Locked gate':'Gate'))])].join('. ')+'.';
  // Redrawing can remove or switch off the button that had the focus. Put it back, or move it to the board.
  if(held&&held!=document.body&&(!held.isConnected||held.disabled||held.checkVisibility?.()===false)&&!$('play').hidden&&!s.won&&!s.lost)((spot&&$('play').querySelector(spot+':enabled'))||(guided&&$('cnext'))||$('pads').querySelector('.dest'))?.focus({preventScroll:true});
  if(ready)save()}
@@ -328,7 +330,7 @@ function hint(path){
   sel=tip.who||null;
   const p=tip.who&&S().pals.find(p=>p.id==tip.who);
   const foe=S().enemies.find(e=>tip.to&&same(e.at,tip.to));
-  note=tip.form?T('Become {piece}.',{piece:name(tip.form,0,1)}):tip.kind=='capture'?T('Capture {piece}.',{piece:name(foe.t,'red',1)}):p?T('Move {piece} to the gold tile.',{piece:name(p.t,p.k,1)})
+  note=tip.form?T('Become {piece}.',{piece:name(tip.form,0,1)}):tip.kind=='capture'?T('Capture {piece}.',{piece:name(foe.t,hue(foe),1)}):p?T('Move {piece} to the gold tile.',{piece:name(p.t,p.k,1)})
    :T({move:'Move to the gold tile.',push:'Push the statue.',rescue:'Open the cage.'}[tip.kind])}
  draw()}
 $('hint').onclick=()=>{if(busy||asking)return;const path=known(S());path?hint(path):think([S()],r=>hint(r?.path))};
@@ -442,7 +444,7 @@ function frame(o,text=''){
  const D={map:o.map,exit:o.exit||[-9,-9],pushers:['R','Q'],captured:'statue',promotion:!!o.promo,stars:[],cages:o.cages||[],enemies:o.foes||[],pals:o.pals,lamps:o.lamps,look:o.look,pins:o.pins,available:[],goal:o.goal,start:{type:o.me?.[0]||'R',at:o.me?.[1]||[-9,-9]}};
  const g={...newGame(D),statues:o.stone||[],pawnMoved:!!o.moved},h=o.map.length,w=o.map[0].length,z=new Map;
  const lit=g.lamps.flatMap(l=>lightOf(D,g,l));if(o.zone)g.enemies.forEach(e=>attacksOf(D,g,e).forEach(q=>z.set(q+'',q)));
- const all=[...g.cages.map(x=>[x,'caged']),...g.enemies.map(x=>[x,'foe']),...g.statues.map(x=>[x,'stone']),...g.lamps.map(x=>[x,'lamp']),...g.pals.map(x=>[x,SKINOF[x.k]]),...(o.me?[[{t:o.me[0],at:o.me[1]},'me']]:[])].sort((a,b)=>a[0].at[0]-b[0].at[0]);
+ const all=[...g.cages.map(x=>[x,'caged']),...g.enemies.map(x=>[x,o.orange?'orange':'foe']),...g.statues.map(x=>[x,'stone']),...g.lamps.map(x=>[x,'lamp']),...g.pals.map(x=>[x,SKINOF[x.k]]),...(o.me?[[{t:o.me[0],at:o.me[1]},'me']]:[])].sort((a,b)=>a[0].at[0]-b[0].at[0]);
  const pad=(q,c)=>`<rect ${at(q)} x="9" y="9" width="82" height="82" rx="16" fill="${c}" fill-opacity=".7" stroke="#fff" stroke-width="4"/>`;
  return`<figure><svg viewBox="-8 -24 ${w*100+16} ${h*100+34}" aria-hidden="true">${scenery(D)}
  ${lit.map(q=>`<rect ${at(q)} width="100" height="100" fill="#ffd83d" opacity=".5"/>`).join('')}${[...z.values()].map(q=>`<g ${at(q)}>${STRIPES}</g>`).join('')}
@@ -469,11 +471,13 @@ const RULES=[
  ()=>frame({map:OPEN(3,2),me:['R',[1,2]],cages:[{t:'N',at:[1,0]}],arrow:[[1,1.6],[1,1]]},'Move onto the cage.')+frame({map:OPEN(3,2),me:['R',[1,0]]},'The knight is free.')+frame({map:OPEN(3,2),me:['N',[1,0]]},'Press Knight and you are one.')],
 ['watched','Danger tiles','<p>Striped tiles are the ones a red piece could capture on. Stop on one and it takes you: game over.</p><p>You may slide across them, as long as you don’t stop. Hedges, statues and other pieces block the view. Knights see over everything.</p><p>You can hide the stripes with “Show danger tiles”. There is a star for winning without them.</p>',
  ()=>frame({map:['.....','..#..','.....'],foes:[{t:'R',at:[0,2]},{t:'B',at:[2,0]}],zone:1},'The rook sees along the top row, but not past the hedge below it.')],
-['capturing','Capturing and statues','<p>Move onto a red piece to capture it. If another red piece watches that tile, you are captured right back, so check first. Only a capture that wins the level is always safe.</p><p>With lanterns, in the first steps and in some other levels, a captured piece turns to stone on the tile you attacked from. Statues block paths and lines of sight. As a rook or queen, slide into one to push it one tile.</p>',
- ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],arrow:[[1.7,.3],[1.4,.6]]},'The pawn captures diagonally.')+frame({map:OPEN(3,3),me:['P',[1,1]],stone:[{t:'R',at:[2,0]}]},'The rook is stone where the pawn stood.')+frame({map:OPEN(3,3),foes:[{t:'Q',at:[0,0]}],stone:[{t:'R',at:[1,0]}],me:['R',[2,0]],zone:1},'Pushed up, it blocks the queen’s column.')],
+['capturing','Capturing','<p>Move onto a red piece to capture it. It disappears, and you stand on its tile. If another red piece watches that tile, you are captured right back, so check first. Only a capture that wins the level is always safe.</p>',
+ ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],arrow:[[1.7,.3],[1.4,.6]]},'The pawn captures diagonally.')+frame({map:OPEN(3,3),me:['P',[1,1]]},'The red rook is gone.')],
+['statues','Orange pieces and statues','<p>In some levels you meet orange pieces. They move, watch and capture just like red ones, so everything these rules say about red goes for orange too.</p><p>One thing is different. When you capture an orange piece, it doesn’t disappear: it turns into a statue on the tile you came from.</p><p>A statue blocks the way and every view, for you as well, and it stops light. Nobody can capture it. Only a rook or a queen can move it: slide into it, and it goes one tile further, if that tile is free. So choose well where you attack from.</p><p>Light makes an orange piece disappear without a statue. Some levels have statues from the start.</p>',
+ ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],orange:1,arrow:[[1.7,.3],[1.4,.6]]},'The pawn takes an orange rook.')+frame({map:OPEN(3,3),me:['P',[1,1]],stone:[{t:'R',at:[2,0]}]},'The rook is stone where the pawn stood.')+frame({map:OPEN(3,3),foes:[{t:'Q',at:[0,0]}],orange:1,stone:[{t:'R',at:[1,0]}],me:['R',[2,0]],zone:1},'Pushed up, it blocks the queen’s column.')],
 ['promotion','Promotion','<p>A pawn only moves upwards. When it reaches the top row it can’t go any further, and it becomes another piece.</p><p>In most levels you choose which one. Often that is a queen, but look at the way to the gate first. The new piece takes the pawn’s place for the rest of the level. You can still change to your other pieces. A green, purple or second blue pawn can promote too, and you choose its new piece. If the queen’s button says “Promote a pawn”, the pawn always becomes a queen there.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[1,1]],moved:1,arrow:[[.75,1],[.35,1]]},'One step from the top row.')+frame({map:OPEN(3,3),me:['Q',[0,1]],show:1},'The pawn is now a queen.')],
-['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>The arrow shows their next step. Orange dots mark tiles that are safe now but watched after that step.</p><p>In some levels the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
+['patrols','Patrols and the king','<p>Some red pieces walk along a dotted line, one tile for each move you make. What they watch moves with them. Only what they see at the moment you land counts.</p><p>The arrow shows their next step. A frame of dots marks tiles that are safe now but watched after that step.</p><p>In some levels the red king runs for his tower. Capture him before he gets there, or you lose.</p>',
  ()=>frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,0]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'Before your move.')+frame({map:['.....','.....','.....'],foes:[{t:'R',at:[1,1]}],dots:[[1,0],[1,1],[1,2],[1,3]],zone:1},'After it, another column is watched.')],
 ['hunter','The hunter','<p>In some levels a red king hunts you. After each of your moves he takes one step towards you. The arrow shows exactly which tile that is.</p><p>If your move closes that tile or attacks it, he waits. If you attack him, he still takes the arrow’s step if that tile is safe. If it isn’t, he runs to the first safe tile, clockwise from the top. He also likes green bait: if he can take it, that is his step.</p><p>With a mouse you can point at a tile to see what red will do after that move.</p><p>He can’t jump hedges and he never steps onto a tile you attack. So a rook can keep him behind a line, and a knight can leave him behind a hedge.</p>',
  ()=>frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[2,2]],arrow:[[0,0],[1,1]]},'He comes closer.')+frame({map:OPEN(4,3),foes:[{t:'K',at:[0,0]}],me:['R',[1,3]]},'He can’t cross the row your rook attacks.')],
@@ -528,14 +532,15 @@ function rules(){
 // Legend: one line for everything in this level, and nothing that isn't there.
 function legend(){
  const s=S(),n=newGame(L),C=PAL[L.look||0],both=k=>[...n[k],...s[k]],on=!!$('zones').checked,red=both('enemies'),pal=k=>both('pals').find(p=>p.k==k),is=f=>red.find(f),goes=is(e=>e.patrol||e.route||e.hunt),team=n.pals.length,left=both('pals').find(p=>p.left!==undefined);
- const floor=x=>`<rect width="100" height="100" rx="12" fill="${C.f[0]}"/>${x}`,pad=(c,x='')=>floor(`<rect x="9" y="9" width="82" height="82" rx="16" fill="${c}" fill-opacity=".75" stroke="#fff" stroke-width="4"/>${x}`),stone=both('statues').length||L.captured=='statue'&&red.length,
+ const floor=x=>`<rect width="100" height="100" rx="12" fill="${C.f[0]}"/>${x}`,pad=(c,x='')=>floor(`<rect x="9" y="9" width="82" height="82" rx="16" fill="${c}" fill-opacity=".75" stroke="#fff" stroke-width="4"/>${x}`),orange=is(e=>hue(e)=='orange'),stone=both('statues').length||orange,
   gold=[red.length&&T('capture'),both('cages').length&&T('free'),stone&&T('push')].filter(Boolean);
  $('lines').innerHTML=[
   [1,piece(s.form,'me')+(keyed()?HELD:''),T(keyed()?'You: only you have the key to the gate.':'You: {piece}.',{piece:name(s.form,'blue',1)})],
   [pal('blue'),x=>piece(x.t,'me'),T(L.pals?.filter(x=>x.k=='blue').length>1?'Partners: they move and capture too.':'Partner: moves and captures too.')],
-  [pal('green'),x=>piece(x.t,'green'),T('Green: bait for a red piece.')],
+  [pal('green'),x=>piece(x.t,'green'),T('Green: bait to lure a piece away.')],
   [pal('purple'),x=>piece(x.t,'purple'),T('Purple: blocks every line.')],
-  [is(e=>!e.hunt&&!e.route&&!e.shy&&e.t!='K'),x=>piece(x.t,'foe'),T('Red: captures what it can see.')],
+  [is(e=>!e.hunt&&!e.route&&!e.shy&&e.t!='K'&&hue(e)=='red'),x=>piece(x.t,'foe'),T('Red: captures what it can see.')],
+  [orange,x=>piece(x.t,'orange'),T('Orange: like red, but turns into a statue when you capture it.')],
   [is(e=>e.hunt),piece('K','foe'),T('Red king: follows you, step by step.')],
   [is(e=>e.route),piece('K','foe'),T('Red king: catch him before his tower.')],
   [L.goal=='mate',piece('K','foe'),T('Red king: checkmate him to win.')],
@@ -544,7 +549,7 @@ function legend(){
   [team,RING2+(team?piece(n.pals[0].t,SKINOF[n.pals[0].k]):''),T('White ring: you can choose this one.')],
   [left,x=>BADGE(x.left||1,50,42,30),T('Number: moves this piece has left.')],
   [both('cages')[0],x=>CAGED(x.t),T('Cage: stop on it to free the piece.')],
-  [both('lamps')[0],x=>lampArt(x.t),T('Lantern: its light removes red.')],
+  [both('lamps')[0],x=>lampArt(x.t),T(orange?'Lantern: its light removes orange.':'Lantern: its light removes red.')],
   [both('lamps').length,floor('<rect width="100" height="100" rx="12" fill="#ffd83d" opacity=".5"/>'),T('Yellow tile: lantern light.')],
   [stone,piece('P','stone'),T('Statue: a rook or queen can push it.')],
   [both('gems').length&&!L.locked,GEM,T('Golden star: stop on it to take it.')],
@@ -555,13 +560,13 @@ function legend(){
   [L.map.some(r=>r.includes('#')),hedge(C,0,true),T('Hedge: only a knight jumps over it.')],
   [1,pad('#5b95ff'),T('Blue tile: you can go here.')],
   [gold.length,pad('#ffc93c'),T('Gold tile: {list}.',{list:gold.join(', ').replace(/, ([^,]*)$/,` ${T('or')} $1`)})],
-  [red.length&&on,floor(STRIPES),T('Striped tile: danger, red sees it.')],
+  [red.length&&on,floor(STRIPES),T(orange?'Striped tile: danger, orange sees it.':'Striped tile: danger, red sees it.')],
   [red.length&&on,pad('#ff9a86',CROSS),T('Pink with a cross: don’t stop here.')],
   [goes&&(goes.patrol||goes.route),floor('<path d="M12 50H92" stroke="#7a1a10" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 19"/>'),T('Dotted line: the path of a red piece.')],
   [goes,floor('<path d="M18 50H64" stroke="#7a1a10" stroke-width="11" stroke-linecap="round" marker-end="url(#ar2)"/>'),T('Arrow: red’s next step.')],
-  [goes&&on,floor(DOTS),T('Orange dots: danger after that step.')],
-  [pal('green'),floor('<path d="M16 78L84 24" stroke="#d8352a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>'),T('Red dashes: this red piece will take the bait.')],
-  [$('pads').querySelector('.snatch'),pad('#5b95ff',SNATCH(red[0]?.t||'R')),T('Small red piece: after this move it takes a green piece.')]
+  [goes&&on,floor(DOTS),T('Frame of dots: danger after that step.')],
+  [pal('green'),floor('<path d="M16 78L84 24" stroke="#d8352a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>'),T('Red dashes: this piece will take the bait.')],
+  [$('pads').querySelector('.snatch'),pad('#5b95ff',SNATCH(red[0]||{t:'R'})),T('Small piece in a circle: after this move it takes a green piece.')]
  ].filter(x=>x[0]).map(([x,art,t])=>`<li><svg viewBox="-4 -16 108 118" aria-hidden="true">${typeof art=='function'?art(x):art}</svg><span>${t.replace(/^[^:]+:/,'<b>$&</b>')}</span></li>`).join('')}
 $('tolegend').onclick=()=>{if(busy)return;legend();const d=$('legend');d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0};
 const shut=()=>{const d=$('legend');if(d.open)d.close?d.close():d.removeAttribute('open')};

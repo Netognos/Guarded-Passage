@@ -4,7 +4,7 @@
 // gems: golden keys that open the gate when the level is 'locked', otherwise a golden star that is extra.
 // enemies: patrol walks there and back, shy runs when attacked. pins: red may not leave its own king attacked.
 // intro: the explanation played the first time. A step with a goal waits until it is reached. to: where the arrow points, if not at the shortest way.
-// transform.rule: free | tiles | limited. captured: statue | remove. tips: the first whose conditions hold is shown.
+// transform.rule: free | tiles | limited. captured: gone, or statue: then the red pieces are drawn orange, except a king. tips: the first whose conditions hold is shown.
 // plan: the shortest win of an Expert level, for hints: [who, row, column], or [piece] for a change.
 // parts: the themes, eight levels each; Expert is one theme of 64. rating: how hard, from tools/rank.js (Expert: tools/forge.c).
 const WORLDS = [
@@ -26,7 +26,7 @@ const WORLDS = [
 ],
   exit: [1,3],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints","solo":true},
@@ -59,7 +59,7 @@ const WORLDS = [
 ],
   exit: [0,2],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints","solo":true},
@@ -91,7 +91,7 @@ const WORLDS = [
 ],
   exit: [0,2],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints","solo":true},
@@ -122,7 +122,7 @@ const WORLDS = [
     {"t":"R","at":[0,2]}],
   exit: [4,4],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -176,7 +176,7 @@ const WORLDS = [
   id: "got-you",
   name: "Got You!",
   idea: "Capturing",
-  rating: 0.41,
+  rating: 0.46,
   map: [
     "##..#",
     "##.##",
@@ -189,7 +189,7 @@ const WORLDS = [
     {"t":"B","at":[1,2]}],
   exit: [0,3],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -202,14 +202,14 @@ const WORLDS = [
     {"t":"It is in the way","x":"This red bishop stands in front of the gate. You can capture it too!","lit":["foes","goal"]},
     {"t":"Get in line","x":"Go to the tile below the red bishop.","goal":{"next":1}},
     {"t":"Capture it","x":"Move onto the red piece to capture it.","goal":{"captures":1}},
-    {"t":"It turned to stone","x":"A captured piece turns to stone on the tile you came from. A rook can push it, one tile at a time.","lit":["statue","me"]},
+    {"t":"Captured!","x":"Red pieces disappear when you capture them. Now you stand on that tile.","lit":["me"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
   id: "brave-pawn",
   name: "The Brave Pawn",
   idea: "The pawn becomes a queen",
-  rating: 0.44,
+  rating: 0.43,
   map: [
     "##...",
     ".#.#.",
@@ -222,7 +222,7 @@ const WORLDS = [
     {"t":"N","at":[1,2]}],
   exit: [4,4],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   promotion: true,
   stars: [
@@ -257,7 +257,7 @@ const WORLDS = [
     {"t":"K","at":[1,0],"route":[[1,0],[1,1],[1,2],[1,3],[1,4],[1,5]]}],
   exit: [-9,-9],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   goal: "king",
   stars: [
@@ -3013,7 +3013,7 @@ const WORLDS = [
     {"t":"R","at":[3,6]}],
   exit: [4,6],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -3034,7 +3034,7 @@ const WORLDS = [
   id: "a-little-light",
   name: "A Little Light",
   idea: "Lanterns and statues",
-  rating: 0.37,
+  rating: 0.36,
   map: [
     ".....##",
     ".#.#.##",
@@ -3051,7 +3051,7 @@ const WORLDS = [
     {"t":"N","at":[2,3]}],
   exit: [4,4],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -3083,7 +3083,68 @@ const WORLDS = [
     {"t":"N","at":[6,5]}],
   exit: [2,6],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Follow the light until it stops. Move that piece out of the way.",
+  tips: [
+    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+},
+{
+  id: "first-light",
+  name: "First Light",
+  idea: "Lanterns and statues",
+  rating: 0.42,
+  map: [
+    "....#.",
+    ".#...#",
+    "##.#.#",
+    "###...",
+    "...#..",
+    ".##..#"],
+  start: {"type":"R","at":[2,2]},
+  available: ["R"],
+  lamps: [{"t":"R","at":[3,3]}],
+  statues: [{"t":"N","at":[3,4]}],
+  enemies: [
+    {"t":"B","at":[3,5]}],
+  exit: [1,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
+    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
+  clue: "Get above the statue and push it down.",
+  tips: [
+    {"when":{},"text":"You block the light too. After pushing the statue away, step aside so the lantern can shine."}]
+},
+{
+  id: "the-towers-lantern",
+  name: "The Tower’s Lantern",
+  idea: "Lanterns and statues",
+  rating: 0.42,
+  map: [
+    ".#.###.",
+    ".#..#.#",
+    "##.#..#",
+    ".......",
+    "....#..",
+    "#....##",
+    "....#.."],
+  start: {"type":"R","at":[3,6]},
+  available: ["R"],
+  lamps: [{"t":"R","at":[4,5]}],
+  statues: [{"t":"N","at":[3,5]}],
+  enemies: [
+    {"t":"B","at":[1,5]}],
+  exit: [5,2],
+  transform: {"rule":"free"},
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -3114,7 +3175,7 @@ const WORLDS = [
     {"t":"N","at":[5,1]}],
   exit: [3,0],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -3123,36 +3184,6 @@ const WORLDS = [
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
-},
-{
-  id: "first-light",
-  name: "First Light",
-  idea: "Lanterns and statues",
-  rating: 0.46,
-  map: [
-    "....#.",
-    ".#...#",
-    "##.#.#",
-    "###...",
-    "...#..",
-    ".##..#"],
-  start: {"type":"R","at":[2,2]},
-  available: ["R"],
-  lamps: [{"t":"R","at":[3,3]}],
-  statues: [{"t":"N","at":[3,4]}],
-  enemies: [
-    {"t":"B","at":[3,5]}],
-  exit: [1,3],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Get above the statue and push it down.",
-  tips: [
-    {"when":{},"text":"You block the light too. After pushing the statue away, step aside so the lantern can shine."}]
 },
 {
   id: "who-turned-on-the-light",
@@ -3176,7 +3207,7 @@ const WORLDS = [
     {"t":"N","at":[4,0]}],
   exit: [1,1],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -3187,41 +3218,10 @@ const WORLDS = [
     {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
 },
 {
-  id: "the-towers-lantern",
-  name: "The Tower’s Lantern",
-  idea: "Lanterns and statues",
-  rating: 0.47,
-  map: [
-    ".#.###.",
-    ".#..#.#",
-    "##.#..#",
-    ".......",
-    "....#..",
-    "#....##",
-    "....#.."],
-  start: {"type":"R","at":[3,6]},
-  available: ["R"],
-  lamps: [{"t":"R","at":[4,5]}],
-  statues: [{"t":"N","at":[3,5]}],
-  enemies: [
-    {"t":"B","at":[1,5]}],
-  exit: [5,2],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
-    {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the light until it stops. Move that piece out of the way.",
-  tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
-},
-{
   id: "into-the-glow",
   name: "Into the Glow",
   idea: "Lanterns and statues",
-  rating: 0.7,
+  rating: 0.71,
   map: [
     "..##..",
     "...##.",
@@ -3239,7 +3239,7 @@ const WORLDS = [
     {"t":"N","at":[3,4]}],
   exit: [3,3],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -4414,11 +4414,15 @@ const WORLDS = [
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":2},
+    {"id":"special","text":"Capture every orange piece","minCaptures":2},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "The knight ignores hedges. Look for the tiles it can land on, not the way in between.",
   tips: [
-    {"when":{},"text":"The knight jumps two tiles and one to the side, over anything in between. Change between knight and rook as often as you like."}]
+    {"when":{},"text":"The knight jumps two tiles and one to the side, over anything in between. Change between knight and rook as often as you like."}],
+  intro: [
+    {"t":"Orange pieces","x":"Orange pieces move and watch like red ones. But when you capture one, it turns into a statue on the tile you came from.","lit":["foes"]},
+    {"t":"Statues","x":"A statue blocks the way and every view. A rook can push it, one tile at a time.","lit":["foes"]},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
   id: "night-watch",
@@ -4441,7 +4445,7 @@ const WORLDS = [
     {"t":"N","at":[4,4]}],
   exit: [0,3],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -4452,40 +4456,8 @@ const WORLDS = [
     {"when":{},"text":"Rook and bishop together reach every tile. Watch the patrol and pick your moment."}],
   intro: [
     {"t":"Walking pieces","x":"This red piece walks up and down the dotted line, one step after each of your moves. The arrow shows its next step.","lit":["patrol"]},
-    {"t":"Orange dots","x":"Orange dots mark tiles that are safe now but watched after its next step.","lit":["patrol"]},
+    {"t":"A frame of dots","x":"A frame of dots marks tiles that are safe now but watched after its next step.","lit":["patrol"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
-},
-{
-  id: "two-colours",
-  name: "Two Colours",
-  idea: "Changing piece",
-  rating: 0.88,
-  map: [
-    "..#....",
-    "##..#..",
-    "#...#.#",
-    "#...#..",
-    "..####.",
-    ".####.#",
-    "....##."],
-  start: {"type":"B","at":[6,6]},
-  available: ["B"],
-  cages: [{"t":"N","at":[4,6]}],
-  enemies: [
-    {"t":"R","at":[2,2]},
-    {"t":"P","at":[1,2]},
-    {"t":"N","at":[2,1]}],
-  exit: [0,0],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Change piece 3 times or fewer","maxSwaps":3},
-    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Every knight jump lands on the other colour. Jump once and the bishop can use tiles it could never reach before.",
-  tips: [
-    {"when":{},"text":"Each knight jump switches you to the other colour. Pick the right moment to become the bishop again."}]
 },
 {
   id: "the-jumping-bishop",
@@ -4520,6 +4492,38 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
+  id: "two-colours",
+  name: "Two Colours",
+  idea: "Changing piece",
+  rating: 0.9,
+  map: [
+    "..#....",
+    "##..#..",
+    "#...#.#",
+    "#...#..",
+    "..####.",
+    ".####.#",
+    "....##."],
+  start: {"type":"B","at":[6,6]},
+  available: ["B"],
+  cages: [{"t":"N","at":[4,6]}],
+  enemies: [
+    {"t":"R","at":[2,2]},
+    {"t":"P","at":[1,2]},
+    {"t":"N","at":[2,1]}],
+  exit: [0,0],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Change piece 3 times or fewer","maxSwaps":3},
+    {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
+  clue: "Every knight jump lands on the other colour. Jump once and the bishop can use tiles it could never reach before.",
+  tips: [
+    {"when":{},"text":"Each knight jump switches you to the other colour. Pick the right moment to become the bishop again."}]
+},
+{
   id: "long-walk",
   name: "The Long Walk",
   idea: "Changing piece",
@@ -4547,7 +4551,7 @@ const WORLDS = [
   promotion: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":3},
+    {"id":"special","text":"Capture every orange piece","minCaptures":3},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
   clue: "You need a queen. Bring the pawn to the top row and it becomes one. The knight can do most of the travelling.",
   tips: [
@@ -6084,7 +6088,7 @@ const WORLDS = [
     {"t":"R","at":[5,7]}],
   exit: [4,6],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -6116,7 +6120,7 @@ const WORLDS = [
     {"t":"Q","at":[2,4]}],
   exit: [0,2],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -6130,7 +6134,7 @@ const WORLDS = [
   id: "the-long-corridor",
   name: "The Long Corridor",
   idea: "Lanterns and statues",
-  rating: 0.61,
+  rating: 0.6,
   map: [
     "....###.",
     "....##.#",
@@ -6149,7 +6153,7 @@ const WORLDS = [
     {"t":"N","at":[4,1]}],
   exit: [0,3],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -6190,7 +6194,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes orange pieces too, and leaves no statue. See what is standing in its way."}]
 },
 {
   id: "the-shadow-gate",
@@ -6216,7 +6220,7 @@ const WORLDS = [
     {"t":"R","at":[1,2]}],
   exit: [2,2],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -6248,7 +6252,7 @@ const WORLDS = [
     {"t":"Q","at":[5,7]}],
   exit: [1,5],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -6280,7 +6284,7 @@ const WORLDS = [
     {"t":"R","at":[3,3]}],
   exit: [4,4],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -6294,7 +6298,7 @@ const WORLDS = [
   id: "bait-by-lamplight",
   name: "Bait by Lamplight",
   idea: "Lanterns and statues",
-  rating: 0.89,
+  rating: 0.9,
   map: [
     "..#....",
     ".####.#",
@@ -6313,7 +6317,7 @@ const WORLDS = [
     {"t":"B","at":[2,1]}],
   exit: [5,1],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -7507,39 +7511,6 @@ const WORLDS = [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
 },
 {
-  id: "close-protection",
-  name: "Close Protection",
-  idea: "Changing piece",
-  rating: 1.2,
-  map: [
-    ".##.#..",
-    "#....#.",
-    "..###..",
-    "#....#.",
-    "#...#..",
-    "#.#..##",
-    ".#..#.."],
-  start: {"type":"K","at":[6,0]},
-  available: ["K"],
-  cages: [{"t":"B","at":[3,1]}],
-  enemies: [
-    {"t":"P","at":[3,4]},
-    {"t":"B","at":[3,6]},
-    {"t":"R","at":[4,5]},
-    {"t":"N","at":[5,4]}],
-  exit: [0,3],
-  transform: {"rule":"free"},
-  captured: "statue",
-  pushers: ["R","Q"],
-  stars: [
-    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture 3 pieces or fewer","maxCaptures":3},
-    {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
-  clue: "If a red piece stands on a striped tile, another one protects it. Take the protector first.",
-  tips: [
-    {"when":{},"text":"Take the pieces nobody protects first. Every capture leaves another one alone. A king steps one tile in any direction."}]
-},
-{
   id: "three-costumes",
   name: "Three Costumes",
   idea: "Changing piece",
@@ -7570,6 +7541,39 @@ const WORLDS = [
   clue: "Changing is free. On a tile where one piece is stuck, try the other.",
   tips: [
     {"when":{},"text":"Free your friend and use what each piece is good at."}]
+},
+{
+  id: "close-protection",
+  name: "Close Protection",
+  idea: "Changing piece",
+  rating: 1.26,
+  map: [
+    ".##.#..",
+    "#....#.",
+    "..###..",
+    "#....#.",
+    "#...#..",
+    "#.#..##",
+    ".#..#.."],
+  start: {"type":"K","at":[6,0]},
+  available: ["K"],
+  cages: [{"t":"B","at":[3,1]}],
+  enemies: [
+    {"t":"P","at":[3,4]},
+    {"t":"B","at":[3,6]},
+    {"t":"R","at":[4,5]},
+    {"t":"N","at":[5,4]}],
+  exit: [0,3],
+  transform: {"rule":"free"},
+  captured: "gone",
+  pushers: ["R","Q"],
+  stars: [
+    {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
+    {"id":"special","text":"Capture 3 pieces or fewer","maxCaptures":3},
+    {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
+  clue: "If a red piece stands on a striped tile, another one protects it. Take the protector first.",
+  tips: [
+    {"when":{},"text":"Take the pieces nobody protects first. Every capture leaves another one alone. A king steps one tile in any direction."}]
 },
 {
   id: "the-queens-guard",
@@ -7631,7 +7635,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 20 moves or fewer","maxMoves":20}],
-  clue: "A pawn can stand diagonally from the red rook without being seen. Once the rook is stone, push it into the queen’s row.",
+  clue: "A pawn can stand diagonally from the orange rook without being seen. Once the rook is stone, push it into the queen’s row.",
   tips: [
     {"when":{},"text":"Slide into the statue to push it one tile. Put it where it blocks the queen’s view of the passage."}]
 },
@@ -7663,9 +7667,9 @@ const WORLDS = [
   promotion: true,
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":3},
+    {"id":"special","text":"Capture every orange piece","minCaptures":3},
     {"id":"moves","text":"Finish in 22 moves or fewer","maxMoves":22}],
-  clue: "You need everything here: jump with the knight, promote the pawn, and push a statue into a red piece’s line of sight.",
+  clue: "You need everything here: jump with the knight, promote the pawn, and push a statue into an orange piece’s line of sight.",
   tips: [
     {"when":{},"text":"A statue in the right place shuts off a whole line. Then the gate is close."}]
 },
@@ -8937,7 +8941,7 @@ const WORLDS = [
   goal: "king",
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
-    {"id":"special","text":"Capture every red piece","minCaptures":3},
+    {"id":"special","text":"Capture every orange piece","minCaptures":3},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
   clue: "You can’t chase him down a line, he moves on. Work out where he will be and have the knight waiting.",
   tips: [
@@ -9229,7 +9233,7 @@ const WORLDS = [
     {"t":"R","at":[6,2]}],
   exit: [4,1],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -9262,7 +9266,7 @@ const WORLDS = [
     {"t":"R","at":[4,4]}],
   exit: [6,2],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -9295,7 +9299,7 @@ const WORLDS = [
     {"t":"B","at":[0,1]}],
   exit: [1,4],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -9307,7 +9311,7 @@ const WORLDS = [
 },
 {
   id: "three-red-shadows",
-  name: "Three Red Shadows",
+  name: "Three Long Shadows",
   idea: "Lanterns and statues",
   rating: 1.19,
   map: [
@@ -9337,7 +9341,7 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
   clue: "Follow the light until it stops. Move that piece out of the way.",
   tips: [
-    {"when":{},"text":"Light removes red pieces. See what is standing in its way."}]
+    {"when":{},"text":"Light removes orange pieces too, and leaves no statue. See what is standing in its way."}]
 },
 {
   id: "lamp-lighter",
@@ -9410,7 +9414,7 @@ const WORLDS = [
   id: "into-the-trap",
   name: "Into the Trap",
   idea: "Lanterns and statues",
-  rating: 1.46,
+  rating: 1.49,
   map: [
     "#..#..#",
     "..#.#..",
@@ -9429,7 +9433,7 @@ const WORLDS = [
     {"t":"R","at":[0,5]}],
   exit: [0,4],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -9443,7 +9447,7 @@ const WORLDS = [
   id: "the-long-night",
   name: "The Long Night",
   idea: "Lanterns and statues",
-  rating: 1.78,
+  rating: 1.59,
   map: [
     "........",
     "####..##",
@@ -9464,7 +9468,7 @@ const WORLDS = [
     {"t":"R","at":[2,7]}],
   exit: [0,1],
   transform: {"rule":"free"},
-  captured: "statue",
+  captured: "gone",
   pushers: ["R","Q"],
   stars: [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
@@ -10415,7 +10419,7 @@ const WORLDS = [
     {"id":"special","text":"Finish in 34 moves or fewer","maxMoves":34},
     {"id":"moves","text":"Finish in 30 moves or fewer","maxMoves":30}],
   plan: [[0,2,0],[2,4,5],[1,7,2],[1,8,4],[2,5,3],[2,7,2],[2,8,0],[1,7,2],[1,5,3],[1,4,5],[1,3,7],[2,7,2],[2,5,3],[2,7,4],[3,6,2],[3,5,4],[3,4,6],[3,3,4],[1,1,6],[1,3,5],[3,4,2],[1,4,3],[1,2,2],[1,4,1],[0,4,0],[1,2,0],[3,2,1],[0,4,3],[0,6,3],[0,6,4]],
-  clue: "A good first goal: let the light reach the red bishop.",
+  clue: "A good first goal: let the light reach the orange bishop.",
   tips: [
     {"when":{},"text":"Every piece on your side has a job. Make a plan before you move."}]
 },

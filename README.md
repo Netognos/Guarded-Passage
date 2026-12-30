@@ -12,6 +12,8 @@ Each player makes a profile with a name and a piece, and has their own stars and
 
 In levels with helpers, only the piece with the golden key can go through the gate. The other golden keys lie on the board and open a locked gate. A golden star on the board opens nothing: it is extra, for the second star.
 
+A red piece disappears when you capture it. In ten levels the captured pieces turn into statues, because the solution needs them or has to work around them. There they are orange, with feet of stone (`captured: "statue"` in `levels.js`). `test.js` checks that this rule is only used where it makes a difference.
+
 ## Files
 
 | File | What it does |

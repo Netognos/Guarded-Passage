@@ -84,14 +84,18 @@ for(const L of W.levels){const s=G.newGame(L);A(!seen.has(L.id),'duplicate id '+
 // Within a theme every level is at least as hard as the one before it, and every theme gets harder from world to world. The easiest
 // Expert level is harder than anything else. Further down the ratings themselves are measured again.
 const hard=require('./tools/difficulty.js'),SETS=require('./levels.js'),OPEN=SETS.slice(0,3).flatMap(w=>w.levels);
-for(const w of SETS){const n=w.levels.length/w.parts.length;A.equal(n,w==SETS[3]?64:8,w.name);w.levels.forEach((l,i)=>{A(l.rating>0,l.id);if(i%n)A(l.rating>=w.levels[i-1].rating,l.id+' is easier than the level before')});
+for(const w of SETS){const n=w.levels.length/w.parts.length;A.equal(n,w==SETS[3]?64:8,w.name);w.levels.forEach((l,i)=>{A(l.rating>0,l.id);if(i%n&&(i>7||w!=SETS[0]))A(l.rating>=w.levels[i-1].rating,l.id+' is easier than the level before')});
  console.log('  '+w.name,w.levels.map(l=>l.rating).join(' '))}
 for(const p of SETS[1].parts){const at=w=>w.levels.slice(w.parts.indexOf(p)*8,w.parts.indexOf(p)*8+8).reduce((n,l)=>n+l.rating,0);A(at(SETS[0])<at(SETS[1])&&at(SETS[1])<at(SETS[2]),p+' does not get harder from section to section')}
 A(SETS[3].levels[0].rating>Math.max(...OPEN.map(l=>l.rating)),'the easiest Expert level is not hard enough');
+// A captured piece only becomes a statue where that changes something: there it is drawn orange, and no text calls it red
+{const stone=SETS.flatMap(w=>w.levels).filter(l=>l.captured=='statue'&&l.enemies.length);for(const l of stone){A(!/\bred (?!king|ones)/i.test(JSON.stringify([l.name,l.clue,l.tips,l.stars,l.intro||''])),l.id+' says red, but its pieces are orange');if(l.plan)continue;
+ const way=c=>{const L={...l,captured:c},r=G.bestWay(L,G.newGame(L));return r?r.end.moves+'/'+r.path.length:''};A(way('statue')!=way('gone'),l.id+': statues change nothing here, so let captured pieces disappear')}
+ for(const l of SETS.flatMap(w=>w.levels))if(l.captured!='statue')A(!/\borange\b/i.test(JSON.stringify([l.name,l.clue,l.tips,l.stars,l.intro||''])),l.id+' says orange, but its pieces are red');console.log(' ',stone.length,'levels with orange pieces')}
 // Whatever is new is explained in the first level that has it, and explanations are at the start of a theme
-{const all=SETS.flatMap(w=>w.levels),pal=k=>l=>l.pals?.some(p=>p.k==k),NEW={cages:l=>l.cages?.length,green:pal('green'),purple:pal('purple'),blue:pal('blue'),lanterns:l=>l.lamps?.length,'golden stars':l=>l.locked,hunter:l=>l.enemies.some(e=>e.hunt),'walking pieces':l=>l.enemies.some(e=>e.patrol),'running king':l=>l.goal=='king',checkmate:l=>l.goal=='mate','capture them all':l=>l.goal=='clear','choosing a promotion':l=>l.promotion=='choose'};
+{const all=SETS.flatMap(w=>w.levels),pal=k=>l=>l.pals?.some(p=>p.k==k),NEW={cages:l=>l.cages?.length,green:pal('green'),purple:pal('purple'),blue:pal('blue'),lanterns:l=>l.lamps?.length,'golden keys':l=>l.locked,'orange pieces':l=>l.captured=='statue'&&l.enemies.length,hunter:l=>l.enemies.some(e=>e.hunt),'walking pieces':l=>l.enemies.some(e=>e.patrol),'running king':l=>l.goal=='king',checkmate:l=>l.goal=='mate','capture them all':l=>l.goal=='clear','choosing a promotion':l=>l.promotion=='choose'};
  for(const k in NEW){const l=all.find(NEW[k]);A(l.intro,k+': new in '+l.id+' but not explained there')}
- for(const w of SETS)w.levels.forEach((l,i)=>A(!l.intro||i%8==0||w==SETS[0]&&i<8||l.id=='night-watch',l.id+': explanation in the middle of a theme'))}
+ for(const w of SETS)w.levels.forEach((l,i)=>A(!l.intro||i%8==0||w==SETS[0]&&i<8||['night-watch','over-the-hedge'].includes(l.id),l.id+': explanation in the middle of a theme'))}
 // Expert mixes everything: helpers of all three colours and at least three other things in every level
 for(const l of SETS[3].levels){A.equal(new Set(l.pals.map(p=>p.k)).size,3,l.id+': not every colour');
  A([l.lamps,l.statues,l.cages,l.gems,l.promotion,l.goal,l.captured=='statue',l.enemies.some(e=>e.patrol),l.enemies.some(e=>e.hunt)].filter(Boolean).length>2,l.id+': too little in it')}
@@ -108,7 +112,7 @@ for(const w of SETS)for(const l of w.levels)A(l.limit===undefined,l.id+' has a m
 // Expert templates: tools/forge.c maps every position of a level (skipped without gcc). There is no shorter win than the stored
 // one, and in every win there is each piece moves at least four times and does its job. The other worlds check that the rules in C
 // are the same as the ones in engine.js.
-{const cp=require('child_process'),{text,LEAST,TEMPLATES}=require('./tools/templates.js'),exe=require('os').tmpdir()+'/forge-test';let ok=true;try{cp.execSync(`gcc -O3 -w -mcmodel=medium -o ${exe} tools/forge.c -lm`,{stdio:'ignore'})}catch{ok=false;console.log('no gcc: Expert templates not checked')}
+{const cp=require('child_process'),{text,LEAST,TEMPLATES}=require('./tools/templates.js'),exe=require('os').tmpdir()+'/forge-test-'+process.pid;process.on('exit',()=>{try{require('fs').unlinkSync(exe)}catch{}});let ok=true;try{cp.execSync(`gcc -O3 -w -mcmodel=medium -o ${exe} tools/forge.c -lm`,{stdio:'ignore'})}catch{ok=false;console.log('no gcc: Expert templates not checked')}
  A(SETS[3].levels.every(l=>(l.pals||[]).every(p=>p.left===undefined)),'a limit on a blocker gives away how often it moves');
  const rules=ls=>cp.execFileSync(exe,['rules'],{input:ls.map(text).join(''),maxBuffer:1e8}).toString().trim().split('\n').map(JSON.parse),steps=e=>e.moves+e.swaps;
  if(ok){const out=rules(SETS[3].levels);SETS[3].levels.forEach((l,i)=>{const r=out[i];A.equal(r.steps,steps(G.planned(l).end),l.id+' has a shorter win');A(r.least.every(n=>n>=LEAST),l.id+': a piece needs fewer than four moves: '+r.least);

@@ -29,7 +29,8 @@ const TIP = L => L.goal === 'mate' ? 'Attack the king so that he has no safe til
 const WORD = { P: 'pawn', R: 'rook', N: 'knight', B: 'bishop', Q: 'queen', K: 'king' };
 const CLUE = L => { if (L.start.type === 'P') return 'Look at the way from the top row to the gate. Which piece can do that?';
   let a = G.newGame(L); for (const m of G.planned(L).path) { const b = m.form ? G.transform(L, a, m.form) : G.play(L, a, G.moves(L, a).find(x => x.who === m.who && x.to + '' === m.to + '')), gone = a.enemies.find(e => !b.enemies.some(x => x.id === e.id)), taken = a.pals.find(p => !b.pals.some(x => x.id === p.id));
-    const goal = taken ? `let red take the green ${WORD[taken.t]}` : gone ? (m.kind === 'capture' ? `capture the red ${WORD[gone.t]}` : `let the light reach the red ${WORD[gone.t]}`) : b.cages.length < a.cages.length ? 'open the cage' : b.gems.length < a.gems.length ? 'pick up the key' : b.pushes > a.pushes ? 'push the statue' : '';
+    const hue = L.captured === 'statue' && gone?.t !== 'K' ? 'orange' : 'red'; // as in game.js
+    const goal = taken ? `let red take the green ${WORD[taken.t]}` : gone ? (m.kind === 'capture' ? `capture the ${hue} ${WORD[gone.t]}` : `let the light reach the ${hue} ${WORD[gone.t]}`) : b.cages.length < a.cages.length ? 'open the cage' : b.gems.length < a.gems.length ? 'pick up the key' : b.pushes > a.pushes ? 'push the statue' : '';
     if (goal) return `A good first goal: ${goal}.`; a = b; } };
 const out = NAMES.flatMap((names, k) => {
   const list = TEMPLATES.slice(k * 8, k * 8 + 8).map((spec, i) => { const f = found[k * 8 + i + 1]; if (!f?.L && !PART) throw Error('no good level yet for template ' + (k * 8 + i + 1)); return f?.L && f; }).filter(Boolean).sort((a, b) => a.r.D - b.r.D), got = allot(names, list);

@@ -117,7 +117,7 @@ function level(g) {
   for (const e of [...g.pals, ...g.cages, ...g.lamps, ...g.st]) if (!put(e.at)) return null; for (const q of g.gems) if (!put(q)) return null;
   if (g.en.some(e => e.t === 'P' && e.at[0] > h - 2)) return null;
   return { map: m.map(r => r.join('')), start: { type: me, at: g.me }, available: [me], cages: g.cages, pals: g.pals, lamps: g.lamps, statues: g.st, enemies: g.en.map(({ fix, ...e }) => e), gems: g.gems, ...(o.locked ? { locked: true } : {}),
-    exit: o.goal ? [-9, -9] : g.ex, transform: { rule: 'free' }, captured: o.lamps || o.stone ? 'statue' : 'gone', pushers: ['R', 'Q'], ...(o.promo ? { promotion: 'choose' } : {}), ...(o.goal ? { goal: o.goal } : {}), stars: [] };
+    exit: o.goal ? [-9, -9] : g.ex, transform: { rule: 'free' }, captured: o.stone ? 'statue' : 'gone', pushers: ['R', 'Q'], ...(o.promo ? { promotion: 'choose' } : {}), ...(o.goal ? { goal: o.goal } : {}), stars: [] };
 }
 const sol = (L, allow) => G.solve(L, G.newGame(L), allow, undefined, { cap: CAP });
 const sol2 = (L, s) => G.solve(L, s, undefined, undefined, { cap: CAP });
