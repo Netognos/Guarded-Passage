@@ -112,6 +112,9 @@ const BADGE=(n,x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke=
 const STRIPES='<rect x="3" y="3" width="94" height="94" rx="10" fill="#d8352a" opacity=".28"/><rect x="3" y="3" width="94" height="94" rx="10" fill="url(#hz)" opacity=".45"/>';
 const DOTS=`<g class="soon" fill="#b84a00" stroke="#fff3da" stroke-width="2">${[[20,20],[50,20],[80,20],[20,50],[80,50],[20,80],[50,80],[80,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5"/>`).join('')}</g>`;
 const CROSS='<path d="M40 40l20 20M60 40l-20 20" stroke="#97190f" stroke-width="8" stroke-linecap="round"/>';
+// Red dashes: from a red piece to the green one it will take. The small red piece marks a move that leaves a green piece elsewhere open to it.
+const DASH=(a,b)=>`<path class="dash" d="M${X(a)+50} ${Y(a)+50}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="7" stroke-dasharray="4 13" stroke-linecap="round" pointer-events="none"/>`;
+const SNATCH=t=>`<g class="snatch" transform="translate(52 48) scale(.42)" pointer-events="none"><circle cx="50" cy="48" r="58" fill="#fff" stroke="#d8352a" stroke-width="7"/>${piece(t,'foe')}</g>`;
 const RING='<ellipse cx="50" cy="82" rx="44" ry="15" fill="#ffc93c" stroke="#fff" stroke-width="4"/>',RING2='<ellipse cx="50" cy="82" rx="42" ry="14" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/>';
 const live=new Map;
 function load(i){
@@ -229,12 +232,14 @@ function draw(){
  $('way').innerHTML=s.enemies.filter(e=>e.route||e.patrol||e.hunt).map(e=>{const p=e.route?e.route.slice(e.step||0):e.patrol||[e.at],to=s.won?null:nextOf(L,s,e),mid=q=>`${X(q)+50} ${Y(q)+60}`;
   return`<path d="M${p.map(mid).join('L')}" stroke-dasharray="1 16" opacity=".75"/>`+(to&&!s.lost?`<path d="M${X(e.at)+50+(to[1]-e.at[1])*38} ${Y(e.at)+60+(to[0]-e.at[0])*38}l${(to[1]-e.at[1])*24} ${(to[0]-e.at[0])*24}" marker-end="url(#ar2)"/>`:'')}).join('');
  const what={move:'Move to row {r}, column {c}',push:'Push the statue from row {r}, column {c}',capture:'Capture on row {r}, column {c}',rescue:'Free the piece on row {r}, column {c}'};
+ // Who takes the green piece has to be clear before the move, so this shows with hidden danger tiles too.
+ const mine=all.filter(m=>(m.who||null)==sel),late=m=>m.bait&&!same(m.bait.at,m.to),some=mine.some(late)&&!mine.every(late);
  const who=[...(sel?[[null,s.at,name(s.form,0,1)]]:[]),...s.pals.filter(p=>p.id!=sel&&p.left!==0).map(p=>[p.id,p.at,name(p.t,p.k,1)])],cur=sel?s.pals.find(p=>p.id==sel).at:s.at;
  $('pads').innerHTML=(team?`<g ${at(cur)}>${RING}</g>`+who.map(([id,q,n])=>`<g class="own" data-own="${id||''}" tabindex="0" role="button" aria-label="${T('Choose {piece}',{piece:n})}, ${spotName(q)}" ${at(q)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/>${RING2}</g>`).join(''):'')+all.map((m,i)=>{
   if((m.who||null)!=sel)return'';
-  const no=see&&m.watchers.length,where=T(what[m.kind],{r:m.to[0]+1,c:m.to[1]+1})+(no?', '+T('watched'):''),t=tip&&tip.to&&same(tip.to,m.to);
+  const no=see&&m.watchers.length,where=T(what[m.kind],{r:m.to[0]+1,c:m.to[1]+1})+(no?', '+T('watched'):'')+(m.bait?', '+T('{piece} takes the bait',{piece:name(m.bait.by.t,'red')}):''),t=tip&&tip.to&&same(tip.to,m.to);
   const dx=m.pushTo?m.pushTo[1]-m.to[1]:0,dy=m.pushTo?m.pushTo[0]-m.to[0]:0;
-  return`<g class="dest" data-i="${i}" ${no?'data-watched="1"':''} data-to="${m.to}" tabindex="0" role="button" aria-label="${where}" ${at(m.to)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><rect class="pad${t?' tip':''}" ${m.kind=='move'?'x="9" y="9" width="82" height="82"':'x="2" y="2" width="96" height="96"'} rx="16" fill="${t?'#ffc93c':no?'#ff9a86':m.kind=='move'||tip?.to?'#5b95ff':'#ffc93c'}" fill-opacity="${m.kind=='move'?.62:.85}" stroke="${t?'#12302a':'#fff'}" stroke-width="${t?8:4}"/>${m.pushTo?`<path d="M${50+dx*42} ${50+dy*42}l${dx*34} ${dy*34}" stroke="#2456b8" stroke-width="9" marker-end="url(#ar)"/>`:''}${see&&m.bait?`<path d="M${X(m.bait.by.at)-X(m.to)+50} ${Y(m.bait.by.at)-Y(m.to)+50}L50 50" stroke="#d8352a" stroke-width="6" stroke-dasharray="4 13" stroke-linecap="round" pointer-events="none"/>`:''}${no?CROSS:''}</g>`}).join('')+(shut?`<g class="nogate" tabindex="0" role="button" aria-label="${notYou()}" ${at(L.exit)}>${NOKEY}</g>`:'');
+  return`<g class="dest" data-i="${i}" ${no?'data-watched="1"':''} data-to="${m.to}" tabindex="0" role="button" aria-label="${where}" ${at(m.to)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><rect class="pad${t?' tip':''}" ${m.kind=='move'?'x="9" y="9" width="82" height="82"':'x="2" y="2" width="96" height="96"'} rx="16" fill="${t?'#ffc93c':no?'#ff9a86':m.kind=='move'||tip?.to?'#5b95ff':'#ffc93c'}" fill-opacity="${m.kind=='move'?.62:.85}" stroke="${t?'#12302a':'#fff'}" stroke-width="${t?8:4}"/>${m.pushTo?`<path d="M${50+dx*42} ${50+dy*42}l${dx*34} ${dy*34}" stroke="#2456b8" stroke-width="9" marker-end="url(#ar)"/>`:''}${no?CROSS:''}${some&&late(m)?SNATCH(m.bait.by.t):''}</g>`}).join('')+[...new Set(mine.filter(m=>m.bait).map(m=>DASH(m.bait.by.at,m.bait.at)))].join('')+(shut?`<g class="nogate" tabindex="0" role="button" aria-label="${notYou()}" ${at(L.exit)}>${NOKEY}</g>`:'');
  $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('')+flash.map(q=>`<circle class="beam" cx="${X(q)+50}" cy="${Y(q)+50}" r="54" fill="#fff2a8"/>`).join('');beams=[];flash=[];
  spotlight(s);
  const chooser=s.pals.find(p=>p.id===s.pick); // a friend's pawn at the top
@@ -430,7 +435,7 @@ function frame(o,text=''){
  ${(o.keys||[]).map(q=>`<g ${at(q)}>${KEY}</g>`).join('')}${o.lock||o.hole?`<g ${at(o.exit)}>${o.lock?LOCK(o.lock):KEYHOLE}</g>`:''}
  ${o.show&&o.me?moves(D,g).map(m=>pad(m.to,m.watchers.length?'#ff9a86':m.kind=='move'?'#5b95ff':'#ffc93c')).join(''):''}
  ${all.map(([x,k])=>`<g ${at(x.at)}>${k=='lamp'?lampArt(x.t):k=='caged'?CAGED(x.t):piece(x.t,k)+(x.shy?sweat:'')+(k=='me'&&!x.k&&o.held?HELD:'')}</g>`).join('')}
- ${o.arrow?`<path d="M${X(o.arrow[0])+50} ${Y(o.arrow[0])+50}L${X(o.arrow[1])+50} ${Y(o.arrow[1])+50}" stroke="#2456b8" stroke-width="10" stroke-linecap="round" marker-end="url(#ar)"/>`:''}</svg>${text?`<figcaption>${T(text)}</figcaption>`:''}</figure>`}
+ ${o.dash?pad(o.dash[1],'#5b95ff')+DASH(...o.dash):''}${o.arrow?`<path d="M${X(o.arrow[0])+50} ${Y(o.arrow[0])+50}L${X(o.arrow[1])+50} ${Y(o.arrow[1])+50}" stroke="#2456b8" stroke-width="10" stroke-linecap="round" marker-end="url(#ar)"/>`:''}</svg>${text?`<figcaption>${T(text)}</figcaption>`:''}</figure>`}
 const MOVE={
  P:'Steps one tile up, or two on its first move. It captures only diagonally upwards, never straight ahead.',
  R:'Slides any distance along rows and columns. Hedges and pieces stop it.',
@@ -461,8 +466,8 @@ const RULES=[
  ()=>frame({map:OPEN(3,2),me:['R',[1,0]],keys:[[1,2]],exit:[0,0],lock:1,arrow:[[1,.3],[1,1.6]]},'Stop on the key.')+frame({map:OPEN(3,2),me:['R',[1,0]],held:1,pals:[{k:'blue',t:'R',at:[1,2]}],exit:[0,0],hole:1},'Only the piece with the key can leave.')],
 ['expert','Expert levels','<p>The last world is for players who like to think ahead. Its 64 levels mix everything you know, and they go from hard to very hard. There are always many moves to choose from, but few of them help, and their order matters.</p><p>In every solution, each piece on your side moves at least four times. A long level is a row of smaller jobs: find out which one comes last, and what has to happen before it.</p><p>Take as many moves as you need: they never run out. Two of the stars are for a short solution. The line “Your moves” counts for you, and changing piece doesn’t count.</p><p>Stuck? “Show me a move” works in every position that can still be won, and tells you when it can’t. The first star is for playing without it.</p>',
  ()=>frame({look:4,map:['.....','.#.#.','.....'],me:['Q',[2,2]],foes:[{t:'N',at:[0,0]}],exit:[0,4],show:1},'Many moves, but only a few help.')],
-['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does. If they are equal, the red dashes show which one.</p>',
- ()=>frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1},'The rook guards the top row.')+frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[2,0]}],zone:1},'It took the bait, and the top row is free.')],
+['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does. Red dashes show which one that is, also when the danger tiles are hidden.</p>',
+ ()=>frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1,dash:[[0,0],[1,0]]},'The rook guards the top row.')+frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[1,0]}],zone:1},'It took the bait, and the top row is free.')],
 ['purple','Purple pieces: blockers','<p>Purple friends can’t capture and can’t be captured. They block every line, for red, for you and for light.</p><p>The number shows how many moves they have left.</p>',
  ()=>frame({look:3,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[1,1]}],zone:1},'The rook sees the whole row.')+frame({look:3,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[0,1]}],zone:1},'Not past purple.')],
 ['lanterns','Lanterns','<p>A lantern stands still and sees like the chess piece inside it. Every red piece in its light disappears.</p><p>Statues, purple pieces and you yourself block the light. Clear the way, or lure a red piece onto a glowing tile.</p>',
@@ -539,7 +544,8 @@ function legend(){
   [goes&&(goes.patrol||goes.route),floor('<path d="M12 50H92" stroke="#7a1a10" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 19"/>'),T('Dotted line: the path of a red piece.')],
   [goes,floor('<path d="M18 50H64" stroke="#7a1a10" stroke-width="11" stroke-linecap="round" marker-end="url(#ar2)"/>'),T('Arrow: red’s next step.')],
   [goes&&on,floor(DOTS),T('Orange dots: danger after that step.')],
-  [pal('green')&&on,floor('<path d="M16 78L84 24" stroke="#d8352a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>'),T('Red dashes: red will take the bait.')]
+  [pal('green'),floor('<path d="M16 78L84 24" stroke="#d8352a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>'),T('Red dashes: this red piece will take the bait.')],
+  [$('pads').querySelector('.snatch'),pad('#5b95ff',SNATCH(red[0]?.t||'R')),T('Small red piece: after this move it takes a green piece.')]
  ].filter(x=>x[0]).map(([x,art,t])=>`<li><svg viewBox="-4 -16 108 118" aria-hidden="true">${typeof art=='function'?art(x):art}</svg><span>${t.replace(/^[^:]+:/,'<b>$&</b>')}</span></li>`).join('')}
 $('tolegend').onclick=()=>{if(busy)return;legend();const d=$('legend');d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0};
 const shut=()=>{const d=$('legend');if(d.open)d.close?d.close():d.removeAttribute('open')};

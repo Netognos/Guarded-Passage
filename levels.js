@@ -1543,7 +1543,7 @@ const WORLDS = [
   tips: [
     {"when":{},"text":"Red always takes the bait. Where do you want that red piece to go?"}],
   intro: [
-    {"t":"Green is bait","x":"You move the green piece too. It can’t capture, but red always takes it when it can.","lit":["green"]},
+    {"t":"Green is bait","x":"You move the green piece too. It can’t capture, but red always takes it when it can. Red dashes show which red piece does.","lit":["green"]},
     {"t":"Lure the guard away","x":"When red takes the bait, it leaves its place. Then the way is free.","lit":["foes","goal"]},
     {"t":"You have the key","x":"Only the piece with the key can go through the gate. That is you.","lit":["me","goal"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]

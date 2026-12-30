@@ -162,6 +162,14 @@ async def main():
         before = await g.inner_text('#moves'); await g.locator('.nogate').click(force=True)
         check('a partner at the gate is told who has the key', 'with the key' in await g.inner_text('#say') and await g.inner_text('#moves') == before, await g.inner_text('#say'))
 
+        # Which red piece takes a green one is always visible, also with hidden danger tiles: dashes from that red piece to the place where it happens
+        wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s); let lines = 0;
+          WORLDS.flatMap(w => w.levels).forEach((l, i) => { if (!l.pals?.some(p => p.k == 'green')) return; location.hash = 'worlds'; q('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click();
+            const s = newGame(l), all = moves(l, s); for (const on of [true, false]) { if (q('#zones').checked != on) q('#zones').click(); for (const p of s.pals) { q('#forms [data-own="' + p.id + '"]')?.click();
+              const want = [...new Set(all.filter(m => m.who == p.id && m.bait).map(m => [m.bait.by.at, m.bait.at].join()))].sort() + '', is = [...document.querySelectorAll('#pads .dash')].map(x => x.getAttribute('d').match(/\\d+/g).map(n => (n - 50) / 100)).map(([a, b, c, d]) => [b, a, d, c].join()).sort() + '';
+              lines += want ? 1 : 0; if (want != is) bad.push([l.id, p.id, on, want, is].join(' ')) } } }); return [bad, lines] }""")
+        check('dashes show who takes the bait, with and without danger tiles', not wrong[0] and wrong[1] > 100, (len(wrong[0]), wrong[0][:4], wrong[1]))
+
         # Danger tiles that are switched off stay off after a refresh, and tapping the number of the level you are in changes nothing
         g = await page(); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-p-t1-seen-' + l.id, '1'))"); e = await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => l.enemies.length && !l.pals?.length && !l.goal)")
         await level(g, e); await settle(g); await g.uncheck('#zones'); await hint(g); await follow(g); before = await g.inner_text('#moves'); await g.reload(); await settle(g)
@@ -303,7 +311,7 @@ async def main():
             await g.click('#lclose'); shut = not await g.is_visible('#legend'); await g.click('#tolegend'); await g.keyboard.press('Escape'); shut = shut and not await g.is_visible('#legend')
             await g.click('#tolegend'); await g.mouse.click(w / 2, 4); check(f'legend {w}x{h} {lang}', m[0] and m[1] and m[2] and m[3] > 12 and m[4] >= 44 and shut and not await g.is_visible('#legend'), (m, shut))
         g = await page(); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), has = { Green: l => l.pals?.some(p => p.k == 'green'), Purple: l => l.pals?.some(p => p.k == 'purple'), 'Partner:': l => l.pals?.filter(p => p.k == 'blue').length == 1, 'Partners:': l => l.pals?.filter(p => p.k == 'blue').length > 1, Cage: l => l.cages?.length, Lantern: l => l.lamps?.length, 'Golden star': l => l.gems?.length && !l.locked, 'Golden key': l => l.locked, 'You: only you have the key': l => !l.goal && l.pals?.length,
-            'Gate:': l => !l.goal && !l.locked, 'Locked gate': l => !l.goal && l.locked, Tower: l => l.goal == 'king', Striped: l => l.enemies.length, Number: l => l.pals?.some(p => p.left !== undefined), Dotted: l => l.enemies.some(e => e.patrol || e.route), 'Gold ring': l => l.pals?.length, 'Red king: follows': l => l.enemies.some(e => e.hunt), 'Red with': l => l.enemies.some(e => e.shy), 'Blue tile': () => 1, 'You:': () => 1 };
+            'Gate:': l => !l.goal && !l.locked, 'Locked gate': l => !l.goal && l.locked, Tower: l => l.goal == 'king', Striped: l => l.enemies.length, Number: l => l.pals?.some(p => p.left !== undefined), Dotted: l => l.enemies.some(e => e.patrol || e.route), 'Gold ring': l => l.pals?.length, 'Red king: follows': l => l.enemies.some(e => e.hunt), 'Red with': l => l.enemies.some(e => e.shy), 'Red dashes': l => l.pals?.some(p => p.k == 'green'), 'Blue tile': () => 1, 'You:': () => 1 };
           WORLDS.flatMap(w => w.levels).forEach((l, i) => { location.hash = 'worlds'; document.querySelector('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click(); q('#tolegend').click(); const t = [...document.querySelectorAll('#lines li span')].map(x => x.innerText); q('#lclose').click();
             for (const k in has) if (t.some(x => x.startsWith(k)) != !!has[k](l)) bad.push(l.id + ' ' + k) }); return bad }""")
         check(f'legend shows what is in the level on all {n} levels', not wrong, (len(wrong), wrong[:6]))

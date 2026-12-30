@@ -179,7 +179,7 @@ const TEXT = {
 "Only the piece with the key can leave.": ["Alleen het stuk met de sleutel kan weg.", "Seule la pièce qui a la clé peut sortir."],
 "Green pieces: bait": ["Groene stukken: lokaas", "Pièces vertes : l’appât"],
 "Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.": ["Tik op een groene vriend om hem te kiezen en tik dan op een vakje. Hij beweegt zoals zijn schaakstuk, maar kan niet slaan.", "Touche un ami vert pour le choisir, puis touche une case. Il se déplace comme sa pièce d’échecs, mais ne peut pas capturer."],
-"Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does. If they are equal, the red dashes show which one.": ["Laat hem stoppen waar rood hem ziet, en rood pakt het lokaas. Het rode stuk staat nu op dat vakje en heeft zijn post verlaten. Kunnen meerdere stukken het slaan, dan doet het minst waardevolle dat. Zijn ze evenveel waard, dan tonen de rode streepjes welk stuk het doet.", "Arrête-le là où les rouges le voient, et ils prennent l’appât. La pièce rouge est maintenant sur cette case et a quitté son poste. Si plusieurs peuvent le prendre, c’est la moins précieuse qui le fait. Si elles se valent, les traits rouges montrent laquelle."],
+"Stop it where red can see it, and red takes the bait. The red piece now stands on that tile and has left its post. If several can take it, the least valuable one does. Red dashes show which one that is, also when the danger tiles are hidden.": ["Laat hem stoppen waar rood hem ziet, en rood pakt het lokaas. Het rode stuk staat nu op dat vakje en heeft zijn post verlaten. Kunnen meerdere stukken het slaan, dan doet het minst waardevolle dat. Rode streepjes tonen welk stuk dat is, ook als de gevaarlijke vakjes verborgen zijn.", "Arrête-le là où les rouges le voient, et ils prennent l’appât. La pièce rouge est maintenant sur cette case et a quitté son poste. Si plusieurs peuvent le prendre, c’est la moins précieuse qui le fait. Des traits rouges montrent laquelle, même quand les cases dangereuses sont cachées."],
 "The rook guards the top row.": ["De toren bewaakt de bovenste rij.", "La tour garde la ligne du haut."],
 "It took the bait, and the top row is free.": ["Hij pakte het lokaas en de bovenste rij is vrij.", "Elle a pris l’appât, et la ligne du haut est libre."],
 "Purple pieces: blockers": ["Paarse stukken: blokkers", "Pièces violettes : les bloqueurs"],
@@ -549,7 +549,7 @@ const TEXT = {
 "Red always takes the bait. Where do you want that red piece to go?": ["Rood neemt het lokaas altijd. Waar wil je dat rode stuk hebben?", "Les rouges prennent toujours l’appât. Où veux-tu attirer cette pièce rouge ?"],
 "Find the red piece that guards your way and put the green one where it can take it.": ["Zoek het rode stuk dat je weg bewaakt en zet het groene waar het geslagen kan worden.", "Trouve la pièce rouge qui garde ton chemin et place la verte là où elle peut la capturer."],
 "Green is bait": ["Groen is lokaas", "Le vert est un appât"],
-"You move the green piece too. It can’t capture, but red always takes it when it can.": ["Je zet ook met het groene stuk. Het kan niet slaan, maar rood slaat het altijd als het kan.", "Tu joues aussi la pièce verte. Elle ne capture pas, mais les rouges la prennent dès qu’ils le peuvent."],
+"You move the green piece too. It can’t capture, but red always takes it when it can. Red dashes show which red piece does.": ["Je zet ook met het groene stuk. Het kan niet slaan, maar rood slaat het altijd als het kan. Rode streepjes tonen welk rood stuk dat doet.", "Tu joues aussi la pièce verte. Elle ne capture pas, mais les rouges la prennent dès qu’ils le peuvent. Des traits rouges montrent quelle pièce rouge le fait."],
 "Lure the guard away": ["Lok de wacht weg", "Éloigne le garde"],
 "You have the key": ["Jij hebt de sleutel", "Tu as la clé"],
 "Only the piece with the key can go through the gate. That is you.": ["Alleen het stuk met de sleutel kan door de poort. Dat ben jij.", "Seule la pièce qui a la clé peut passer la porte. C’est toi."],
@@ -931,7 +931,9 @@ const TEXT = {
 "Dotted line: the path of a red piece.": ["Stippellijn: de weg van een rood stuk.", "Pointillés : le chemin d’une pièce rouge."],
 "Arrow: red’s next step.": ["Pijl: de volgende stap van rood.", "Flèche : le prochain pas d’une pièce rouge."],
 "Orange dots: danger after that step.": ["Oranje stippen: gevaar na die stap.", "Points orange : danger après ce pas."],
-"Red dashes: red will take the bait.": ["Rode streepjes: rood pakt het lokaas.", "Traits rouges : les rouges vont prendre l’appât."],
+"Red dashes: this red piece will take the bait.": ["Rode streepjes: dit rode stuk pakt het lokaas.", "Traits rouges : cette pièce rouge va prendre l’appât."],
+"Small red piece: after this move it takes a green piece.": ["Klein rood stuk: na deze zet pakt het een groen stuk.", "Petite pièce rouge : après ce coup, elle prend une pièce verte."],
+"{piece} takes the bait": ["{piece} pakt het lokaas", "{piece} prend l’appât"],
 };
 // Names of the pieces. Dutch: [name, is a 'het' word]. French: [name, is feminine].
 const PIECES = {
