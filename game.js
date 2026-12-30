@@ -190,7 +190,7 @@ const spots=(w,s)=>({me:()=>[s.at],cage:()=>s.cages,lamp:()=>s.lamps,light:()=>s
  gems:()=>s.gems,hunter:()=>s.enemies.filter(e=>e.hunt),next:()=>s.enemies.flatMap(e=>nextOf(L,s,e)?[e.at,nextOf(L,s,e)]:[]),goal:()=>L.goal=='clear'?s.enemies:L.goal=='hunt'?s.enemies.filter(e=>e.shy):L.goal?s.enemies.filter(e=>e.t=='K'):[L.exit]}[w]||(()=>s.pals.filter(p=>p.k==w)))().map(x=>Array.isArray(x)?x:x.at);
 const stepsOf=(i,all)=>{const own=i==DEMO?TUT:LEVELS[i].intro||[],now=all?own:lesson(i);return now==TUT?TUT:(now.length||i==DEMO?now:own).map(c=>c.goal?{...c,goal:s=>met(c.goal,s)}:{...c,info:1,lit:s=>c.lit.flatMap(w=>spots(w,s))})};
 // The next move on the way to every star still open; the last answer is reused while the player follows it.
-const spot=s=>JSON.stringify([s.at,s.form,s.pals,s.enemies,s.statues,s.moves,s.swaps,s.gems,s.pick]);
+const spot=s=>JSON.stringify({...s,burnt:0,last:0});
 const known=s=>{const k=spot(s);return plan?.key==k?plan.path:plan?.next==k?plan.path.slice(1):null};
 function first(s,path){
  if(!path?.length)return null;
@@ -244,7 +244,7 @@ $('coach').onclick=e=>{const id=e.target.id;
  if(id=='cskip'){tutDone(1);guided=false;tip=null;draw()}};
 // For players who listen to the board: where things are, and what red did after your move.
 const tell=(q,n)=>T('{piece}: row {r}, column {c}',{piece:cap(n),r:q[0]+1,c:q[1]+1}),spotName=q=>T('row {r}, column {c}',{r:q[0]+1,c:q[1]+1});
-const news=(a,b)=>a.enemies.flatMap(e=>{const x=b.enemies.find(y=>y.id==e.id),n=name(e.t,hue(e));return!x?[T('{piece} is gone.',{piece:cap(n)})]:same(x.at,e.at)?[]:[tell(x.at,n)+'.']}).join(' ');
+const news=(a,b)=>a.enemies.flatMap(e=>{const x=b.enemies.find(y=>y.id==e.id);return!x?[T('{piece} is gone.',{piece:cap(name(e.t,hue(e),1))})]:same(x.at,e.at)?[]:[tell(x.at,name(e.t,hue(e)))+'.']}).join(' ');
 const notYou=()=>T('Only the piece with the key can go through the gate.');
 function draw(){
  const held=document.activeElement,spot=held?.closest('#forms,#levels')&&['t','own','i'].filter(k=>held.dataset[k]!=null).map(k=>`#${held.closest('#forms,#levels').id} [data-${k}="${held.dataset[k]}"]`)[0];
@@ -265,7 +265,7 @@ function draw(){
  const who=[...(sel?[[null,s.at,name(s.form,0,1)]]:[]),...s.pals.filter(p=>p.id!=sel&&p.left!==0).map(p=>[p.id,p.at,name(p.t,p.k,1)])],cur=sel?s.pals.find(p=>p.id==sel).at:s.at;
  $('pads').innerHTML=(team?`<g ${at(cur)}>${RING}</g>`+who.map(([id,q,n])=>`<g class="own" data-own="${id||''}" tabindex="0" role="button" aria-label="${T('Choose {piece}',{piece:n})}, ${spotName(q)}" ${at(q)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/>${RING2}</g>`).join(''):'')+all.map((m,i)=>{
   if((m.who||null)!=sel)return'';
-  const no=see&&m.watchers.length,where=T(what[m.kind],{r:m.to[0]+1,c:m.to[1]+1})+(no?', '+T('watched'):'')+(m.bait?', '+T('{piece} takes the bait',{piece:name(m.bait.by.t,hue(m.bait.by))}):''),t=tip&&tip.to&&same(tip.to,m.to);
+  const no=see&&m.watchers.length,where=T(what[m.kind],{r:m.to[0]+1,c:m.to[1]+1})+(no?', '+T('watched'):'')+(m.bait?', '+T('{piece} takes the bait',{piece:name(m.bait.by.t,hue(m.bait.by),1)}):''),t=tip&&tip.to&&same(tip.to,m.to);
   const dx=m.pushTo?m.pushTo[1]-m.to[1]:0,dy=m.pushTo?m.pushTo[0]-m.to[0]:0;
   return`<g class="dest" data-i="${i}" ${no?'data-watched="1"':''} data-to="${m.to}" tabindex="0" role="button" aria-label="${where}" ${at(m.to)}><rect width="100" height="100" fill="#fff" fill-opacity="0"/><rect class="pad${t?' tip':''}" ${m.kind=='move'?'x="9" y="9" width="82" height="82"':'x="2" y="2" width="96" height="96"'} rx="16" fill="${t?'#ffc93c':no?'#ff9a86':m.kind=='move'||tip?.to?'#5b95ff':'#ffc93c'}" fill-opacity="${m.kind=='move'?.62:.85}" stroke="${t?'#12302a':'#fff'}" stroke-width="${t?8:4}"/>${m.pushTo?`<path d="M${50+dx*42} ${50+dy*42}l${dx*34} ${dy*34}" stroke="#2456b8" stroke-width="9" marker-end="url(#ar)"/>`:''}${no?CROSS:''}${some&&late(m)?SNATCH(m.bait.by):''}</g>`}).join('')+[...new Set(mine.filter(m=>m.bait).map(m=>DASH(m.bait.by.at,m.bait.at)))].join('')+(shut?`<g class="nogate" tabindex="0" role="button" aria-label="${notYou()}" ${at(L.exit)}>${NOKEY}</g>`:'');
  $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('')+flash.map(q=>`<circle class="beam" cx="${X(q)+50}" cy="${Y(q)+50}" r="54" fill="#fff2a8"/>`).join('');beams=[];flash=[];
@@ -335,18 +335,20 @@ $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('zones').onchange=draw;
 // A search can take seconds on a slow phone, so think.js does it beside the page. Playing on, or leaving, cancels it.
 const version=document.currentScript?.src?.split('?')[1];
-let helper=null,alone=!window.Worker,asking=null; // alone: this page has to search by itself. asking: the position a hint is being looked for
+let helper=null,awake=false,alone=!window.Worker,asking=null; // awake: think.js has arrived. alone: this page has to search by itself. asking: the position a hint is being looked for
 function think(list,then){
  const s=asking=S(),done=r=>{if(asking===s){asking=null;then(r)}};
  const self=()=>{busy=true;setTimeout(()=>{let r=null;try{r=lastWay(L,list)}catch{}busy=false;done(r)},30)};
+ const give=()=>{alone=true;helper?.terminate();helper=null;if(asking===s)self()};
  $('say').textContent=T('Thinking…');$('say').setAttribute('aria-busy','true');
  if(alone)return self();
  try{
-  helper??=new Worker('think.js'+(version?'?'+version:''));
-  helper.onmessage=e=>done(e.data);
-  helper.onerror=()=>{alone=true;helper=null;if(asking===s)self()};
-  helper.postMessage([lv,list])}
- catch{alone=true;helper=null;self()}}
+  if(!helper){awake=false;helper=new Worker('think.js'+(version?'?'+version:''))}
+  helper.onmessage=e=>{awake=true;if(e.data!='awake')done(e.data)};
+  helper.onerror=give;
+  helper.postMessage([lv,list]);
+  setTimeout(()=>{if(!awake&&asking===s)give()},5000)} // on a bad connection it may never come, without an error
+ catch{give()}}
 function forget(){asking=null;helper?.terminate();helper=null}
 function hint(path){
  helped=true;tip=first(S(),path);bad=!tip;
@@ -553,7 +555,7 @@ const RULES=[
  ()=>frame({map:OPEN(3,2),me:['R',[1,0]],keys:[[1,2]],exit:[0,0],lock:1,arrow:[[1,.3],[1,1.6]]},'Stop on the key.')+frame({map:OPEN(3,2),me:['R',[1,0]],held:1,pals:[{k:'blue',t:'R',at:[1,2]}],exit:[0,0],hole:1},'Only the piece with the key can leave.')],
 ['expert','Expert levels','<p>The last world is for players who like to think ahead. Its 64 levels mix everything you know, and they go from hard to very hard. There are always many moves to choose from, but few of them help, and their order matters.</p><p>In every solution, each piece on your side moves at least four times. A long level is a row of smaller jobs: find out which one comes last, and what has to happen before it.</p><p>Take as many moves as you need: they never run out. Two of the stars are for a short solution. The line “Your moves” counts for you, and changing piece doesn’t count.</p><p>Stuck? “Show me a move” works in every position that can still be won, and tells you when it can’t. The first star is for playing without it.</p>',
  ()=>frame({look:4,map:['.....','.#.#.','.....'],me:['Q',[2,2]],foes:[{t:'N',at:[0,0]}],exit:[0,4],show:1},'Many moves, but only a few help.')],
-['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where a guard can see it, and that guard takes the bait. It now stands on that tile and has left its post. If several guards can take it, the least valuable one does. Red dashes show which one that is, also when the danger tiles are hidden.</p>',
+['green','Green pieces: bait','<p>Tap a green friend to choose it, then tap a tile. It moves like its chess piece but can’t capture.</p><p>Stop it where a guard can see it, and that guard takes the bait. It now stands on that tile and has left its post. If several guards can take it, the least valuable one does. Red dashes show which one that is, even when the danger tiles are hidden.</p>',
  ()=>frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[0,0]}],pals:[{k:'green',t:'N',at:[2,2]}],zone:1,dash:[[0,0],[1,0]]},'The rook guards the top row.')+frame({look:3,map:OPEN(3,3),foes:[{t:'R',at:[1,0]}],zone:1},'It took the bait, and the top row is free.')],
 ['purple','Purple pieces: blockers','<p>Purple friends can’t capture and can’t be captured. They block every line, for guards, for you and for light.</p><p>The number shows how many moves they have left.</p>',
  ()=>frame({look:3,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[1,1]}],zone:1},'The rook sees the whole row.')+frame({look:3,map:OPEN(4,2),foes:[{t:'R',at:[0,0]}],pals:[{k:'purple',t:'R',at:[0,1]}],zone:1},'Not past purple.')],
@@ -574,7 +576,7 @@ const GUIDE=[
  'Bringing a piece to a better square in a few safe moves is called manoeuvring.'],
 ['Golden keys','Seeing the whole board',
  'Collect all the keys in an order that costs few moves.',
- 'Players look at every square a piece can reach, also far away, before they choose a move.'],
+ 'Players look at every square a piece can reach, even far away, before they choose a move.'],
 ['Pawn adventures','Promotion',
  'Walk the pawn to the top row and choose its new piece.',
  'A queen is usually best. When a knight, rook or bishop works better, that is called underpromotion.'],

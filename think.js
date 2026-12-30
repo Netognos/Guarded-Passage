@@ -3,3 +3,4 @@
 importScripts('levels.js' + location.search, 'engine.js' + location.search);
 const LEVELS = WORLDS.flatMap(w => w.levels);
 onmessage = ({ data: [level, list] }) => postMessage(lastWay(LEVELS[level], list));
+postMessage('awake');

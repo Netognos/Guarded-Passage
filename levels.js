@@ -1797,7 +1797,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}],
   teaches: ["purple"],
@@ -1832,7 +1832,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1862,7 +1862,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1892,7 +1892,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1922,7 +1922,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1952,7 +1952,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -1982,7 +1982,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 12 moves or fewer","maxMoves":12}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -2012,7 +2012,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4854,7 +4854,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4886,7 +4886,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 11 moves or fewer","maxMoves":11}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4916,7 +4916,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4947,7 +4947,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -4978,7 +4978,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -5009,7 +5009,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -5040,7 +5040,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -5071,7 +5071,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -6310,7 +6310,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Go up and around. Push the statue next to the lantern’s diagonal from above.",
+  clue: "Go up and around. The statue on the lantern’s diagonal has to go: push it from above.",
   tips: [
     {"when":{},"text":"This lantern sees like a bishop, along the diagonals. Which statue is blocking it?"}]
 },
@@ -7972,7 +7972,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8004,7 +8004,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8035,7 +8035,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8067,7 +8067,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":3},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8099,7 +8099,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8129,7 +8129,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 14 moves or fewer","maxMoves":14},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8160,7 +8160,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -8191,7 +8191,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Follow the danger tiles back to the guard. Stand purple in between.",
+  clue: "Follow the danger tiles back to the guard. Put the purple piece in between.",
   tips: [
     {"when":{},"text":"Put the purple piece in the line that is in your way."}]
 },
@@ -10309,7 +10309,7 @@ const WORLDS = [
   plan: [[2,1,0],[1,2,1],[1,0,2],[2,2,1],[3,4,0],[3,3,0],[3,2,0],[2,3,0],[3,1,0],[3,0,0],["R"],[3,2,0],[1,1,0],[3,2,2],[1,2,2],[2,2,1],[1,3,0],[1,5,1],[0,5,0],[0,4,0],[0,3,0],[0,2,0],[0,1,0],[0,0,0],["Q"],[0,2,0],[2,1,0],[0,2,2],[4,2,6],[0,0,4],[4,4,7],[4,3,5],[0,1,5],[0,3,7],[0,5,7],[4,5,6],[0,6,7],[0,8,5],[0,8,4]],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"A helper’s pawn becomes a new piece at the top too. Which one do you need there?"}]
+    {"when":{},"text":"A green pawn becomes a new piece at the top too. Which one do you need there?"}]
 },
 {
   id: "x-step-by-step",
@@ -11894,7 +11894,7 @@ const WORLDS = [
   plan: [[1,5,5],[2,7,6],[3,8,7],[3,6,6],[2,8,7],[1,7,6],[3,4,7],[3,5,5],[4,4,7],[1,5,7],[3,7,6],[3,6,4],[2,6,5],[2,5,6],[1,6,5],[1,4,4],[3,5,2],[3,3,1],[3,1,2],[3,0,4],[4,3,7],[4,2,7],[4,1,7],[4,0,7],["R"],[4,0,5],[3,2,3],[0,5,0],[1,3,2],[1,2,0],[1,4,1],[0,4,1],[0,3,1],[0,2,1],[0,1,1],[0,0,2],["Q"],[0,0,1],[0,4,1],[0,7,4]],
   clue: "Look at the way from the top row to the gate. Which piece can do that?",
   tips: [
-    {"when":{},"text":"A helper’s pawn becomes a new piece at the top too. Which one do you need there?"}]
+    {"when":{},"text":"A green pawn becomes a new piece at the top too. Which one do you need there?"}]
 },
 {
   id: "x-close-it-behind-you",

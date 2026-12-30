@@ -211,6 +211,17 @@ async def main():
             await solo(g, i, True); got = 'clean' in await g.evaluate("i => localStorage['ca-p-t1-stars-' + WORLDS.flatMap(w => w.levels)[i].id]", i)
             check(f'first star {name}: ' + ('yes' if want else 'no'), got == want)
 
+        # Hints: a hint belongs to one position, also when another way leads to the same tile, and it comes without think.js too
+        g = await page(); await level(g, await g.evaluate("WORLDS.flatMap(w => w.levels).findIndex(l => l.id == 'the-knight-becomes-a-tower')")); await settle(g); said = []
+        for way in (('3,2', '2,0'), ('0,1', '2,0')):
+            for to in way: await g.locator(f'.dest[data-to="{to}"] .pad').click(force=True); await settle(g)
+            await hint(g); said.append(await g.inner_text('#say')); await g.click('#undo'); await g.click('#undo')
+        check('a hint fits the position, whatever way you took', said == ['Become the rook.', 'Open the cage.'], said)
+        g = await page()
+        async def silence(r): pass
+        await g.context.route('**/think.js*', silence); await level(g, 60); await settle(g); await hint(g)
+        check('a hint comes, even when think.js never arrives', 'Thinking' not in await g.inner_text('#say') and await g.locator('.tip').count() + await g.locator('#forms button[style]').count() > 0, await g.inner_text('#say'))
+
         # Keyboard
         g = await page()
         await level(g, 13); await settle(g); await g.focus('.dest'); await g.keyboard.press('Enter'); await g.wait_for_timeout(600)
