@@ -168,13 +168,13 @@ const NEW={
  green:()=>[['Green is bait','You move the green piece too. It can’t capture, but a guard always takes it when it can. Red dashes show which guard does.','green'],['Lure the guard away','When the guard takes the bait, it leaves its place. Then the way is free.','foes','goal']],
  purple:l=>[['Purple blocks','Guards can’t capture the purple piece and can’t see through it.','purple'],...l.pals.some(p=>p.k=='purple'&&p.left)?[['Close the line','You move purple as well. The number shows how many moves it has.','purple','watched']]:[]],
  blue:l=>[l.pals.filter(p=>p.k=='blue').length>1?['Your partners','The other blue pieces help you. They can capture too. Tap one to move it.','blue']:['Your partner','The second blue piece helps you. It can capture too. Tap it to move it.','blue'],['Keep your team safe','If a guard captures a blue piece, you lose.','me','blue']],
- holder:()=>[['You have the key','Only the piece with the key can go through the gate. That is you.','me','goal']],
- hunter:()=>[['The hunter','This red king hunts you. After each of your moves he takes one step. The arrow shows where he wants to go.','next'],['Keep him away','He never steps onto a tile you attack. Your lines can stop him!','moves']],
+ holder:l=>[['You have the key',l.locked?'Only the piece with this key can go through the gate: that is you. First pick up the other keys.':'Only the piece with the key can go through the gate. That is you.','me','goal']],
+ hunter:()=>[['The hunter','This red king hunts you. After each of your moves he takes one step. The arrow shows where he wants to go.','next'],['Keep him away','He never steps onto a tile you attack. That is how you stop him!','moves']],
  run:()=>[['The red king','No gate this time! The red king runs to his tower, one step each time you move.','route'],['Catch him','Capture him before he gets there.','K','me']],
  mate:()=>[['Checkmate','Attack the red king so that he can’t get away. He may step to any tile that is not attacked.','K']],
  lantern:()=>[['A lantern','A lantern stands still and sees like the chess piece inside it. Every guard in its light disappears.','lamp','light']],
  orange:()=>[['Orange guards','Orange guards move and watch like red ones. But when you capture one, it turns into a statue on the tile you came from.','foes']],
- statue:l=>[['Statues','A statue blocks the way and every view. A rook can push it, one tile at a time.',l.statues?.length?'statue':'foes']],
+ statue:l=>[['Statues','A statue blocks the way and every view. A rook or a queen can push it, one tile at a time.',l.statues?.length?'statue':'foes']],
  walking:()=>[['Walking pieces','This guard walks up and down the dotted line, one step after each of your moves. The arrow shows its next step.','patrol'],['A frame of dots','A frame of dots marks tiles that are safe now but watched after its next step.','patrol']]};
 // The steps for this player. With a lot of news there is one line about each thing.
 function lesson(i){

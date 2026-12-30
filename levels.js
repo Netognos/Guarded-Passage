@@ -2048,7 +2048,7 @@ const WORLDS = [
   intro: [
     {"t":"The hunter","x":"This red king hunts you. After each of your moves he takes one step. The arrow shows where he wants to go.","lit":["next"]},
     {"t":"Stay away from him","x":"All tiles around him are dangerous, and he can’t jump over hedges.","lit":["round"]},
-    {"t":"Keep him away","x":"He never steps onto a tile you attack. Your lines can stop him!","lit":["moves"]},
+    {"t":"Keep him away","x":"He never steps onto a tile you attack. That is how you stop him!","lit":["moves"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -4440,7 +4440,7 @@ const WORLDS = [
   teaches: ["orange", "statue"],
   intro: [
     {"t":"Orange guards","x":"Orange guards move and watch like red ones. But when you capture one, it turns into a statue on the tile you came from.","lit":["foes"]},
-    {"t":"Statues","x":"A statue blocks the way and every view. A rook can push it, one tile at a time.","lit":["foes"]},
+    {"t":"Statues","x":"A statue blocks the way and every view. A rook or a queen can push it, one tile at a time.","lit":["foes"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
