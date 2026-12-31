@@ -286,7 +286,7 @@ function draw(){
  $('moves').innerHTML=T('Your moves: {n}',{n:`<b>${s.moves}</b>`});
  $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
  const size=WORLDS[L.w].levels.length,part=WORLDS[L.w].parts[Math.floor(page*8/per(L.w))];
- $('levels').innerHTML=`<div id="page"><button data-p="-1" aria-label="${T('Earlier levels')}" ${page?'':'disabled'}>‹</button><span>${T(part)}<small>${T('Levels {a} to {b} of {c}',{a:page*8+1,b:page*8+8,c:size})}</small></span><button data-p="1" aria-label="${T('Later levels')}" ${page*8+8<size?'':'disabled'}>›</button></div>`+LEVELS.map((l,i)=>l.w!=L.w||l.n-1>>3!=page?'':`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s:best[l.id].length})}" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
+ $('levels').innerHTML=`<div id="page"><button data-p="-1" aria-label="${T('Earlier levels')}" ${page?'':'disabled'}>‹</button><span>${T(part)}<small>${T('Levels {a} to {b} of {c}',{a:page*8+1,b:page*8+8,c:size})}</small></span><button data-p="1" aria-label="${T('Later levels')}" ${page*8+8<size?'':'disabled'}>›</button></div>`+LEVELS.map((l,i)=>l.w!=L.w||l.n-1>>3!=page?'':locked(i)?`<button data-i="${i}" class="shut" aria-disabled="true" aria-label="${T('Level {n}, locked',{n:l.n})}">${l.n}<i>${PADLOCK}</i></button>`:`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s:best[l.id].length})}" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
  $('win').hidden=!s.won;$('next').hidden=lv==LEVELS.length-1;$('next').textContent=LEVELS[lv+1]?.n==1?T('To {name}',{name:T(WORLDS[L.w+1].name)}):T('Next level');$('over').hidden=!s.lost;
  if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
   $('over').querySelector('h2').textContent=T(esc?'The king got away':'Caught!');
@@ -338,7 +338,7 @@ $('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('undo').onclick=undo;
 $('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>{begin(lv+1);scrollTo(0,0)};
 $('back').onclick=undo;
-$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page+=+b.dataset.p;draw();($('levels').querySelector(`[data-p="${b.dataset.p}"]:enabled`)||$('levels').querySelector('[data-p]:enabled')).focus()}else if(+b.dataset.i!=lv||S().won||S().lost){begin(+b.dataset.i);scrollTo(0,0)}});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page+=+b.dataset.p;draw();($('levels').querySelector(`[data-p="${b.dataset.p}"]:enabled`)||$('levels').querySelector('[data-p]:enabled')).focus()}else if(b.getAttribute('aria-disabled'))$('news').textContent=$('levels').querySelector('small').textContent=before(+b.dataset.i);else if(+b.dataset.i!=lv||S().won||S().lost){begin(+b.dataset.i);scrollTo(0,0)}});
 $('zones').onchange=draw;
 // A search can take seconds on a slow phone, so think.js does it beside the page. Playing on, or leaving, cancels it.
 const version=document.currentScript?.src?.split('?')[1];
@@ -426,16 +426,43 @@ function home(){
 // The levels of a world. Every theme is a card with a picture of what happens in it, and a tap on it opens its eight levels below it.
 // The one you are in is open already. Expert is one long theme, so its cards have numbers, and pictures of what it mixes.
 const MIX=['Everything together','Bait','Golden keys','Pawn adventures','Blockers','Lanterns and statues','Working together','Checkmate'];
+// Expert is one long road. A level on it opens when the one before it is finished. What somebody has finished or started stays open.
+const locked=i=>{const l=LEVELS[i];return l.w==3&&l.n>1&&!did[l.id]&&!did[LEVELS[i-1].id]&&!(i==lv&&hist.length>1&&!S().won)};
+const broad=matchMedia('(min-width:700px)');
+const PADLOCK='<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><g class="rim"><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#fffaf0" stroke-width="6.500"/><rect x="2.500" y="9.500" width="19" height="13.500" rx="4.500" fill="#fffaf0"/></g><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="11" width="16" height="10.500" rx="3" fill="currentColor"/><circle class="rim" cx="12" cy="16" r="1.900" fill="#fffaf0"/></svg>';
+let MAP,maps={},look=+read('ca-look')||1,seen=0; // look and seen: only until one of the three roads is chosen
+function road(all,here){
+ const wide=broad.matches,R=maps[look+(wide?'w':'')]??=(MAP??=ROAD(piece,GATE))[['lands','light','climb'][look-1]](wide),X=v=>Math.round(v/R.W*1e4)/100+'%',Y=v=>Math.round(v/R.H*1e5)/1e3+'%';
+ const won=l=>seen?l.n<seen:did[l.id],got=l=>seen?l.n<seen?1+l.n*7%3:0:best[l.id].length,at=seen?all[seen-1]:LEVELS[here],shut=l=>seen?l.n>seen:locked(LEVELS.indexOf(l)),k=at?at.n-1:64;
+ const me=piece(player?.face||'R','me'),hero=`<svg class="hero" viewBox="0 -10 100 104" aria-hidden="true">${me}</svg>`;
+ const stone=(l,j)=>{const i=LEVELS.indexOf(l),s=got(l),no=shut(l),p=R.spots[j];return`<button data-i="${i}" class="stone${j==63?' last':''}${won(l)?' done':''}${l==at?' now':''}${no?' shut':''}" style="left:${X(p.x)};top:${Y(p.y)}" ${l==at?'aria-current="true"':''} ${no?'aria-disabled="true"':''} aria-label="${no?T('Level {n}, locked',{n:l.n}):T('Level {n}, {s} of 3 stars',{n:l.n,s})+(won(l)?', '+T('done'):'')}">${l==at?hero:''}<b>${l.n}</b>${no?PADLOCK:`<i>${[0,1,2].map(z=>starSvg(s>z)).join('')}</i>`}</button>`};
+ const stars=ls=>{const a=ls.reduce((n,l)=>n+got(l),0),b=ls.length*3;return`<span class="count" role="img" aria-label="${T('{a} of {b} stars',{a,b})}">${starSvg(a)}${a}/${b}</span>`};
+ $('list').innerHTML=`<div class="trial"><b>Version</b>${[1,2,3].map(n=>`<button data-look="${n}" class="${n==look?'sel':''}">${n}</button>`).join('')}<label>Level ${seen>64?`64 ✓`:seen||(at?at.n:64)} <input type="range" min="1" max="65" value="${seen||(at?at.n:65)}" aria-label="Level"></label></div>`
+  +`<div class="march"><button class="up" data-go="top" aria-label="${T('Worlds')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="track" data-go="here" aria-label="${T('Level {n}',{n:at?at.n:64})}"><i style="width:${k/64*100}%"></i><svg viewBox="0 -10 100 104" style="left:${k/64*100}%" aria-hidden="true">${me}</svg></button><button class="castle" data-go="end" aria-label="${T('To the Red Castle')}"><svg viewBox="-172 -330 344 336" aria-hidden="true">${(MAP??=ROAD(piece,GATE)).castle(k==64&&(player?.face||'R'))}</svg></button></div>`
+  +`<div class="way${look==2?' lamps':''}" style="--h:${Math.round(R.H/R.W*1e4)/1e4}"><svg class="land" viewBox="0 0 ${R.W} ${R.H}" aria-hidden="true">${R.svg(k==64&&(player?.face||'R'),k)}</svg><p class="board" style="left:${X(R.board.x)};top:${Y(R.board.y)};width:${X(R.board.w)}"><span>${T('Finish a level to open the next one.')}</span></p>`
+  +(R.signs.length?R.signs.map((q,n)=>{const ls=all.slice(n*8,n*8+8);return`<section><div class="sign" style="left:${X(q.x)};top:${Y(q.y)}"><h2>${T(q.name)}</h2>${stars(ls)}</div>${ls.map((l,j)=>stone(l,n*8+j)).join('')}</section>`}).join(''):all.map(stone).join(''))+'<span class="sr" role="status" id="shutsay"></span></div>';
+}
+// A tap on a level that is still closed says which one comes first
+let hush=0;
+const before=i=>{while(locked(i))i--;return T('Finish level {n} first',{n:LEVELS[i].n})};
+function closed(b){
+ const way=b.closest('.way'),text=seen?T('Finish level {n} first',{n:seen}):before(+b.dataset.i);
+ way.querySelector('.hint2')?.remove();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+ const x=parseFloat(b.style.left);b.insertAdjacentHTML('afterend',`<div class="hint2" aria-hidden="true" style="top:${b.style.top};left:${Math.max(broad.matches?12:28,Math.min(broad.matches?88:72,x))}%"><span>${text}</span></div>`);$('shutsay').textContent=text;
+ clearTimeout(hush);hush=setTimeout(()=>way.querySelector('.hint2')?.remove(),2600);
+}
 function worlds(){
  $('tabs').innerHTML=WORLDS.map((w,k)=>`<button data-w="${k}" class="${k==tab?'on':''}" aria-pressed="${k==tab}"><svg viewBox="0 0 176 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${stage(k,CAST[k](),{W:176,H:84,back:46,sun:[24,20,9]})}</svg><b>${T(w.name)}</b>${count(LEVELS.filter(l=>l.w==k),'small')}</button>`).join('');
  const {parts}=WORLDS[tab],one=parts.length<2,all=LEVELS.filter(l=>l.w==tab),here=L.w==tab&&hist.length>1&&!S().won?lv:LEVELS.findIndex(l=>l.w==tab&&!did[l.id]);
+ $('list').className=one?'road':'';if(one)return road(all,here);
  card[tab]??=here<0?0:LEVELS[here].n-1>>3;
  $('list').innerHTML=Array.from({length:all.length/8},(_,k)=>{const ls=all.slice(k*8,k*8+8),on=card[tab]==k,got=ls.reduce((n,l)=>n+best[l.id].length,0);
   return`<section><h2 class="${on?'on':''}"><button data-k="${k}" aria-expanded="${on}"><svg viewBox="0 8 320 132" aria-hidden="true">${scene(one?MIX[k]:parts[k],tab)}</svg><span>${one?`${k*8+1} – ${k*8+8}`:T(parts[k])}</span>${count(ls,'span')}<i style="width:${got/24*100}%"></i></button></h2><div ${on?'':'hidden'}>${one&&k?'':`<p>${T(PRACTISE[parts[one?0:k]])}</p>`}<div class="lvls">`
    +ls.map(l=>{const i=LEVELS.indexOf(l),s=best[l.id].length;return`<button data-i="${i}" class="${did[l.id]?'done':''}${i==here?' now':''}" ${i==here?'aria-current="true"':''} aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s})}${did[l.id]?', '+T('done'):''}">${i==here?`<svg class="hero" viewBox="0 -10 100 104" aria-hidden="true">${piece(player?.face||'R','me')}</svg>`:''}<b>${l.n}</b>${[0,1,2].map(z=>starSvg(s>z)).join('')}</button>`}).join('')+'</div></div></section>'}).join('');
 }
 // From a level: start at that level, also when it is far down
-const find=()=>{if(L.n>8)$('list').querySelector(`[data-i="${lv}"]`)?.scrollIntoView({block:'center'})};
+const find=was=>{const b=$('list').querySelector(was=='play'&&L.w==tab?`[data-i="${lv}"]`:'.now');if(b&&(LEVELS[b.dataset.i].n>(tab==3?5:8)||tab==3&&look==3))b.scrollIntoView({block:'center'})};
+broad.addEventListener?.('change',()=>{if(now=='worlds')worlds()});
 // What you practise in each theme, in one line.
 const PRACTISE={
  'First steps':'Learn how the pieces move and capture',
@@ -453,8 +480,13 @@ const PRACTISE={
  'Lanterns and statues':'Clear the way for the light',
  'Everything together':'Combine all ideas in one plan'};
 $('art').insertAdjacentHTML('afterbegin',art());
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.w;worlds();$('tabs').querySelector('.on').focus({preventScroll:true})}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.w;worlds();$('tabs').querySelector('.on').focus({preventScroll:true});if(tab==3)find()}};
+$('list').oninput=e=>{if(e.target.type=='range'){seen=+e.target.value;const y=scrollY;worlds();$('list').querySelector('input').focus({preventScroll:true});scrollTo(0,y)}};
+$('list').onchange=e=>{if(e.target.type=='range')($('list').querySelector('.now')||$('list').querySelector('.last')).scrollIntoView({block:'center',behavior:'smooth'})};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.look){look=+b.dataset.look;write('ca-look',look);worlds();$('list').querySelector('.trial .sel').focus({preventScroll:true});return}
+ if(b.dataset.go){const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',to=b.dataset.go;if(to=='top')scrollTo({top:0,behavior:smooth});else($('list').querySelector(to=='here'?'.now':'.last')||$('list').querySelector('.last')).scrollIntoView({block:'center',behavior:smooth});return}
+ if(b.getAttribute('aria-disabled'))return closed(b);
  if(b.dataset.k){ // the card stays under the finger, also when one above it closes, and a double tap opens it once
   if(twice.b==b&&e.timeStamp-twice.t<400)return;twice={b,t:e.timeStamp};
   const y=b.getBoundingClientRect().top,k=+b.dataset.k;card[tab]=card[tab]==k?-1:k;
@@ -706,7 +738,7 @@ function tally(what,event){if(told.has(what)||location.hostname!='netognos.githu
  new Image().src=`https://guarded-passage.goatcounter.com/count?p=${encodeURIComponent(what)}&e=${!!event}&rnd=${Math.random().toString(36).slice(2)}`}
 tally('/');
 function show(v){const was=now;shut();if(v=='rules'?now!='rules'&&now!='worlds':v=='worlds'&&(now=='home'||now=='play'))from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home')home();if(v=='worlds'){if(was=='play'){tab=L.w;card[tab]=L.n-1>>3}worlds()}if(v=='players')lobby();if(v=='scores')scores();up(was)}
-const up=was=>{scrollTo(0,0);if(now=='worlds'&&was=='play')find()};
+const up=was=>{scrollTo(0,0);if(now=='worlds'&&(was=='play'||tab==3))find(was)};
 const title=v=>$(v).querySelector('h1').focus({preventScroll:true});
 function view(v){if(busy)return void setTimeout(view,120,v);const was=now;show(v);v=now;try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);up(was)}
 const asked=()=>{const v=location.hash.slice(1)||'home';return VIEWS.includes(v)?v:'home'};
