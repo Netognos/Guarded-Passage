@@ -278,7 +278,7 @@ const WORLDS = [
   teaches: ["run"],
   intro: [
     {"t":"The red king","x":"No gate this time! The red king runs to his tower, one step each time you move.","lit":["route"]},
-    {"t":"Catch him","x":"Capture him before he gets there.","lit":["K","me"]},
+    {"t":"Catch him","x":"Capture him before he gets there. That only happens here: in real chess nobody ever captures a king.","lit":["K","me"]},
     {"t":"Go to the opening","x":"Tap the gold tile.","goal":{"next":1}},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
@@ -549,7 +549,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}],
   teaches: ["keys"],
@@ -585,7 +585,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -616,7 +616,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -647,7 +647,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -678,7 +678,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -709,7 +709,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -740,7 +740,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 12 moves or fewer","maxMoves":12},
     {"id":"moves","text":"Finish in 8 moves or fewer","maxMoves":8}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -771,7 +771,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints","solo":true},
     {"id":"special","text":"Finish in 13 moves or fewer","maxMoves":13},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -1056,7 +1056,7 @@ const WORLDS = [
   teaches: ["clear"],
   intro: [
     {"t":"Capture them all","x":"This garden has no gate. You win when every guard is gone.","lit":["foes"]},
-    {"t":"Watch out for pawns","x":"A red pawn captures diagonally downwards. Come from the side or from above.","lit":["watched"]},
+    {"t":"Watch out for pawns","x":"A red pawn captures diagonally downwards. So don’t stop on the two tiles diagonally below it.","lit":["watched"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -1251,7 +1251,12 @@ const WORLDS = [
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
   clue: "Start with a guard that no other guard protects.",
   tips: [
-    {"when":{},"text":"There is no gate here. Capture every guard to win."}]
+    {"when":{},"text":"There is no gate here. Capture every guard to win."}],
+  teaches: ["protect"],
+  intro: [
+    {"t":"A protected guard","x":"The red knight protects one of the pawns. If you take that pawn now, the knight takes you.","lit":["foes"]},
+    {"t":"Its protector first","x":"Take the knight first. Then nobody protects that pawn any more.","lit":["foes"]},
+    {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
   id: "horse-feast",
@@ -2779,13 +2784,13 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}],
   teaches: ["mate"],
   intro: [
-    {"t":"Checkmate","x":"Attack the red king so that he can’t get away. He may step to any tile that is not attacked.","lit":["K"]},
-    {"t":"Look around him","x":"His own pieces are in his way. Which tiles are left for him?","lit":["round"]},
+    {"t":"Check and checkmate","x":"When you attack the red king, that is check. If nothing helps him, it is checkmate, and you win.","lit":["K"]},
+    {"t":"Look around him","x":"He may step to any tile that you don’t attack. His own pieces are in his way. Which tiles are left for him?","lit":["round"]},
     {"t":"Your turn","x":"Now find the rest of the way yourself. If you get stuck, press “Show me a move”.","lit":["goal"]}]
 },
 {
@@ -2817,7 +2822,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -2847,7 +2852,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -2878,7 +2883,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -2912,7 +2917,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -2943,7 +2948,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -2974,9 +2979,9 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
-    {"when":{},"text":"Attack the king so that he has no safe tile left. A king steps one tile in any direction."}]
+    {"when":{},"text":"Your king steps one tile in any direction. Let him protect your queen: the red king can’t capture a protected piece."}]
 },
 {
   id: "queen-and-knight",
@@ -3005,7 +3010,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -3556,7 +3561,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -3588,7 +3593,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 10 moves or fewer","maxMoves":10},
     {"id":"moves","text":"Finish in 6 moves or fewer","maxMoves":6}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -3620,7 +3625,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 11 moves or fewer","maxMoves":11},
     {"id":"moves","text":"Finish in 7 moves or fewer","maxMoves":7}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -3652,7 +3657,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 9 moves or fewer","maxMoves":9}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -3685,7 +3690,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -3718,7 +3723,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -3749,7 +3754,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":1},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -3781,7 +3786,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 20 moves or fewer","maxMoves":20},
     {"id":"moves","text":"Finish in 16 moves or fewer","maxMoves":16}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -5857,7 +5862,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -5890,7 +5895,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -5922,7 +5927,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -5953,7 +5958,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 7 moves or fewer","maxMoves":7},
     {"id":"moves","text":"Finish in 3 moves or fewer","maxMoves":3}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -5985,7 +5990,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -6017,7 +6022,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -6049,7 +6054,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -6081,7 +6086,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -6646,7 +6651,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 10 moves or fewer","maxMoves":10}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -6679,7 +6684,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 14 moves or fewer","maxMoves":14}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -6712,7 +6717,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 1 time or fewer","maxSwaps":1},
     {"id":"moves","text":"Finish in 13 moves or fewer","maxMoves":13}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -6745,7 +6750,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 19 moves or fewer","maxMoves":19},
     {"id":"moves","text":"Finish in 15 moves or fewer","maxMoves":15}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -6778,7 +6783,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 4 times or fewer","maxSwaps":4},
     {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -6811,7 +6816,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture every guard","minCaptures":2},
     {"id":"moves","text":"Finish in 18 moves or fewer","maxMoves":18}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -6844,7 +6849,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 19 moves or fewer","maxMoves":19}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -6877,7 +6882,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 25 moves or fewer","maxMoves":25},
     {"id":"moves","text":"Finish in 21 moves or fewer","maxMoves":21}],
-  clue: "Take the key that is hardest to reach first, and plan the others around it.",
+  clue: "Plan the whole round before you move. The last key should be close to the gate.",
   tips: [
     {"when":{},"text":"Pick up every golden key. Then the gate opens."}]
 },
@@ -8998,7 +9003,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -9032,7 +9037,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Change piece 2 times or fewer","maxSwaps":2},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -9064,7 +9069,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win without capturing","maxCaptures":0},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -9097,7 +9102,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Capture 1 piece or fewer","maxCaptures":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -9130,7 +9135,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -9162,7 +9167,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 8 moves or fewer","maxMoves":8},
     {"id":"moves","text":"Finish in 4 moves or fewer","maxMoves":4}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -9194,7 +9199,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Finish in 9 moves or fewer","maxMoves":9},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },
@@ -9226,7 +9231,7 @@ const WORLDS = [
     {"id":"clean","text":"No hints, hidden danger tiles, never captured","blind":true,"solo":true},
     {"id":"special","text":"Win with only one check","maxChecks":1},
     {"id":"moves","text":"Finish in 5 moves or fewer","maxMoves":5}],
-  clue: "Count the tiles he can still go to. Take them away one by one, then give check.",
+  clue: "See which tiles he can still go to. Then look for a check that leaves him none.",
   tips: [
     {"when":{},"text":"Attack the king so that he has no safe tile left."}]
 },

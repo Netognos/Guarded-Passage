@@ -116,7 +116,7 @@ A(SETS[3].levels[0].rating>Math.max(...OPEN.map(l=>l.rating)),'the easiest Exper
 {const known=new Set;for(const w of SETS)w.levels.forEach((l,i)=>{const has=G.topics(l),teaches=l.teaches||[];
   for(const t of has)if(!known.has(t)){A(teaches.includes(t),t+': new in '+l.id+' but not explained there');known.add(t)}
   A.equal(!!l.intro,!!l.teaches,l.id+': an explanation needs teaches, and the other way round');for(const t of teaches)A(has.includes(t),l.id+' teaches '+t+' but does not have it');
-  A(!l.intro||i%8==0||w==SETS[0]&&i<8||['night-watch','over-the-hedge'].includes(l.id),l.id+': explanation in the middle of a theme')})
+  A(!l.intro||i%8==0||w==SETS[0]&&i<8||['night-watch','over-the-hedge','the-queen-is-hungry'].includes(l.id),l.id+': explanation in the middle of a theme')})
  // The lines that other levels borrow, for players who start there, are about the same things
  const g=require('fs').readFileSync(__dirname+'/game.js','utf8'),a=g.indexOf('const NEW={'),names=[...g.slice(a,g.indexOf('\n// The steps',a)).matchAll(/^ (\w+):/gm)].map(m=>m[1]);
  A(names.length>12&&names.every(t=>known.has(t)),'game.js explains something no level has: '+names.filter(t=>!known.has(t)))}

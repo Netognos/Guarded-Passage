@@ -439,7 +439,7 @@ const topics = (() => {
     gate: l => !l.goal, guards: l => l.enemies.length > 0, cage: l => !!l.cages?.length, capture: l => l.goal == 'clear' || l.id == 'got-you',
     keys: l => !!l.locked && !l.goal, promotion: l => l.promotion == 'choose', clear: l => l.goal == 'clear',
     green: helper('green'), purple: helper('purple'), blue: helper('blue'), holder: l => !l.goal && !!l.pals?.length,
-    hunter: l => l.enemies.some(e => e.hunt), run: l => l.goal == 'king', mate: l => l.goal == 'mate',
+    hunter: l => l.enemies.some(e => e.hunt), run: l => l.goal == 'king', mate: l => l.goal == 'mate', protect: l => /protects/.test(l.clue),
     lantern: l => !!l.lamps?.length, orange: stone, statue: l => !!l.statues?.length || stone(l), walking: l => l.enemies.some(e => e.patrol) };
   return l => Object.keys(all).filter(t => all[t](l));
 })();
