@@ -483,6 +483,7 @@ async def main():
 
         # Explanations: a player gets each one once, in the first level that needs it, whatever world that is in
         SAYS = """() => { const out = []; for (let k = 0; k < 40 && !document.querySelector('#coach').hidden; k++) { out.push(document.querySelector('#coach h2').textContent); const n = document.querySelector('#cnext'); if (!n) { document.querySelector('#cskip').click(); break } n.click() } return out }"""
+        g = await page()
         at = await g.evaluate("(() => { const all = WORLDS.flatMap(w => w.levels), i = (w, p) => all.indexOf(WORLDS[w].levels[WORLDS[w].parts.indexOf(p) * 8]); return { first: i(0, 'Bait'), later: i(1, 'Bait'), next: i(2, 'Bait'), other: i(1, 'Blockers') } })()")
         g = await page(); await level(g, at['later'], False); new = await g.evaluate(SAYS); await level(g, at['next'], False); again = await g.evaluate(SAYS); await level(g, at['first'], False); home = await g.evaluate(SAYS)
         check('a new thing is explained in the first level that has it, also in a later world', 'Green is bait' in new and 'You have the key' in new and 'Danger tiles' in new, new)
