@@ -1,4 +1,9 @@
-{
+game:{
+// An update replaces all files at once. But a device can still remember an old page or an old file, and old and new don't fit together: the game stops.
+// So every file says which version it belongs to. If they differ, the page opens again, once, under an address that no device can have remembered.
+const VERSION='20261231-4',version=document.currentScript?.src?.split('?')[1]; // tools/version.js changes the number in all files
+{const parts=globalThis.PARTS||[],all=[VERSION,...parts,version?version.slice(2):VERSION,...parts.length<3?['0-0']:[]],age=v=>v.split('-')[0]*100+ +v.split('-')[1],newest=all.reduce((a,b)=>age(b)>age(a)?b:a);
+ if(all.some(v=>v!=newest)&&!location.search.includes(newest)){location.replace(location.pathname+'?v='+newest+location.hash);break game}}
 // Every text is written in English and looked up in lang.js. Numbers are filled in, so one entry covers them all.
 const LANGS={__proto__:null,en:'English',nl:'Nederlands',fr:'Français'};
 // Storage that never throws: when the browser blocks it, things are kept until the page closes.
@@ -341,7 +346,6 @@ $('back').onclick=undo;
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page+=+b.dataset.p;draw();($('levels').querySelector(`[data-p="${b.dataset.p}"]:enabled`)||$('levels').querySelector('[data-p]:enabled')).focus()}else if(b.getAttribute('aria-disabled'))$('news').textContent=$('levels').querySelector('small').textContent=before(+b.dataset.i);else if(+b.dataset.i!=lv||S().won||S().lost){begin(+b.dataset.i);scrollTo(0,0)}});
 $('zones').onchange=draw;
 // A search can take seconds on a slow phone, so think.js does it beside the page. Playing on, or leaving, cancels it.
-const version=document.currentScript?.src?.split('?')[1];
 let helper=null,awake=false,alone=!window.Worker,asking=null; // awake: think.js has arrived. alone: this page has to search by itself. asking: the position a hint is being looked for
 function think(list,then){
  const s=asking=S(),done=r=>{if(asking===s){asking=null;then(r)}};
@@ -423,19 +427,24 @@ function home(){
  $('start').innerHTML=`<span class="fit">${fit(()=>T(going?'Continue':to?'Next level':any?'Play again':'Start')+(to?`<small>${T('{world}, level {n}',{world:T(WORLDS[to.w].name),n:to.n})}</small>`:''))}</span>`;
  $('start').onclick=()=>{if(!player)return view('players');if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
 }
-// Expert is one long road up a mountain, to the Red Castle. road.js draws it, and the levels lie on it like stones.
+// Expert is one long road up a mountain, to the Red Castle. The mountain is a pile of pictures, and the levels lie on it like stones.
+// Pictures, because drawing it live froze a phone. For the same reason nothing on this page may move in a way that makes it paint again.
 // A level opens when the one before it is finished. What somebody already finished stays open, and so does the level on the board.
 const locked=i=>{const l=LEVELS[i];return l.w==3&&l.n>1&&i!=lv&&!did[l.id]&&!did[LEVELS[i-1].id]};
 const before=i=>{while(locked(i))i--;return T('Finish level {n} first',{n:LEVELS[i].n})};
 const PADLOCK='<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><g class="rim"><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#fffaf0" stroke-width="6.500"/><rect x="2.500" y="9.500" width="19" height="13.500" rx="4.500" fill="#fffaf0"/></g><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="11" width="16" height="10.500" rx="3" fill="currentColor"/><circle class="rim" cx="12" cy="16" r="1.900" fill="#fffaf0"/></svg>';
 const broad=matchMedia('(min-width:700px)');
-const MAP=ROAD(piece),maps={}; // maps: the drawings, one for phones and one for wide screens, made when somebody opens Expert
+// Where the levels lie on the pictures in art/. tools/draw-road.py makes the pictures and prints this line.
+const ROADS={phone:{W:390,H:3766,board:[12,3662,160],door:[195,400,0.98],spots:[[59,3511],[146,3473],[242,3452],[330,3415],[329,3324],[241,3288],[145,3267],[58,3228],[63,3138],[153,3103],[248,3083],[334,3041],[325,2951],[234,2918],[138,2898],[55,2855],[68,2765],[159,2734],[255,2713],[337,2667],[320,2578],[227,2549],[132,2528],[52,2480],[73,2392],[166,2364],[262,2344],[340,2293],[314,2206],[221,2179],[125,2159],[49,2106],[79,2020],[173,1995],[269,1974],[342,1919],[308,1834],[214,1810],[118,1789],[49,1729],[90,1647],[185,1624],[280,1603],[339,1534],[287,1459],[192,1437],[97,1413],[54,1333],[122,1271],[217,1248],[309,1218],[326,1128],[244,1082],[149,1058],[67,1013],[83,923],[175,891],[269,867],[329,798],[276,723],[182,698],[90,666],[72,577],[195,462]]},wide:{W:1000,H:3350,board:[620,3246,330],door:[500,500,1.25],spots:[[91,3064],[206,3023],[331,3008],[457,2994],[583,2980],[708,2965],[834,2951],[926,2878],[873,2774],[748,2755],[622,2741],[497,2727],[371,2712],[245,2698],[121,2677],[76,2570],[173,2502],[298,2488],[424,2473],[549,2458],[675,2443],[801,2429],[904,2369],[870,2258],[748,2232],[622,2217],[496,2202],[371,2186],[245,2171],[128,2132],[125,2016],[240,1974],[366,1957],[491,1941],[617,1925],[742,1908],[857,1867],[855,1750],[738,1711],[613,1693],[488,1676],[362,1659],[237,1642],[143,1571],[192,1465],[316,1443],[442,1424],[567,1406],[692,1388],[812,1355],[830,1240],[721,1188],[596,1169],[471,1149],[346,1130],[222,1105],[178,997],[275,929],[400,908],[525,887],[650,867],[771,836],[800,723],[500,574]]}};
 function road(all,here){
- const R=maps[broad.matches]??=MAP.mountain(broad.matches),X=v=>Math.round(v/R.W*1e4)/100+'%',Y=v=>Math.round(v/R.H*1e5)/1e3+'%';
- const me=piece(player?.face||'R','me'),own=did[all[63].id]&&(player?.face||'R'),far=all.findIndex(l=>!did[l.id]),k=far<0?64:far; // k: how many levels lie behind you
- $('list').innerHTML=`<div class="march"><button class="up" data-go="top" aria-label="${T('Worlds')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="track" data-go="${LEVELS.indexOf(all[Math.min(k,63)])}" aria-label="${T('Level {n}',{n:Math.min(k+1,64)})}"><i style="width:${k/64*100}%"></i><svg viewBox="0 -10 100 104" style="left:${k/64*100}%" aria-hidden="true">${me}</svg></button><button class="castle" data-go="${LEVELS.indexOf(all[63])}" aria-label="${T('To the Red Castle')}"><svg viewBox="-172 -330 344 336" aria-hidden="true">${MAP.castle(own)}</svg></button></div>`
-  +`<div class="way" style="--h:${Math.round(R.H/R.W*1e4)/1e4}"><svg class="land" viewBox="0 0 ${R.W} ${R.H}" aria-hidden="true">${R.svg(own)}</svg><p class="board" style="left:${X(R.board.x)};top:${Y(R.board.y)};width:${X(R.board.w)}"><span>${T('Finish a level to open the next one.')}</span></p>`
-  +all.map((l,j)=>{const i=LEVELS.indexOf(l),s=best[l.id].length,no=locked(i),p=R.spots[j];return`<button data-i="${i}" class="stone${j==63?' last':''}${did[l.id]?' done':''}${i==here?' now':''}${no?' shut':''}" style="left:${X(p.x)};top:${Y(p.y)}" ${i==here?'aria-current="true"':''} ${no?'aria-disabled="true"':''} aria-label="${no?T('Level {n}, locked',{n:l.n}):T('Level {n}, {s} of 3 stars',{n:l.n,s})+(did[l.id]?', '+T('done'):'')}">${i==here?`<svg class="hero" viewBox="0 -10 100 104" aria-hidden="true">${me}</svg>`:''}<b>${l.n}</b>${no?PADLOCK:`<i>${[0,1,2].map(z=>starSvg(s>z)).join('')}</i>`}</button>`}).join('')+'<span class="sr" role="status" id="shutsay"></span></div>';
+ const kind=broad.matches?'wide':'phone',part=broad.matches?500:480,R=ROADS[kind],X=v=>Math.round(v/R.W*1e4)/100+'%',Y=v=>Math.round(v/R.H*1e5)/1e3+'%';
+ const own=did[all[63].id],far=all.findIndex(l=>!did[l.id]),k=far<0?64:far,[dx,dy,z]=R.door; // k: how many levels lie behind you
+ const img=(name,more)=>`<img src="art/${name}.webp${version?'?'+version:''}" alt="" decoding="async" ${more}>`,castle=own?'castle-blue':'castle-red',me=`<svg viewBox="0 -10 100 104" aria-hidden="true">${piece(player?.face||'R','me')}</svg>`;
+ $('list').innerHTML=`<div class="march"><button class="up" data-go="top" aria-label="${T('Worlds')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="track" data-go="${LEVELS.indexOf(all[Math.min(k,63)])}" aria-label="${T('Level {n}',{n:Math.min(k+1,64)})}"><i style="width:${k/64*100}%"></i><span style="left:${k/64*100}%">${me}</span></button><button class="castle" data-go="${LEVELS.indexOf(all[63])}" aria-label="${T('To the Red Castle')}">${img(castle,'width="54" height="56"')}</button></div>`
+  +`<div class="way" style="--h:${Math.round(R.H/R.W*1e4)/1e4}">`+Array.from({length:Math.ceil(R.H/part)},(_,j)=>img(`road-${kind}-${j+1}`,`class="land" loading="lazy" width="${R.W}" height="${Math.min(part+2,R.H-j*part)}" style="top:${Y(j*part)}"`)).join('')
+  +img(castle,`class="keep" loading="lazy" width="344" height="354" style="left:${X(dx-172*z)};top:${Y(dy-330*z)};width:${X(344*z)}"`)+(own?`<span class="king" style="left:${X(dx-39*z)};top:${Y(dy-324.8*z)};width:${X(78*z)}">${me}</span>`:'')
+  +`<p class="board" style="left:${X(R.board[0])};top:${Y(R.board[1])};width:${X(R.board[2])}"><span>${T('Finish a level to open the next one.')}</span></p>`
+  +all.map((l,j)=>{const i=LEVELS.indexOf(l),s=best[l.id].length,no=locked(i),[x,y]=R.spots[j];return`<button data-i="${i}" class="stone${j==63?' last':''}${did[l.id]?' done':''}${i==here?' now':''}${no?' shut':''}" style="left:${X(x)};top:${Y(y)}" ${i==here?'aria-current="true"':''} ${no?'aria-disabled="true"':''} aria-label="${no?T('Level {n}, locked',{n:l.n}):T('Level {n}, {s} of 3 stars',{n:l.n,s})+(did[l.id]?', '+T('done'):'')}">${i==here?`<span class="hero">${me}</span>`:''}<b>${l.n}</b>${no?PADLOCK:`<i>${[0,1,2].map(q=>starSvg(s>q)).join('')}</i>`}</button>`}).join('')+'<span class="sr" role="status" id="shutsay"></span></div>';
 }
 // A tap on a level that is still closed says which one comes first, next to that level and inside the screen
 let hush=0;

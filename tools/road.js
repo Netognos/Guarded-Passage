@@ -1,5 +1,6 @@
-// The road of Expert: 64 levels on one long road up the mountain, to the Red Castle.
-// This file only draws: the course of the road, the mountain around it and the castle. game.js puts the levels on it.
+// Draws the road of Expert: 64 levels on one long road up the mountain, to the Red Castle.
+// The game doesn't use this file, because the drawing is far too heavy for the graphics chip of a phone: it froze one completely.
+// tools/draw-road.py turns it into the pictures in art/, and game.js only knows where each level lies on them.
 const ROAD=piece=>{
 const n1=v=>Math.round(v*10)/10,TAU=Math.PI*2;
 // "Chance" that gives the same mountain every time
@@ -56,8 +57,9 @@ const THINGS={tree:()=>tree('#2f8a58','#43a56c','#8bd3a0'),oak:()=>tree('#3a7a2f
  gems:()=>gems(),rubies:()=>gems('#ff8a78','#d8352a'),guardR:()=>guard('R'),guardN:()=>guard('N'),guardP:()=>guard('P'),guardB:()=>guard('B'),torch,banner,tent,cabin,mill,igloo,snowman,ruin,mushroom,log,cottage,sheep,goat,camp,fire,cave,mine};
 const defs=names=>`<defs>${Object.keys(names).map(k=>`<g id="r-${k}">${THINGS[k]()}</g>`).join('')}</defs>`;
 
-function castle(own){
- const A='#cf4433',B='#ab2f2d',C='#7e1f2a',D='#571322',won=!!own;
+// won: with blue flags and an open gate. top: the piece that stands on it.
+function castle(won,top){
+ const A='#cf4433',B='#ab2f2d',C='#7e1f2a',D='#571322';
  const teeth=(x,y,w,n,c=A,d=B)=>{const k=w/(n*2-1);let s='';for(let i=0;i<n;i++)s+=`<path d="M${n1(x+i*2*k)} ${y}h${n1(k)}v11h${n1(-k)}z" fill="${c}"/><path d="M${n1(x+i*2*k+k*.66)} ${y}h${n1(k*.34)}v11h${n1(-k*.34)}z" fill="${d}"/>`;return s};
  const bricks=(x,y,w,h,k)=>{let s='';for(let i=0;i<w*h/620;i++)s+=`<rect x="${n1(x+4+dice(k,i)*(w-20))}" y="${n1(y+8+Math.floor(dice(k,i+50)*(h-14)/9)*9)}" width="${n1(8+dice(k,i+90)*5)}" height="5" rx="1.500"/>`;return`<g fill="${C}" opacity=".42">${s}</g>`};
  const tower=(x,w,h,k,top)=>`<rect x="${x-w/2}" y="${-h}" width="${w}" height="${h}" fill="${A}"/><rect x="${n1(x-w/2)}" y="${-h}" width="${n1(w*.16)}" height="${h}" fill="#ff8a6e" opacity=".5"/><rect x="${n1(x+w*.2)}" y="${-h}" width="${n1(w*.3)}" height="${h}" fill="${B}"/>${bricks(x-w/2,-h,w,h,k)}`
@@ -67,7 +69,7 @@ function castle(own){
  const cloth=x=>`<path d="M${x-10} -92H${x+10}V-46L${x} -54L${x-10} -46Z" fill="#ffc93c"/><path d="M${x-7} -92H${x+7}V-52L${x} -58L${x-7} -52Z" fill="${D}"/><path d="${CROWN}" transform="translate(${x} -73) scale(.7)" fill="#ffc93c"/>`;
  return`<ellipse cx="4" cy="2" rx="168" ry="20" fill="#08142a" opacity=".3"/>`
   +tower(-88,48,196,3,'roof')+tower(88,48,196,4,'roof')+tower(0,84,232,1)
-  +`<g transform="translate(-39 -317) scale(.78)">${own?piece(own,'me'):piece('K','foe')}</g>`
+  +`<g transform="translate(-39 -317) scale(.78)">${top}</g>`
   +win(0,-196,1.5)+win(-24,-166)+win(24,-166)+win(-88,-160,1.200)+win(88,-160,1.200)
   +`<rect x="-138" y="-104" width="276" height="104" fill="${A}"/><rect x="-138" y="-14" width="276" height="14" fill="${B}"/>${bricks(-138,-104,276,100,7)}<rect x="-142" y="-110" width="284" height="10" rx="3" fill="${C}"/>${teeth(-138,-121,276,12)}`
   +cloth(-74)+cloth(74)
@@ -175,7 +177,7 @@ function mountain(wide){
   bits+=g<2?`<path d="M${n1(x)} ${n1(y)}q2 -8 5 0q2 -6 5 0" fill="none" stroke="${q.d}" stroke-width="2.400" stroke-linecap="round"/>`:`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${2+i%3}" ry="2" fill="${q.d}"/>`}
  art+=bits+road+'</g>';
  const mist=(wide?[[40,.33,1.5],[960,.37,1.6],[70,.47,1.3],[940,.27,1.2],[120,.2,1.1],[880,.17,1]]:[[14,.31,.9],[378,.35,1],[8,.44,.8],[384,.26,.8],[30,.19,.7],[366,.165,.7]]).map(([x,f,z])=>`<g transform="translate(${x} ${n1(H*f)}) scale(${z})">${puff(.92)}</g>`).join('');
- return{W,H,spots,board,svg:own=>defs(P.names)+art+P.svg()+mist+drawbridge(c)+`<g transform="translate(${D.x} ${D.y}) scale(${z})">${castle(own)}</g>`}}
+ return{W,H,spots,board,door:D,svg:()=>defs(P.names)+art+P.svg()+mist+drawbridge(c)}}
 
 return{castle,mountain}};
 if(typeof module!='undefined')module.exports=ROAD;

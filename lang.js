@@ -1004,4 +1004,5 @@ const COLOURS = {
   nl: { red: ['rode', 'rood'], orange: ['oranje', 'oranje'], green: ['groene', 'groen'], purple: ['paarse', 'paars'], blue: ['blauwe', 'blauw'] },
   fr: { red: ['rouge', 'rouge'], orange: ['orange', 'orange'], green: ['vert', 'verte'], purple: ['violet', 'violette'], blue: ['bleu', 'bleue'] }
 };
+(globalThis.PARTS ??= []).push('20261231-4'); // the version this file belongs to: see the top of game.js
 if (typeof module !== 'undefined') module.exports = { TEXT, PIECES, COLOURS };

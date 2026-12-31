@@ -6,7 +6,7 @@ players do by accident. Needs Python with playwright (pip install playwright, pl
     python3 tools/play-all.py --world=4  only the levels of one world
     python3 tools/play-all.py --browser=webkit   in the browser of iPhones and iPads (or firefox)
 """
-import asyncio, functools, http.server, pathlib, sys, threading
+import asyncio, functools, http.server, pathlib, re, sys, threading
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -218,7 +218,7 @@ async def main():
         c = await browser.new_context(); g = await c.new_page()
         async def broken(r): await r.fulfill(status=200, content_type='text/javascript', body='let a = ;')
         await c.route('**/game.js*', broken); await g.goto(URL); await g.wait_for_timeout(300); check('a browser that is too old says so', 'too old' in await g.inner_text('#old'))
-        for f in ('levels', 'road', 'game'):
+        for f in ('levels', 'game'):
             c = await browser.new_context(); g = await c.new_page()
             async def gone(r): await r.abort()
             await c.route(f'**/{f}.js*', gone); await g.goto(URL); await g.wait_for_timeout(300); check(f'without {f}.js the page says that the game did not load', await g.locator('#old').count() == 1 and 'did not load' in await g.inner_text('#old'))
@@ -430,11 +430,11 @@ async def main():
             g = await page(390, 844); await g.evaluate("n => WORLDS[3].levels.slice(0, n).forEach(l => localStorage.setItem('ca-p-t1-stars-' + l.id, '[\"done\"]'))", won); await g.reload(); is_ = await road(g); await g.wait_for_timeout(100); see = [await g.evaluate(IN, '.stone.now') or won == 64]
             await g.click('.march .castle'); await g.wait_for_timeout(1500); see.append(await g.evaluate(IN, '.stone.last')); await g.click('.march .track'); await g.wait_for_timeout(1500); see.append(await g.evaluate(IN, '.stone.now' if won < 64 else '.stone.last'))
             await g.click('.march .up'); await g.wait_for_timeout(1500); see.append(await g.evaluate('scrollY') == 0 and await g.is_visible('#tabs'))
-            blue = await g.evaluate("[document.querySelector('.land .flag').getAttribute('fill') == '#3f7df0', document.querySelector('.march .track i').style.width]")
+            blue = await g.evaluate("[document.querySelector('.keep').src.includes('blue') && !!document.querySelector('.king'), document.querySelector('.march .track i').style.width]")
             check(f'the road after {won} levels: opens where you are, and the bar works', all(see) and is_ == ['done'] * won + ['now'] * (won < 64) + ['shut'] * (63 - won) and blue == [won == 64, f'{won / .64:g}%'], (see, blue, is_[:3]))
             if won == 63:
                 await level(g, 359); await settle(g); await solo(g, 359); to = await g.inner_text('#next'); await g.click('#next'); await g.wait_for_timeout(300)
-                check('after the last level you come to the castle, and it is yours', to == 'To the Red Castle' and await g.evaluate(IN, '.stone.last') and await g.evaluate("document.querySelector('.land .flag').getAttribute('fill') == '#3f7df0' && !document.querySelector('.stone.now')"), to)
+                check('after the last level you come to the castle, and it is yours', to == 'To the Red Castle' and await g.evaluate(IN, '.stone.last') and await g.evaluate("document.querySelector('.keep').src.includes('blue') && !!document.querySelector('.king') && !document.querySelector('.stone.now')"), to)
         for w, h, lang in ((320, 568, 'fr'), (360, 740, 'nl'), (390, 844, 'fr'), (699, 900, 'nl'), (768, 1024, 'fr'), (844, 390, 'nl'), (1366, 625, 'en'), (1920, 950, 'fr'), (3840, 2000, 'nl')):
             g = await page(w, h, locale=lang); await road(g); bad = await g.evaluate("""() => { const bad = [], way = document.querySelector('.way').getBoundingClientRect(), all = [...document.querySelectorAll('.stone')].map(b => b.getBoundingClientRect()), sign = document.querySelector('.board'), s = sign.getBoundingClientRect();
               if (document.documentElement.scrollWidth > innerWidth) bad.push('wider than the screen'); if (sign.scrollHeight > sign.clientHeight + 1 || sign.scrollWidth > sign.clientWidth + 1 || s.left < way.left || s.right > way.right || s.bottom > way.bottom) bad.push('sign');
@@ -442,6 +442,36 @@ async def main():
                 all.slice(0, i).forEach((b, k) => { if (Math.hypot(a.x + a.width / 2 - b.x - b.width / 2, a.y + a.height / 2 - b.y - b.height / 2) < (a.width + b.width) / 2) bad.push('levels ' + (k + 1) + ' and ' + (i + 1)) }) });
               for (const b of document.querySelectorAll('.stone.shut')) { b.click(); const t = document.querySelector('.tell').getBoundingClientRect(); if (t.left < 0 || t.right > innerWidth) bad.push('message at ' + b.innerText.trim()) } return bad }""")
             check(f'road {w}x{h} {lang}: every level inside it, none on another, sign and messages fit', not bad, (len(bad), bad[:4]))
+            pics = await g.evaluate("""async () => { const all = [...document.querySelectorAll('#list img')], bad = []; for (const i of all) { i.loading = 'eager'; i.scrollIntoView(); try { await i.decode() } catch { bad.push(i.src.split('/').pop()) } }
+              const b = [...document.querySelectorAll('.way .land')].map(i => i.getBoundingClientRect()), way = document.querySelector('.way').getBoundingClientRect(); b.forEach((r, k) => { if (k && b[k - 1].bottom < r.top + .5) bad.push('a gap above picture ' + (k + 1)) });
+              if (b[0].top > way.top + 1 || b[b.length - 1].bottom < way.bottom - 1 || b[0].right < way.right - 1) bad.push('the pictures do not fill the road'); return bad }""")
+            check(f'road {w}x{h}: all pictures there, without gaps', not pics, pics[:4])
+
+        # A page that paints while nobody touches it, or that asks for a very big drawing, can freeze the graphics chip of a phone. Expert once did both.
+        SHAPES = "document.querySelectorAll('#list path, #list circle, #list ellipse, #list rect, #list use, #list line, #list polygon').length"
+        g = await page(390, 760); await g.evaluate("[0, 1, 2, 3].forEach(i => localStorage.setItem('ca-p-t1-stars-' + WORLDS[3].levels[i].id, '[\"done\"]'))"); await g.reload(); await g.click('#toworlds'); size = []
+        async def paints():
+            if BROWSER != 'chromium': return 0
+            cdp = await g.context.new_cdp_session(g); got, done = [], asyncio.Event(); cdp.on('Tracing.dataCollected', lambda e: got.extend(e['value'])); cdp.on('Tracing.tracingComplete', lambda e: done.set())
+            await cdp.send('Tracing.start', {'transferMode': 'ReportEvents', 'traceConfig': {'includedCategories': ['cc', 'devtools.timeline', 'disabled-by-default-devtools.timeline']}}); await g.wait_for_timeout(1500); await cdp.send('Tracing.end'); await done.wait(); await cdp.detach()
+            return sum(e['name'] == 'RasterTask' and e['ph'] == 'X' for e in got)
+        quiet = {}
+        for w in range(4): await g.click(f'#tabs [data-w="{w}"]'); await g.wait_for_timeout(1200); size.append(await g.evaluate(SHAPES)); quiet[f'world {w + 1}'] = await paints(); await g.evaluate('scrollTo(0, 0)')
+        await g.click('#wback'); await g.click('#tohome') if await g.is_visible('#tohome') else None; await g.wait_for_timeout(800); quiet['home'] = await paints()
+        g = await page(390, 760); await level(g, 0, False); await g.wait_for_timeout(1000); quiet['explanation'] = await paints(); await g.click('#cskip'); await g.wait_for_timeout(800); quiet['level'] = await paints(); await solo(g, 0); await g.wait_for_timeout(1000); quiet['win'] = await paints()
+        check('no page paints while nobody touches it', max(quiet.values()) <= 2, quiet); check('Expert is a lighter page than the other worlds', size[3] < min(size[:3]), size)
+
+        # A device can remember an old page or an old file. The game has to notice, and open itself again
+        here = (ROOT / 'index.html').read_text(encoding='utf8'); V = re.search(r"VERSION='([\d-]+)'", (ROOT / 'game.js').read_text(encoding='utf8'))[1]
+        for what, url, body, kind in (('an old page', URL, here.replace('?v=' + V, '?v=20261231-1'), 'text/html'), ('a page that asks for a file that is gone', URL, here.replace('?v=' + V, '?v=20261231-2').replace('<script src="game.js', '<script src="road.js?v=20261231-2"></script><script src="game.js'), 'text/html'),
+                ('old levels', '**/levels.js*', (ROOT / 'levels.js').read_text(encoding='utf8').replace(V, '20261230-1'), 'text/javascript'), ('older levels, without a number', '**/levels.js*', (ROOT / 'levels.js').read_text(encoding='utf8').replace('(globalThis.PARTS', '//'), 'text/javascript')):
+            c = await browser.new_context(viewport={'width': 390, 'height': 844}); await c.add_init_script("localStorage.setItem('ca-players', '[{\"id\":\"t1\",\"name\":\"Tess\",\"face\":\"R\"}]'); localStorage.setItem('ca-player', 't1')"); g = await c.new_page(); used = []
+            async def stale(r):  # what the device remembers, until it asks for something new
+                if used and kind != 'text/html': return await r.continue_()
+                used.append(1); await r.fulfill(status=200, content_type=kind, body=body)
+            await c.route(url, stale); await g.goto(URL); await g.wait_for_timeout(900); at_ = g.url
+            await g.click('#toworlds'); await g.click('#tabs [data-w="3"]'); n = await g.locator('.stone').count()
+            check(f'{what}: the page opens itself again and works', used and at_.split('#')[0].endswith('?v=' + V) and n == 64 and not await g.locator('#old').count(), (at_, n)); await c.close()
 
         # Explanations: a player gets each one once, in the first level that needs it, whatever world that is in
         SAYS = """() => { const out = []; for (let k = 0; k < 40 && !document.querySelector('#coach').hidden; k++) { out.push(document.querySelector('#coach h2').textContent); const n = document.querySelector('#cnext'); if (!n) { document.querySelector('#cskip').click(); break } n.click() } return out }"""
