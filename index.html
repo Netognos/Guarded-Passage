@@ -125,7 +125,7 @@ h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 #coach.nudge{animation:nudge .35s}@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .tut nav,.tut #say,.tut #hint,.tut #explain,.tut #moves,.tut #stars,.tut label{display:none}
 @media(max-width:640px){#coach{min-height:196px}.tut #where{display:none}}
-.want{animation:want 1s ease-in-out infinite}@keyframes want{50%{box-shadow:0 0 0 7px #ffc93c88}}
+#forms .want{position:relative}.want::after{content:"";position:absolute;left:-3px;right:-3px;top:-3px;bottom:-3px;border-radius:inherit;box-shadow:0 0 0 7px #ffc93c88;opacity:0;pointer-events:none;animation:want 1s ease-in-out infinite}@keyframes want{50%{opacity:1}}
 nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}@media(min-width:900px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #page{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-weight:700;line-height:1.2}#page small{display:block;font-weight:400;color:var(--soft)}#page button{padding:0;font-size:22px}
 nav button{padding:4px 0;line-height:1.15}nav button.on{background:var(--ink);color:#173b31}nav .shut b,nav .shut{color:#8fb5a3}nav .lock{width:16px;height:16px;margin:-5px 0 -3px}nav .rim{display:none}

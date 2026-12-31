@@ -173,6 +173,9 @@ for(const k in TEXT){const part=s=>(s.match(/\{\w+\}|#/g)||[]).sort().join(' ');
 // All files belong to the same version: see the top of game.js
 {const fs=require('fs'),read=f=>fs.readFileSync(__dirname+'/'+f,'utf8'),v=/VERSION='([\d-]+)'/.exec(read('game.js'))[1];for(const f of['lang.js','levels.js','engine.js'])A(read(f).includes(`.push('${v}')`),f+' has another version. Use node tools/version.js');
  for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))A(m[1].endsWith('?v='+v),m[1]+' has another version. Use node tools/version.js')}
+// Something that moves on and on may only move, turn, grow or fade. A phone paints anything else again sixty times a second
+{const css=require('fs').readFileSync(__dirname+'/index.html','utf8'),endless=[...css.matchAll(/animation:(\w+)[^;}]*infinite/g)].map(m=>m[1]);A(endless.length>3);
+ for(const n of new Set(endless)){const from=css.indexOf(`@keyframes ${n}{`),body=/^@keyframes \w+\{((?:[^{}]*\{[^{}]*\})+)\}/.exec(css.slice(from));A(from>0&&body,n);for(const[,what]of body[1].matchAll(/[{;]([\w-]+):/g))A(/^(transform|opacity)$/.test(what),`the endless animation ${n} changes ${what}`)}}
 // The road of Expert: a place for every level, none on top of another, all of them inside the pictures. The pictures are there, and game.js knows the same places.
 {const fs=require('fs'),R=require('./tools/road.js')(()=>'<g/>'),line=/^const ROADS=(.*);$/m.exec(fs.readFileSync(__dirname+'/game.js','utf8'))[1],ROADS=Function('return '+line)();
  for(const f of['castle-red','castle-blue'])A(fs.existsSync(`${__dirname}/art/${f}.webp`),f+' is missing');
