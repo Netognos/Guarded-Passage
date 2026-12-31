@@ -84,6 +84,7 @@ async def main():
             path = await g.evaluate("""([i, on]) => { const L = WORLDS.flatMap(w => w.levels)[i]; let s = on ? JSON.parse(localStorage['ca-p-t1-game']).hist.at(-1) : newGame(L); return bestWay(L, s).path.map(m => {
                 const now = s.form; s = m.kind == 'transform' ? transform(L, s, m.form) : play(L, s, moves(L, s).find(x => x.who === m.who && x.to + '' == m.to + ''));
                 return { form: m.form, to: m.to + '', who: m.who || '', now, team: L.pals?.length > 0 }; }); }""", [i, on])
+            await g.mouse.click(3, 3)  # the game ignores a second tap on the same spot for half a second, and a script is that fast
             for m in path:
                 await settle(g)
                 if m.get('form'): await g.click(f'#forms [data-t="{m["form"]}"]'); continue
