@@ -98,7 +98,7 @@ async def main():
         await level(g, first, False)
         explained, short = 0, []
         for i in ([] if QUICK else range(first, last)):
-            if i > first: await g.click('#next')
+            if i > first: await g.click('#next') if await g.is_visible('#next') else await level(g, i, False)
             await settle(g)
             if await g.is_visible('#coach'): explained += 1
             await g.evaluate("document.querySelector('#zones').checked || document.querySelector('#zones').click()")

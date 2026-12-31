@@ -12,7 +12,7 @@ Each player makes a profile with a name and a piece, and has their own stars and
 
 On the Worlds page every theme is a card with a picture of what happens in it (`SCENE` in `game.js`), and a tap on it opens its eight levels.
 
-A player gets every explanation once: in the first level that needs it, whatever world that is in. `topics` in `engine.js` says what somebody has to know for a level. What a player knows follows from the levels that were won, or whose explanation was seen or skipped, so there is nothing extra to save. “Explain this level” shows the explanation again.
+A player gets every explanation once: in the first level that needs it, whatever world that is in. `topics` in `engine.js` says what somebody has to know for a level. A player knows what was in the levels that were won, and what was explained (`learnt` in `game.js`). A skipped explanation comes back only in the level that teaches it properly. “Explain this level” shows the explanation again.
 
 In levels with helpers, only the piece with the golden key can go through the gate. The other golden keys lie on the board and open a locked gate. A golden star on the board opens nothing: it is extra, for the second star.
 
