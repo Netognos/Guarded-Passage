@@ -6,7 +6,7 @@ players do by accident. Needs Python with playwright (pip install playwright, pl
     python3 tools/play-all.py --world=4  only the levels of one world
     python3 tools/play-all.py --browser=webkit   in the browser of iPhones and iPads (or firefox)
 """
-import asyncio, functools, http.server, pathlib, sys, threading
+import asyncio, functools, http.server, pathlib, re, sys, threading
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,12 +54,17 @@ async def follow(g):
     else: await g.locator('.dest:has(.tip) .pad').click(force=True, timeout=4000)
     await settle(g)
 
+# In Expert a level opens when the one before it is finished. This finishes level i, as if somebody did it in another tab.
+FINISH = """i => { const k = 'ca-p-' + localStorage.getItem('ca-player') + '-stars-' + WORLDS.flatMap(w => w.levels)[i].id;
+  if (!localStorage.getItem(k)) localStorage.setItem(k, '["done"]'); dispatchEvent(new StorageEvent('storage', { key: k })) }"""
+
 async def level(g, i, skip=True):
     """Open level i (counted over all worlds) from the Worlds screen, and skip its explanation."""
     if not await g.is_visible('#tabs'): await g.click('#toworlds' if await g.is_visible('#toworlds') else '#toworlds2')
     w = await g.evaluate("i => { let w = 0; while (i >= WORLDS[w].levels.length) i -= WORLDS[w++].levels.length; return w }", i)
     await g.click(f'#tabs [data-w="{w}"]')
     b = g.locator(f'#list [data-i="{i}"]')
+    if await b.get_attribute('aria-disabled'): await g.evaluate(FINISH, i - 1)
     if not await b.is_visible(): await g.locator('#list section', has=g.locator(f'[data-i="{i}"]')).locator('[data-k]').click()
     await b.click()
     if skip and await g.is_visible('#cskip'): await g.click('#cskip')
@@ -78,6 +83,9 @@ async def main():
             if player: await g.add_init_script(PLAYER)
             if init: await g.add_init_script(init)
             await g.goto(URL); return g
+
+        async def unlock(g):  # every Expert level, for the checks that look at all levels
+            await g.evaluate("WORLDS[3].levels.forEach(l => localStorage.setItem('ca-p-t1-stars-' + l.id, '[\"done\"]'))"); await g.reload()
 
         # Every level: its explanation if it has one, then a win for three stars by hand, with the watched tiles hidden
         async def solo(g, i, on=False):  # on: go on from where the player is now
@@ -158,7 +166,7 @@ async def main():
 
         # Who can leave: with helpers, the piece that may go through the gate carries a key from the start, on the board and on its button.
         # A locked gate counts the keys that are still needed. Without helpers there is nothing to tell apart, and no key.
-        g = await page(); await g.click('#toworlds'); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), all = s => document.querySelectorAll(s).length;
+        g = await page(); await unlock(g); await g.click('#toworlds'); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), all = s => document.querySelectorAll(s).length;
           WORLDS.flatMap(w => w.levels).forEach((l, i) => { localStorage.setItem('ca-p-t1-seen-' + l.id, '1'); location.hash = 'worlds'; q('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click();
             const key = !l.goal && l.pals?.length ? 1 : 0, lock = !l.goal && l.locked ? l.gems.length : 0, is = [all('#pcs .held'), all('#forms .held'), all('#board .keyhole'), +(q('#board .need')?.textContent || 0)];
             if (is + '' != [key, key, key && !lock ? 1 : 0, lock] + '') bad.push(l.id + ' ' + is); }); return bad }""")
@@ -183,7 +191,7 @@ async def main():
         # Home goes on after the last level that was won, also when earlier levels are still open
         g = await page(); await level(g, 296); await settle(g); await solo(g, 296); await g.click('#tohome'); to = [await g.inner_text('#start')]; await g.reload(); to.append(await g.inner_text('#start'))
         check('Home goes on in the world where you are', all('Next level' in t and 'Expert, level 2' in t for t in to), to)
-        g = await page(); await g.evaluate("WORLDS[0].levels.slice(0, 5).forEach(l => localStorage.setItem('ca-p-t1-stars-' + l.id, '[\"done\"]'))"); await g.reload(); await level(g, 300); await g.click('#tohome'); check('a look at a later level changes nothing there', 'Beginner, level 6' in await g.inner_text('#start'), await g.inner_text('#start'))
+        g = await page(); await g.evaluate("WORLDS[0].levels.slice(0, 5).forEach(l => localStorage.setItem('ca-p-t1-stars-' + l.id, '[\"done\"]'))"); await g.reload(); await level(g, 250); await g.click('#tohome'); check('a look at a later level changes nothing there', 'Beginner, level 6' in await g.inner_text('#start'), await g.inner_text('#start'))
         g = await page(320, 640, player=False); await g.click('#who') if await g.is_visible('#who') else await g.click('#start')
         await g.fill('#pname', 'W' * 14); await g.click('#psave'); await g.click('#tohome') if await g.is_visible('#play') else None
         check('the widest name fits the smallest phone', await g.evaluate('document.documentElement.scrollWidth') <= 320, await g.evaluate('document.documentElement.scrollWidth'))
@@ -331,7 +339,7 @@ async def main():
 
         # Laptops, tablets and smartboards: the whole board and every button are visible without scrolling, on every level
         for w, h, lang in ((1366, 625, 'en'), (1280, 585, 'fr'), (1440, 780, 'nl'), (1920, 950, 'fr'), (3840, 2000, 'en'), (1024, 700, 'fr')):
-            g = await page(w, h, locale=lang); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-p-t1-seen-' + l.id, '1'))"); await g.reload(); await g.click('#toworlds')
+            g = await page(w, h, locale=lang); await g.evaluate("WORLDS.flatMap(w => w.levels).forEach(l => localStorage.setItem('ca-p-t1-seen-' + l.id, '1'))"); await unlock(g); await g.click('#toworlds')
             bad = await g.evaluate('''() => { const bad = [], q = s => document.querySelector(s); let i = 0;
               for (let w = 0; w < WORLDS.length; w++) for (const l of WORLDS[w].levels) { q(`#tabs [data-w="${w}"]`).click(); q(`#list [data-i="${i++}"]`).click();
                 const low = Math.max(...['#board', '#acts', '#info'].map(s => q(s).getBoundingClientRect().bottom)); if (low > innerHeight + 1 || document.documentElement.scrollWidth > innerWidth) bad.push([l.id, Math.round(low - innerHeight), document.documentElement.scrollWidth - innerWidth]); q('#toworlds2').click(); }
@@ -375,7 +383,7 @@ async def main():
 
         # Worlds: every theme is a card with its own picture, one is open, all levels can be played, and names only show inside a level
         g = await page(); await g.click('#toworlds')
-        for w in range(4):
+        for w in range(3):
             await g.click(f'#tabs [data-w="{w}"]'); m = await g.evaluate("""w => { const all = [...document.querySelectorAll('#list section')], t = document.querySelector('#list').innerText + [...document.querySelectorAll('#list [aria-label]')].map(x => x.ariaLabel).join();
               return [all.length == WORLDS[w].levels.length / 8 && new Set(all.map(x => x.querySelector('svg').innerHTML)).size == all.length, all.filter(x => x.querySelector('[aria-expanded=true]')).length, [...document.querySelectorAll('.lvls button')].filter(b => b.checkVisibility()).length, document.querySelectorAll('.lvls button:enabled').length == WORLDS[w].levels.length, WORLDS[w].levels.filter(l => t.includes(l.name) && !WORLDS[w].parts.some(p => p.includes(l.name))).map(l => l.name)] }""", w)
             check(f'cards of world {w + 1}: a picture each, one open with eight levels, everything can be played, no names', m[0] and m[1] == 1 and m[2] == 8 and m[3] and not m[4], m)
@@ -390,13 +398,92 @@ async def main():
         await g.click('#wback'); check('and Back returns to the level', await g.is_visible('#board'))
         g = await page(390, 844); await g.click('#toworlds'); await g.dblclick('#list [data-k="1"]'); check('a double tap opens a card once', await g.evaluate(OPEN) == '1')
         for w, h, lang in ((320, 568, 'fr'), (360, 740, 'nl'), (390, 844, 'fr'), (768, 1024, 'nl'), (844, 390, 'fr'), (1366, 625, 'en'), (1920, 950, 'fr'), (3840, 2000, 'nl')):
-            g = await page(w, h, locale=lang); await g.click('#toworlds'); bad = await g.evaluate("""() => { const bad = []; for (let k = 0; k < 4; k++) { document.querySelector(`#tabs [data-w="${k}"]`).click();
+            g = await page(w, h, locale=lang); await g.click('#toworlds'); bad = await g.evaluate("""() => { const bad = []; for (let k = 0; k < 3; k++) { document.querySelector(`#tabs [data-w="${k}"]`).click();
               document.querySelectorAll('#list [data-k]').forEach(b => { if (b.ariaExpanded != 'true') b.click(); const r = b.getBoundingClientRect(), d = b.closest('section').lastElementChild.getBoundingClientRect(), low = Math.min(...[...b.closest('section').querySelectorAll('.lvls button')].map(x => x.offsetHeight));
                 if (document.documentElement.scrollWidth > innerWidth || [...b.children].some(x => x.scrollWidth > x.clientWidth + 1 && x.tagName == 'SPAN') || d.top < r.bottom - 1 || d.top > r.bottom + 40 || low < 44) bad.push([k, b.innerText, document.documentElement.scrollWidth, Math.round(d.top - r.bottom), low]) }) } return bad }""")
             check(f'cards {w}x{h} {lang}: titles fit, levels right below their picture', not bad, (len(bad), bad[:3]))
 
+        # Expert is one road. A new player can only open the first level, and a closed one says which level comes first
+        STONES = "[...document.querySelectorAll('.stone')].map(b => ['done', 'now', 'shut'].filter(x => b.classList.contains(x)).join('+') || 'open')"
+        async def road(g):
+            if not await g.is_visible('#tabs'): await g.click('#toworlds' if await g.is_visible('#toworlds') else '#toworlds2')
+            await g.click('#tabs [data-w="3"]'); return await g.evaluate(STONES)
+        IN = "q => { const b = document.querySelector(q)?.getBoundingClientRect(); return !!b && b.top >= 60 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth }"
+        g = await page(390, 844); is_ = await road(g); check('a new player can only open the first Expert level', is_ == ['now'] + ['shut'] * 63, is_[:6])
+        await g.locator('.stone').nth(5).click(force=True); one = [await g.inner_text('.tell'), await g.inner_text('#shutsay'), await g.get_attribute('.stone >> nth=5', 'aria-label')]
+        await g.focus('.stone >> nth=3'); await g.keyboard.press('Enter'); one.append(await g.inner_text('.tell'))
+        check('a closed level says which one comes first and opens nothing', one == ['Finish level 1 first', 'Finish level 1 first', 'Level 6, locked', 'Finish level 1 first'] and await g.is_visible('#list') and await g.evaluate("document.activeElement.innerText.trim()") == '4', one)
+        await g.click('.stone >> nth=0'); await settle(g); await g.click('#cskip'); name = await g.inner_text('#where'); await g.locator('#levels [data-i="297"]').click(force=True)
+        check('the numbers inside a level are closed too', await g.inner_text('#where') == name and await g.inner_text('#page small') == 'Finish level 1 first' and await g.evaluate("document.querySelectorAll('#levels [aria-disabled]').length") == 7, await g.inner_text('#page small'))
+        await solo(g, 296); opened = await g.evaluate("document.querySelectorAll('#levels [aria-disabled]').length"); await g.click('#next'); await settle(g); is_ = await road(g)
+        check('winning a level opens the next one', opened == 6 and is_ == ['done', 'now'] + ['shut'] * 62, (opened, is_[:4]))
+        await g.click('#wback'); await g.click('#tohome'); await g.click('#who'); await g.click('#plist [data-p="new"]'); await join(g, 'Noor'); is_ = await road(g); check('another player on the same device starts at the first one', is_ == ['now'] + ['shut'] * 63, is_[:4])
+        # What somebody won or started when every level was still open stays open
+        g = await page(390, 844); await g.evaluate("""() => { const all = WORLDS[3].levels; for (const i of [0, 1, 2, 3, 4, 8]) localStorage.setItem('ca-p-t1-stars-' + all[i].id, '["done"]');
+          const l = all[29], s = newGame(l), n = play(l, s, moves(l, s).find(m => !m.watchers.length)); localStorage.setItem('ca-p-t1-game', JSON.stringify({ player: 't1', hist: [s, n], lv: 325, fails: {}, stepAt: [], sign: JSON.stringify([l.id, l.map, l.enemies, l.pals, l.exit, l.gems, l.cages]) })) }""")
+        await g.reload(); is_ = await road(g); want = ['done'] * 5 + ['open', 'shut', 'shut', 'done', 'open'] + ['shut'] * 19 + ['now'] + ['shut'] * 34
+        await g.locator('.stone').nth(11).click(force=True); one = [await g.inner_text('.tell')]; await g.locator('.stone').nth(7).click(force=True); one.append(await g.inner_text('.tell'))
+        check('older wins and a level in progress stay open', is_ == want and one == ['Finish level 10 first', 'Finish level 6 first'], (is_[:12], is_[29], one))
+        await g.click('#wback'); await g.click('#start'); await settle(g); check('and that level goes on', await g.inner_text('#moves') == 'Your moves: 1' and await g.inner_text('#levels .on') == '30', await g.inner_text('#levels .on'))
+        # The road opens where you are, its bar takes you to the top, to your level and to the castle, and the last level leads there
+        for won in (0, 27, 63, 64):
+            g = await page(390, 844); await g.evaluate("n => WORLDS[3].levels.slice(0, n).forEach(l => localStorage.setItem('ca-p-t1-stars-' + l.id, '[\"done\"]'))", won); await g.reload(); is_ = await road(g); await g.wait_for_timeout(100); see = [await g.evaluate(IN, '.stone.now') or won == 64]
+            await g.click('.march .castle'); await g.wait_for_timeout(1500); see.append(await g.evaluate(IN, '.stone.last')); await g.click('.march .track'); await g.wait_for_timeout(1500); see.append(await g.evaluate(IN, '.stone.now' if won < 64 else '.stone.last'))
+            await g.click('.march .up'); await g.wait_for_timeout(1500); see.append(await g.evaluate('scrollY') == 0 and await g.is_visible('#tabs'))
+            blue = await g.evaluate("[document.querySelector('.keep').src.includes('blue') && !!document.querySelector('.king'), document.querySelector('.march .track i').style.width]")
+            check(f'the road after {won} levels: opens where you are, and the bar works', all(see) and is_ == ['done'] * won + ['now'] * (won < 64) + ['shut'] * (63 - won) and blue == [won == 64, f'{won / .64:g}%'], (see, blue, is_[:3]))
+            if won == 63:
+                await level(g, 359); await settle(g); await solo(g, 359); to = await g.inner_text('#next'); await g.click('#next'); await g.wait_for_timeout(300)
+                check('after the last level you come to the castle, and it is yours', to == 'To the Red Castle' and await g.evaluate(IN, '.stone.last') and await g.evaluate("document.querySelector('.keep').src.includes('blue') && !!document.querySelector('.king') && !document.querySelector('.stone.now')"), to)
+        for w, h, lang in ((320, 568, 'fr'), (360, 740, 'nl'), (390, 844, 'fr'), (699, 900, 'nl'), (768, 1024, 'fr'), (844, 390, 'nl'), (1366, 625, 'en'), (1920, 950, 'fr'), (3840, 2000, 'nl')):
+            g = await page(w, h, locale=lang); await road(g); bad = await g.evaluate("""() => { const bad = [], way = document.querySelector('.way').getBoundingClientRect(), all = [...document.querySelectorAll('.stone')].map(b => b.getBoundingClientRect()), sign = document.querySelector('.board'), s = sign.getBoundingClientRect();
+              if (document.documentElement.scrollWidth > innerWidth) bad.push('wider than the screen'); if (sign.scrollHeight > sign.clientHeight + 1 || sign.scrollWidth > sign.clientWidth + 1 || s.left < way.left || s.right > way.right || s.bottom > way.bottom) bad.push('sign');
+              all.forEach((a, i) => { if (a.width < 44 || a.left < way.left || a.right > way.right || a.top < way.top || a.bottom > way.bottom) bad.push('level ' + (i + 1) + ' ' + Math.round(a.width)); if (a.left < s.right && a.right > s.left && a.top < s.bottom && a.bottom > s.top) bad.push('sign on level ' + (i + 1));
+                all.slice(0, i).forEach((b, k) => { if (Math.hypot(a.x + a.width / 2 - b.x - b.width / 2, a.y + a.height / 2 - b.y - b.height / 2) < (a.width + b.width) / 2) bad.push('levels ' + (k + 1) + ' and ' + (i + 1)) }) });
+              for (const b of document.querySelectorAll('.stone.shut')) { b.click(); const t = document.querySelector('.tell').getBoundingClientRect(); if (t.left < 0 || t.right > innerWidth) bad.push('message at ' + b.innerText.trim()) } return bad }""")
+            check(f'road {w}x{h} {lang}: every level inside it, none on another, sign and messages fit', not bad, (len(bad), bad[:4]))
+            pics = await g.evaluate("""async () => { const all = [...document.querySelectorAll('#list img')], bad = []; for (const i of all) { try { await i.decode() } catch { bad.push(i.src.split('/').pop()) } }
+              const b = [...document.querySelectorAll('.way .land')].map(i => i.getBoundingClientRect()), way = document.querySelector('.way').getBoundingClientRect(); b.forEach((r, k) => { if (k && b[k - 1].bottom < r.top + .5) bad.push('a gap above picture ' + (k + 1)) });
+              if (b[0].top > way.top + 1 || b[b.length - 1].bottom < way.bottom - 1 || b[0].right < way.right - 1) bad.push('the pictures do not fill the road'); return bad }""")
+            check(f'road {w}x{h}: all pictures there, without gaps', not pics, pics[:4])
+
+        # A page that paints while nobody touches it, or that asks for a very big drawing, can freeze the graphics chip of a phone. Expert once did both.
+        SHAPES = "document.querySelectorAll('#list path, #list circle, #list ellipse, #list rect, #list use, #list line, #list polygon').length"
+        g = await page(390, 760); await g.evaluate("[0, 1, 2, 3].forEach(i => localStorage.setItem('ca-p-t1-stars-' + WORLDS[3].levels[i].id, '[\"done\"]'))"); await g.reload(); await g.click('#toworlds'); size = []
+        async def paints():
+            if BROWSER != 'chromium': return 0
+            cdp = await g.context.new_cdp_session(g); got, done = [], asyncio.Event(); cdp.on('Tracing.dataCollected', lambda e: got.extend(e['value'])); cdp.on('Tracing.tracingComplete', lambda e: done.set())
+            await cdp.send('Tracing.start', {'transferMode': 'ReportEvents', 'traceConfig': {'includedCategories': ['cc', 'devtools.timeline', 'disabled-by-default-devtools.timeline']}}); await g.wait_for_timeout(1500); await cdp.send('Tracing.end'); await done.wait(); await cdp.detach()
+            return sum(e['name'] == 'RasterTask' and e['ph'] == 'X' for e in got)
+        quiet = {}
+        for w in range(4): await g.click(f'#tabs [data-w="{w}"]'); await g.wait_for_timeout(1200); size.append(await g.evaluate(SHAPES)); quiet[f'world {w + 1}'] = await paints(); await g.evaluate('scrollTo(0, 0)')
+        await g.click('#wback'); await g.click('#tohome') if await g.is_visible('#tohome') else None; await g.wait_for_timeout(800); quiet['home'] = await paints()
+        g = await page(390, 760); await level(g, 0, False); await g.wait_for_timeout(1000); quiet['explanation'] = await paints(); await g.click('#cskip'); await g.wait_for_timeout(800); quiet['level'] = await paints(); await solo(g, 0); await g.wait_for_timeout(1000); quiet['win'] = await paints()
+        check('no page paints while nobody touches it', max(quiet.values()) <= 2, quiet); check('Expert is a lighter page than the other worlds', size[3] < min(size[:3]), size)
+
+        # The part of the road where you are is there before you open Expert
+        for w, kind in ((390, 'phone'), (1366, 'wide')):
+            c = await browser.new_context(viewport={'width': w, 'height': 760}); g = await c.new_page(); asked = []; g.on('request', lambda r: '/art/' in r.url and asked.append(r.url.split('/')[-1].split('.')[0]))
+            await g.goto(URL); await g.evaluate("localStorage.setItem('ca-players', '[{\"id\":\"t1\",\"name\":\"Tess\",\"face\":\"R\"}]'); localStorage.setItem('ca-player', 't1'); for (let i = 0; i < 30; i++) localStorage.setItem('ca-p-t1-stars-' + WORLDS[3].levels[i].id, '[\"done\"]')"); await g.reload(); await g.wait_for_timeout(300); home = len(asked)
+            await g.click('#toworlds'); await g.click('#tabs [data-w="0"]'); await g.wait_for_timeout(500); early = asked[:]; await g.click('#tabs [data-w="3"]')
+            seen = await g.evaluate("[...document.querySelectorAll('.way .land')].filter(i => { const r = i.getBoundingClientRect(); return r.bottom > innerHeight * .3 && r.top < innerHeight * .7 }).map(i => i.src.split('/').pop().split('.')[0])")
+            check(f'the road is fetched while you look at another world, {kind}', home == 0 and seen and set(seen) <= set(early) and 'castle-red' in early, (home, seen, early)); await c.close()
+
+        # A device can remember an old page or an old file. The game has to notice, and open itself again
+        here = (ROOT / 'index.html').read_text(encoding='utf8'); V = re.search(r"VERSION='([\d-]+)'", (ROOT / 'game.js').read_text(encoding='utf8'))[1]
+        for what, url, body, kind in (('an old page', URL, here.replace('?v=' + V, '?v=20261231-1'), 'text/html'), ('a page that asks for a file that is gone', URL, here.replace('?v=' + V, '?v=20261231-2').replace('<script src="game.js', '<script src="road.js?v=20261231-2"></script><script src="game.js'), 'text/html'),
+                ('old levels', '**/levels.js*', (ROOT / 'levels.js').read_text(encoding='utf8').replace(V, '20261230-1'), 'text/javascript'), ('older levels, without a number', '**/levels.js*', (ROOT / 'levels.js').read_text(encoding='utf8').replace('(globalThis.PARTS', '//'), 'text/javascript')):
+            c = await browser.new_context(viewport={'width': 390, 'height': 844}); await c.add_init_script("localStorage.setItem('ca-players', '[{\"id\":\"t1\",\"name\":\"Tess\",\"face\":\"R\"}]'); localStorage.setItem('ca-player', 't1')"); g = await c.new_page(); used = []
+            async def stale(r):  # what the device remembers, until it asks for something new
+                if used and kind != 'text/html': return await r.continue_()
+                used.append(1); await r.fulfill(status=200, content_type=kind, body=body)
+            await c.route(url, stale); await g.goto(URL); await g.wait_for_timeout(900); at_ = g.url
+            await g.click('#toworlds'); await g.click('#tabs [data-w="3"]'); n = await g.locator('.stone').count()
+            check(f'{what}: the page opens itself again and works', used and at_.split('#')[0].endswith('?v=' + V) and n == 64 and not await g.locator('#old').count(), (at_, n)); await c.close()
+
         # Explanations: a player gets each one once, in the first level that needs it, whatever world that is in
         SAYS = """() => { const out = []; for (let k = 0; k < 40 && !document.querySelector('#coach').hidden; k++) { out.push(document.querySelector('#coach h2').textContent); const n = document.querySelector('#cnext'); if (!n) { document.querySelector('#cskip').click(); break } n.click() } return out }"""
+        g = await page()
         at = await g.evaluate("(() => { const all = WORLDS.flatMap(w => w.levels), i = (w, p) => all.indexOf(WORLDS[w].levels[WORLDS[w].parts.indexOf(p) * 8]); return { first: i(0, 'Bait'), later: i(1, 'Bait'), next: i(2, 'Bait'), other: i(1, 'Blockers') } })()")
         g = await page(); await level(g, at['later'], False); new = await g.evaluate(SAYS); await level(g, at['next'], False); again = await g.evaluate(SAYS); await level(g, at['first'], False); home = await g.evaluate(SAYS)
         check('a new thing is explained in the first level that has it, also in a later world', 'Green is bait' in new and 'You have the key' in new and 'Danger tiles' in new, new)
@@ -405,7 +492,7 @@ async def main():
         await level(g, at['later'], False); await g.click('#explain'); check('and it is there again in the level where it was shown', 'Green is bait' in await g.evaluate(SAYS))
         await level(g, at['other'], False); check('only what is new is explained', await g.evaluate(SAYS) == ['Purple blocks', 'Close the line'])
         # Skipping the short lines of a later level doesn't take away the real lessons in Beginner; reading them to the end does. The first steps always teach the pieces
-        g = await page(); await level(g, 296, False); await g.click('#cskip'); await level(g, 297, False); quiet = await g.evaluate(SAYS); await level(g, at['first'], False); lesson = await g.evaluate(SAYS); await level(g, at['first'] + 1, False)
+        g = await page(); await level(g, at['next'], False); await g.click('#cskip'); await level(g, at['next'] + 1, False); quiet = await g.evaluate(SAYS); await level(g, at['first'], False); lesson = await g.evaluate(SAYS); await level(g, at['first'] + 1, False)
         check('a skipped explanation comes back once, in the level that teaches it', 'Green is bait' in lesson and 'Green is bait' not in quiet and await g.evaluate(SAYS) == [], (quiet, lesson))
         g = await page(); await level(g, 296, False); await g.evaluate(SAYS); await level(g, at['first'], False); check('an explanation that was read does not', await g.evaluate(SAYS) == [])
         await level(g, 1, False); check('the first steps still show how the pieces move', 'You are a knight' in await g.evaluate(SAYS))
@@ -419,9 +506,14 @@ async def main():
         await g.click('#tohome'); await g.click('#who'); await g.click('#plist [data-p="new"]'); await join(g, 'Noor'); await level(g, at['later'], False); check('another player on the same device does', 'Green is bait' in await g.evaluate(SAYS))
         g = await page(); await level(g, at['later'], False); await g.click('#cnext'); await g.click('#cnext'); t = await g.inner_text('#coach h2'); await g.reload(); await g.wait_for_timeout(200); same = await g.inner_text('#coach h2'); await level(g, at['first'], False)
         check('a refresh goes on at the same line, and half an explanation doesn’t count', t == same == 'Green is bait' and 'Green is bait' in await g.evaluate(SAYS), (t, same))
-        ORDER = """back => { const all = WORLDS.flatMap(w => w.levels), q = s => document.querySelector(s), out = []; for (const l of back ? [...all].reverse() : all) { const i = all.indexOf(l); location.hash = 'worlds'; q('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click(); if (!q('#coach').hidden) { const said = []; for (let k = 0; k < 40 && !q('#coach').hidden; k++) { said.push(q('#coach h2').textContent); (q('#cnext') || q('#cskip')).click() } out.push([l.id, said]) } } return out }"""
+        ORDER = """back => { const all = WORLDS.flatMap(w => w.levels), q = s => document.querySelector(s), out = []; for (const l of back ? [...all].reverse() : all) { const i = all.indexOf(l); location.hash = 'worlds'; q('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); const b = q('#list [data-i="' + i + '"]'); if (b.getAttribute('aria-disabled')) continue; b.click(); if (!q('#coach').hidden) { const said = []; for (let k = 0; k < 40 && !q('#coach').hidden; k++) { said.push(q('#coach h2').textContent); (q('#cnext') || q('#cskip')).click() } out.push([l.id, said]) } } return out }"""
         g = await page(); await g.click('#toworlds'); there = await g.evaluate(ORDER, False); want = await g.evaluate("WORLDS.flatMap(w => w.levels).filter(l => l.intro).map(l => l.id)")
         check('from the first level to the last, only the levels that teach something explain it', [x[0] for x in there] == want, [x[0] for x in there if x[0] not in want])
+        late = []
+        for i in range(297, 360):
+            await level(g, i, False)
+            if await g.is_visible('#coach'): late.append(i + 1)
+        check('and Expert explains nothing to somebody who saw all that', not late, late)
         g = await page(); await g.click('#toworlds'); back = [t for x in (await g.evaluate(ORDER, True))[:-8] for t in x[1] if t != 'Your turn']  # the first eight levels are exercises: only a win makes them unnecessary
         check('from the last level to the first, nothing is explained twice', len(back) == len(set(back)) and len(back) > 15, (len(back), sorted(t for t in set(back) if back.count(t) > 1)))
 
@@ -431,7 +523,7 @@ async def main():
             m = await g.evaluate("(() => { const d = document.querySelector('#legend'), b = d.getBoundingClientRect(); return [d.open, b.left >= 0 && b.right <= innerWidth + 1 && b.top >= 0 && b.bottom <= innerHeight + 1, d.scrollWidth <= d.clientWidth + 1, document.querySelectorAll('#lines li').length, document.querySelector('#lclose').offsetHeight] })()")
             await g.click('#lclose'); shut = not await g.is_visible('#legend'); await g.click('#tolegend'); await g.keyboard.press('Escape'); shut = shut and not await g.is_visible('#legend')
             await g.click('#tolegend'); await g.mouse.click(w / 2, 4); check(f'legend {w}x{h} {lang}', m[0] and m[1] and m[2] and m[3] > 12 and m[4] >= 44 and shut and not await g.is_visible('#legend'), (m, shut))
-        g = await page(); await g.click('#toworlds'); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), has = { Green: l => l.pals?.some(p => p.k == 'green'), Purple: l => l.pals?.some(p => p.k == 'purple'), 'Partner:': l => l.pals?.filter(p => p.k == 'blue').length == 1, 'Partners:': l => l.pals?.filter(p => p.k == 'blue').length > 1, Cage: l => l.cages?.length, Lantern: l => l.lamps?.length, 'Golden star': l => l.gems?.length && !l.locked, 'Golden key': l => l.locked, 'You: only you have the key': l => !l.goal && l.pals?.length,
+        g = await page(); await unlock(g); await g.click('#toworlds'); wrong = await g.evaluate("""() => { const bad = [], q = s => document.querySelector(s), has = { Green: l => l.pals?.some(p => p.k == 'green'), Purple: l => l.pals?.some(p => p.k == 'purple'), 'Partner:': l => l.pals?.filter(p => p.k == 'blue').length == 1, 'Partners:': l => l.pals?.filter(p => p.k == 'blue').length > 1, Cage: l => l.cages?.length, Lantern: l => l.lamps?.length, 'Golden star': l => l.gems?.length && !l.locked, 'Golden key': l => l.locked, 'You: only you have the key': l => !l.goal && l.pals?.length,
             'Gate:': l => !l.goal && !l.locked, 'Locked gate': l => !l.goal && l.locked, Tower: l => l.goal == 'king', Striped: l => l.enemies.length, Number: l => l.pals?.some(p => p.left !== undefined), Dotted: l => l.enemies.some(e => e.patrol || e.route), 'Gold ring': l => l.pals?.length, 'Red king: follows': l => l.enemies.some(e => e.hunt), 'Guard with': l => l.enemies.some(e => e.shy), 'Red dashes': l => l.pals?.some(p => p.k == 'green'), 'Red guard': l => l.enemies.some(e => !e.hunt && !e.route && !e.shy && e.t != 'K') && l.captured != 'statue', 'Orange guard': l => l.captured == 'statue' && l.enemies.some(e => e.t != 'K'), 'Frame of dots': l => l.enemies.some(e => e.patrol || e.route || e.hunt), 'Blue tile': () => 1, 'You:': () => 1 };
           WORLDS.flatMap(w => w.levels).forEach((l, i) => { location.hash = 'worlds'; document.querySelector('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click(); q('#tolegend').click(); const t = [...document.querySelectorAll('#lines li span')].map(x => x.innerText); q('#lclose').click();
             for (const k in has) if (t.some(x => x.startsWith(k)) != !!has[k](l)) bad.push(l.id + ' ' + k) }); return bad }""")

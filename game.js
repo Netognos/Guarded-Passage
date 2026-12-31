@@ -1,4 +1,9 @@
-{
+game:{
+// An update replaces all files at once. But a device can still remember an old page or an old file, and old and new don't fit together: the game stops.
+// So every file says which version it belongs to. If they differ, the page opens again, once, under an address that no device can have remembered.
+const VERSION='20261231-4',version=document.currentScript?.src?.split('?')[1]; // tools/version.js changes the number in all files
+{const parts=globalThis.PARTS||[],all=[VERSION,...parts,version?version.slice(2):VERSION,...parts.length<3?['0-0']:[]],age=v=>v.split('-')[0]*100+ +v.split('-')[1],newest=all.reduce((a,b)=>age(b)>age(a)?b:a);
+ if(all.some(v=>v!=newest)&&!location.search.includes(newest)){location.replace(location.pathname+'?v='+newest+location.hash);break game}}
 // Every text is written in English and looked up in lang.js. Numbers are filled in, so one entry covers them all.
 const LANGS={__proto__:null,en:'English',nl:'Nederlands',fr:'Français'};
 // Storage that never throws: when the browser blocks it, things are kept until the page closes.
@@ -286,8 +291,8 @@ function draw(){
  $('moves').innerHTML=T('Your moves: {n}',{n:`<b>${s.moves}</b>`});
  $('stars').innerHTML=stars(s.won?[...new Set([...best[L.id],...earned(L,s,run())])]:best[L.id]);
  const size=WORLDS[L.w].levels.length,part=WORLDS[L.w].parts[Math.floor(page*8/per(L.w))];
- $('levels').innerHTML=`<div id="page"><button data-p="-1" aria-label="${T('Earlier levels')}" ${page?'':'disabled'}>‹</button><span>${T(part)}<small>${T('Levels {a} to {b} of {c}',{a:page*8+1,b:page*8+8,c:size})}</small></span><button data-p="1" aria-label="${T('Later levels')}" ${page*8+8<size?'':'disabled'}>›</button></div>`+LEVELS.map((l,i)=>l.w!=L.w||l.n-1>>3!=page?'':`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s:best[l.id].length})}" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
- $('win').hidden=!s.won;$('next').hidden=lv==LEVELS.length-1;$('next').textContent=LEVELS[lv+1]?.n==1?T('To {name}',{name:T(WORLDS[L.w+1].name)}):T('Next level');$('over').hidden=!s.lost;
+ $('levels').innerHTML=`<div id="page"><button data-p="-1" aria-label="${T('Earlier levels')}" ${page?'':'disabled'}>‹</button><span>${T(part)}<small>${T('Levels {a} to {b} of {c}',{a:page*8+1,b:page*8+8,c:size})}</small></span><button data-p="1" aria-label="${T('Later levels')}" ${page*8+8<size?'':'disabled'}>›</button></div>`+LEVELS.map((l,i)=>l.w!=L.w||l.n-1>>3!=page?'':locked(i)?`<button data-i="${i}" class="shut" aria-disabled="true" aria-label="${T('Level {n}, locked',{n:l.n})}">${l.n}<i>${PADLOCK}</i></button>`:`<button data-i="${i}" class="${i==lv?'on':''}" aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s:best[l.id].length})}" ${i==lv?'aria-current="true"':''}>${l.n}<i>${[0,1,2].map(n=>`<b class="${best[l.id].length>n?'y':''}"></b>`).join('')}</i></button>`).join('');
+ $('win').hidden=!s.won;$('next').textContent=lv==LEVELS.length-1?T('To the Red Castle'):LEVELS[lv+1].n==1?T('To {name}',{name:T(WORLDS[L.w+1].name)}):T('Next level');$('over').hidden=!s.lost;
  if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
   $('over').querySelector('h2').textContent=T(esc?'The king got away':'Caught!');
   $('overtext').textContent=(esc?T('He reached the tower before you could catch him.'):T(s.lost.pal?'{piece} could see your partner.':!L.goal&&same(s.lost.at,L.exit)?'{piece} guards the gate.':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'{piece} could see you after that move.':'{piece} could see that tile.',{piece:cap(name(s.lost.t,hue(s.lost),1))}))
@@ -315,7 +320,7 @@ function go(n){if(n.won||n.lost||S().pick||n.pick)calm=Date.now()+450;hist.push(
  if(n.lost){caught=true;fails[L.id]=(fails[L.id]||0)+1}
  flash=n.burnt||[];if(n.pals.length&&!guided)sel=n.pals.some(p=>p.id==sel)?sel:null;
  if(n.won){if(guided)tutDone('1');best[L.id]=[...new Set([...best[L.id],...starsOf(L,player),...earned(L,n,run())])];did[L.id]=true;write(mine('stars-'+L.id),JSON.stringify([...best[L.id],'done']));}
- draw();if((n.pick||guided&&tip?.form)&&innerWidth<=640)$('forms').scrollIntoView({block:'nearest'});if(n.won)$($('next').hidden?'again':'next').focus();else if(n.lost)$('retry').focus();else if(wasKey)($('pads').querySelector('.dest')||$('forms').querySelector('button:enabled'))?.focus()}
+ draw();if((n.pick||guided&&tip?.form)&&innerWidth<=640)$('forms').scrollIntoView({block:'nearest'});if(n.won)$('next').focus();else if(n.lost)$('retry').focus();else if(wasKey)($('pads').querySelector('.dest')||$('forms').querySelector('button:enabled'))?.focus()}
 function pick(el){
  if(guided&&STEPS[step].info)return nudge();
  const s=S(),m=moves(L,s)[el.dataset.i];if(!m||busy)return;
@@ -336,12 +341,11 @@ $('board').addEventListener('click',e=>{const o=e.target.closest('.own');if(o)re
 $('board').addEventListener('keydown',e=>{const o=e.target.closest('.own');if(o&&(e.key=='Enter'||e.key==' ')){e.preventDefault();choose(o.dataset.own);$('pads').querySelector('.dest')?.focus();return}if(e.target.closest('.nogate')&&(e.key=='Enter'||e.key==' ')){e.preventDefault();return refuse()}const g=e.target.closest('.dest');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();wasKey=true;pick(g)}});
 $('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.own?choose(b.dataset.own):b.dataset.t==S().form?choose(null):(sel=null,become(b.dataset.t))});
 $('undo').onclick=undo;
-$('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>{begin(lv+1);scrollTo(0,0)};
+$('restart').onclick=$('retry').onclick=()=>restart(lv,guided);$('again').onclick=()=>restart();$('next').onclick=()=>{if(lv==LEVELS.length-1)return view('worlds');begin(lv+1);scrollTo(0,0)};
 $('back').onclick=undo;
-$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page+=+b.dataset.p;draw();($('levels').querySelector(`[data-p="${b.dataset.p}"]:enabled`)||$('levels').querySelector('[data-p]:enabled')).focus()}else if(+b.dataset.i!=lv||S().won||S().lost){begin(+b.dataset.i);scrollTo(0,0)}});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){page+=+b.dataset.p;draw();($('levels').querySelector(`[data-p="${b.dataset.p}"]:enabled`)||$('levels').querySelector('[data-p]:enabled')).focus()}else if(b.getAttribute('aria-disabled'))$('news').textContent=$('levels').querySelector('small').textContent=before(+b.dataset.i);else if(+b.dataset.i!=lv||S().won||S().lost){begin(+b.dataset.i);scrollTo(0,0)}});
 $('zones').onchange=draw;
 // A search can take seconds on a slow phone, so think.js does it beside the page. Playing on, or leaving, cancels it.
-const version=document.currentScript?.src?.split('?')[1];
 let helper=null,awake=false,alone=!window.Worker,asking=null; // awake: think.js has arrived. alone: this page has to search by itself. asking: the position a hint is being looked for
 function think(list,then){
  const s=asking=S(),done=r=>{if(asking===s){asking=null;then(r)}};
@@ -423,19 +427,56 @@ function home(){
  $('start').innerHTML=`<span class="fit">${fit(()=>T(going?'Continue':to?'Next level':any?'Play again':'Start')+(to?`<small>${T('{world}, level {n}',{world:T(WORLDS[to.w].name),n:to.n})}</small>`:''))}</span>`;
  $('start').onclick=()=>{if(!player)return view('players');if(!(hist.length>1&&!S().won))begin(any&&n>0?n:0);view('play')};
 }
+// Expert is one long road up a mountain, to the Red Castle. The mountain is a pile of pictures, and the levels lie on it like stones.
+// Pictures, because drawing it live froze a phone. For the same reason nothing on this page may move in a way that makes it paint again.
+// A level opens when the one before it is finished. What somebody already finished stays open, and so does the level on the board.
+const locked=i=>{const l=LEVELS[i];return l.w==3&&l.n>1&&i!=lv&&!did[l.id]&&!did[LEVELS[i-1].id]};
+const before=i=>{while(locked(i))i--;return T('Finish level {n} first',{n:LEVELS[i].n})};
+const PADLOCK='<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><g class="rim"><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#fffaf0" stroke-width="6.500"/><rect x="2.500" y="9.500" width="19" height="13.500" rx="4.500" fill="#fffaf0"/></g><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="11" width="16" height="10.500" rx="3" fill="currentColor"/><circle class="rim" cx="12" cy="16" r="1.900" fill="#fffaf0"/></svg>';
+const broad=matchMedia('(min-width:700px)');
+// Where the levels lie on the pictures in art/. tools/draw-road.py makes the pictures and prints this line.
+const ROADS={phone:{W:390,H:3766,board:[12,3662,160],door:[195,400,0.98],spots:[[59,3511],[146,3473],[242,3452],[330,3415],[329,3324],[241,3288],[145,3267],[58,3228],[63,3138],[153,3103],[248,3083],[334,3041],[325,2951],[234,2918],[138,2898],[55,2855],[68,2765],[159,2734],[255,2713],[337,2667],[320,2578],[227,2549],[132,2528],[52,2480],[73,2392],[166,2364],[262,2344],[340,2293],[314,2206],[221,2179],[125,2159],[49,2106],[79,2020],[173,1995],[269,1974],[342,1919],[308,1834],[214,1810],[118,1789],[49,1729],[90,1647],[185,1624],[280,1603],[339,1534],[287,1459],[192,1437],[97,1413],[54,1333],[122,1271],[217,1248],[309,1218],[326,1128],[244,1082],[149,1058],[67,1013],[83,923],[175,891],[269,867],[329,798],[276,723],[182,698],[90,666],[72,577],[195,462]]},wide:{W:1000,H:3350,board:[620,3246,330],door:[500,500,1.25],spots:[[91,3064],[206,3023],[331,3008],[457,2994],[583,2980],[708,2965],[834,2951],[926,2878],[873,2774],[748,2755],[622,2741],[497,2727],[371,2712],[245,2698],[121,2677],[76,2570],[173,2502],[298,2488],[424,2473],[549,2458],[675,2443],[801,2429],[904,2369],[870,2258],[748,2232],[622,2217],[496,2202],[371,2186],[245,2171],[128,2132],[125,2016],[240,1974],[366,1957],[491,1941],[617,1925],[742,1908],[857,1867],[855,1750],[738,1711],[613,1693],[488,1676],[362,1659],[237,1642],[143,1571],[192,1465],[316,1443],[442,1424],[567,1406],[692,1388],[812,1355],[830,1240],[721,1188],[596,1169],[471,1149],[346,1130],[222,1105],[178,997],[275,929],[400,908],[525,887],[650,867],[771,836],[800,723],[500,574]]}};
+const pic=name=>`art/${name}.webp${version?'?'+version:''}`;
+// The part of the road where you are, fetched while you look at another world. Then Expert opens with the road under the levels.
+let fetched=false;
+function fetchRoad(){
+ if(fetched)return;fetched=true;
+ const all=LEVELS.filter(l=>l.w==3),j=all.findIndex(l=>!did[l.id]),kind=broad.matches?'wide':'phone',n=Math.floor(ROADS[kind].spots[j<0?63:j][1]/(broad.matches?500:480))+1;
+ for(const name of[did[all[63].id]?'castle-blue':'castle-red',`road-${kind}-${n}`,`road-${kind}-${n>1?n-1:2}`])new Image().src=pic(name);
+}
+function road(all,here){
+ const kind=broad.matches?'wide':'phone',part=broad.matches?500:480,R=ROADS[kind],X=v=>Math.round(v/R.W*1e4)/100+'%',Y=v=>Math.round(v/R.H*1e5)/1e3+'%';
+ const own=did[all[63].id],far=all.findIndex(l=>!did[l.id]),k=far<0?64:far,[dx,dy,z]=R.door; // k: how many levels lie behind you
+ const img=(name,more)=>`<img src="${pic(name)}" alt="" decoding="sync" ${more}>`,castle=own?'castle-blue':'castle-red',me=`<svg viewBox="0 -10 100 104" aria-hidden="true">${piece(player?.face||'R','me')}</svg>`;
+ $('list').innerHTML=`<div class="march"><button class="up" data-go="top" aria-label="${T('Worlds')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="track" data-go="${LEVELS.indexOf(all[Math.min(k,63)])}" aria-label="${T('Level {n}',{n:Math.min(k+1,64)})}"><i style="width:${k/64*100}%"></i><span style="left:${k/64*100}%">${me}</span></button><button class="castle" data-go="${LEVELS.indexOf(all[63])}" aria-label="${T('To the Red Castle')}">${img(castle,'width="54" height="56"')}</button></div>`
+  +`<div class="way" style="--h:${Math.round(R.H/R.W*1e4)/1e4}">`+Array.from({length:Math.ceil(R.H/part)},(_,j)=>img(`road-${kind}-${j+1}`,`class="land" width="${R.W}" height="${Math.min(part+2,R.H-j*part)}" style="top:${Y(j*part)}"`)).join('')
+  +img(castle,`class="keep" width="344" height="354" style="left:${X(dx-172*z)};top:${Y(dy-330*z)};width:${X(344*z)}"`)+(own?`<span class="king" style="left:${X(dx-39*z)};top:${Y(dy-324.8*z)};width:${X(78*z)}">${me}</span>`:'')
+  +`<p class="board" style="left:${X(R.board[0])};top:${Y(R.board[1])};width:${X(R.board[2])}"><span>${T('Finish a level to open the next one.')}</span></p>`
+  +all.map((l,j)=>{const i=LEVELS.indexOf(l),s=best[l.id].length,no=locked(i),[x,y]=R.spots[j];return`<button data-i="${i}" class="stone${j==63?' last':''}${did[l.id]?' done':''}${i==here?' now':''}${no?' shut':''}" style="left:${X(x)};top:${Y(y)}" ${i==here?'aria-current="true"':''} ${no?'aria-disabled="true"':''} aria-label="${no?T('Level {n}, locked',{n:l.n}):T('Level {n}, {s} of 3 stars',{n:l.n,s})+(did[l.id]?', '+T('done'):'')}">${i==here?`<span class="hero">${me}</span>`:''}<b>${l.n}</b>${no?PADLOCK:`<i>${[0,1,2].map(q=>starSvg(s>q)).join('')}</i>`}</button>`}).join('')+'<span class="sr" role="status" id="shutsay"></span></div>';
+}
+// A tap on a level that is still closed says which one comes first, next to that level and inside the screen
+let hush=0;
+function closed(b){
+ const way=b.closest('.way'),text=before(+b.dataset.i),t=document.createElement('div'),under=b.getBoundingClientRect().top<110;
+ way.querySelector('.tell')?.remove();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+ t.className=under?'tell under':'tell';t.setAttribute('aria-hidden','true');t.innerHTML=`<span>${text}</span>`;b.after(t);
+ const half=t.offsetWidth/2+6;t.style.left=Math.max(half,Math.min(way.clientWidth-half,b.offsetLeft+b.offsetWidth/2))+'px';t.style.top=b.offsetTop+(under?b.offsetHeight:0)+'px';
+ $('shutsay').textContent=text;clearTimeout(hush);hush=setTimeout(()=>t.remove(),2600);
+}
 // The levels of a world. Every theme is a card with a picture of what happens in it, and a tap on it opens its eight levels below it.
-// The one you are in is open already. Expert is one long theme, so its cards have numbers, and pictures of what it mixes.
-const MIX=['Everything together','Bait','Golden keys','Pawn adventures','Blockers','Lanterns and statues','Working together','Checkmate'];
+// The one you are in is open already.
 function worlds(){
  $('tabs').innerHTML=WORLDS.map((w,k)=>`<button data-w="${k}" class="${k==tab?'on':''}" aria-pressed="${k==tab}"><svg viewBox="0 0 176 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${stage(k,CAST[k](),{W:176,H:84,back:46,sun:[24,20,9]})}</svg><b>${T(w.name)}</b>${count(LEVELS.filter(l=>l.w==k),'small')}</button>`).join('');
- const {parts}=WORLDS[tab],one=parts.length<2,all=LEVELS.filter(l=>l.w==tab),here=L.w==tab&&hist.length>1&&!S().won?lv:LEVELS.findIndex(l=>l.w==tab&&!did[l.id]);
+ const {parts}=WORLDS[tab],all=LEVELS.filter(l=>l.w==tab),here=L.w==tab&&hist.length>1&&!S().won?lv:LEVELS.findIndex(l=>l.w==tab&&!did[l.id]);
+ $('list').className=tab==3?'road':'';if(tab==3)return road(all,here);fetchRoad();
  card[tab]??=here<0?0:LEVELS[here].n-1>>3;
  $('list').innerHTML=Array.from({length:all.length/8},(_,k)=>{const ls=all.slice(k*8,k*8+8),on=card[tab]==k,got=ls.reduce((n,l)=>n+best[l.id].length,0);
-  return`<section><h2 class="${on?'on':''}"><button data-k="${k}" aria-expanded="${on}"><svg viewBox="0 8 320 132" aria-hidden="true">${scene(one?MIX[k]:parts[k],tab)}</svg><span>${one?`${k*8+1} – ${k*8+8}`:T(parts[k])}</span>${count(ls,'span')}<i style="width:${got/24*100}%"></i></button></h2><div ${on?'':'hidden'}>${one&&k?'':`<p>${T(PRACTISE[parts[one?0:k]])}</p>`}<div class="lvls">`
+  return`<section><h2 class="${on?'on':''}"><button data-k="${k}" aria-expanded="${on}"><svg viewBox="0 8 320 132" aria-hidden="true">${scene(parts[k],tab)}</svg><span>${T(parts[k])}</span>${count(ls,'span')}<i style="width:${got/24*100}%"></i></button></h2><div ${on?'':'hidden'}><p>${T(PRACTISE[parts[k]])}</p><div class="lvls">`
    +ls.map(l=>{const i=LEVELS.indexOf(l),s=best[l.id].length;return`<button data-i="${i}" class="${did[l.id]?'done':''}${i==here?' now':''}" ${i==here?'aria-current="true"':''} aria-label="${T('Level {n}, {s} of 3 stars',{n:l.n,s})}${did[l.id]?', '+T('done'):''}">${i==here?`<svg class="hero" viewBox="0 -10 100 104" aria-hidden="true">${piece(player?.face||'R','me')}</svg>`:''}<b>${l.n}</b>${[0,1,2].map(z=>starSvg(s>z)).join('')}</button>`}).join('')+'</div></div></section>'}).join('');
 }
-// From a level: start at that level, also when it is far down
-const find=()=>{if(L.n>8)$('list').querySelector(`[data-i="${lv}"]`)?.scrollIntoView({block:'center'})};
+// The road opens at the level where you are. From a level, every world starts at that level, also when it is far down.
+const find=was=>{const back=was=='play'&&L.w==tab;if(tab==3||back&&L.n>8)$('list').querySelector(back?`[data-i="${lv}"]`:'.now')?.scrollIntoView({block:'center'})};
+broad.addEventListener?.('change',()=>{if(now=='worlds'){worlds();if(tab==3)find()}});
 // What you practise in each theme, in one line.
 const PRACTISE={
  'First steps':'Learn how the pieces move and capture',
@@ -450,11 +491,12 @@ const PRACTISE={
  'Working together':'Let two pieces help each other',
  'The running king':'Be in the right place in time',
  'Checkmate':'Attack the king so that he can’t get away',
- 'Lanterns and statues':'Clear the way for the light',
- 'Everything together':'Combine all ideas in one plan'};
+ 'Lanterns and statues':'Clear the way for the light'};
 $('art').insertAdjacentHTML('afterbegin',art());
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.w;worlds();$('tabs').querySelector('.on').focus({preventScroll:true})}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.w;worlds();$('tabs').querySelector('.on').focus({preventScroll:true});if(tab==3)find()}};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){const behavior=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';return b.dataset.go=='top'?scrollTo({top:0,behavior}):$('list').querySelector(`[data-i="${b.dataset.go}"]`).scrollIntoView({block:'center',behavior})}
+ if(b.getAttribute('aria-disabled'))return closed(b);
  if(b.dataset.k){ // the card stays under the finger, also when one above it closes, and a double tap opens it once
   if(twice.b==b&&e.timeStamp-twice.t<400)return;twice={b,t:e.timeStamp};
   const y=b.getBoundingClientRect().top,k=+b.dataset.k;card[tab]=card[tab]==k?-1:k;
@@ -572,7 +614,7 @@ const RULES=[
  ()=>frame({look:3,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[0,1]}],foes:[{t:'N',at:[0,3]}]},'The statue keeps the knight in the dark.')+frame({look:3,map:OPEN(4,2),lamps:[{t:'R',at:[0,0]}],stone:[{t:'P',at:[1,1]}]},'Statue gone, knight gone.')],
 ['statues','Red and orange guards','<p>Guards are red or orange. They move, watch and capture in the same way. You only see the difference when you capture one.</p><p>A red guard disappears. An orange guard turns into a statue on the tile you came from. That is why orange guards already have feet of stone.</p><p>A statue blocks the way and every view, for you as well, and it stops light. Nobody can capture it. Only a rook or a queen can move it: slide into it, and it goes one tile further, if that tile is free. So choose well where you attack from.</p><p>The light of a lantern makes an orange guard disappear without a statue. Some levels have statues from the start.</p>',
  ()=>frame({map:OPEN(3,3),me:['P',[2,0]],foes:[{t:'R',at:[1,1]}],orange:1,arrow:[[1.7,.3],[1.4,.6]]},'The pawn takes an orange rook.')+frame({map:OPEN(3,3),me:['P',[1,1]],stone:[{t:'R',at:[2,0]}]},'The rook is stone where the pawn stood.')+frame({map:OPEN(3,3),foes:[{t:'Q',at:[0,0]}],orange:1,stone:[{t:'R',at:[1,0]}],me:['R',[2,0]],zone:1},'Pushed up, it blocks the queen’s column.')],
-['expert','Expert levels','<p>The last world is for players who like to think ahead. Its 64 levels mix everything you know, and they go from hard to very hard. There are always many moves to choose from, but few of them help, and their order matters.</p><p>In every solution, each piece on your side moves at least four times. A long level is a row of smaller jobs: find out which one comes last, and what has to happen before it.</p><p>Take as many moves as you need: they never run out. Two of the stars are for a short solution. The line “Your moves” counts for you, and changing piece doesn’t count.</p><p>Stuck? “Show me a move” works in almost every position that can still be won. If it finds nothing, take back a few moves. The first star is for playing without it.</p>',
+['expert','Expert levels','<p>The last world is for players who like to think ahead. Its 64 levels mix everything you know, and they go from hard to very hard. There are always many moves to choose from, but few of them help, and their order matters.</p><p>The levels lie on one long road to the Red Castle. A level opens when you finish the one before it.</p><p>In every solution, each piece on your side moves at least four times. A long level is a row of smaller jobs: find out which one comes last, and what has to happen before it.</p><p>Take as many moves as you need: they never run out. Two of the stars are for a short solution. The line “Your moves” counts for you, and changing piece doesn’t count.</p><p>Stuck? “Show me a move” works in almost every position that can still be won. If it finds nothing, take back a few moves. The first star is for playing without it.</p>',
  ()=>frame({look:4,map:['.....','.#.#.','.....'],me:['Q',[2,2]],foes:[{t:'N',at:[0,0]}],exit:[0,4],show:1},'Many moves, but only a few help.')],
 ['stars','Stars and hints','<p>Finish a level and it is done. The three stars are extra.</p><p>The first star is for winning by yourself: no hints, danger tiles hidden and never captured. An explanation doesn’t count as a hint, and without guards there are no danger tiles to hide. The second is for something special, such as capturing nothing or picking up the golden star, or for a short solution. The third is always for a short solution.</p><p>All three can be earned in one attempt, but you don’t have to: stars you earn are kept. If you miss one, the list next to the board says so.</p><p>“Show me a move” points to the next step, towards every star still open in that attempt. In Expert it leads to a win, but not always to every star. Undo takes back a move and never costs a star.</p>',
  ()=>`<figure><svg viewBox="0 0 330 120" aria-hidden="true" style="background:none">${[0,1,2].map(i=>`<path transform="translate(${i*110+3} 6) scale(4.300)" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.500 5.700 21l1.500-7L2 9.300l7-.8z" fill="#ffc93c"/>`).join('')}</svg></figure>`],
@@ -706,7 +748,7 @@ function tally(what,event){if(told.has(what)||location.hostname!='netognos.githu
  new Image().src=`https://guarded-passage.goatcounter.com/count?p=${encodeURIComponent(what)}&e=${!!event}&rnd=${Math.random().toString(36).slice(2)}`}
 tally('/');
 function show(v){const was=now;shut();if(v=='rules'?now!='rules'&&now!='worlds':v=='worlds'&&(now=='home'||now=='play'))from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home')home();if(v=='worlds'){if(was=='play'){tab=L.w;card[tab]=L.n-1>>3}worlds()}if(v=='players')lobby();if(v=='scores')scores();up(was)}
-const up=was=>{scrollTo(0,0);if(now=='worlds'&&was=='play')find()};
+const up=was=>{scrollTo(0,0);if(now=='worlds'&&(was=='play'||tab==3))find(was)};
 const title=v=>$(v).querySelector('h1').focus({preventScroll:true});
 function view(v){if(busy)return void setTimeout(view,120,v);const was=now;show(v);v=now;try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);up(was)}
 const asked=()=>{const v=location.hash.slice(1)||'home';return VIEWS.includes(v)?v:'home'};
