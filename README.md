@@ -2,7 +2,7 @@
 
 <img src="logo.svg" width="260" alt="The logo: a blue pawn in a golden gate, with the name in front">
 
-Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of guards. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. All levels are our own. The other three worlds have the same twelve themes with eight levels each: mazes, golden keys, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one list of 64 levels that mix everything. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” shows which idea from chess each theme trains.
+Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of guards. There are 360 levels in four worlds: Beginner, Intermediate, Advanced and Expert. In the first three every level is open from the start. In Expert a level opens when the one before it is finished. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. All levels are our own. The other three worlds have the same twelve themes with eight levels each: mazes, golden keys, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one road of 64 levels that mix everything, from the foot of a mountain to the Red Castle on the top. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” shows which idea from chess each theme trains.
 
 ## Play
 
@@ -10,7 +10,7 @@ Open `index.html` in a browser. There is nothing to install or build, and it wor
 
 Each player makes a profile with a name and a piece, and has their own stars and progress. The scoreboard compares everyone who plays on the same device. It is for fun, not for marks: everything runs in the browser, so somebody who knows how can give himself stars.
 
-On the Worlds page every theme is a card with a picture of what happens in it (`SCENE` in `game.js`), and a tap on it opens its eight levels.
+On the Worlds page every theme is a card with a picture of what happens in it (`SCENE` in `game.js`), and a tap on it opens its eight levels. Expert has no themes: its levels lie on one long road, which `road.js` draws. `locked` in `game.js` says which of them are still closed. Levels that somebody finished when everything was still open stay open.
 
 A player gets every explanation once: in the first level that needs it, whatever world that is in. `topics` in `engine.js` says what somebody has to know for a level. A player knows what was in the levels that were won, and what was explained (`learnt` in `game.js`). A skipped explanation comes back only in the level that teaches it properly. “Explain this level” shows the explanation again.
 
@@ -26,12 +26,13 @@ The pieces that can capture you are the guards. A red guard disappears when you 
 | `old.js` | Tells people that their browser is too old, or that the game did not load completely, instead of showing buttons that do nothing |
 | `think.js` | Looks for hints beside the page, so that nothing freezes while it searches. In a loose file `game.js` does it itself |
 | `game.js` | Screens, players, scoreboard, worlds with their pictures, board, legend, artwork, explanations, hints and saving |
+| `road.js` | Draws the road of Expert: its course, the mountain around it and the Red Castle. It says where each level lies |
 | `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver, and what a level asks you to know |
 | `levels.js` | The levels, as data only, with their texts in English |
 | `lang.js` | Every text in Dutch and French |
 | `logo.svg`, `icon.svg`, `icon.png` | The logo on the title screen, and the picture on the browser tab and the phone’s home screen |
 | `test.js` | Checks the rules and the level data, and that all three stars can be earned in one run on every level |
-| `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, the worlds, the explanations, the legend, refresh, Back, keyboard, phones, languages, and old and damaged saves |
+| `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, the worlds, the road of Expert and its locks, the explanations, the legend, refresh, Back, keyboard, phones, languages, and old and damaged saves |
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |
 | `tools/rank.js` | Rates the levels outside Expert and puts the eight levels of every theme in order, from easier to harder |

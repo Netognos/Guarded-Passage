@@ -170,13 +170,17 @@ A.deepEqual(texts.filter(k=>TEXT[k]?.filter(Boolean).length!=2),[],'missing tran
 A.deepEqual(Object.keys(TEXT).filter(k=>!texts.includes(k)),[],'translations nobody uses');
 for(const k in TEXT){const part=s=>(s.match(/\{\w+\}|#/g)||[]).sort().join(' ');for(const t of TEXT[k])A.equal(part(t),part(k),'a number or {name} is missing in: '+t);
  A(!/ [:;!?»]|« /.test(TEXT[k][1]),'French needs a no-break space there: '+TEXT[k][1])}
+// The road of Expert: a place for every level, none on top of another, all of them inside the drawing, and no holes in the drawing
+{const R=require('./road.js')(()=>'<g/>');for(const wide of[false,true]){const{W,H,spots,svg}=R.mountain(wide),n=SETS[3].levels.length;A.equal(spots.length,n);
+ spots.forEach((p,i)=>{A(p.x>32&&p.x<W-32&&p.y>42&&p.y<H-60,'level '+(i+1)+' lies outside the road');for(let k=0;k<i;k++)A(Math.hypot(p.x-spots[k].x,p.y-spots[k].y)>(i==n-1?84:76),'levels '+(k+1)+' and '+(i+1)+' touch')});
+ for(const own of[false,'R'])A(!/NaN|undefined|null|Infinity/.test(svg(own)),'a hole in the drawing of the road')}}
 // The policy line in index.html only allows our own files, so nothing in the page may count on scripts inside it
 {const h=require('fs').readFileSync(__dirname+'/index.html','utf8');A(/Content-Security-Policy" content="default-src 'none'; script-src 'self';/.test(h),'the policy line is gone');A(!/<script(?![^>]* src=)|<[^>]+ on[a-z]+=/.test(h),'a script inside index.html would not run')}
 // A translation that is the same as the English text is a mistake, except for these. And Dutch and French are not the wrong way round
-{const same=['Start','Home','Levels','Partner','{world}, level {n}','Tempo','Beginner','Privacy','Expert','Capture {piece}.','Promotion','{n} transformation','{n} transformations','{n} capture','{n} captures','Statues','Statue'];
+{const same=['Start','Home','Levels','Level {n}','Partner','{world}, level {n}','Tempo','Beginner','Privacy','Expert','Capture {piece}.','Promotion','{n} transformation','{n} transformations','{n} capture','{n} captures','Statues','Statue'];
 for(const k in TEXT)if(!same.includes(k))A(!TEXT[k].includes(k),'not translated: '+k);
 const words=(i,w)=>Object.values(TEXT).filter(t=>w.test(t[i])).length;A(words(0,/\b(het|een|je)\b/)>200&&words(1,/\b(le|la|une?|tu)\b/)>200&&words(1,/\b(het|een)\b/)<3,'Dutch and French are the wrong way round')}
 // Every sentence in game.js goes through T(), and there is nothing in it that older iPads can't read
 {const fs=require('fs'),g=fs.readFileSync(__dirname+'/game.js','utf8');for(const m of g.matchAll(/'((?:[^'\\\n]|\\.)*)'/g))if(/^[A-Z“{][a-z’“{].*[a-z}]/.test(m[1])&&/ /.test(m[1])&&!m[1].includes('<')&&m[1]!='Guarded Passage')A(TEXT[m[1].replace(/\d+/g,'#')],'never translated: '+m[1]);
- for(const f of['game.js','engine.js','lang.js','levels.js'])A(!/\(\?<[=!]|\.at\(-?\d|\.findLast|replaceAll\(|structuredClone/.test(fs.readFileSync(__dirname+'/'+f,'utf8')),f+': needs a newer Safari than 14')}
+ for(const f of['game.js','road.js','engine.js','lang.js','levels.js'])A(!/\(\?<[=!]|\.at\(-?\d|\.findLast|replaceAll\(|structuredClone/.test(fs.readFileSync(__dirname+'/'+f,'utf8')),f+': needs a newer Safari than 14')}
 console.log(texts.length,'texts in Dutch and French');
