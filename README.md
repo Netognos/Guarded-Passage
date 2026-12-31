@@ -2,26 +2,36 @@
 
 <img src="logo.svg" width="260" alt="The logo: a blue pawn in a golden gate, with the name in front">
 
-Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of red ones. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. The pace of the other worlds follows the pre-step, Step 1 and Step 1 plus of the Steps Method; the levels themselves are our own. These three sections have the same twelve themes with eight levels each: mazes, golden stars, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one list of 64 levels that mix everything. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” in the game explains what each theme trains and where it is found in the books.
+Guarded Passage is a chess puzzle game for the browser, in English, Dutch and French. Play it at https://netognos.github.io/Guarded-Passage/. You are a chess piece in a garden full of guards. There are 360 levels, all open from the start, in four worlds: Beginner, Intermediate, Advanced and Expert. There is no move limit anywhere: the number of moves only counts for the stars. Expert levels are too big to solve in the browser, so they carry their shortest win as a `plan` for hints. All levels are our own. The other three worlds have the same twelve themes with eight levels each: mazes, golden keys, pawn adventures, capture them all, changing piece, bait, blockers, escape the hunter, working together, the running king, checkmate, and lanterns and statues. Beginner starts with eight extra lessons for children who have never played chess. Expert is one list of 64 levels that mix everything. Every theme goes from easier to harder, and so does Expert. The page “Chess concepts used in the game” shows which idea from chess each theme trains.
 
 ## Play
 
-Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites. Players, stars and the level in progress stay in the browser on that device (the names of the saved items start with `ca-`; keep them, or everyone loses their stars). The public site only tells GoatCounter that there was a visit, and whether somebody played, without names or cookies (`tally` in `game.js`). For dependable saving, play it from a web address (such as GitHub Pages) rather than as a loose file.
+Open `index.html` in a browser. There is nothing to install or build, and it works offline. Nothing is loaded from other sites, except the invisible picture of the visit counter on the public site. Players, stars and the level in progress stay in the browser on that device (the names of the saved items start with `ca-`; keep them, or everyone loses their stars). The public site only tells GoatCounter that there was a visit, and whether somebody played, without names or cookies (`tally` in `game.js`). For dependable saving, play it from a web address (such as GitHub Pages) rather than as a loose file.
 
-Each player makes a profile with a name and a piece, and has their own stars and progress. The scoreboard compares everyone who plays on the same device.
+Each player makes a profile with a name and a piece, and has their own stars and progress. The scoreboard compares everyone who plays on the same device. It is for fun, not for marks: everything runs in the browser, so somebody who knows how can give himself stars.
+
+On the Worlds page every theme is a card with a picture of what happens in it (`SCENE` in `game.js`), and a tap on it opens its eight levels.
+
+A player gets every explanation once: in the first level that needs it, whatever world that is in. `topics` in `engine.js` says what somebody has to know for a level. A player knows what was in the levels that were won, and what was explained (`learnt` in `game.js`). A skipped explanation comes back only in the level that teaches it properly. “Explain this level” shows the explanation again.
+
+In levels with helpers, only the piece with the golden key can go through the gate. The other golden keys lie on the board and open a locked gate. A golden star on the board opens nothing: it is extra, for the second star.
+
+The pieces that can capture you are the guards. A red guard disappears when you capture it. In ten levels captured guards turn into statues, because the solution needs them or has to work around them. There they are orange, with feet of stone (`captured: "statue"` in `levels.js`). `test.js` checks that this rule is only used where it makes a difference; in the one Expert level that has it, it is part of the mix.
 
 ## Files
 
 | File | What it does |
 |---|---|
 | `index.html` | Page and styles |
-| `game.js` | Screens, players, scoreboard, level list, board, legend, artwork, explanations, hints and saving |
-| `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver |
+| `old.js` | Tells people that their browser is too old, or that the game did not load completely, instead of showing buttons that do nothing |
+| `think.js` | Looks for hints beside the page, so that nothing freezes while it searches. In a loose file `game.js` does it itself |
+| `game.js` | Screens, players, scoreboard, worlds with their pictures, board, legend, artwork, explanations, hints and saving |
+| `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver, and what a level asks you to know |
 | `levels.js` | The levels, as data only, with their texts in English |
 | `lang.js` | Every text in Dutch and French |
 | `logo.svg`, `icon.svg`, `icon.png` | The logo on the title screen, and the picture on the browser tab and the phone’s home screen |
 | `test.js` | Checks the rules and the level data, and that all three stars can be earned in one run on every level |
-| `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, the level list, the legend, refresh, Back, keyboard, phones, languages, and old and damaged saves |
+| `tools/play-all.py` | Plays the whole game in a real browser, and checks players, the scoreboard, the worlds, the explanations, the legend, refresh, Back, keyboard, phones, languages, and old and damaged saves |
 | `fonts/` | Berkshire Swash and Nunito Sans, both under the SIL Open Font License |
 | `tools/texts.js` | Lists every text, so the tests can find missing translations |
 | `tools/rank.js` | Rates the levels outside Expert and puts the eight levels of every theme in order, from easier to harder |
@@ -39,20 +49,40 @@ node test.js
 python3 tools/play-all.py
 ```
 
-The second one needs Python with Playwright and takes about half an hour. With `--quick` it skips playing every level.
+The first one needs [Node](https://nodejs.org) and takes about four minutes. With `gcc` it also checks the Expert levels in C; without it, that part is skipped. `tools/boards.json` remembers what every board looks like, so a level can't change by accident. After changing one on purpose, run `node test.js --boards`.
+
+The second one plays in a real browser and takes about half an hour. It needs Python and Playwright (`pip install playwright`, then `playwright install chromium`). With `--quick` it skips playing every level, and with `--browser=webkit` it plays in the browser of iPhones and iPads.
+
+## Safety
+
+- The line `Content-Security-Policy` at the top of `index.html` lets the browser run only our own files. A new script, picture or connection from elsewhere has to be added there first.
+- What comes out of the browser's storage is checked before it is shown (`real` and `resume` in `game.js`).
+- The page never sends a name, a star or a level. `tally` in `game.js` is the only thing that contacts another site.
+- An online ranking would need a server that plays the moves again with `engine.js`. It could never trust a number of stars that a browser sends.
 
 ## Put a new version online
 
 The public site is the `main` branch. Before you push, change the number after `?v=` in `index.html`. Browsers keep files for ten minutes, and without a new number a returning player can get the new page with old scripts.
 
+If a new version turns out to be bad, go back like this. Never use a force push on `main`.
+
+```
+git log --oneline                  # find the version that has to go
+git revert <that version>          # makes a new version without it
+```
+
+Then give `?v=` a number that was never used before, and push. Good versions can get a name, so they are easy to find: `git tag v2026-12-30 && git push --tags`.
+
 ## Expert levels
 
-An Expert level starts from a template in `tools/templates.js`: a cast of pieces, not a board. Every template is a mix: green, blue and purple helpers, and at least three other things, such as a promotion, a caged piece, a lantern, a statue, golden stars, a walking piece, a hunter or a checkmate. The puzzle grows in steps. It starts with your piece, the red ones and a few helpers, and then gets one thing more at a time. `tools/forge.c` looks for boards where these rules hold in **every** win there is, not just in the shortest one:
+An Expert level starts from a template in `tools/templates.js`: a cast of pieces, not a board. Every template is a mix: green, blue and purple helpers, and at least three other things, such as a promotion, a caged piece, a lantern, a statue, golden keys, a walking piece, a hunter or a checkmate. The puzzle grows in steps. It starts with your piece, the red ones and a few helpers, and then gets one thing more at a time. `tools/forge.c` looks for boards where these rules hold in **every** win there is, not just in the shortest one:
 
 1. Every piece on your side has to move at least four times.
 2. Green pieces have to be taken as bait, lanterns have to burn, statues have to be pushed, cages have to be used and pawns have to promote.
 3. Purple has to block a red line in the shortest win, and never shows how often it moves.
-4. At most one red piece may be a decoy, and red never has a choice you can't predict.
+4. At most one red piece may be a decoy.
+
+In the shortest win, red never has a choice you can't predict. Elsewhere two equal red pieces can want the same bait; then the red dashes on the board show which one takes it.
 
 To check that, it maps all positions of a board and all moves between them. That map says for every position at once how often each piece has to move from there, so the best position becomes the start. Then it changes a hedge or a piece and tries again, a few hundred times a second. It cuts off shortcuts, rewards order, traps and choice, and punishes walking up and down.
 
@@ -78,15 +108,15 @@ That score says little about very easy levels. So the `rating` of a level outsid
 
 ```
 node tools/templates.js results.json          # all templates, a few hours with gcc; stop and start whenever you like
-node tools/build-expert.js results.json       # puts them in levels.js, easiest first
+node tools/build-expert.js results.json       # puts them in levels.js, easiest first; keep results.json, the same boards can't be made again
 node tools/rank.js                            # rates and sorts the levels of the other three worlds
 ```
 
 ## Add a level
 
-Add an entry to `levels.js` in place of another one of the same theme, translate its texts in `lang.js`, run `node tools/rank.js` to put the theme in order again, then run the tests. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation; that belongs in the first level of a theme.
+Add an entry to `levels.js` in place of another one of the same theme, with an `id` that was never used before: the stars of players are kept by that `id`. Give it a name, stars, a clue and a tip like the others, and translate those texts in `lang.js`. Run `node tools/rank.js` (needs `gcc`) to rate it and put the theme in order again, then `node test.js --boards`. `#` is hedge and `.` is floor. Positions are `[row, column]`, with row 0 at the top. An `intro` list gives a level its own explanation, and `teaches` says which topics it is about; that belongs in the first level of a theme. Something new for the whole game also needs a line in `topics` in `engine.js`, and a few words in `NEW` in `game.js` for players who meet it in another level first.
 
-To make a layout, pass a theme, a section (4 is Expert) and a number, then a seed and a number of seconds. The result is saved as a JSON file:
+To make a layout, pass a theme, a section (1 to 3) and a number, then a seed and a number of seconds. The result is saved as a JSON file:
 
 ```
 node tools/make-levels.js hunt2.1 11 60

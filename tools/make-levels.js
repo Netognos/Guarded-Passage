@@ -117,7 +117,7 @@ function level(g) {
   for (const e of [...g.pals, ...g.cages, ...g.lamps, ...g.st]) if (!put(e.at)) return null; for (const q of g.gems) if (!put(q)) return null;
   if (g.en.some(e => e.t === 'P' && e.at[0] > h - 2)) return null;
   return { map: m.map(r => r.join('')), start: { type: me, at: g.me }, available: [me], cages: g.cages, pals: g.pals, lamps: g.lamps, statues: g.st, enemies: g.en.map(({ fix, ...e }) => e), gems: g.gems, ...(o.locked ? { locked: true } : {}),
-    exit: o.goal ? [-9, -9] : g.ex, transform: { rule: 'free' }, captured: o.lamps || o.stone ? 'statue' : 'gone', pushers: ['R', 'Q'], ...(o.promo ? { promotion: 'choose' } : {}), ...(o.goal ? { goal: o.goal } : {}), stars: [] };
+    exit: o.goal ? [-9, -9] : g.ex, transform: { rule: 'free' }, captured: o.stone ? 'statue' : 'gone', pushers: ['R', 'Q'], ...(o.promo ? { promotion: 'choose' } : {}), ...(o.goal ? { goal: o.goal } : {}), stars: [] };
 }
 const sol = (L, allow) => G.solve(L, G.newGame(L), allow, undefined, { cap: CAP });
 const sol2 = (L, s) => G.solve(L, s, undefined, undefined, { cap: CAP });
@@ -140,7 +140,7 @@ function value(g) {
   for (const x of jobs(L, CAP) || []) { must(x.extra >= 2); v += Math.min(x.extra, 5) * .8; }
   // Red's answers are never a guess: after a check on the way there is one legal reply, and no two equal pieces want the same bait.
   let k = s; for (const m of r.path) { const x = !m.form && G.moves(L, k).find(y => y.who === m.who && y.to + '' === m.to + ''); if (x) { const n = G.apply(L, k, x); if (!n.won && G.checked(L, n)) { const c = G.replies(L, n).length; if (c > 1) must(false); }
-    if (x.bait) { const c = G.attackers(L, n, x.bait.at); if (c.some(a => c.some(b => a !== b && a.t === b.t))) must(false); } } k = x ? G.play(L, k, x) : G.transform(k, m.form); }
+    if (x.bait) { const c = G.attackers(L, n, x.bait.at); if (c.some(a => c.some(b => a !== b && a.t === b.t))) must(false); } } k = x ? G.play(L, k, x) : G.transform(L, k, m.form); }
   if (theme === 'king') must(!!G.solve(L, s, undefined, n => n.won && n.moves > len, { extra: n => '|' + Math.min(n.moves, len + 1), cap: CAP })); // he can be caught at more than one moment
   if (o.promo) { must(!sol(L, (m, n) => !n.pick)); if (!o.cage) must(!sol(L, (m, n, p) => !p.pick || m.form !== (o.win || 'Q'))); const t = r.path.findIndex(m => m.form && m.form !== 'P'), eaten = r.path.slice(0, t).filter(m => m.kind === 'capture').length; v += Math.min(eaten, 3) * 5; must(eaten >= Math.min(+sec + (no > 1), o.expert || o.cage ? 2 : 3)); }
   if (o.expert || theme === 'hunt' || theme === 'maze' || theme === 'stars') { let idle = 0; for (const e of L.enemies) { if (e.t === 'K' && o.goal) continue; const q = sol({ ...L, enemies: L.enemies.filter(x => x !== e) }); const f = !q || q.path.length < len; v += f ? 3 : -3; idle += !f; if (!f && e.hunt) must(false); } bad += Math.max(0, idle - (o.expert ? 1 : 0)); }

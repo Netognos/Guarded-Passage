@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' https://guarded-passage.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Guarded Passage</title>
 <meta name="claude:search" content="Guarded Passage, a playable puzzle game with 360 levels in four worlds, where the player is a chess piece. Rescue and become other pieces, lure guards with green bait, block lines with purple pieces, wake lanterns and give checkmate. New ideas are explained inside the levels. Opens on an illustrated home screen with a list of levels by theme and a rules page with diagrams. Top-down board with a legend, undo, hints and three stars per level. Also: chess puzzle game, Sokoban-like, stealth puzzle.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -40,7 +42,7 @@ header p{margin:0;color:var(--soft)}
 #wrap{position:relative}
 #board{display:block;width:100%;border-radius:20px;background:#0f3b30;touch-action:manipulation;user-select:none}
 .pc{transition:transform .32s cubic-bezier(.3,.8,.4,1)}
-.own{cursor:pointer;outline:none}.own:hover ellipse,.own:focus-visible ellipse{fill:#fff;fill-opacity:.5}.dest{cursor:pointer;outline:none}.dest:not(.no):hover .pad{fill-opacity:.95}.dest:focus-visible .pad{stroke:#0b3229;stroke-width:7}
+.own{cursor:pointer;outline:none}.own:hover ellipse,.own:focus-visible ellipse{fill:#fff;fill-opacity:.5}.nogate{cursor:not-allowed;outline:none}.nogate:focus-visible rect{stroke:#0b3229;stroke-width:7}.dest{cursor:pointer;outline:none}.dest:not(.no):hover .pad{fill-opacity:.95}.dest:focus-visible .pad{stroke:#0b3229;stroke-width:7}
 .no{cursor:not-allowed}
 .bob{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
 .beam{animation:beam .9s ease-out forwards}@keyframes beam{70%{opacity:1}to{opacity:0}}
@@ -56,19 +58,20 @@ aside{display:grid;gap:14px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 li{display:grid;grid-template-columns:24px 1fr;gap:8px;line-height:1.35;font-size:15px}
 .star{width:24px;fill:none;stroke:var(--soft);stroke-width:2}.got .star{fill:var(--gold);stroke:var(--gold)}
-#win,#over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:20px;background:#0b3229e8;border-radius:20px}#over{background:#5e130ce8}
-#win[hidden],#over[hidden]{display:none}#win h2,#over h2{font:400 clamp(30px,6vw,46px)/1.1 "Berkshire Swash",Georgia,serif;margin:0}
+#win,#over{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;overflow:auto;text-align:center;gap:10px;padding:20px;background:#0b3229e8;border-radius:20px}#over{background:#5e130cc4}
+#win[hidden],#over[hidden]{display:none}#win>:first-child,#over>:first-child{margin-top:auto}#win>:last-child,#over>:last-child{margin-bottom:auto}#win h2,#over h2{font:400 clamp(30px,6vw,46px)/1.1 "Berkshire Swash",Georgia,serif;margin:0}
 #win .star{width:52px}#win p,#over p{margin:0;max-width:34ch}#win button,#over button{background:var(--gold);color:#2b2000}
 label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;accent-color:var(--gold)}
 @media(max-width:640px){main{grid-template-columns:minmax(0,1fr);padding:12px}aside{display:contents}#forms{order:1}#say{order:2;min-height:0}#acts .row{order:3}#hint{order:4}#explain{order:5}#moves,#stars{order:6}#info label{order:7}#forms{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}#forms button{padding:4px 4px 8px;font-size:15px}#forms svg{height:46px}header p{font-size:15px}}
 [hidden]{display:none!important}
+#old,#home>#nosave{max-width:none;margin:0 auto 14px;padding:12px 16px;border-radius:12px;background:#ffd9d2;color:#6b130c;font-size:17px;text-align:center}#nosave[hidden]{display:none!important}
 #home,#worlds,#players,#scores,#rules,#grown{max-width:1080px;margin:auto;padding:0 16px 40px}
 #art{position:relative;margin:0 calc(50% - 50vw);background:#ffe0a0;overflow:hidden}#art{height:clamp(270px,calc(100vh - 330px),560px)}#art svg{position:absolute;left:50%;height:100%;aspect-ratio:1200/520;transform:translateX(-50%);overflow:visible}
 #art h1{position:absolute;top:2%;height:60%;z-index:1;left:0;right:0;text-align:center}#art h1 img{height:100%;width:auto}
 #home>p{font-size:18px;max-width:56ch;margin:22px auto 16px;text-align:center}
-.go,.more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:16px}.go button{min-height:66px;min-width:190px;padding:12px 34px;font-size:23px;border-radius:16px}.more{gap:8px;margin-bottom:28px}.more button{font-size:15px;padding:8px 14px}.gold{background:var(--gold);color:#2b2000}.gold:hover:enabled{background:#ffd970}
-#who{display:grid;grid-template-columns:52px auto;column-gap:12px;align-items:center;text-align:left;margin:0 auto 16px;padding:6px 18px 6px 10px;border-radius:16px;font-size:19px;line-height:1.2}#who small{color:var(--soft);font-weight:400;font-size:14px}#who svg{grid-row:span 2}
-.face{display:block;width:52px;height:56px}.soft{color:var(--soft);font-size:15px}
+.go,.more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:16px}.go button{min-height:66px;min-width:190px;padding:12px 34px;font-size:23px;border-radius:16px}.more{gap:8px;margin-bottom:28px}.more button{font-size:15px;padding:8px 14px}.fit{display:grid;justify-items:center;align-items:center}.fit>span{grid-area:1/1}.fit>.off{visibility:hidden}.go small{display:block;font-size:.68em;font-weight:400;line-height:1.3}.gold{background:var(--gold);color:#2b2000}.gold:hover:enabled{background:#ffd970}
+#who{display:grid;grid-template-columns:52px auto;column-gap:12px;align-items:center;text-align:left;margin:0 auto 16px;padding:6px 18px 6px 10px;border-radius:16px;font-size:19px;line-height:1.2}#who .fit{justify-items:start;min-width:0;overflow-wrap:anywhere}#who small{color:var(--soft);font-weight:400;font-size:14px}#who svg{grid-row:span 2}
+.face{display:block;width:52px;height:56px}.soft{color:var(--soft);font-size:15px}.plain,.plain:hover:enabled{justify-self:start;padding:8px 0;background:none;color:var(--soft);font-size:15px;font-weight:400;text-decoration:underline}
 #plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}#plist div{display:grid;gap:6px;align-content:start}
 .pl{display:grid;justify-items:center;align-content:center;gap:2px;min-height:178px;border-radius:18px;font-size:19px;border:3px solid transparent}.pl .face{width:84px;height:92px}.pl b{overflow-wrap:anywhere}.pl small{color:var(--soft);font-weight:400}.pl.on{border-color:var(--gold)}.pl i{font:400 64px/1 "Berkshire Swash",Georgia,serif;color:var(--gold)}
 .ed{background:none;color:var(--soft);font-weight:400;text-decoration:underline}
@@ -84,17 +87,16 @@ label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}in
 #langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#langs button{min-width:104px}#langs .on{background:var(--ink);color:#173b31}
 h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 /* Level list: every theme folds. The tiles show only the number and the stars. */
-#list{display:grid;gap:8px;margin-top:16px}#list details,#list section{background:var(--deep);border-radius:16px}
-#list summary,#list .head{display:grid;grid-template-columns:14px 260px 1fr auto;gap:0 14px;align-items:center;min-height:54px;padding:8px 18px 8px 16px;border-radius:16px}#list summary{cursor:pointer;list-style:none}#list .head{grid-template-columns:auto 1fr auto}#list summary::-webkit-details-marker{display:none}#list summary:hover{background:#08271f}
-#list summary::before{content:"";width:10px;height:10px;border:solid var(--gold);border-width:0 3px 3px 0;transform:rotate(-45deg);transition:transform .15s}#list [open]>summary::before{transform:translateY(-3px) rotate(45deg)}
-#list h2{font:400 24px/1.15 "Berkshire Swash",Georgia,serif;margin:0}#list p{margin:0;color:var(--soft);line-height:1.3}#list summary span,.head span{font-weight:700;white-space:nowrap}#list summary .star,.head .star{width:18px;vertical-align:-3px;margin-right:4px}
-.lvls{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:4px 14px 14px}.lvls button{padding:4px 2px 6px;min-height:58px;background:var(--bg);border:2px solid transparent;line-height:1}.lvls button:hover{background:#1a5a4b}.lvls .done{border-color:#7fd69a}
-.lvls b{display:block;font-size:21px;font-weight:800;line-height:1.3;color:var(--gold)}.lvls .star{width:14px;margin:0 1px}
-@media(max-width:640px){#list summary{grid-template-columns:14px 1fr auto;padding:10px 14px}#list .head{grid-template-columns:1fr auto;padding:10px 14px}#list p{grid-column:2/-1;font-size:15px}#list .head p{grid-column:1/-1}#list summary span{grid-area:1/3}#list .head span{grid-area:1/2}#list h2{font-size:22px}.lvls{grid-template-columns:repeat(4,1fr);padding:4px 10px 12px}}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#tabs button{font-size:19px;padding:10px 6px}#tabs small{display:block;font-weight:400;font-size:14px;color:var(--soft)}#tabs .on{background:var(--ink);color:#173b31}#tabs .on small{color:#2c5a4b}@media(max-width:640px){#tabs{grid-template-columns:1fr 1fr;gap:6px}#tabs button{font-size:15px}}
-#grown p{max-width:70ch}#grown .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}#grown section{background:var(--card,#0d3a2e);border-radius:14px;padding:14px 18px}#grown h2{margin:0 0 6px;font-size:24px}#grown h3{margin:12px 0 2px;font-size:15px;color:var(--gold)}#grown section p{margin:0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));grid-auto-flow:dense;gap:16px;margin-top:16px}#list section{display:contents}#list h2{position:relative;display:grid;margin:0;font-size:inherit}
+#list h2 button{position:relative;display:grid;grid-template:auto 1fr/1fr auto;gap:0 12px;align-items:center;width:100%;padding:0 0 7px;overflow:hidden;border-radius:20px;background:var(--deep);box-shadow:0 4px 0 rgba(0,0,0,.22);text-align:left}#list h2 button>svg{grid-column:1/-1;display:block;width:100%}#list h2 span{padding:9px 0 9px 16px;font:400 25px/1.1 "Berkshire Swash",Georgia,serif}#list h2 .count{padding:9px 16px 9px 0;font:700 16px/1.1 "Nunito Sans",system-ui,sans-serif}
+#list h2 button::after,#list h2 i{content:"";position:absolute;left:0;bottom:0;width:100%;height:7px;background:#08271f}#list h2 i{z-index:1;border-radius:0 4px 4px 0;background:var(--gold)}#list h2 button:hover{background:#08271f}#list h2 button:focus-visible{outline-offset:-3px}
+#list .on button{border-radius:20px 20px 0 0;box-shadow:none}#list .on::after{content:"";position:absolute;left:0;right:0;bottom:-24px;height:24px;background:var(--deep)}#list section>div{grid-column:1/-1;margin-top:-8px;padding:14px 14px 16px;border-radius:20px;background:var(--deep);box-shadow:0 4px 0 rgba(0,0,0,.22)}#list p{position:relative;margin:0;padding:0 2px 14px;color:var(--soft);line-height:1.3}
+.lvls{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}@media(min-width:700px){.lvls{grid-template-columns:repeat(8,1fr)}}.lvls button{position:relative;min-height:62px;padding:4px 0 2px;border-radius:15px;background:#1b5a4b;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);line-height:1}.lvls button:hover{background:#22705d}.lvls b{display:block;margin-bottom:4px;font-size:22px;font-weight:800}.lvls .star{width:15px;margin:0 1px;fill:#0b3229;stroke:none}
+.lvls .done{background:var(--gold);color:#3b2800}.lvls .done:hover{background:#ffd970}.lvls .done .star{fill:#cf9418}.lvls .done .star[style]{fill:#fff!important;stroke:#7a4c00!important}.lvls .now{background:var(--blue);box-shadow:0 0 0 3px #fff}.lvls .now:hover{background:#3f7df0}.lvls .now .star{fill:#1c47a0}.lvls .hero{position:absolute;right:-9px;top:-22px;width:35px;pointer-events:none}@media(min-width:700px){.lvls .hero{right:-6px;top:-25px;width:44px}}@media(max-width:647px){#list section>div{margin-top:-16px}}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#tabs button{position:relative;height:84px;padding:0;overflow:hidden;border-radius:16px;border:3px solid transparent;text-align:left;line-height:1.3}#tabs button>svg{position:absolute;left:0;top:0;width:100%;height:100%}#tabs button::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(90deg,rgba(11,50,41,.86),rgba(11,50,41,.1) 78%)}#tabs b,#tabs small{position:relative;z-index:1;display:block;padding-left:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}#tabs b{font-size:18px}#tabs small{font-size:14px;color:#ffe39a}.count{font-weight:700;white-space:nowrap}.count .star{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:4px}#tabs .on{border-color:var(--gold);box-shadow:0 0 0 2px var(--deep)}@media(max-width:640px){#tabs{grid-template-columns:1fr 1fr;gap:8px}#tabs b{font-size:16px}#tabs small{font-size:13px}}
+#grown .bar{flex-wrap:nowrap;align-items:flex-start}.bar button{flex:none}#grown>p{max-width:62ch;font-size:18px;margin:0 0 4px}#grown .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}#grown section{background:var(--deep);border-radius:18px;overflow:hidden;padding-bottom:14px}#grown svg{display:block;width:100%}#grown h2{font:400 25px/1.15 "Berkshire Swash",Georgia,serif;margin:14px 18px 8px}#grown section p{margin:0 18px 10px;line-height:1.42}#grown b{display:block;color:var(--gold);font-size:14px;line-height:1.4}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0}
-.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin-bottom:12px}.toc button{flex:none}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin-bottom:12px}.toc button{flex:none}@media(min-width:760px){.toc{flex-wrap:wrap;overflow:visible}}
 .rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 32px;align-items:center;padding:28px 0;border-top:2px solid #2a6151}
 .rule h2{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 8px}.rule p{margin:0 0 10px;max-width:60ch}
 .fr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.fr figure{margin:0}.fr svg{display:block;width:100%;border-radius:12px;background:#0f3b30}figcaption{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.35}
@@ -102,7 +104,7 @@ h2.t{font:400 30px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
 .head{display:flex;gap:8px;margin-left:auto}.miss{color:var(--soft)}.miss small{display:block;font-size:13px;color:#ffb3a6}
 @media(max-width:640px){#art{height:clamp(290px,calc(100vh - 392px),470px)}#home>p{font-size:16px;margin:16px auto 14px}.go{margin-bottom:12px;gap:8px}.go button{flex:1;min-width:0;padding:10px 14px;font-size:21px}.more{margin-bottom:18px}#langs button{min-width:0;flex:1}.rule{grid-template-columns:minmax(0,1fr)}.head{margin:6px 0 0;width:100%;gap:6px}.head button{flex:1;padding:8px 2px}}
 #coach{background:var(--ink);color:#173b31;border-radius:14px;padding:14px 16px 16px;display:grid;gap:10px;align-content:start}
-#coach h2{font:400 25px/1.1 "Berkshire Swash",Georgia,serif;margin:0}#coach p{margin:0}
+#coach h2{font:400 25px/1.1 "Berkshire Swash",Georgia,serif;margin:0}#coach p{margin:0;min-height:72px}@media(min-width:900px){#coach p{min-height:96px}}
 #coach progress{width:100%;height:8px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:#d9d2ba}#coach progress::-webkit-progress-bar{background:#d9d2ba}#coach progress::-webkit-progress-value{background:var(--blue)}#coach progress::-moz-progress-bar{background:var(--blue)}
 #coach div{display:flex;gap:8px;flex-wrap:wrap}#coach button{background:#e6dfc8;color:#173b31}#coach #cnext{background:var(--gold);color:#2b2000;flex:1}#coach.stop{background:#ffd9d2;color:#6b130c}
 #coach.nudge{animation:nudge .35s}@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -113,12 +115,12 @@ nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}@media(mi
 #page{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-weight:700;line-height:1.2}#page small{display:block;font-weight:400;color:var(--soft)}#page button{padding:0;font-size:22px}
 nav button{padding:4px 0;line-height:1.15}nav button.on{background:var(--ink);color:#173b31}
 nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px;height:8px;border-radius:50%;background:#4b7d6c}nav b.y{background:var(--gold)}
-#over{animation:rise .3s .5s both}@keyframes rise{from{opacity:0}}
+#over{animation:rise .3s .5s both}@keyframes rise{from{opacity:0;pointer-events:none}}
 #moves{margin:0;font-weight:700}#moves b{color:var(--gold);font-size:20px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .row button{padding:8px 4px}@media(min-width:900px) and (max-width:1200px){.row button{font-size:13.5px}.row{gap:6px}}#coach button{flex:0 0 auto}#coach #cnext{flex:1 0 auto}
 /* Phones: the board comes first, then Undo; the list of levels goes to the bottom. */
-@media(max-width:350px){.head button{font-size:14px}}@media(max-width:640px){#play h1{position:absolute;opacity:0;pointer-events:none}#play #wrap{width:max(88%,min(100%,(100vh - 330px)*var(--a)));justify-self:center}.head{margin:0}#play header{gap:4px}#acts .row{order:1!important}#forms{order:2!important}#say,#hint,#explain{order:3!important}#levels{order:9}#levels button{min-height:44px}.picking #forms{order:1!important}.picking #say{order:0!important}}
+@media(max-width:350px){.head button{font-size:14px}#langs button{padding:8px 4px;font-size:15px}}@media(max-width:380px){#pick{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:430px){#over p{font-size:14px;line-height:1.3}#win,#over{padding:8px;gap:7px}#over h2{font-size:26px}}@media(max-width:640px){#play h1{position:absolute;opacity:0;pointer-events:none}#play #wrap{width:max(88%,min(100%,(100vh - 330px)*var(--a)));justify-self:center}.head{margin:0}#play header{gap:4px}#acts .row{order:1!important}#forms{order:2!important}#say,#hint,#explain{order:3!important}#levels{order:9}#levels button{min-height:44px}.picking #forms{order:1!important}.picking #say{order:0!important}}
 /* A phone held sideways: the board on the left at full height, everything else next to it. */
 @media(min-width:560px) and (max-height:480px){main{grid-template-columns:auto minmax(190px,1fr);grid-template-rows:none;justify-content:stretch;gap:0 12px;padding:8px}#play h1{position:absolute;opacity:0;pointer-events:none}
  #play #wrap{grid-column:1;grid-row:1/20;width:min((100vh - 16px)*var(--a),62vw);width:min((100dvh - 16px)*var(--a),62vw);position:sticky;top:8px;justify-self:center}#play aside{display:contents}
@@ -126,9 +128,9 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
  #forms{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))!important;gap:6px!important}#forms svg{height:38px!important}#play button{min-height:40px}#win,#over{padding:8px;gap:6px}#win .star{width:32px}#win h2,#over h2{font-size:26px}}
 /* Levels with many helpers get small buttons. On a phone only the pictures: tapping the piece on the board works too. */
 @media(min-width:641px){#forms.many{grid-template-columns:1fr 1fr 1fr}#forms.many button{font-size:14px;padding:3px 3px 6px!important}#forms.many small{font-size:12px}#forms.many svg{height:44px!important}}
-@media(max-width:640px),(max-height:480px){#forms.many{grid-template-columns:repeat(auto-fit,minmax(42px,1fr))!important;gap:6px!important}#forms.many button,#forms.many small{font-size:0!important}#forms.many button{padding:4px 2px!important}#forms.many svg{height:42px!important}}
+@media(max-width:640px),(max-height:480px){#forms.many{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))!important;gap:6px!important}#forms.many button,#forms.many small{font-size:0!important}#forms.many button{padding:4px 2px!important}#forms.many svg{height:42px!important}}
 /* Smartboards */
-@media(max-height:480px){#art{height:200px}#home>p{display:none}}
+@media(max-height:480px){#art{height:200px}#home>p:not(#nosave){display:none}}
 @media(min-width:1600px) and (min-height:850px){#art{height:clamp(300px,calc(100vh - 440px),640px)}#home{max-width:1500px}#home>:not(#art),#worlds,#players,#scores,#rules,#grown{zoom:1.3}}
 @media(min-width:2800px) and (min-height:1500px){#art{height:50vh}#home{max-width:2800px}#home>:not(#art),#worlds,#players,#scores,#rules,#grown{zoom:2.3}
  main{--head:180px;--side:760px;gap:20px 40px}#play header{zoom:2.2}#levels,#info,#acts,#coach,#win>*,#over>*{zoom:2.3}}
@@ -142,7 +144,8 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 </style>
 <div id="home">
 <div id="art"><h1 tabindex="-1"><img src="logo.svg" alt="Guarded Passage" width="420" height="418"></h1></div>
-<p>You are a chess piece in a garden full of red ones. Free your friends, become them, and use their moves to get out without being captured.</p>
+<p id="lead">You are a chess piece in a garden full of guards. Free your friends, become them, and use their moves to get out.</p>
+<p id="nosave" hidden>This browser saves nothing. Players and stars disappear when you close the page.</p>
 <button id="who" hidden></button>
 <div class="go"><button id="start" class="gold">Start</button><button id="toworlds">Worlds</button></div>
 <div class="more"><button id="toscores">Scoreboard</button><button id="learn">Rules</button><button id="togrown">Chess concepts used in the game</button></div>
@@ -151,9 +154,9 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <div id="worlds" hidden><div class="bar"><h1 tabindex="-1">Worlds</h1><button id="wback">Back</button></div><div id="tabs" role="group" aria-label="Sections"></div><div id="list"></div></div>
 <div id="players" hidden><div class="bar"><h1 tabindex="-1" id="ptitle">Who is playing?</h1><button id="pback">Back</button></div>
 <div id="plist"></div>
-<form id="pform" hidden><label for="pname">Your name</label><input id="pname" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="perr"><p id="perr" role="alert"></p>
+<form id="pform" hidden><label for="pname">Your name (a nickname is fine)</label><input id="pname" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="perr"><p id="perr" role="alert"></p>
 <p id="pick1">Choose your piece</p><div id="faces" role="group" aria-labelledby="pick1"></div>
-<button id="psave" class="gold">Start playing</button><button type="button" id="pgone" hidden>Remove player</button><p class="soft">Names and stars stay on this device. We only count visits and whether someone plays, without names.</p></form></div>
+<button id="psave" class="gold">Start playing</button><button type="button" id="pgone" hidden>Remove player</button><p class="soft">Names and stars stay on this device. We only count visits and whether someone plays, without names.</p><button type="button" id="topriv" class="plain">Privacy</button></form></div>
 <div id="scores" hidden><div class="bar"><h1 tabindex="-1">Scoreboard</h1><button id="sback">Back</button></div><ol id="table"></ol><p class="soft">Everyone who plays on this device is on this list.</p></div>
 <div id="rules" hidden></div>
 <div id="grown" hidden></div>
@@ -161,7 +164,7 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 <header><h1 tabindex="-1">Guarded Passage</h1><p id="where"></p><div class="head"><button id="tohome">Home</button><button id="toworlds2">Worlds</button><button id="torules">Rules</button><button id="tolegend">Legend</button></div></header>
 <nav id="levels" aria-label="Levels"></nav>
 <section id="coach" aria-live="polite" hidden></section>
-<p id="seen" class="sr"></p>
+<p id="seen" class="sr"></p><p id="news" class="sr" aria-live="polite"></p>
 <div id="wrap"><svg id="board" viewBox="-14 -30 828 846" role="group" aria-label="Game board"></svg>
 <div id="win" hidden><h2 id="winhead">You made it through!</h2><div id="winstars"></div><p id="wintext"></p><div class="acts"><button id="next">Next level</button><button id="again">Play again</button></div></div>
 <div id="over" role="alert" hidden><h2>Caught!</h2><p id="overtext"></p><div class="acts"><button id="retry">Try again</button><button id="back">Take back that move</button><button id="help">Show me a move</button></div></div></div>
@@ -179,5 +182,6 @@ nav i{display:flex;justify-content:center;gap:3px;margin-top:4px}nav b{width:8px
 </aside>
 </main>
 <dialog id="legend" aria-labelledby="lname"><div class="bar"><h2 class="t" id="lname">Legend</h2><button id="lclose" class="gold">Close</button></div><ul id="lines"></ul></dialog>
-<script src="lang.js?v=20261230-2"></script><script src="levels.js?v=20261230-2"></script><script src="engine.js?v=20261230-2"></script>
-<script src="game.js?v=20261230-2"></script></body></html>
+<noscript><p id="old">This game needs JavaScript.<br>Dit spel heeft JavaScript nodig.<br>Ce jeu a besoin de JavaScript.</p></noscript>
+<script src="old.js?v=20261231-1"></script><script src="lang.js?v=20261231-1"></script><script src="levels.js?v=20261231-1"></script><script src="engine.js?v=20261231-1"></script>
+<script src="game.js?v=20261231-1"></script></body></html>
