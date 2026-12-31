@@ -442,7 +442,7 @@ async def main():
                 all.slice(0, i).forEach((b, k) => { if (Math.hypot(a.x + a.width / 2 - b.x - b.width / 2, a.y + a.height / 2 - b.y - b.height / 2) < (a.width + b.width) / 2) bad.push('levels ' + (k + 1) + ' and ' + (i + 1)) }) });
               for (const b of document.querySelectorAll('.stone.shut')) { b.click(); const t = document.querySelector('.tell').getBoundingClientRect(); if (t.left < 0 || t.right > innerWidth) bad.push('message at ' + b.innerText.trim()) } return bad }""")
             check(f'road {w}x{h} {lang}: every level inside it, none on another, sign and messages fit', not bad, (len(bad), bad[:4]))
-            pics = await g.evaluate("""async () => { const all = [...document.querySelectorAll('#list img')], bad = []; for (const i of all) { i.loading = 'eager'; i.scrollIntoView(); try { await i.decode() } catch { bad.push(i.src.split('/').pop()) } }
+            pics = await g.evaluate("""async () => { const all = [...document.querySelectorAll('#list img')], bad = []; for (const i of all) { try { await i.decode() } catch { bad.push(i.src.split('/').pop()) } }
               const b = [...document.querySelectorAll('.way .land')].map(i => i.getBoundingClientRect()), way = document.querySelector('.way').getBoundingClientRect(); b.forEach((r, k) => { if (k && b[k - 1].bottom < r.top + .5) bad.push('a gap above picture ' + (k + 1)) });
               if (b[0].top > way.top + 1 || b[b.length - 1].bottom < way.bottom - 1 || b[0].right < way.right - 1) bad.push('the pictures do not fill the road'); return bad }""")
             check(f'road {w}x{h}: all pictures there, without gaps', not pics, pics[:4])
@@ -460,6 +460,14 @@ async def main():
         await g.click('#wback'); await g.click('#tohome') if await g.is_visible('#tohome') else None; await g.wait_for_timeout(800); quiet['home'] = await paints()
         g = await page(390, 760); await level(g, 0, False); await g.wait_for_timeout(1000); quiet['explanation'] = await paints(); await g.click('#cskip'); await g.wait_for_timeout(800); quiet['level'] = await paints(); await solo(g, 0); await g.wait_for_timeout(1000); quiet['win'] = await paints()
         check('no page paints while nobody touches it', max(quiet.values()) <= 2, quiet); check('Expert is a lighter page than the other worlds', size[3] < min(size[:3]), size)
+
+        # The part of the road where you are is there before you open Expert
+        for w, kind in ((390, 'phone'), (1366, 'wide')):
+            c = await browser.new_context(viewport={'width': w, 'height': 760}); g = await c.new_page(); asked = []; g.on('request', lambda r: '/art/' in r.url and asked.append(r.url.split('/')[-1].split('.')[0]))
+            await g.goto(URL); await g.evaluate("localStorage.setItem('ca-players', '[{\"id\":\"t1\",\"name\":\"Tess\",\"face\":\"R\"}]'); localStorage.setItem('ca-player', 't1'); for (let i = 0; i < 30; i++) localStorage.setItem('ca-p-t1-stars-' + WORLDS[3].levels[i].id, '[\"done\"]')"); await g.reload(); await g.wait_for_timeout(300); home = len(asked)
+            await g.click('#toworlds'); await g.click('#tabs [data-w="0"]'); await g.wait_for_timeout(500); early = asked[:]; await g.click('#tabs [data-w="3"]')
+            seen = await g.evaluate("[...document.querySelectorAll('.way .land')].filter(i => { const r = i.getBoundingClientRect(); return r.bottom > innerHeight * .3 && r.top < innerHeight * .7 }).map(i => i.src.split('/').pop().split('.')[0])")
+            check(f'the road is fetched while you look at another world, {kind}', home == 0 and seen and set(seen) <= set(early) and 'castle-red' in early, (home, seen, early)); await c.close()
 
         # A device can remember an old page or an old file. The game has to notice, and open itself again
         here = (ROOT / 'index.html').read_text(encoding='utf8'); V = re.search(r"VERSION='([\d-]+)'", (ROOT / 'game.js').read_text(encoding='utf8'))[1]
