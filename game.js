@@ -416,7 +416,7 @@ const count=(ls,tag)=>{const a=ls.reduce((n,l)=>n+best[l.id].length,0),b=ls.leng
 const CAST=[()=>put('P','me',118,22,.62)+put('R','me',84,26,.56),()=>put('N','me',116,20,.64)+put('N','green',84,30,.52),()=>put('Q','me',116,20,.64)+put('R','purple',82,28,.56),()=>put('K','foe',116,18,.66)+put('Q','me',82,26,.58)];
 let tab=0,card={},twice={}; // card: per world, the card that is open. twice: the last tap on a card
 function home(){
- const any=LEVELS.some(l=>did[l.id]),on=LEVELS.findIndex((l,i)=>i>=lv&&!did[l.id]),n=on<0?LEVELS.findIndex(l=>!did[l.id]):on; // go on where the player was, also in a later world
+ const any=LEVELS.some(l=>did[l.id]),near=did[L.id]||lv&&did[LEVELS[lv-1].id]?lv:0,on=LEVELS.findIndex((l,i)=>i>=near&&!did[l.id]),n=on<0?LEVELS.findIndex(l=>!did[l.id]):on; // go on where the player was, also in a later world, but not after a look at some other level
  $('nosave').hidden=!kept.size&&saves;
  $('who').innerHTML=player?`${face(player)}<span class="fit">${fit(()=>T('Hello, {name}!',{name:esc(player.name)}))}</span><small class="fit">${fit(()=>T('Change player'))}</small>`:'';$('who').hidden=!player;
  const going=hist.length>1&&!S().won,to=going?L:any&&LEVELS[n];

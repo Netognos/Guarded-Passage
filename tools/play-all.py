@@ -182,6 +182,7 @@ async def main():
         # Home goes on after the last level that was won, also when earlier levels are still open
         g = await page(); await level(g, 296); await settle(g); await solo(g, 296); await g.click('#tohome'); to = [await g.inner_text('#start')]; await g.reload(); to.append(await g.inner_text('#start'))
         check('Home goes on in the world where you are', all('Next level' in t and 'Expert, level 2' in t for t in to), to)
+        g = await page(); await g.evaluate("WORLDS[0].levels.slice(0, 5).forEach(l => localStorage.setItem('ca-p-t1-stars-' + l.id, '[\"done\"]'))"); await g.reload(); await level(g, 300); await g.click('#tohome'); check('a look at a later level changes nothing there', 'Beginner, level 6' in await g.inner_text('#start'), await g.inner_text('#start'))
         g = await page(320, 640, player=False); await g.click('#who') if await g.is_visible('#who') else await g.click('#start')
         await g.fill('#pname', 'W' * 14); await g.click('#psave'); await g.click('#tohome') if await g.is_visible('#play') else None
         check('the widest name fits the smallest phone', await g.evaluate('document.documentElement.scrollWidth') <= 320, await g.evaluate('document.documentElement.scrollWidth'))
