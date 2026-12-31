@@ -380,11 +380,13 @@ async def main():
         OPEN = "[...document.querySelectorAll('#list section')].map((x, i) => x.querySelector('[aria-expanded=true]') && x.lastElementChild.checkVisibility() ? i : '').join('')"
         await g.set_viewport_size({'width': 390, 'height': 844}); await g.click('#tabs [data-w="2"]'); one = [await g.evaluate(OPEN)]
         c5 = g.locator('#list [data-k="5"]'); await c5.scroll_into_view_if_needed(); y = (await c5.bounding_box())['y']; await c5.click(); one.append(await g.evaluate(OPEN)); moved = abs((await c5.bounding_box())['y'] - y)
-        await g.click('#wback'); await g.click('#toworlds'); await g.click('#tabs [data-w="2"]'); one.append(await g.evaluate(OPEN)); await c5.click(); one.append(await g.evaluate(OPEN))
+        await g.click('#wback'); await g.click('#toworlds'); await g.click('#tabs [data-w="2"]'); one.append(await g.evaluate(OPEN)); await g.wait_for_timeout(450); await c5.click(); one.append(await g.evaluate(OPEN))
         check('a tap on a picture opens its levels and closes the others, and a second tap closes it', one == ['0', '5', '5', ''], one)
         check('the picture stays under the finger', moved < 2, moved)
         await level(g, 90); await settle(g); await g.click('#toworlds2'); await g.click('#tabs [data-w="2"]'); await g.go_back(); await g.click('#toworlds2'); await g.wait_for_timeout(100)
         check('from a level, Worlds opens at that level', await g.evaluate("(() => { const b = document.querySelector('#list [data-i=\"90\"]').getBoundingClientRect(); return b.height > 0 && b.top >= 0 && b.bottom <= innerHeight })()"))
+        await g.click('#wback'); check('and Back returns to the level', await g.is_visible('#board'))
+        g = await page(390, 844); await g.click('#toworlds'); await g.dblclick('#list [data-k="1"]'); check('a double tap opens a card once', await g.evaluate(OPEN) == '1')
         for w, h, lang in ((320, 568, 'fr'), (360, 740, 'nl'), (390, 844, 'fr'), (768, 1024, 'nl'), (844, 390, 'fr'), (1366, 625, 'en'), (1920, 950, 'fr'), (3840, 2000, 'nl')):
             g = await page(w, h, locale=lang); await g.click('#toworlds'); bad = await g.evaluate("""() => { const bad = []; for (let k = 0; k < 4; k++) { document.querySelector(`#tabs [data-w="${k}"]`).click();
               document.querySelectorAll('#list [data-k]').forEach(b => { if (b.ariaExpanded != 'true') b.click(); const r = b.getBoundingClientRect(), d = b.closest('section').lastElementChild.getBoundingClientRect(), low = Math.min(...[...b.closest('section').querySelectorAll('.lvls button')].map(x => x.offsetHeight));
@@ -400,6 +402,16 @@ async def main():
         await g.click('#explain'); check('“Explain this level” still has it', 'Green is bait' in await g.evaluate(SAYS))
         await level(g, at['later'], False); await g.click('#explain'); check('and it is there again in the level where it was shown', 'Green is bait' in await g.evaluate(SAYS))
         await level(g, at['other'], False); check('only what is new is explained', await g.evaluate(SAYS) == ['Purple blocks', 'Close the line'])
+        # Skipping the short lines of a later level doesn't take away the real lessons in Beginner; reading them to the end does. The first steps always teach the pieces
+        g = await page(); await level(g, 296, False); await g.click('#cskip'); await level(g, 297, False); quiet = await g.evaluate(SAYS); await level(g, at['first'], False); lesson = await g.evaluate(SAYS); await level(g, at['first'] + 1, False)
+        check('a skipped explanation comes back once, in the level that teaches it', 'Green is bait' in lesson and 'Green is bait' not in quiet and await g.evaluate(SAYS) == [], (quiet, lesson))
+        g = await page(); await level(g, 296, False); await g.evaluate(SAYS); await level(g, at['first'], False); check('an explanation that was read does not', await g.evaluate(SAYS) == [])
+        await level(g, 1, False); check('the first steps still show how the pieces move', 'You are a knight' in await g.evaluate(SAYS))
+        # An explanation that asks for a button points at that button, and it is in view on a small phone
+        g = await page(360, 640); await level(g, 4, False)
+        while await g.is_visible('#cnext'): await g.click('#cnext')
+        await follow(g); await g.wait_for_timeout(200)
+        check('“Become the knight” marks the button', await g.inner_text('#coach h2') == 'Become the knight' and await g.evaluate("(() => { const b = document.querySelector('#forms [data-t=N]'), r = b.getBoundingClientRect(); return !!b.getAttribute('style') && r.top >= 0 && r.bottom <= innerHeight + 1 && !document.querySelector('.dest .tip') })()"), await g.inner_text('#coach'))
         for name, js in (('won before', "localStorage.setItem('ca-p-t1-stars-a-tasty-bishop', '[\"done\"]')"), ('explained before', "localStorage.setItem('ca-p-t1-seen-a-tasty-bishop', '1')")):
             g = await page(); await g.evaluate(js); await g.reload(); await level(g, at['later'], False); check(f'an old player who had it {name} doesn’t get it again', await g.evaluate(SAYS) == [])
         await g.click('#tohome'); await g.click('#who'); await g.click('#plist [data-p="new"]'); await join(g, 'Noor'); await level(g, at['later'], False); check('another player on the same device does', 'Green is bait' in await g.evaluate(SAYS))
@@ -408,8 +420,8 @@ async def main():
         ORDER = """back => { const all = WORLDS.flatMap(w => w.levels), q = s => document.querySelector(s), out = []; for (const l of back ? [...all].reverse() : all) { const i = all.indexOf(l); location.hash = 'worlds'; q('#tabs [data-w="' + WORLDS.findIndex(w => w.levels.includes(l)) + '"]').click(); q('#list [data-i="' + i + '"]').click(); if (!q('#coach').hidden) { const said = []; for (let k = 0; k < 40 && !q('#coach').hidden; k++) { said.push(q('#coach h2').textContent); (q('#cnext') || q('#cskip')).click() } out.push([l.id, said]) } } return out }"""
         g = await page(); await g.click('#toworlds'); there = await g.evaluate(ORDER, False); want = await g.evaluate("WORLDS.flatMap(w => w.levels).filter(l => l.intro).map(l => l.id)")
         check('from the first level to the last, only the levels that teach something explain it', [x[0] for x in there] == want, [x[0] for x in there if x[0] not in want])
-        g = await page(); await g.click('#toworlds'); back = [t for x in await g.evaluate(ORDER, True) for t in x[1] if t != 'Your turn']
-        check('from the last level to the first, nothing is explained twice', len(back) == len(set(back)) and len(back) > 20, sorted(t for t in set(back) if back.count(t) > 1))
+        g = await page(); await g.click('#toworlds'); back = [t for x in (await g.evaluate(ORDER, True))[:-8] for t in x[1] if t != 'Your turn']  # the first eight levels are exercises: only a win makes them unnecessary
+        check('from the last level to the first, nothing is explained twice', len(back) == len(set(back)) and len(back) > 15, (len(back), sorted(t for t in set(back) if back.count(t) > 1)))
 
         # Legend: what is in the level and nothing else, on every level; closes by button, Escape and a tap outside
         for w, h, lang in ((1366, 700, 'en'), (390, 844, 'nl'), (360, 640, 'fr'), (1920, 950, 'en'), (3840, 2000, 'nl')):

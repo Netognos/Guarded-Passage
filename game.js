@@ -154,9 +154,10 @@ let page=0;const per=w=>WORLDS[w].levels.length/WORLDS[w].parts.length;
 let guided=false,step=0,stepAt=[],ready=false; // guided: true while the game explains something new, 'all' after “Explain this level”
 // A player gets an explanation once: in the first level that needs it, whatever world that is in. After that, “Explain this level” still has it.
 const DEMO=LEVELS.findIndex(l=>l.id=='guarded-passage'),key=i=>mine('seen-'+LEVELS[i].id),explained=i=>i==DEMO||!!LEVELS[i].intro;
-const tutDone=(v,i=lv)=>{if(!player)return false;if(v)write(key(i),'1');return!!read(key(i))};
-// What this player knows: everything in the levels that were won, or whose explanation was seen or skipped
-const learnt=()=>new Set(LEVELS.flatMap((l,i)=>did[l.id]||tutDone(0,i)?topics(l):[]));
+const tutDone=(v,i=lv)=>{if(!player)return'';if(v)write(key(i),v);return read(key(i))||''}; // the topics that were read, or '2' when it was skipped, or '1' from before these were kept apart
+// What this player knows: everything in the levels that were won, and what was explained. A skipped explanation doesn't come back in
+// other levels either, except in the level that teaches it properly (real).
+const learnt=real=>new Set(LEVELS.flatMap((l,i)=>{const t=tutDone(0,i);return did[l.id]?topics(l):t?[...real&&t!='1'?t.split(' '):topics(l).filter(x=>NEW[x]),...l.teaches||[]]:[]}));
 // A few lines about each thing, for somebody who meets it in another level than the one that teaches it
 const NEW={
  gate:()=>[['Go to the gate','You win when you reach the golden gate.','goal','me']],
@@ -177,9 +178,13 @@ const NEW={
  orange:()=>[['Orange guards','Orange guards move and watch like red ones. But when you capture one, it turns into a statue on the tile you came from.','foes']],
  statue:l=>[['Statues','A statue blocks the way and every view. A rook or a queen can push it, one tile at a time.',l.statues?.length?'statue':'foes']],
  walking:()=>[['Walking pieces','This guard walks up and down the dotted line, one step after each of your moves. The arrow shows its next step.','patrol'],['A frame of dots','A frame of dots marks tiles that are safe now but watched after its next step.','patrol']]};
-// The steps for this player, or all of them again. With a lot of news there is one line about each thing.
+// What this level has to explain to this player: topics to say a few words about (rest), and whether its own lesson is due.
+function due(i,again){
+ const l=LEVELS[i],known=again?new Set:learnt(),taught=again?known:learnt(true),own=!!l.teaches?.some(t=>!taught.has(t));
+ return{own,rest:topics(l).filter(t=>NEW[t]&&!known.has(t)&&!(own&&l.teaches.includes(t)))}}
+// The steps. With a lot of news there is one line about each thing.
 function lesson(i,again){
- const l=LEVELS[i],known=again?new Set:learnt(),fresh=topics(l).filter(t=>!known.has(t)),own=l.teaches?.some(t=>fresh.includes(t)),rest=fresh.filter(t=>NEW[t]&&!(own&&l.teaches.includes(t)));
+ const l=LEVELS[i],{own,rest}=due(i,again);
  return[...rest.flatMap(t=>NEW[t](l).slice(0,rest.length>4?1:9).map(([t,x,...lit])=>({t,x,lit}))),...own?l.intro:[]]}
 const begin=i=>restart(i,lesson(i).length>0);
 let began={};
@@ -189,7 +194,7 @@ const spots=(w,s)=>({me:()=>[s.at],cage:()=>s.cages,lamp:()=>s.lamps,light:()=>s
  watched:()=>watched(L,s),K:()=>s.enemies.filter(e=>e.t=='K'),shy:()=>s.enemies.filter(e=>e.shy),route:()=>s.enemies.flatMap(e=>e.route||[]),patrol:()=>s.enemies.flatMap(e=>e.patrol?[e,...e.patrol]:[]),
  row0:()=>[...L.map[0]].flatMap((c,i)=>c=='.'?[[0,i]]:[]),moves:()=>moves(L,s).filter(m=>!m.who).map(m=>m.to),round:()=>s.enemies.filter(e=>e.t=='K').flatMap(e=>[...ORTH,...DIAG].map(d=>[e.at[0]+d[0],e.at[1]+d[1]])).filter(q=>L.map[q[0]]?.[q[1]]!==undefined),
  gems:()=>s.gems,hunter:()=>s.enemies.filter(e=>e.hunt),next:()=>s.enemies.flatMap(e=>nextOf(L,s,e)?[e.at,nextOf(L,s,e)]:e.hunt?[e.at]:[]),goal:()=>L.goal=='clear'?s.enemies:L.goal=='hunt'?s.enemies.filter(e=>e.shy):L.goal?s.enemies.filter(e=>e.t=='K'):[L.exit]}[w]||(()=>s.pals.filter(p=>p.k==w)))().map(x=>Array.isArray(x)?x:x.at);
-const stepsOf=(i,all)=>{const own=i==DEMO?TUT:LEVELS[i].intro||lesson(i,1),now=all?own:lesson(i);return now==TUT?TUT:(now.length||i==DEMO?now:own).map(c=>c.goal?{...c,goal:s=>met(c.goal,s)}:{...c,info:1,lit:s=>c.lit.flatMap(w=>spots(w,s))})};
+const stepsOf=(i,all)=>{const own=i==DEMO?TUT:LEVELS[i].intro||lesson(i,1),now=all?own:lesson(i);return now==TUT?TUT:(now.length||i==DEMO?now:own).map(c=>c.goal?{...c,form:c.goal.form,goal:s=>met(c.goal,s)}:{...c,info:1,lit:s=>c.lit.flatMap(w=>spots(w,s))})};
 // The next move on the way to every star still open; the last answer is reused while the player follows it.
 const spot=s=>JSON.stringify({...s,burnt:0,last:0});
 const known=s=>{const k=spot(s);return plan?.key==k?plan.path:plan?.next==k?plan.path.slice(1):null};
@@ -226,7 +231,7 @@ function coach(s){
  $('coach').hidden=s.won;$('coach').className=stuck?'stop':'';
  const say=stuck?(lv!=DEMO?[T('No way through'),T('You can’t win from here any more. Take back your last move.')]:[T('The statue is stuck'),T('It can’t get to the queen’s row from here. Take back your last move.')]):s.lost?[T('You were seen'),T('You stopped on a striped tile. Take back that move and try another way.')]:[T(c.t),T(c.x)];
  $('coach').innerHTML=`<progress max="${STEPS.length}" value="${step+1}" aria-label="${T('Progress')}"></progress><h2>${say[0]}</h2><p>${say[1]}</p><div>${c.info&&!s.lost?`<button id="cnext">${T(step==STEPS.length-1?'Play':'Next')}</button>`:stuck?`<button id="cundo">${T('Take back')}</button>`:''}<button id="cskip">${T('Skip')}</button></div>`;
- return way?.path[0]||null}
+ return c.form&&!s.lost&&canTransform(L,s,c.form)?{kind:'transform',form:c.form}:way?.path[0]||null} // the step asks for a button, so point at that one
 function spotlight(s){
  const c=STEPS[step];let o='';
  if(guided&&!s.won&&!s.lost){
@@ -239,10 +244,10 @@ function spotlight(s){
  $('spot').innerHTML=o}
 function nudge(){const c=$('coach');c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}
 $('coach').onclick=e=>{const id=e.target.id;
- if(id=='cnext'&&step==STEPS.length-1){tutDone(1);guided=false;tip=null;return draw()}
+ if(id=='cnext'&&step==STEPS.length-1){const l=L.teaches||[],d=due(lv,guided=='all'&&!l.length);tutDone([...d.rest,...d.own?l:[]].join(' ')||'1');guided=false;tip=null;return draw()}
  if(id=='cnext'){step++;began[step]=hist.length;stepAt[hist.length]=step;draw();$('cnext')?.focus({preventScroll:true})}
  if(id=='cundo')undo();
- if(id=='cskip'){tutDone(1);guided=false;tip=null;draw()}};
+ if(id=='cskip'){tutDone(tutDone()||'2');guided=false;tip=null;draw()}};
 // For players who listen to the board: where things are, and what red did after your move.
 const tell=(q,n)=>T('{piece}: row {r}, column {c}',{piece:cap(n),r:q[0]+1,c:q[1]+1}),spotName=q=>T('row {r}, column {c}',{r:q[0]+1,c:q[1]+1});
 const news=(a,b)=>a.enemies.flatMap(e=>{const x=b.enemies.find(y=>y.id==e.id);return!x?[T('{piece} is gone.',{piece:cap(name(e.t,hue(e),1))})]:same(x.at,e.at)?[]:[tell(x.at,name(e.t,hue(e)))+'.']}).join(' ');
@@ -272,7 +277,7 @@ function draw(){
  $('fx').innerHTML=beams.map(([a,b])=>`<path class="beam" d="M${X(a)+50} ${Y(a)+45}L${X(b)+50} ${Y(b)+50}" stroke="#d8352a" stroke-width="12" stroke-linecap="round"/>`).join('')+flash.map(q=>`<circle class="beam" cx="${X(q)+50}" cy="${Y(q)+50}" r="54" fill="#fff2a8"/>`).join('');beams=[];flash=[];
  spotlight(s);
  const chooser=s.pals.find(p=>p.id===s.pick); // a friend's pawn at the top
- $('say').setAttribute('aria-busy',asking?'true':'false');$('say').textContent=asking?T('Thinking…'):note||(nokey?notYou():chooser?T('Your {piece} reached the top! Choose the piece it becomes.',{piece:name('P',chooser.k)}):s.pick?T('Your pawn reached the top! Choose the piece it becomes.')+' '+T(L.clue):s.lost?T('Oh no!'):s.won?T('Level complete.'):!all.length&&!s.have.some(t=>canTransform(L,s,t))?T('You can’t win from here any more. Take back your last move.'):L.goal=='mate'&&s.moves&&s.enemies.length==1&&!checked(L,s)&&!replies(L,s).length?T('Red can’t move, but the king isn’t attacked. In a real game that is stalemate: a draw. Here he just waits.'):T(tipFor(L,s))+(s.enemies.some(e=>e.route)&&left(s)<99?' '+T(left(s)==1?'{n} move until he escapes.':'{n} moves until he escapes.',{n:left(s)}):''));$('say').className=bad?'bad':'';
+ $('say').setAttribute('aria-busy',asking?'true':'false');$('say').textContent=asking?T('Thinking…'):note||(nokey?notYou():chooser?T('Your {piece} reached the top! Choose the piece it becomes.',{piece:name('P',chooser.k)}):s.pick?T('Your pawn reached the top! Choose the piece it becomes.')+' '+T(L.clue):s.lost?T('Oh no!'):s.won?T('Level complete.'):!all.length&&!s.have.some(t=>canTransform(L,s,t))?T('You can’t win from here any more. Take back your last move.'):L.goal=='mate'&&s.moves&&s.enemies.length==1&&!checked(L,s)&&!replies(L,s).length?T('Red can’t move, but the king isn’t attacked. In a real game that is stalemate: a draw. Here he just waits.'):(s.checks>(hist[hist.length-2]?.checks||0)?T('Check!')+' ':'')+T(!L.goal&&L.enemies.some(e=>e.hunt)&&!s.enemies.some(e=>e.hunt)?'The hunter is gone. Now go to the gate.':tipFor(L,s))+(s.enemies.some(e=>e.route)&&left(s)<99?' '+T(left(s)==1?'{n} move until he escapes.':'{n} moves until he escapes.',{n:left(s)}):''));$('say').className=bad?'bad':'';
  const kinds=chooser?['Q','R','B','N']:[...new Set([...L.available,...(L.cages||[]).map(x=>x.t),...(L.promotion===true?['Q']:[]),...(s.pick?['Q','R','B','N']:[]),...s.have])].filter(t=>!s.pick||t!='P');
  $('forms').className=!s.pick&&L.pals?.length>3?'many':'';
  $('forms').innerHTML=kinds.map(t=>{const own=s.pick||s.have.includes(t),mine=!chooser&&s.form==t,on=mine&&!sel;
@@ -285,7 +290,7 @@ function draw(){
  $('win').hidden=!s.won;$('next').hidden=lv==LEVELS.length-1;$('next').textContent=LEVELS[lv+1]?.n==1?T('To {name}',{name:T(WORLDS[L.w+1].name)}):T('Next level');$('over').hidden=!s.lost;
  if(s.lost){const f=fails[L.id]||1,esc=s.lost.escaped;
   $('over').querySelector('h2').textContent=T(esc?'The king got away':'Caught!');
-  $('overtext').textContent=(esc?T('He reached the tower before you could catch him.'):T(s.lost.pal?'{piece} could see your partner.':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'{piece} could see you after that move.':'{piece} could see that tile.',{piece:cap(name(s.lost.t,hue(s.lost),1))}))
+  $('overtext').textContent=(esc?T('He reached the tower before you could catch him.'):T(s.lost.pal?'{piece} could see your partner.':!L.goal&&same(s.lost.at,L.exit)?'{piece} guards the gate.':hist.length>1&&same(s.lost.at,hist[hist.length-2].at)?'{piece} could see you after that move.':'{piece} could see that tile.',{piece:cap(name(s.lost.t,hue(s.lost),1))}))
    +(f>1?' '+T(L.clue):'')+(f>2&&!see?' '+T('You can also switch the danger tiles back on.'):'');
   $('help').hidden=f<3}
  if(s.won){$('winhead').textContent=T(L.goal=='mate'?'Checkmate!':L.goal=='hunt'?'Got one!':L.goal=='clear'?'All captured!':L.goal=='king'?'You got the king!':'You made it through!');const g=earned(L,s,run());
@@ -309,8 +314,8 @@ document.addEventListener('click',e=>{const near=tap&&Math.hypot(e.clientX-tap.x
 function go(n){if(n.won||n.lost||S().pick||n.pick)calm=Date.now()+450;hist.push(n);tip=null;note='';bad=nokey=false;$('news').textContent=n.won||n.lost?'':news(hist[hist.length-2],n);
  if(n.lost){caught=true;fails[L.id]=(fails[L.id]||0)+1}
  flash=n.burnt||[];if(n.pals.length&&!guided)sel=n.pals.some(p=>p.id==sel)?sel:null;
- if(n.won){if(guided)tutDone(1);best[L.id]=[...new Set([...best[L.id],...starsOf(L,player),...earned(L,n,run())])];did[L.id]=true;write(mine('stars-'+L.id),JSON.stringify([...best[L.id],'done']));}
- draw();if(n.pick&&innerWidth<=640)$('forms').scrollIntoView({block:'end'});if(n.won)$($('next').hidden?'again':'next').focus();else if(n.lost)$('retry').focus();else if(wasKey)($('pads').querySelector('.dest')||$('forms').querySelector('button:enabled'))?.focus()}
+ if(n.won){if(guided)tutDone('1');best[L.id]=[...new Set([...best[L.id],...starsOf(L,player),...earned(L,n,run())])];did[L.id]=true;write(mine('stars-'+L.id),JSON.stringify([...best[L.id],'done']));}
+ draw();if((n.pick||guided&&tip?.form)&&innerWidth<=640)$('forms').scrollIntoView({block:'nearest'});if(n.won)$($('next').hidden?'again':'next').focus();else if(n.lost)$('retry').focus();else if(wasKey)($('pads').querySelector('.dest')||$('forms').querySelector('button:enabled'))?.focus()}
 function pick(el){
  if(guided&&STEPS[step].info)return nudge();
  const s=S(),m=moves(L,s)[el.dataset.i];if(!m||busy)return;
@@ -409,7 +414,7 @@ const scene=(theme,w,size)=>stage(w,SCENE[theme](PAL[WORLDS[w].look]),size);
 const count=(ls,tag)=>{const a=ls.reduce((n,l)=>n+best[l.id].length,0),b=ls.length*3;return`<${tag} class="count" role="img" aria-label="${T('{a} of {b} stars',{a,b})}">${starSvg(a)}${a}/${b}</${tag}>`};
 // Who stands on the button of each world
 const CAST=[()=>put('P','me',118,22,.62)+put('R','me',84,26,.56),()=>put('N','me',116,20,.64)+put('N','green',84,30,.52),()=>put('Q','me',116,20,.64)+put('R','purple',82,28,.56),()=>put('K','foe',116,18,.66)+put('Q','me',82,26,.58)];
-let tab=0,card={}; // card: per world, the card that is open
+let tab=0,card={},twice={}; // card: per world, the card that is open. twice: the last tap on a card
 function home(){
  const any=LEVELS.some(l=>did[l.id]),on=LEVELS.findIndex((l,i)=>i>=lv&&!did[l.id]),n=on<0?LEVELS.findIndex(l=>!did[l.id]):on; // go on where the player was, also in a later world
  $('nosave').hidden=!kept.size&&saves;
@@ -450,7 +455,8 @@ const PRACTISE={
 $('art').insertAdjacentHTML('afterbegin',art());
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.w;worlds();$('tabs').querySelector('.on').focus({preventScroll:true})}};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.k){ // the card stays under the finger, also when one above it closes
+ if(b.dataset.k){ // the card stays under the finger, also when one above it closes, and a double tap opens it once
+  if(twice.b==b&&e.timeStamp-twice.t<400)return;twice={b,t:e.timeStamp};
   const y=b.getBoundingClientRect().top,k=+b.dataset.k;card[tab]=card[tab]==k?-1:k;
   $('list').querySelectorAll('section').forEach((x,i)=>{const on=i==card[tab];x.firstElementChild.className=on?'on':'';x.lastElementChild.hidden=!on;b.closest('section')==x&&b.setAttribute('aria-expanded',on);on||x.querySelector('[data-k]').setAttribute('aria-expanded',false)});
   scrollBy(0,b.getBoundingClientRect().top-y);if(card[tab]==k)b.closest('section').lastElementChild.scrollIntoView({block:'nearest'});return}
@@ -699,14 +705,14 @@ const told=new Set;
 function tally(what,event){if(told.has(what)||location.hostname!='netognos.github.io'||navigator.webdriver)return;told.add(what);
  new Image().src=`https://guarded-passage.goatcounter.com/count?p=${encodeURIComponent(what)}&e=${!!event}&rnd=${Math.random().toString(36).slice(2)}`}
 tally('/');
-function show(v){const was=now;shut();if(v=='rules'&&now!='rules')from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home')home();if(v=='worlds'){if(was=='play'){tab=L.w;card[tab]=L.n-1>>3}worlds()}if(v=='players')lobby();if(v=='scores')scores();up(was)}
+function show(v){const was=now;shut();if(v=='rules'?now!='rules'&&now!='worlds':v=='worlds'&&(now=='home'||now=='play'))from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home')home();if(v=='worlds'){if(was=='play'){tab=L.w;card[tab]=L.n-1>>3}worlds()}if(v=='players')lobby();if(v=='scores')scores();up(was)}
 const up=was=>{scrollTo(0,0);if(now=='worlds'&&was=='play')find()};
 const title=v=>$(v).querySelector('h1').focus({preventScroll:true});
 function view(v){if(busy)return void setTimeout(view,120,v);const was=now;show(v);v=now;try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);up(was)}
 const asked=()=>{const v=location.hash.slice(1)||'home';return VIEWS.includes(v)?v:'home'};
 addEventListener('hashchange',function f(){if(busy)return void setTimeout(f,120);if(asked()==now)return;show(asked());title(now)});
 $('explain').onclick=()=>restart(lv,'all');
-$('toworlds').onclick=$('toworlds2').onclick=()=>view('worlds');$('wback').onclick=()=>view('home');
+$('toworlds').onclick=$('toworlds2').onclick=()=>view('worlds');$('wback').onclick=()=>view(from);
 $('topriv').onclick=()=>{view('rules');$('r-privacy').scrollIntoView()};$('toscores').onclick=()=>view('scores');$('sback').onclick=()=>view('home');
 $('togrown').onclick=()=>view('grown');$('learn').onclick=$('torules').onclick=()=>view('rules');$('tohome').onclick=()=>view('home');
 // The level in progress survives a refresh. A save only counts if that level hasn't changed since.
