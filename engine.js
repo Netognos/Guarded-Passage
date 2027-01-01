@@ -443,5 +443,5 @@ const topics = (() => {
     lantern: l => !!l.lamps?.length, orange: stone, statue: l => !!l.statues?.length || stone(l), walking: l => l.enemies.some(e => e.patrol) };
   return l => Object.keys(all).filter(t => all[t](l));
 })();
-(globalThis.PARTS ??= []).push('20270101-1'); // the version this file belongs to: see the top of game.js
+(globalThis.PARTS ??= []).push('20270101-2'); // the version this file belongs to: see the top of game.js
 if (typeof module !== 'undefined') module.exports = { topics, planned, lastWay, replies, apply, nexts, keyOf, chase, nextOf, soon, sight, sees, settle, watched, covered, checked, tipFor, missed, bestWay, newGame, moves, play, nextBeat, attacksOf, attackers, canTransform, transform, earned, solve };

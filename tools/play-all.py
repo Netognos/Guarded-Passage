@@ -471,7 +471,7 @@ async def main():
 
         # A device can remember an old page or an old file. The game has to notice, and open itself again
         here = (ROOT / 'index.html').read_text(encoding='utf8'); V = re.search(r"VERSION='([\d-]+)'", (ROOT / 'game.js').read_text(encoding='utf8'))[1]
-        for what, url, body, kind in (('an old page', URL, here.replace('?v=' + V, '?v=20261231-1'), 'text/html'), ('a page that asks for a file that is gone', URL, here.replace('?v=' + V, '?v=20261231-2').replace('<script src="game.js', '<script src="road.js?v=20261231-2"></script><script src="game.js'), 'text/html'),
+        for what, url, body, kind in (('an old page', URL, here.replace(V, '20261231-1'), 'text/html'), ('a page from before the numbers', URL, re.sub(r'\?v=[\d-]+|<meta name="version"[^>]*>', '', here), 'text/html'), ('a page that asks for a file that is gone', URL, here.replace('?v=' + V, '?v=20261231-2').replace(f'<meta name="version" content="{V}">', '').replace('<script src="game.js', '<script src="road.js?v=20261231-2"></script><script src="game.js'), 'text/html'),
                 ('old levels', '**/levels.js*', (ROOT / 'levels.js').read_text(encoding='utf8').replace(V, '20261230-1'), 'text/javascript'), ('older levels, without a number', '**/levels.js*', (ROOT / 'levels.js').read_text(encoding='utf8').replace('(globalThis.PARTS', '//'), 'text/javascript')):
             c = await browser.new_context(viewport={'width': 390, 'height': 844}); await c.add_init_script("localStorage.setItem('ca-players', '[{\"id\":\"t1\",\"name\":\"Tess\",\"face\":\"R\"}]'); localStorage.setItem('ca-player', 't1')"); g = await c.new_page(); used = []
             async def stale(r):  # what the device remembers, until it asks for something new
