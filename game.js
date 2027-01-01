@@ -1,8 +1,8 @@
 game:{
 // An update replaces all files at once. But a device can still remember an old page or an old file, and old and new don't fit together: the game stops.
-// So every file says which version it belongs to. If they differ, the page opens again, once, under an address that no device can have remembered.
-const VERSION='20270101-1',version=document.currentScript?.src?.split('?')[1],age=v=>v.split('-')[0]*100+ +v.split('-')[1]; // tools/version.js changes the number in all files
-{const parts=globalThis.PARTS||[],all=[VERSION,...parts,version?version.slice(2):VERSION,...parts.length<3?['0-0']:[]],newest=all.reduce((a,b)=>age(b)>age(a)?b:a);
+// So the page and every file say which version they belong to. Pages from before 2027 don't, so those are always old. If they differ, the page opens again, once, under an address that no device can have remembered.
+const VERSION='20270101-2',version=document.currentScript?.src?.split('?')[1],age=v=>v.split('-')[0]*100+ +v.split('-')[1]; // tools/version.js changes the number in all files
+{const parts=globalThis.PARTS||[],all=[VERSION,...parts,document.querySelector('meta[name=version]')?.content||'0-0',...parts.length<3?['0-0']:[]],newest=all.reduce((a,b)=>age(b)>age(a)?b:a);
  if(all.some(v=>v!=newest)&&!location.search.includes(newest)){location.replace(location.pathname+'?v='+newest+location.hash);break game}}
 // Every text is written in English and looked up in lang.js. Numbers are filled in, so one entry covers them all.
 const LANGS={__proto__:null,en:'English',nl:'Nederlands',fr:'Français'};
