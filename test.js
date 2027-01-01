@@ -172,7 +172,8 @@ for(const k in TEXT){const part=s=>(s.match(/\{\w+\}|#/g)||[]).sort().join(' ');
  A(!/ [:;!?»]|« /.test(TEXT[k][1]),'French needs a no-break space there: '+TEXT[k][1])}
 // All files belong to the same version: see the top of game.js
 {const fs=require('fs'),read=f=>fs.readFileSync(__dirname+'/'+f,'utf8'),v=/VERSION='([\d-]+)'/.exec(read('game.js'))[1];for(const f of['lang.js','levels.js','engine.js'])A(read(f).includes(`.push('${v}')`),f+' has another version. Use node tools/version.js');
- for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))A(m[1].endsWith('?v='+v),m[1]+' has another version. Use node tools/version.js')}
+ for(const m of read('index.html').matchAll(/<script src="([^"]+)"/g))A(m[1].endsWith('?v='+v),m[1]+' has another version. Use node tools/version.js');
+ A.equal(read('version.txt').trim(),v,'version.txt has another version. Use node tools/version.js');A(read('index.html').includes("connect-src 'self';"),'the game can not ask for version.txt')}
 // Something that moves on and on may only move, turn, grow or fade. A phone paints anything else again sixty times a second
 {const css=require('fs').readFileSync(__dirname+'/index.html','utf8'),endless=[...css.matchAll(/animation:(\w+)[^;}]*infinite/g)].map(m=>m[1]);A(endless.length>3);
  for(const n of new Set(endless)){const from=css.indexOf(`@keyframes ${n}{`),body=/^@keyframes \w+\{((?:[^{}]*\{[^{}]*\})+)\}/.exec(css.slice(from));A(from>0&&body,n);for(const[,what]of body[1].matchAll(/[{;]([\w-]+):/g))A(/^(transform|opacity)$/.test(what),`the endless animation ${n} changes ${what}`)}}
