@@ -1,8 +1,8 @@
 game:{
 // An update replaces all files at once. But a device can still remember an old page or an old file, and old and new don't fit together: the game stops.
 // So every file says which version it belongs to. If they differ, the page opens again, once, under an address that no device can have remembered.
-const VERSION='20261231-4',version=document.currentScript?.src?.split('?')[1]; // tools/version.js changes the number in all files
-{const parts=globalThis.PARTS||[],all=[VERSION,...parts,version?version.slice(2):VERSION,...parts.length<3?['0-0']:[]],age=v=>v.split('-')[0]*100+ +v.split('-')[1],newest=all.reduce((a,b)=>age(b)>age(a)?b:a);
+const VERSION='20270101-1',version=document.currentScript?.src?.split('?')[1],age=v=>v.split('-')[0]*100+ +v.split('-')[1]; // tools/version.js changes the number in all files
+{const parts=globalThis.PARTS||[],all=[VERSION,...parts,version?version.slice(2):VERSION,...parts.length<3?['0-0']:[]],newest=all.reduce((a,b)=>age(b)>age(a)?b:a);
  if(all.some(v=>v!=newest)&&!location.search.includes(newest)){location.replace(location.pathname+'?v='+newest+location.hash);break game}}
 // Every text is written in English and looked up in lang.js. Numbers are filled in, so one entry covers them all.
 const LANGS={__proto__:null,en:'English',nl:'Nederlands',fr:'Français'};
@@ -747,7 +747,21 @@ const told=new Set;
 function tally(what,event){if(told.has(what)||location.hostname!='netognos.github.io'||navigator.webdriver)return;told.add(what);
  new Image().src=`https://guarded-passage.goatcounter.com/count?p=${encodeURIComponent(what)}&e=${!!event}&rnd=${Math.random().toString(36).slice(2)}`}
 tally('/');
-function show(v){const was=now;shut();if(v=='rules'?now!='rules'&&now!='worlds':v=='worlds'&&(now=='home'||now=='play'))from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home')home();if(v=='worlds'){if(was=='play'){tab=L.w;card[tab]=L.n-1>>3}worlds()}if(v=='players')lobby();if(v=='scores')scores();up(was)}
+function show(v){const was=now;shut();if(v=='rules'?now!='rules'&&now!='worlds':v=='worlds'&&(now=='home'||now=='play'))from=now;if(!player&&['worlds','play','scores'].includes(v))v='players';now=v;for(const x of VIEWS)$(x).hidden=x!=v;if(v!='play'&&asking){forget();draw()}if(!$(v).innerHTML)(v=='rules'?rules:guide)();if(v=='play')tally('play',true);if(v=='home')home();if(v=='worlds'){if(was=='play'){tab=L.w;card[tab]=L.n-1>>3}worlds()}if(v=='players')lobby();if(v=='scores')scores();up(was);setTimeout(online)}
+// A phone can bring back a page from days ago out of its memory, without asking the site. So the game asks which version is online: when it starts, when
+// somebody comes back to it, and on a new page, at most once in five minutes. If there is a newer one, the page opens again. A level in progress is kept.
+let newer='',lastAsked=0,leaving=false;
+function renew(){
+ if(leaving||location.search.includes(newer)||document.activeElement==$('pname'))return; // never twice, and not while somebody types a name
+ if(busy)return void setTimeout(renew,200);
+ leaving=true;location.replace(location.pathname+'?v='+newer+location.hash);
+}
+function online(){
+ if(newer)return renew();
+ if(!version||document.hidden||Math.abs(Date.now()-lastAsked)<3e5)return;lastAsked=Date.now();
+ fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(/^\d{8}-\d+\s*$/.test(t)&&age(t.trim())>age(VERSION)){newer=t.trim();renew()}}).catch(()=>{});
+}
+document.addEventListener('visibilitychange',online);addEventListener('pageshow',online);
 const up=was=>{scrollTo(0,0);if(now=='worlds'&&(was=='play'||tab==3))find(was)};
 const title=v=>$(v).querySelector('h1').focus({preventScroll:true});
 function view(v){if(busy)return void setTimeout(view,120,v);const was=now;show(v);v=now;try{if(location.hash!='#'+v)location.hash=v}catch{}title(v);up(was)}

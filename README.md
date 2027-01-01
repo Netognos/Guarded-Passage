@@ -27,6 +27,7 @@ The pieces that can capture you are the guards. A red guard disappears when you 
 | `think.js` | Looks for hints beside the page, so that nothing freezes while it searches. In a loose file `game.js` does it itself |
 | `game.js` | Screens, players, scoreboard, worlds with their pictures, board, legend, artwork, explanations, hints and saving |
 | `art/` | The pictures of the road of Expert, for phones and for wide screens, and the castle before and after the last level |
+| `version.txt` | The number of the version, for pages that were opened before the last update |
 | `engine.js` | Rules: moves, danger tiles, captures, statues, transforming, promotion, patrols, stars, solver, and what a level asks you to know |
 | `levels.js` | The levels, as data only, with their texts in English |
 | `lang.js` | Every text in Dutch and French |
@@ -64,6 +65,8 @@ The second one plays in a real browser and takes about half an hour. It needs Py
 ## Put a new version online
 
 The public site is the `main` branch. Before you push, run `node tools/version.js`. It gives all files the same new number. Browsers keep files for ten minutes, so just after an update a device can have an old page with new files, or the other way round. `game.js` sees that from the numbers, and then the page opens itself again.
+
+A phone can also bring back a page from days ago out of its memory, without asking the site. So the game asks for `version.txt` when it starts and when somebody comes back to it. If a newer version is online, the page opens itself again, and a level in progress goes on.
 
 Try a big change to a page on a real phone first. The tests here run without a graphics chip, and once a drawing that passed all of them froze a phone.
 

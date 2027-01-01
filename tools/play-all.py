@@ -481,6 +481,29 @@ async def main():
             await g.click('#toworlds'); await g.click('#tabs [data-w="3"]'); n = await g.locator('.stone').count()
             check(f'{what}: the page opens itself again and works', used and at_.split('#')[0].endswith('?v=' + V) and n == 64 and not await g.locator('#old').count(), (at_, n)); await c.close()
 
+        # A phone can bring back a whole old version out of its memory. The game asks which version is online, and opens itself again without losing the level
+        NEW = '20991231-1'
+        for what, answer, again in (('the same version is online', V, False), ('an older version is online', '20261230-9', False), ('no internet', None, False), ('the number is not there', '', False), ('something else than a number comes back', '<b>20991231-1</b>', False), ('a newer version is online', NEW + '\n', True)):
+            c = await browser.new_context(viewport={'width': 390, 'height': 844}); await c.add_init_script("localStorage.setItem('ca-players', '[{\"id\":\"t1\",\"name\":\"Tess\",\"face\":\"R\"}]'); localStorage.setItem('ca-player', 't1')"); g = await c.new_page(); loads, asks, wrong, says = [], [], [], [answer]
+            g.on('request', lambda r: r.is_navigation_request() and loads.append(r.url)); g.on('pageerror', lambda e: wrong.append(str(e)))
+            async def number(r):
+                asks.append(1); a = says[0]
+                await (r.abort() if a is None else r.fulfill(status=200 if a else 404, content_type='text/plain', body=a or 'not found'))
+            await c.route('**/version.txt*', number); await g.goto(URL); await g.wait_for_timeout(1200); await g.click('#toworlds'); await g.wait_for_timeout(300)
+            check(f'{what}: the page opens {"again, once" if again else "only once"}', len(loads) == (2 if again else 1) and g.url.split('#')[0].endswith('?v=' + NEW) == again and len(asks) <= 2 and not wrong and await g.is_visible('#worlds'), (loads, len(asks), wrong))
+            if answer == V:  # somebody comes back to the game after a while, in the middle of a level
+                LATER = "(() => { const d = Date.now.bind(Date); Date.now = () => d() + 6e5; document.dispatchEvent(new Event('visibilitychange')) })()"; WHERE = "[document.querySelector('#where').textContent, document.querySelector('#moves').textContent, document.querySelector('#undo').disabled, !document.querySelector('#play').hidden]"
+                await g.evaluate("document.querySelector('#list [data-i=\"1\"]').click()"); await g.wait_for_timeout(500)
+                if await g.is_visible('#cskip'): await g.click('#cskip')
+                await g.evaluate("document.querySelector('#pads .dest').dispatchEvent(new MouseEvent('click', { bubbles: true }))"); await g.wait_for_timeout(900); before = await g.evaluate(WHERE)
+                await g.evaluate("document.dispatchEvent(new Event('visibilitychange'))"); await g.wait_for_timeout(300); check('it does not ask again within five minutes', len(asks) == 1, len(asks))
+                says[0] = NEW; await g.evaluate(LATER); await g.wait_for_timeout(1500); after = await g.evaluate(WHERE)
+                check('a newer version in the middle of a level: the level goes on where it was', len(loads) == 2 and before == after and before[3] and not before[2] and not wrong, (loads, before, after, wrong))
+            await c.close()
+        c = await browser.new_context(viewport={'width': 390, 'height': 844}); g = await c.new_page(); loads = []; g.on('request', lambda r: r.is_navigation_request() and loads.append(r.url)); await g.goto(URL); await g.click('#toworlds'); await g.fill('#pname', 'Te'); await g.wait_for_timeout(300)
+        await c.route('**/version.txt*', lambda r: r.fulfill(status=200, content_type='text/plain', body=NEW)); await g.evaluate(LATER); await g.wait_for_timeout(900); typing = len(loads); await g.fill('#pname', 'Tess'); await g.click('#psave'); await g.wait_for_timeout(1500)
+        check('a newer version waits until somebody has typed a name', typing == 1 and len(loads) == 2 and await g.evaluate("JSON.parse(localStorage.getItem('ca-players'))[0].name") == 'Tess' and await g.is_visible('#play'), (typing, loads, g.url)); await c.close()
+
         # Explanations: a player gets each one once, in the first level that needs it, whatever world that is in
         SAYS = """() => { const out = []; for (let k = 0; k < 40 && !document.querySelector('#coach').hidden; k++) { out.push(document.querySelector('#coach h2').textContent); const n = document.querySelector('#cnext'); if (!n) { document.querySelector('#cskip').click(); break } n.click() } return out }"""
         g = await page()
