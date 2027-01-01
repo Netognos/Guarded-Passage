@@ -12306,5 +12306,5 @@ const WORLDS = [
 }
 ]}
 ];
-(globalThis.PARTS ??= []).push('20261231-4'); // the version this file belongs to: see the top of game.js
+(globalThis.PARTS ??= []).push('20270101-1'); // the version this file belongs to: see the top of game.js
 if (typeof module !== 'undefined') module.exports = WORLDS;
